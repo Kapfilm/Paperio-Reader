@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "games": [
+    {
+      "id": "zork1-ru",
+      "title": "Зорк I: Великая подземная империя",
+      "description": "Исследуйте подземный мир, находите сокровища и решайте загадки.",
+      "version": "0.1.0-test",
+      "language": "ru",
+      "bytes": 282041,
+      "sha256": "3d7cc80892aff0e1844b96b76b6fd34864987051f143534d4fe39ec3534b9407",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/zork1-ru.pgt"
+    }
+  ]
+}
