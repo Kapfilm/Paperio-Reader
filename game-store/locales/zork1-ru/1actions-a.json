@@ -1,0 +1,2332 @@
+[
+  {
+    "id": "1actions:0",
+    "en": "1ACTIONS for\n\t        Zork I: The Great Underground Empire\n\t(c) Copyright 1983 Infocom, Inc. All Rights Reserved.",
+    "ru": "1ACTIONS для Zork I: Великая подземная империя. Авторское право © 1983 Infocom, Inc. Все права защищены."
+  },
+  {
+    "id": "1actions:1",
+    "en": "SUBTITLE THE WHITE HOUSE",
+    "ru": "ПОДЗАГОЛОВОК: БЕЛЫЙ ДОМ"
+  },
+  {
+    "id": "1actions:2",
+    "en": "You are standing in an open field west of a white house, with a boarded\nfront door.",
+    "ru": "Вы стоите на открытом поле к западу от белого дома. Парадная дверь заколочена досками."
+  },
+  {
+    "id": "1actions:3",
+    "en": " A secret path leads southwest into the forest.",
+    "ru": " Потайная тропинка уходит на юго-запад, в лес."
+  },
+  {
+    "id": "1actions:4",
+    "en": "You are behind the white house. A path leads into the forest\nto the east. In one corner of the house there is a small window\nwhich is ",
+    "ru": "Вы за белым домом. На восток, в лес, ведёт тропинка. В углу дома есть небольшое окно. Оно "
+  },
+  {
+    "id": "1actions:5",
+    "en": "open.",
+    "ru": "открыто."
+  },
+  {
+    "id": "1actions:6",
+    "en": "slightly ajar.",
+    "ru": "слегка приоткрыто."
+  },
+  {
+    "id": "1actions:7",
+    "en": "The boards are securely fastened.",
+    "ru": "Доски прибиты намертво."
+  },
+  {
+    "id": "1actions:8",
+    "en": "Well, you seem to have been brushing your teeth with some sort of\nglue. As a result, your mouth gets glued together (with your nose)\nand you die of respiratory failure.",
+    "ru": "Кажется, вы почистили зубы чем-то вроде клея. В результате рот и нос склеились, и вы задохнулись."
+  },
+  {
+    "id": "1actions:9",
+    "en": "Dental hygiene is highly recommended, but I'm not sure what you want\nto brush them with.",
+    "ru": "Чистить зубы полезно, но непонятно, чем именно вы хотите их почистить."
+  },
+  {
+    "id": "1actions:10",
+    "en": "A nice idea, but with a ",
+    "ru": "Неплохая мысль, но для этого не подходит предмет: "
+  },
+  {
+    "id": "1actions:12",
+    "en": "The west wall is solid granite here.",
+    "ru": "Западная стена здесь — сплошной гранит."
+  },
+  {
+    "id": "1actions:13",
+    "en": "It's solid granite.",
+    "ru": "Сплошной гранит."
+  },
+  {
+    "id": "1actions:14",
+    "en": "The east wall is solid granite here.",
+    "ru": "Восточная стена здесь — сплошной гранит."
+  },
+  {
+    "id": "1actions:15",
+    "en": "It's solid granite.",
+    "ru": "Сплошной гранит."
+  },
+  {
+    "id": "1actions:16",
+    "en": "It only SAYS \"Granite Wall\".",
+    "ru": "Там лишь НАПИСАНО «Гранитная стена»."
+  },
+  {
+    "id": "1actions:17",
+    "en": "The wall isn't granite.",
+    "ru": "Эта стена не гранитная."
+  },
+  {
+    "id": "1actions:18",
+    "en": "There is no granite wall here.",
+    "ru": "Здесь нет гранитной стены."
+  },
+  {
+    "id": "1actions:19",
+    "en": "The songbird is not here but is probably nearby.",
+    "ru": "Певчей птицы здесь нет, но она, должно быть, где-то поблизости."
+  },
+  {
+    "id": "1actions:20",
+    "en": "You can't hear the songbird now.",
+    "ru": "Сейчас птицу не слышно."
+  },
+  {
+    "id": "1actions:21",
+    "en": "It can't be followed.",
+    "ru": "За ней не уследить."
+  },
+  {
+    "id": "1actions:22",
+    "en": "You can't see any songbird here.",
+    "ru": "Вы не видите здесь певчей птицы."
+  },
+  {
+    "id": "1actions:23",
+    "en": "Why not find your brains?",
+    "ru": "Может, лучше поищете собственную голову?"
+  },
+  {
+    "id": "1actions:24",
+    "en": "It seems to be to the west.",
+    "ru": "Кажется, он к западу."
+  },
+  {
+    "id": "1actions:25",
+    "en": "It was here just a minute ago....",
+    "ru": "Он же был здесь минуту назад…"
+  },
+  {
+    "id": "1actions:26",
+    "en": "You're not at the house.",
+    "ru": "Вы сейчас не у дома."
+  },
+  {
+    "id": "1actions:27",
+    "en": "It's right here! Are you blind or something?",
+    "ru": "Да вот же он! Вы что, не видите?"
+  },
+  {
+    "id": "1actions:28",
+    "en": "The house is a beautiful colonial house which is painted white.\nIt is clear that the owners must have been extremely wealthy.",
+    "ru": "Красивый дом в колониальном стиле, выкрашенный в белый цвет. Его владельцы явно были очень состоятельны."
+  },
+  {
+    "id": "1actions:29",
+    "en": "The window is closed.",
+    "ru": "Окно закрыто."
+  },
+  {
+    "id": "1actions:30",
+    "en": "I can't see how to get in from here.",
+    "ru": "Отсюда не видно, как попасть внутрь."
+  },
+  {
+    "id": "1actions:31",
+    "en": "You must be joking.",
+    "ru": "Вы, должно быть, шутите."
+  },
+  {
+    "id": "1actions:32",
+    "en": "0 -> no next, 1 -> success, 2 -> failed move",
+    "ru": "0 — следующего нет, 1 — успех, 2 — неудачный ход"
+  },
+  {
+    "id": "1actions:33",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:34",
+    "en": "You aren't even in the forest.",
+    "ru": "Вы ведь даже не в лесу."
+  },
+  {
+    "id": "1actions:35",
+    "en": "You will have to specify a direction.",
+    "ru": "Нужно указать направление."
+  },
+  {
+    "id": "1actions:36",
+    "en": "You cannot see the forest for the trees.",
+    "ru": "За деревьями леса не разглядеть."
+  },
+  {
+    "id": "1actions:37",
+    "en": "The pines and the hemlocks seem to be murmuring.",
+    "ru": "Сосны и тсуги словно о чём-то шепчутся."
+  },
+  {
+    "id": "1actions:38",
+    "en": "Don't you believe me? The mountains are impassable!",
+    "ru": "Вы мне не верите? Через горы не пройти!"
+  },
+  {
+    "id": "1actions:39",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:40",
+    "en": "fill bottle with water =>",
+    "ru": "наполнить бутылку водой =>"
+  },
+  {
+    "id": "1actions:41",
+    "en": "put water in bottle",
+    "ru": "налить воду в бутылку"
+  },
+  {
+    "id": "1actions:42",
+    "en": "There is now a puddle in the bottom of the ",
+    "ru": "На дне появилась лужица. Предмет: "
+  },
+  {
+    "id": "1actions:44",
+    "en": "The water leaks out of the ",
+    "ru": "Вода вытекает. Вместилище: "
+  },
+  {
+    "id": "1actions:45",
+    "en": " and evaporates immediately.",
+    "ru": " — и тут же испаряется."
+  },
+  {
+    "id": "1actions:46",
+    "en": "The bottle is closed.",
+    "ru": "Бутылка закрыта."
+  },
+  {
+    "id": "1actions:47",
+    "en": "The bottle is now full of water.",
+    "ru": "Теперь бутылка полна воды."
+  },
+  {
+    "id": "1actions:48",
+    "en": "The water slips through your fingers.",
+    "ru": "Вода утекает сквозь пальцы."
+  },
+  {
+    "id": "1actions:49",
+    "en": "It's in the bottle. Perhaps you should take that instead.",
+    "ru": "Вода в бутылке. Может, стоит взять саму бутылку?"
+  },
+  {
+    "id": "1actions:50",
+    "en": "The water slips through your fingers.",
+    "ru": "Вода утекает сквозь пальцы."
+  },
+  {
+    "id": "1actions:51",
+    "en": "Nice try.",
+    "ru": "Хорошая попытка."
+  },
+  {
+    "id": "1actions:52",
+    "en": "The bottle is closed.",
+    "ru": "Бутылка закрыта."
+  },
+  {
+    "id": "1actions:53",
+    "en": "There is now a puddle in the bottom of the ",
+    "ru": "На дне появилась лужица. Предмет: "
+  },
+  {
+    "id": "1actions:55",
+    "en": "The water spills to the floor and evaporates immediately.",
+    "ru": "Вода проливается на пол и тут же испаряется."
+  },
+  {
+    "id": "1actions:56",
+    "en": "The water splashes on the walls and evaporates immediately.",
+    "ru": "Вода плещет на стены и тут же испаряется."
+  },
+  {
+    "id": "1actions:57",
+    "en": "With great effort, you open the window far enough to allow entry.",
+    "ru": "С немалым трудом вы открываете окно достаточно широко, чтобы пролезть внутрь."
+  },
+  {
+    "id": "1actions:58",
+    "en": "The window closes (more easily than it opened).",
+    "ru": "Окно закрывается — гораздо легче, чем открывалось."
+  },
+  {
+    "id": "1actions:59",
+    "en": "The window is slightly ajar, but not enough to allow entry.",
+    "ru": "Окно приоткрыто, но пролезть пока нельзя."
+  },
+  {
+    "id": "1actions:60",
+    "en": "You can see ",
+    "ru": "Вы видите "
+  },
+  {
+    "id": "1actions:61",
+    "en": "a clear area leading towards a forest.",
+    "ru": "поляну, за которой начинается лес."
+  },
+  {
+    "id": "1actions:62",
+    "en": "what appears to be a kitchen.",
+    "ru": "что-то похожее на кухню."
+  },
+  {
+    "id": "1actions:63",
+    "en": "The spirits jeer loudly and ignore you.",
+    "ru": "Духи громко насмехаются над вами и не обращают внимания на ваши действия."
+  },
+  {
+    "id": "1actions:64",
+    "en": "Only the ceremony itself has any effect.",
+    "ru": "Подействовать может лишь сам обряд."
+  },
+  {
+    "id": "1actions:65",
+    "en": "How can you attack a spirit with material objects?",
+    "ru": "Как вы собираетесь ударить духа материальным предметом?"
+  },
+  {
+    "id": "1actions:66",
+    "en": "You seem unable to interact with these spirits.",
+    "ru": "Похоже, вы никак не можете воздействовать на этих духов."
+  },
+  {
+    "id": "1actions:67",
+    "en": "The basket is raised to the top of the shaft.",
+    "ru": "Корзина поднята к верхнему краю шахты."
+  },
+  {
+    "id": "1actions:68",
+    "en": "The basket is lowered to the bottom of the shaft.",
+    "ru": "Корзина опущена на дно шахты."
+  },
+  {
+    "id": "1actions:69",
+    "en": "It is now pitch black.",
+    "ru": "Наступила кромешная тьма."
+  },
+  {
+    "id": "1actions:70",
+    "en": "The basket is at the other end of the chain.",
+    "ru": "Корзина на другом конце цепи."
+  },
+  {
+    "id": "1actions:71",
+    "en": "The cage is securely fastened to the iron chain.",
+    "ru": "Клетка надёжно прикреплена к железной цепи."
+  },
+  {
+    "id": "1actions:72",
+    "en": "You can't reach him; he's on the ceiling.",
+    "ru": "Вы не достанете до него: он на потолке."
+  },
+  {
+    "id": "1actions:73",
+    "en": "The bat grabs you by the scruff of your neck and lifts you away....",
+    "ru": "Летучая мышь хватает вас за шиворот и уносит прочь…"
+  },
+  {
+    "id": "1actions:74",
+    "en": "    Fweep!",
+    "ru": "    Фью-ить!"
+  },
+  {
+    "id": "1actions:75",
+    "en": "Ding, dong.",
+    "ru": "Динь-дон."
+  },
+  {
+    "id": "1actions:76",
+    "en": "The bell is very hot and cannot be taken.",
+    "ru": "Колокол раскалён, взять его нельзя."
+  },
+  {
+    "id": "1actions:77",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "1actions:78",
+    "en": " burns and is consumed.",
+    "ru": " — сгорает дотла."
+  },
+  {
+    "id": "1actions:79",
+    "en": "The bell is too hot to touch.",
+    "ru": "До колокола слишком горячо дотрагиваться."
+  },
+  {
+    "id": "1actions:80",
+    "en": "The heat from the bell is too intense.",
+    "ru": "От колокола идёт невыносимый жар."
+  },
+  {
+    "id": "1actions:81",
+    "en": "The water cools the bell and is evaporated.",
+    "ru": "Вода охлаждает колокол и испаряется."
+  },
+  {
+    "id": "1actions:82",
+    "en": "The bell is too hot to reach.",
+    "ru": "Колокол слишком горячий, чтобы к нему тянуться."
+  },
+  {
+    "id": "1actions:83",
+    "en": "The windows are boarded and can't be opened.",
+    "ru": "Окна заколочены досками и не открываются."
+  },
+  {
+    "id": "1actions:84",
+    "en": "You can't break the windows open.",
+    "ru": "Вы не можете разбить эти окна."
+  },
+  {
+    "id": "1actions:85",
+    "en": "The nails, deeply imbedded in the door, cannot be removed.",
+    "ru": "Гвозди глубоко забиты в дверь, вытащить их не удаётся."
+  },
+  {
+    "id": "1actions:86",
+    "en": "You can't fit through the crack.",
+    "ru": "В эту щель вы не пролезете."
+  },
+  {
+    "id": "1actions:87",
+    "en": "You are in the kitchen of the white house. A table seems to\nhave been used recently for the preparation of food. A passage\nleads to the west and a dark staircase can be seen leading\nupward. A dark chimney leads down and to the east is a small\nwindow which is ",
+    "ru": "Вы на кухне белого дома. На столе, похоже, совсем недавно готовили еду. На запад ведёт проход, наверх — тёмная лестница. Вниз уходит тёмный дымоход, а на востоке есть маленькое окно. Оно "
+  },
+  {
+    "id": "1actions:88",
+    "en": "open.",
+    "ru": "открыто."
+  },
+  {
+    "id": "1actions:89",
+    "en": "slightly ajar.",
+    "ru": "слегка приоткрыто."
+  },
+  {
+    "id": "1actions:90",
+    "en": "There are no stairs leading down.",
+    "ru": "Лестницы вниз здесь нет."
+  },
+  {
+    "id": "1actions:91",
+    "en": "Inside the Barrow|\nAs you enter the barrow, the door closes inexorably behind you. Around\nyou it is dark, but ahead is an enormous cavern, brightly lit. Through\nits center runs a wide stream. Spanning the stream is a small wooden\nfootbridge, and beyond a path leads into a dark tunnel. Above the\nbridge, floating in the air, is a large sign. It reads:  All ye who\nstand before this bridge have completed a great and perilous adventure\nwhich has tested your wit and courage. You have mastered",
+    "ru": "Внутри кургана|\nКогда вы входите в курган, дверь неумолимо закрывается за спиной. Вокруг темно, но впереди видна огромная, ярко освещённая пещера. Посреди неё течёт широкий ручей. Через ручей перекинут небольшой деревянный мостик; за ним тропинка уходит в тёмный туннель. Над мостом в воздухе висит большая табличка: «Все, кто стоит перед этим мостом, завершили великое и опасное путешествие — испытание ума и мужества. Вы прошли"
+  },
+  {
+    "id": "1actions:92",
+    "en": "\nthe first part of the ZORK trilogy. Those who pass over this bridge must be\nprepared to undertake an even greater adventure that will severely test your\nskill and bravery!|\n|\nThe ZORK trilogy continues with \"ZORK II: The Wizard of Frobozz\" and\nis completed in \"ZORK III: The Dungeon Master.\"",
+    "ru": "\nпервую часть трилогии ЗОРК. Тот, кто перейдёт этот мост, должен быть готов к ещё более великому приключению — суровому испытанию мастерства и храбрости!»|\n|\nТрилогия продолжается игрой «ЗОРК II: Волшебник Фробозза» и завершается в «ЗОРК III: Хозяин подземелья»."
+  },
+  {
+    "id": "1actions:93",
+    "en": "\nZORK: The Great Underground Empire.|",
+    "ru": "\nЗОРК: Великая подземная империя.|"
+  },
+  {
+    "id": "1actions:94",
+    "en": "The door is too heavy.",
+    "ru": "Дверь слишком тяжёлая."
+  },
+  {
+    "id": "1actions:95",
+    "en": "The trophy case is securely fastened to the wall.",
+    "ru": "Витрина для трофеев крепко прикреплена к стене."
+  },
+  {
+    "id": "1actions:96",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:97",
+    "en": "You are in the living room. There is a doorway to the east",
+    "ru": "Вы в гостиной. На востоке дверной проём"
+  },
+  {
+    "id": "1actions:98",
+    "en": ". To the\nwest is a cyclops-shaped opening in an old wooden door, above which is\nsome strange gothic lettering, ",
+    "ru": ". На западе в старой деревянной двери зияет отверстие в форме циклопа, а над ним виднеется странная готическая надпись, "
+  },
+  {
+    "id": "1actions:99",
+    "en": ", a wooden\ndoor with strange gothic lettering to the west, which appears to be\nnailed shut, ",
+    "ru": ", а на западе — деревянная дверь со странной готической надписью, по виду наглухо заколоченная, "
+  },
+  {
+    "id": "1actions:100",
+    "en": "a trophy case, ",
+    "ru": "витрина для трофеев "
+  },
+  {
+    "id": "1actions:101",
+    "en": "and a rug lying beside an open trap door.",
+    "ru": "и ковёр рядом с открытым люком."
+  },
+  {
+    "id": "1actions:102",
+    "en": "and a closed trap door at your feet.",
+    "ru": "и закрытый люк у ваших ног."
+  },
+  {
+    "id": "1actions:103",
+    "en": "and an open trap door at your feet.",
+    "ru": "и открытый люк у ваших ног."
+  },
+  {
+    "id": "1actions:104",
+    "en": "and a large oriental rug in the center of the room.",
+    "ru": "и большой восточный ковёр посреди комнаты."
+  },
+  {
+    "id": "1actions:105",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:106",
+    "en": "OPTIONAL",
+    "ru": "OPTIONAL"
+  },
+  {
+    "id": "1actions:107",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:108",
+    "en": "The door reluctantly opens to reveal a rickety staircase descending into\ndarkness.",
+    "ru": "Люк с трудом открывается. За ним — шаткая лестница, уходящая во тьму."
+  },
+  {
+    "id": "1actions:109",
+    "en": "The door swings shut and closes.",
+    "ru": "Крышка люка захлопывается."
+  },
+  {
+    "id": "1actions:110",
+    "en": "You see a rickety staircase descending into darkness.",
+    "ru": "Вы видите шаткую лестницу, спускающуюся во тьму."
+  },
+  {
+    "id": "1actions:111",
+    "en": "It's closed.",
+    "ru": "Закрыто."
+  },
+  {
+    "id": "1actions:112",
+    "en": "The door is locked from above.",
+    "ru": "Люк заперт сверху."
+  },
+  {
+    "id": "1actions:113",
+    "en": "The door closes and locks.",
+    "ru": "Люк закрывается и запирается."
+  },
+  {
+    "id": "1actions:114",
+    "en": "You are in a dark and damp cellar with a narrow passageway leading\nnorth, and a crawlway to the south. On the west is the bottom of a\nsteep metal ramp which is unclimbable.",
+    "ru": "Вы в тёмном сыром подвале. Узкий проход ведёт на север, лаз — на юг. На западе заканчивается крутой металлический скат: подняться по нему невозможно."
+  },
+  {
+    "id": "1actions:115",
+    "en": "The trap door crashes shut, and you hear someone barring it.",
+    "ru": "Крышка люка с грохотом захлопывается. Слышно, как кто-то задвигает засов."
+  },
+  {
+    "id": "1actions:116",
+    "en": "The chimney leads ",
+    "ru": "Дымоход уходит "
+  },
+  {
+    "id": "1actions:117",
+    "en": "down",
+    "ru": "вниз"
+  },
+  {
+    "id": "1actions:119",
+    "en": "ward, and looks climbable.",
+    "ru": "; похоже, по нему можно карабкаться."
+  },
+  {
+    "id": "1actions:120",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:121",
+    "en": "Going up empty-handed is a bad idea.",
+    "ru": "Подниматься с пустыми руками — плохая мысль."
+  },
+  {
+    "id": "1actions:122",
+    "en": "You can't get up there with what you're carrying.",
+    "ru": "С таким грузом туда не забраться."
+  },
+  {
+    "id": "1actions:123",
+    "en": "The trap door is closed.",
+    "ru": "Люк закрыт."
+  },
+  {
+    "id": "1actions:124",
+    "en": "You can't go that way.",
+    "ru": "Туда не пройти."
+  },
+  {
+    "id": "1actions:125",
+    "en": "The rug is too heavy to lift",
+    "ru": "Ковёр слишком тяжёлый, чтобы его поднять"
+  },
+  {
+    "id": "1actions:127",
+    "en": ", but in trying to take it you have\nnoticed an irregularity beneath it.",
+    "ru": ", но, пытаясь это сделать, вы замечаете под ним неровность."
+  },
+  {
+    "id": "1actions:128",
+    "en": "Having moved the carpet previously, you find it impossible to move\nit again.",
+    "ru": "Вы уже сдвигали ковёр. Теперь сдвинуть его снова не получается."
+  },
+  {
+    "id": "1actions:129",
+    "en": "With a great effort, the rug is moved to one side of the room, revealing\nthe dusty cover of a closed trap door.",
+    "ru": "С большим трудом вы отодвигаете ковёр к стене. Под ним обнаруживается пыльная крышка закрытого люка."
+  },
+  {
+    "id": "1actions:130",
+    "en": "The rug is extremely heavy and cannot be carried.",
+    "ru": "Ковёр очень тяжёлый, унести его невозможно."
+  },
+  {
+    "id": "1actions:131",
+    "en": "Underneath the rug is a closed trap door. As you drop the corner of the\nrug, the trap door is once again concealed from view.",
+    "ru": "Под ковром закрытый люк. Вы отпускаете угол ковра, и люк снова скрывается из виду."
+  },
+  {
+    "id": "1actions:132",
+    "en": "As you sit, you notice an irregularity underneath it. Rather than be\nuncomfortable, you stand up again.",
+    "ru": "Присев на ковёр, вы чувствуете под ним неровность. Сидеть неудобно, и вы снова встаёте."
+  },
+  {
+    "id": "1actions:133",
+    "en": "I suppose you think it's a magic carpet?",
+    "ru": "Вы, наверное, думаете, что это ковёр-самолёт?"
+  },
+  {
+    "id": "1actions:134",
+    "en": "SUBTITLE TROLL",
+    "ru": "ПОДЗАГОЛОВОК: ТРОЛЛЬ"
+  },
+  {
+    "id": "1actions:135",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "1actions:136",
+    "en": " swings it out of your reach.",
+    "ru": " — отводит его в сторону, не позволяя вам дотянуться."
+  },
+  {
+    "id": "1actions:137",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "1actions:138",
+    "en": " seems white-hot. You can't hold on to it.",
+    "ru": " — словно раскалён добела. Удержать его невозможно."
+  },
+  {
+    "id": "1actions:139",
+    "en": "OPTIONAL",
+    "ru": "OPTIONAL"
+  },
+  {
+    "id": "1actions:140",
+    "en": "The troll isn't much of a conversationalist.",
+    "ru": "Тролль не слишком разговорчив."
+  },
+  {
+    "id": "1actions:141",
+    "en": "A nasty-looking troll, brandishing a bloody axe, blocks all passages out\nof the room.",
+    "ru": "Злобный тролль размахивает окровавленным топором, перекрывая все выходы из комнаты."
+  },
+  {
+    "id": "1actions:142",
+    "en": "The troll, angered and humiliated, recovers his weapon. He appears to have\nan axe to grind with you.",
+    "ru": "Разъярённый и униженный тролль снова завладевает оружием. Похоже, он намерен свести с вами счёты."
+  },
+  {
+    "id": "1actions:143",
+    "en": "A pathetically babbling troll is here.",
+    "ru": "Здесь стоит жалко бормочущий тролль."
+  },
+  {
+    "id": "1actions:144",
+    "en": "The troll, disarmed, cowers in terror, pleading for his life in\nthe guttural tongue of the trolls.",
+    "ru": "Безоружный тролль съёжился от страха и на своём гортанном языке молит о пощаде."
+  },
+  {
+    "id": "1actions:145",
+    "en": "An unconscious troll is sprawled on the floor. All passages\nout of the room are open.",
+    "ru": "Тролль без сознания лежит на полу. Все выходы из комнаты свободны."
+  },
+  {
+    "id": "1actions:146",
+    "en": "The troll stirs, quickly resuming a fighting stance.",
+    "ru": "Тролль приходит в себя и мгновенно принимает боевую стойку."
+  },
+  {
+    "id": "1actions:147",
+    "en": "A nasty-looking troll, brandishing a bloody axe, blocks\nall passages out of the room.",
+    "ru": "Злобный тролль размахивает окровавленным топором, перекрывая все выходы из комнаты."
+  },
+  {
+    "id": "1actions:148",
+    "en": "A nasty-looking troll, brandishing a bloody axe, blocks\nall passages out of the room.",
+    "ru": "Злобный тролль размахивает окровавленным топором, перекрывая все выходы из комнаты."
+  },
+  {
+    "id": "1actions:149",
+    "en": "A troll is here.",
+    "ru": "Здесь тролль."
+  },
+  {
+    "id": "1actions:150",
+    "en": "The troll scratches his head in confusion, then takes the axe.",
+    "ru": "Тролль в недоумении чешет затылок, а затем берёт топор."
+  },
+  {
+    "id": "1actions:151",
+    "en": "You would have to get the ",
+    "ru": "Сначала вам придётся заполучить предмет: "
+  },
+  {
+    "id": "1actions:152",
+    "en": " first, and that seems unlikely.",
+    "ru": " — а это вряд ли удастся."
+  },
+  {
+    "id": "1actions:153",
+    "en": "The troll, who is remarkably coordinated, catches the ",
+    "ru": "Тролль с неожиданной ловкостью ловит предмет: "
+  },
+  {
+    "id": "1actions:154",
+    "en": "The troll, who is not overly proud, graciously accepts the gift",
+    "ru": "Тролль не гордый — он милостиво принимает подарок"
+  },
+  {
+    "id": "1actions:155",
+    "en": " and eats it hungrily. Poor troll, he dies from an internal hemorrhage\nand his carcass disappears in a sinister black fog.",
+    "ru": " и жадно съедает его. Бедняга умирает от внутреннего кровотечения, а его туша исчезает в зловещем чёрном тумане."
+  },
+  {
+    "id": "1actions:156",
+    "en": " and, being for the moment sated, throws it back. Fortunately, the\ntroll has poor control, and the ",
+    "ru": " и, поскольку пока сыт, бросает его обратно. К счастью, целится он плохо, и предмет: "
+  },
+  {
+    "id": "1actions:157",
+    "en": " falls to the floor. He does\nnot look pleased.",
+    "ru": " — падает на пол. Тролль явно недоволен."
+  },
+  {
+    "id": "1actions:158",
+    "en": " and not having the most discriminating tastes, gleefully eats it.",
+    "ru": " и, не отличаясь разборчивостью, с удовольствием съедает его."
+  },
+  {
+    "id": "1actions:159",
+    "en": "The troll spits in your face, grunting \"Better luck next time\" in a\nrather barbarous accent.",
+    "ru": "Тролль плюёт вам в лицо и с грубым акцентом хрюкает: «В следующий раз повезёт!»"
+  },
+  {
+    "id": "1actions:160",
+    "en": "The troll laughs at your puny gesture.",
+    "ru": "Тролль смеётся над вашей жалкой попыткой."
+  },
+  {
+    "id": "1actions:161",
+    "en": "Every so often the troll says something, probably uncomplimentary, in\nhis guttural tongue.",
+    "ru": "Время от времени тролль произносит что-то на своём гортанном языке. Вряд ли это комплименты."
+  },
+  {
+    "id": "1actions:162",
+    "en": "Unfortunately, the troll can't hear you.",
+    "ru": "К сожалению, тролль вас не слышит."
+  },
+  {
+    "id": "1actions:163",
+    "en": "SUBTITLE GRATING/MAZE",
+    "ru": "ПОДЗАГОЛОВОК: РЕШЁТКА / ЛАБИРИНТ"
+  },
+  {
+    "id": "1actions:164",
+    "en": "no longer used?",
+    "ru": "больше не используется?"
+  },
+  {
+    "id": "1actions:165",
+    "en": "In disturbing the pile of leaves, a grating is revealed.",
+    "ru": "Вы разбрасываете листья, и под ними обнаруживается решётка."
+  },
+  {
+    "id": "1actions:166",
+    "en": "With the leaves moved, a grating is revealed.",
+    "ru": "Под сдвинутыми листьями обнаруживается решётка."
+  },
+  {
+    "id": "1actions:167",
+    "en": "There are 69,105 leaves here.",
+    "ru": "Здесь 69 105 листьев."
+  },
+  {
+    "id": "1actions:168",
+    "en": "The leaves burn.",
+    "ru": "Листья горят."
+  },
+  {
+    "id": "1actions:169",
+    "en": "The leaves burn, and so do you.",
+    "ru": "Листья горят. И вы вместе с ними."
+  },
+  {
+    "id": "1actions:170",
+    "en": "You rustle the leaves around, making quite a mess.",
+    "ru": "Вы ворошите листья, устраивая изрядный беспорядок."
+  },
+  {
+    "id": "1actions:171",
+    "en": "Done.",
+    "ru": "Готово."
+  },
+  {
+    "id": "1actions:172",
+    "en": "Underneath the pile of leaves is a grating. As you release the leaves,\nthe grating is once again concealed from view.",
+    "ru": "Под листьями решётка. Вы отпускаете листья, и они снова скрывают её из виду."
+  },
+  {
+    "id": "1actions:173",
+    "en": "You are in a clearing, with a forest surrounding you on all sides. A\npath leads south.",
+    "ru": "Вы на поляне, со всех сторон окружённой лесом. На юг ведёт тропинка."
+  },
+  {
+    "id": "1actions:174",
+    "en": "There is an open grating, descending into darkness.",
+    "ru": "Здесь открытая решётка; под ней — тьма."
+  },
+  {
+    "id": "1actions:175",
+    "en": "There is a grating securely fastened into the ground.",
+    "ru": "В землю прочно вделана решётка."
+  },
+  {
+    "id": "1actions:176",
+    "en": "You are in a small room near the maze. There are twisty passages\nin the immediate vicinity.",
+    "ru": "Вы в маленькой комнате рядом с лабиринтом. Вокруг — извилистые проходы."
+  },
+  {
+    "id": "1actions:177",
+    "en": "Above you is an open grating with sunlight pouring in.",
+    "ru": "Над головой открытая решётка, сквозь которую льётся солнечный свет."
+  },
+  {
+    "id": "1actions:178",
+    "en": "Above you is a grating.",
+    "ru": "Над головой решётка."
+  },
+  {
+    "id": "1actions:179",
+    "en": "Above you is a grating locked with a skull-and-crossbones lock.",
+    "ru": "Над головой решётка, запертая на замок с черепом и костями."
+  },
+  {
+    "id": "1actions:180",
+    "en": "The grate is locked.",
+    "ru": "Решётка заперта."
+  },
+  {
+    "id": "1actions:181",
+    "en": "You can't lock it from this side.",
+    "ru": "С этой стороны её не запереть."
+  },
+  {
+    "id": "1actions:182",
+    "en": "The grate is unlocked.",
+    "ru": "Замок решётки отперт."
+  },
+  {
+    "id": "1actions:183",
+    "en": "You can't reach the lock from here.",
+    "ru": "Отсюда до замка не достать."
+  },
+  {
+    "id": "1actions:184",
+    "en": "Can you unlock a grating with a ",
+    "ru": "Разве можно отпереть решётку, используя предмет: "
+  },
+  {
+    "id": "1actions:186",
+    "en": "You can't pick the lock.",
+    "ru": "Вскрыть замок не удаётся."
+  },
+  {
+    "id": "1actions:187",
+    "en": "The grating opens.",
+    "ru": "Решётка открывается."
+  },
+  {
+    "id": "1actions:188",
+    "en": "The grating opens to reveal trees above you.",
+    "ru": "Решётка открывается. Над вами видны деревья."
+  },
+  {
+    "id": "1actions:189",
+    "en": "The grating is closed.",
+    "ru": "Решётка закрыта."
+  },
+  {
+    "id": "1actions:190",
+    "en": "A pile of leaves falls onto your head and to the ground.",
+    "ru": "Куча листьев обрушивается вам на голову и осыпается на землю."
+  },
+  {
+    "id": "1actions:191",
+    "en": "The grating is locked.",
+    "ru": "Решётка заперта."
+  },
+  {
+    "id": "1actions:192",
+    "en": "It won't fit through the grating.",
+    "ru": "Через решётку это не пролезет."
+  },
+  {
+    "id": "1actions:193",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "1actions:194",
+    "en": " goes through the grating into the darkness below.",
+    "ru": " — проваливается сквозь решётку во тьму внизу."
+  },
+  {
+    "id": "1actions:195",
+    "en": "You won't be able to get back up to the tunnel you are going through\nwhen it gets to the next room.",
+    "ru": "Попав в следующую комнату, вы уже не сможете забраться обратно в этот туннель."
+  },
+  {
+    "id": "1actions:196",
+    "en": "As you touch the rusty knife, your sword gives a single pulse of blinding\nblue light.",
+    "ru": "Когда вы касаетесь ржавого ножа, ваш меч ослепительно вспыхивает синим светом."
+  },
+  {
+    "id": "1actions:197",
+    "en": "As the knife approaches its victim, your mind is submerged by an\novermastering will. Slowly, your hand turns, until the rusty blade\nis an inch from your neck. The knife seems to sing as it savagely\nslits your throat.",
+    "ru": "Когда нож приближается к жертве, вашу волю подавляет чужая сила. Рука медленно поворачивается, пока ржавое лезвие не оказывается у самого горла. Нож словно поёт, свирепо перерезая вам горло."
+  },
+  {
+    "id": "1actions:198",
+    "en": "A ghost appears in the room and is appalled at your desecration of\nthe remains of a fellow adventurer. He casts a curse on your valuables\nand banishes them to the Land of the Living Dead. The ghost leaves,\nmuttering obscenities.",
+    "ru": "В комнате появляется призрак. Он в ужасе от того, как вы осквернили останки другого искателя приключений. Призрак проклинает ваши ценности и отправляет их в Страну живых мертвецов, а затем исчезает, бормоча ругательства."
+  },
+  {
+    "id": "1actions:199",
+    "en": "The torch is burning.",
+    "ru": "Факел горит."
+  },
+  {
+    "id": "1actions:200",
+    "en": "The water evaporates before it gets close.",
+    "ru": "Вода испаряется, не успев даже приблизиться."
+  },
+  {
+    "id": "1actions:201",
+    "en": "You nearly burn your hand trying to extinguish the flame.",
+    "ru": "Пытаясь погасить пламя, вы чуть не обжигаете руку."
+  },
+  {
+    "id": "1actions:202",
+    "en": "SUBTITLE MIRROR, MIRROR, ON THE WALL",
+    "ru": "ПОДЗАГОЛОВОК: СВЕТ МОЙ, ЗЕРКАЛЬЦЕ"
+  },
+  {
+    "id": "1actions:203",
+    "en": "You are in a large square room with tall ceilings. On the south wall\nis an enormous mirror which fills the entire wall. There are exits\non the other three sides of the room.",
+    "ru": "Вы в большой квадратной комнате с высоким потолком. Всю южную стену занимает огромное зеркало. В остальных трёх стенах есть выходы."
+  },
+  {
+    "id": "1actions:204",
+    "en": "Unfortunately, the mirror has been destroyed by your recklessness.",
+    "ru": "К сожалению, из-за вашей неосторожности зеркало разбито."
+  },
+  {
+    "id": "1actions:205",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:206",
+    "en": "You feel a faint tingling transmitted through the ",
+    "ru": "Вы чувствуете слабое покалывание, передающееся через предмет: "
+  },
+  {
+    "id": "1actions:208",
+    "en": "There is a rumble from deep within the earth and the room shakes.",
+    "ru": "Из глубин земли доносится гул, и комната сотрясается."
+  },
+  {
+    "id": "1actions:209",
+    "en": "The mirror is broken into many pieces.",
+    "ru": "Зеркало разбито на множество осколков."
+  },
+  {
+    "id": "1actions:210",
+    "en": "There is an ugly person staring back at you.",
+    "ru": "На вас смотрит довольно невзрачная личность."
+  },
+  {
+    "id": "1actions:211",
+    "en": "The mirror is many times your size. Give up.",
+    "ru": "Зеркало во много раз больше вас. Оставьте эту затею."
+  },
+  {
+    "id": "1actions:212",
+    "en": "Haven't you done enough damage already?",
+    "ru": "Вы ещё недостаточно всего испортили?"
+  },
+  {
+    "id": "1actions:213",
+    "en": "You have broken the mirror. I hope you have a seven years' supply of\ngood luck handy.",
+    "ru": "Вы разбили зеркало. Надеюсь, у вас припасено достаточно везения на семь лет вперёд."
+  },
+  {
+    "id": "1actions:214",
+    "en": "SUBTITLE THE DOME",
+    "ru": "ПОДЗАГОЛОВОК: КУПОЛ"
+  },
+  {
+    "id": "1actions:215",
+    "en": "This is a large room with a prominent doorway leading to a down\nstaircase. Above you is a large dome. Up around the edge of the\ndome (20 feet up) is a wooden railing. In the center of the room\nsits a white marble pedestal.",
+    "ru": "Это большая комната с заметным дверным проёмом, за которым лестница спускается вниз. Над головой огромный купол. По краю купола, на высоте двадцати футов, тянутся деревянные перила. Посреди комнаты стоит постамент из белого мрамора."
+  },
+  {
+    "id": "1actions:216",
+    "en": "A piece of rope descends from the railing above, ending some\nfive feet above your head.",
+    "ru": "С перил наверху свисает верёвка. Её конец примерно на пять футов выше вашей головы."
+  },
+  {
+    "id": "1actions:217",
+    "en": "You are at the periphery of a large dome, which forms the ceiling\nof another room below. Protecting you from a precipitous drop is a\nwooden railing which circles the dome.",
+    "ru": "Вы на краю огромного купола — потолка расположенной внизу комнаты. От крутого обрыва вас отделяют деревянные перила, опоясывающие купол."
+  },
+  {
+    "id": "1actions:218",
+    "en": "Hanging down from the railing is a rope which ends about ten feet\nfrom the floor below.",
+    "ru": "С перил свисает верёвка, не достающая примерно десяти футов до пола внизу."
+  },
+  {
+    "id": "1actions:219",
+    "en": "As you enter the dome you feel a strong pull as if from a wind\ndrawing you over the railing and down.",
+    "ru": "Войдя под купол, вы ощущаете сильную тягу: словно ветер затягивает вас за перила и вниз."
+  },
+  {
+    "id": "1actions:220",
+    "en": "I'm afraid that the leap you attempted has done you in.",
+    "ru": "Боюсь, этот прыжок стал для вас последним."
+  },
+  {
+    "id": "1actions:221",
+    "en": "no longer used?",
+    "ru": "больше не используется?"
+  },
+  {
+    "id": "1actions:222",
+    "en": "SUBTITLE LAND OF THE DEAD",
+    "ru": "ПОДЗАГОЛОВОК: СТРАНА МЁРТВЫХ"
+  },
+  {
+    "id": "1actions:223",
+    "en": "You are outside a large gateway, on which is inscribed||\n  Abandon every hope\nall ye who enter here!||\nThe gate is open; through it you can see a desolation, with a pile of\nmangled bodies in one corner. Thousands of voices, lamenting some\nhideous fate, can be heard.",
+    "ru": "Вы перед большими воротами с надписью:||\nОставь надежду, всяк сюда входящий!||\nВорота открыты. За ними пустошь, в углу которой лежит груда изуродованных тел. Тысячи голосов оплакивают свою страшную участь."
+  },
+  {
+    "id": "1actions:224",
+    "en": "The way through the gate is barred by evil spirits, who jeer at your\nattempts to pass.",
+    "ru": "Проход через ворота преграждают злые духи. Они насмехаются над вашими попытками пройти."
+  },
+  {
+    "id": "1actions:225",
+    "en": "You must perform the ceremony.",
+    "ru": "Нужно провести обряд."
+  },
+  {
+    "id": "1actions:226",
+    "en": "You aren't equipped for an exorcism.",
+    "ru": "У вас нет всего необходимого для изгнания духов."
+  },
+  {
+    "id": "1actions:227",
+    "en": "The bell suddenly becomes red hot and falls to the ground. The\nwraiths, as if paralyzed, stop their jeering and slowly turn to face\nyou. On their ashen faces, the expression of a long-forgotten terror\ntakes shape.",
+    "ru": "Колокол внезапно раскаляется докрасна и падает на землю. Духи замирают, словно парализованные, перестают глумиться и медленно поворачиваются к вам. На пепельных лицах проступает давно забытый ужас."
+  },
+  {
+    "id": "1actions:228",
+    "en": "In your confusion, the candles drop to the ground (and they are out).",
+    "ru": "От замешательства вы роняете свечи на землю. Они погасли."
+  },
+  {
+    "id": "1actions:229",
+    "en": "Each word of the prayer reverberates through the hall in a deafening\nconfusion. As the last word fades, a voice, loud and commanding,\nspeaks: \"Begone, fiends!\" A heart-stopping scream fills the cavern,\nand the spirits, sensing a greater power, flee through the walls.",
+    "ru": "Каждое слово молитвы гулко отдаётся в зале, сливаясь в оглушительный грохот. Когда затихает последнее слово, громкий властный голос произносит: «Изыдите, порождения тьмы!» Пещеру наполняет душераздирающий вопль. Почувствовав высшую силу, духи бегут сквозь стены."
+  },
+  {
+    "id": "1actions:230",
+    "en": "The flames flicker wildly and appear to dance. The earth beneath\nyour feet trembles, and your legs nearly buckle beneath you.\nThe spirits cower at your unearthly power.",
+    "ru": "Пламя яростно трепещет, словно пускается в пляс. Земля под ногами дрожит, колени почти подкашиваются. Духи съёживаются перед вашей неземной силой."
+  },
+  {
+    "id": "1actions:231",
+    "en": "The tension of this ceremony is broken, and the wraiths, amused but\nshaken at your clumsy attempt, resume their hideous jeering.",
+    "ru": "Торжественность обряда нарушена. Духи, немного потрясённые, но развеселённые вашей неловкой попыткой, снова начинают мерзко глумиться."
+  },
+  {
+    "id": "1actions:232",
+    "en": "The bell appears to have cooled down.",
+    "ru": "Кажется, колокол остыл."
+  },
+  {
+    "id": "1actions:233",
+    "en": "SUBTITLE FLOOD CONTROL DAM #3",
+    "ru": "ПОДЗАГОЛОВОК: ПРОТИВОПАВОДКОВАЯ ПЛОТИНА №3"
+  },
+  {
+    "id": "1actions:234",
+    "en": "You are standing on the top of the Flood Control Dam #3, which was\nquite a tourist attraction in times far distant. There are paths to\nthe north, south, and west, and a scramble down.",
+    "ru": "Вы на вершине противопаводковой плотины №3. В незапамятные времена она привлекала немало туристов. Тропинки ведут на север, юг и запад; можно также спуститься вниз."
+  },
+  {
+    "id": "1actions:235",
+    "en": "The water level behind the dam is low: The sluice gates have been\nopened. Water rushes through the dam and downstream.",
+    "ru": "Уровень воды за плотиной низок: водосбросные затворы открыты. Вода устремляется сквозь плотину дальше по течению."
+  },
+  {
+    "id": "1actions:236",
+    "en": "The sluice gates are open, and water rushes through the dam. The\nwater level behind the dam is still high.",
+    "ru": "Затворы открыты, вода бурно течёт сквозь плотину. За плотиной её уровень всё ещё высок."
+  },
+  {
+    "id": "1actions:237",
+    "en": "The sluice gates are closed. The water level in the reservoir is\nquite low, but the level is rising quickly.",
+    "ru": "Затворы закрыты. Водохранилище почти пусто, но уровень воды быстро повышается."
+  },
+  {
+    "id": "1actions:238",
+    "en": "The sluice gates on the dam are closed. Behind the dam, there can be\nseen a wide reservoir. Water is pouring over the top of the now\nabandoned dam.",
+    "ru": "Затворы плотины закрыты. За ней раскинулось широкое водохранилище. Вода переливается через верх заброшенной плотины."
+  },
+  {
+    "id": "1actions:239",
+    "en": "There is a control panel here, on which a large metal bolt is mounted.\nDirectly above the bolt is a small green plastic bubble",
+    "ru": "Здесь пульт управления с большим металлическим болтом. Прямо над болтом находится маленький зелёный пластиковый колпачок"
+  },
+  {
+    "id": "1actions:240",
+    "en": " which is\nglowing serenely",
+    "ru": "; он спокойно светится"
+  },
+  {
+    "id": "1actions:242",
+    "en": "The sluice gates close and water starts to collect behind the dam.",
+    "ru": "Затворы закрываются, и вода начинает накапливаться за плотиной."
+  },
+  {
+    "id": "1actions:243",
+    "en": "The sluice gates open and water pours through the dam.",
+    "ru": "Затворы открываются, и вода хлещет сквозь плотину."
+  },
+  {
+    "id": "1actions:244",
+    "en": "The bolt won't turn with your best effort.",
+    "ru": "Как вы ни стараетесь, болт не поворачивается."
+  },
+  {
+    "id": "1actions:245",
+    "en": "The bolt won't turn using the ",
+    "ru": "Болт не поддаётся. Не помогает и предмет: "
+  },
+  {
+    "id": "1actions:247",
+    "en": "Hmm. It appears the tube contained glue, not oil. Turning the bolt\nwon't get any easier....",
+    "ru": "Хм. Похоже, в тюбике был клей, а не масло. Теперь повернуть болт легче не станет…"
+  },
+  {
+    "id": "1actions:248",
+    "en": "It is an integral part of the control panel.",
+    "ru": "Это неотъемлемая часть пульта управления."
+  },
+  {
+    "id": "1actions:249",
+    "en": "The boat lifts gently out of the mud and is now floating on\nthe reservoir.",
+    "ru": "Лодка плавно поднимается из ила и теперь держится на поверхности водохранилища."
+  },
+  {
+    "id": "1actions:250",
+    "en": "You are lifted up by the rising river! You try to swim, but the\ncurrents are too strong. You come closer, closer to the awesome\nstructure of Flood Control Dam #3. The dam beckons to you.\nThe roar of the water nearly deafens you, but you remain conscious\nas you tumble over the dam toward your certain doom among the rocks\nat its base.",
+    "ru": "Поднимающаяся вода подхватывает вас! Вы пытаетесь плыть, но течение слишком сильное. Всё ближе надвигается громадная противопаводковая плотина №3. Она словно манит к себе. Рёв воды почти оглушает вас, но вы ещё в сознании, когда падаете через край навстречу неминуемой гибели среди камней у её основания."
+  },
+  {
+    "id": "1actions:251",
+    "en": "A sound, like that of flowing water, starts to come from below.",
+    "ru": "Снизу доносится шум, похожий на звук текущей воды."
+  },
+  {
+    "id": "1actions:252",
+    "en": "All of a sudden, an alarmingly loud roaring sound fills the room.\nFilled with fear, you scramble away.",
+    "ru": "Внезапно комнату наполняет пугающе громкий рёв. В страхе вы поспешно убираетесь прочь."
+  },
+  {
+    "id": "1actions:253",
+    "en": "You notice that the water level has risen to the point that it\nis impossible to cross.",
+    "ru": "Вода поднялась настолько, что перейти уже невозможно."
+  },
+  {
+    "id": "1actions:254",
+    "en": "The water level has dropped to the point at which the boat can no\nlonger stay afloat. It sinks into the mud.",
+    "ru": "Уровень воды опустился слишком низко, чтобы лодка держалась на плаву. Она оседает в ил."
+  },
+  {
+    "id": "1actions:255",
+    "en": "The roar of rushing water is quieter now.",
+    "ru": "Рёв несущейся воды стал тише."
+  },
+  {
+    "id": "1actions:256",
+    "en": "The water level is now quite low here and you could easily cross over\nto the other side.",
+    "ru": "Вода здесь уже достаточно низко: можно легко перейти на другой берег."
+  },
+  {
+    "id": "1actions:257",
+    "en": "up to your ankles.",
+    "ru": "по щиколотку."
+  },
+  {
+    "id": "1actions:258",
+    "en": "up to your shin.",
+    "ru": "по голень."
+  },
+  {
+    "id": "1actions:259",
+    "en": "up to your knees.",
+    "ru": "по колено."
+  },
+  {
+    "id": "1actions:260",
+    "en": "up to your hips.",
+    "ru": "по бёдра."
+  },
+  {
+    "id": "1actions:261",
+    "en": "up to your waist.",
+    "ru": "по пояс."
+  },
+  {
+    "id": "1actions:262",
+    "en": "up to your chest.",
+    "ru": "по грудь."
+  },
+  {
+    "id": "1actions:263",
+    "en": "up to your neck.",
+    "ru": "по шею."
+  },
+  {
+    "id": "1actions:264",
+    "en": "over your head.",
+    "ru": "выше головы."
+  },
+  {
+    "id": "1actions:265",
+    "en": "high in your lungs.",
+    "ru": "уже в ваших лёгких."
+  },
+  {
+    "id": "1actions:266",
+    "en": "They're greek to you.",
+    "ru": "Для вас это тёмный лес."
+  },
+  {
+    "id": "1actions:267",
+    "en": "There is a rumbling sound and a stream of water appears to burst\nfrom the east wall of the room (apparently, a leak has occurred in a\npipe).",
+    "ru": "Раздаётся грохот, и из восточной стены бьёт струя воды. Похоже, прорвало трубу."
+  },
+  {
+    "id": "1actions:268",
+    "en": "The blue button appears to be jammed.",
+    "ru": "Синяя кнопка, кажется, заклинила."
+  },
+  {
+    "id": "1actions:269",
+    "en": "The lights within the room ",
+    "ru": "Свет в комнате "
+  },
+  {
+    "id": "1actions:270",
+    "en": "shut off.",
+    "ru": "гаснет."
+  },
+  {
+    "id": "1actions:271",
+    "en": "come on.",
+    "ru": "включается."
+  },
+  {
+    "id": "1actions:272",
+    "en": "Click.",
+    "ru": "Щёлк."
+  },
+  {
+    "id": "1actions:273",
+    "en": "Click.",
+    "ru": "Щёлк."
+  },
+  {
+    "id": "1actions:274",
+    "en": "The chests are all empty.",
+    "ru": "Все сундуки пусты."
+  },
+  {
+    "id": "1actions:275",
+    "en": "The chests are so rusty and corroded that they crumble when you\ntouch them.",
+    "ru": "Сундуки так проржавели, что рассыпаются от прикосновения."
+  },
+  {
+    "id": "1actions:276",
+    "en": "The chests are already open.",
+    "ru": "Сундуки уже открыты."
+  },
+  {
+    "id": "1actions:277",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:278",
+    "en": "The water level here is now ",
+    "ru": "Вода здесь теперь "
+  },
+  {
+    "id": "1actions:279",
+    "en": "The room is full of water and cannot be entered.",
+    "ru": "Комната затоплена, войти в неё невозможно."
+  },
+  {
+    "id": "1actions:280",
+    "en": "I'm afraid you have done drowned yourself.",
+    "ru": "Боюсь, вы утонули."
+  },
+  {
+    "id": "1actions:281",
+    "en": "The rising water carries the boat over the dam, down the river, and over\nthe falls. Tsk, tsk.",
+    "ru": "Поднимающаяся вода уносит лодку через плотину, вниз по реке и в водопад. Ай-ай-ай."
+  },
+  {
+    "id": "1actions:282",
+    "en": "By some miracle of Zorkian technology, you have managed to stop the\nleak in the dam.",
+    "ru": "Каким-то чудом зоркской техники вам удалось заделать течь в плотине."
+  },
+  {
+    "id": "1actions:283",
+    "en": "The all-purpose gunk isn't a lubricant.",
+    "ru": "Эта универсальная замазка не годится в качестве смазки."
+  },
+  {
+    "id": "1actions:284",
+    "en": "The tube refuses to accept anything.",
+    "ru": "В тюбик ничего не помещается."
+  },
+  {
+    "id": "1actions:285",
+    "en": "The viscous material oozes into your hand.",
+    "ru": "Вязкая масса выдавливается вам на ладонь."
+  },
+  {
+    "id": "1actions:286",
+    "en": "The tube is apparently empty.",
+    "ru": "Тюбик, по-видимому, пуст."
+  },
+  {
+    "id": "1actions:287",
+    "en": "The tube is closed.",
+    "ru": "Тюбик закрыт."
+  },
+  {
+    "id": "1actions:288",
+    "en": "Sounds reasonable, but this isn't how.",
+    "ru": "Звучит разумно, но делается это иначе."
+  },
+  {
+    "id": "1actions:289",
+    "en": "Are you the little Dutch boy, then? Sorry, this is a big dam.",
+    "ru": "Вы что, мальчик из голландской легенды? Простите, эта плотина слишком велика."
+  },
+  {
+    "id": "1actions:290",
+    "en": "With a ",
+    "ru": "С помощью предмета: "
+  },
+  {
+    "id": "1actions:291",
+    "en": "? Do you know how big this dam is? You could only\nstop a tiny leak with that.",
+    "ru": "? Вы представляете размеры этой плотины? Так можно заткнуть лишь крошечную течь."
+  },
+  {
+    "id": "1actions:292",
+    "en": "With a ",
+    "ru": "С помощью предмета: "
+  },
+  {
+    "id": "1actions:294",
+    "en": "You are in a long room, to the north of which was formerly a lake.\nHowever, with the water level lowered, there is merely a wide stream\nrunning through the center of the room.",
+    "ru": "Вы в длинной комнате. К северу раньше было озеро, но вода спала, и теперь посередине течёт лишь широкий ручей."
+  },
+  {
+    "id": "1actions:295",
+    "en": "You are in a long room. To the north is a large lake, too deep\nto cross. You notice, however, that the water level appears to be\ndropping at a rapid rate. Before long, it might be possible to cross\nto the other side from here.",
+    "ru": "Вы в длинной комнате. К северу большое озеро, слишком глубокое для переправы. Однако вода быстро убывает. Возможно, скоро отсюда удастся перейти на другой берег."
+  },
+  {
+    "id": "1actions:296",
+    "en": "You are in a long room, to the north of which is a wide area which\nwas formerly a reservoir, but now is merely a stream. You notice,\nhowever, that the level of the stream is rising quickly and that\nbefore long it will be impossible to cross here.",
+    "ru": "Вы в длинной комнате. К северу лежит широкое ложе бывшего водохранилища, по которому сейчас течёт лишь ручей. Но вода быстро прибывает, и вскоре перейти здесь будет невозможно."
+  },
+  {
+    "id": "1actions:297",
+    "en": "You are in a long room on the south shore of a large lake, far\ntoo deep and wide for crossing.",
+    "ru": "Вы в длинной комнате на южном берегу большого озера — слишком глубокого и широкого, чтобы его пересечь."
+  },
+  {
+    "id": "1actions:298",
+    "en": "There is a path along the stream to the east or west, a steep pathway\nclimbing southwest along the edge of a chasm, and a path leading into a\ncanyon to the southeast.",
+    "ru": "Вдоль ручья можно идти на восток или запад. Крутая тропа поднимается на юго-запад по краю пропасти, а другая ведёт на юго-восток, в каньон."
+  },
+  {
+    "id": "1actions:299",
+    "en": "You notice that the water level here is rising rapidly. The currents\nare also becoming stronger. Staying here seems quite perilous!",
+    "ru": "Вода быстро прибывает, течение тоже усиливается. Оставаться здесь очень опасно!"
+  },
+  {
+    "id": "1actions:300",
+    "en": "You are on what used to be a large lake, but which is now a large\nmud pile. There are \"shores\" to the north and south.",
+    "ru": "Вы на месте бывшего озера, превратившегося в огромное месиво из ила. На севере и юге видны «берега»."
+  },
+  {
+    "id": "1actions:301",
+    "en": "You are on the lake. Beaches can be seen north and south.\nUpstream a small stream enters the lake through a narrow cleft\nin the rocks. The dam can be seen downstream.",
+    "ru": "Вы на озере. К северу и югу видны берега. Выше по течению небольшой ручей впадает в озеро через узкую расщелину в скалах. Ниже по течению видна плотина."
+  },
+  {
+    "id": "1actions:302",
+    "en": "You are in a large cavernous room, the south of which was formerly\na lake. However, with the water level lowered, there is merely\na wide stream running through there.",
+    "ru": "Вы в огромной пещере. К югу раньше было озеро, но теперь вода спала, и там течёт лишь широкий ручей."
+  },
+  {
+    "id": "1actions:303",
+    "en": "You are in a large cavernous area. To the south is a wide lake,\nwhose water level appears to be falling rapidly.",
+    "ru": "Вы в огромной пещере. К югу — широкое озеро, уровень воды в котором быстро падает."
+  },
+  {
+    "id": "1actions:304",
+    "en": "You are in a cavernous area, to the south of which is a very wide\nstream. The level of the stream is rising rapidly, and it appears\nthat before long it will be impossible to cross to the other side.",
+    "ru": "Вы в пещере, к югу от которой течёт очень широкий ручей. Вода быстро прибывает: скоро перейти на другой берег будет невозможно."
+  },
+  {
+    "id": "1actions:305",
+    "en": "You are in a large cavernous room, north of a large lake.",
+    "ru": "Вы в огромной пещере к северу от большого озера."
+  },
+  {
+    "id": "1actions:306",
+    "en": "There is a slimy stairway leaving the room to the north.",
+    "ru": "Из комнаты на север ведёт скользкая, покрытая слизью лестница."
+  },
+  {
+    "id": "1actions:307",
+    "en": "SUBTITLE WATER, WATER EVERYWHERE...",
+    "ru": "ПОДЗАГОЛОВОК: КРУГОМ ВОДА…"
+  },
+  {
+    "id": "1actions:308",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:309",
+    "en": "The bottle hits the far wall and shatters.",
+    "ru": "Бутылка ударяется о дальнюю стену и разбивается вдребезги."
+  },
+  {
+    "id": "1actions:310",
+    "en": "A brilliant maneuver destroys the bottle.",
+    "ru": "Блестящий манёвр — и бутылка уничтожена."
+  },
+  {
+    "id": "1actions:311",
+    "en": "The water spills to the floor and evaporates.",
+    "ru": "Вода проливается на пол и испаряется."
+  },
+  {
+    "id": "1actions:312",
+    "en": "SUBTITLE CYCLOPS",
+    "ru": "ПОДЗАГОЛОВОК: ЦИКЛОП"
+  },
+  {
+    "id": "1actions:313",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:314",
+    "en": "No use talking to him. He's fast asleep.",
+    "ru": "Разговаривать бесполезно: он крепко спит."
+  },
+  {
+    "id": "1actions:315",
+    "en": "The cyclops prefers eating to making conversation.",
+    "ru": "Циклоп предпочитает еду разговорам."
+  },
+  {
+    "id": "1actions:316",
+    "en": "The cyclops is sleeping like a baby, albeit a very ugly one.",
+    "ru": "Циклоп спит как младенец. Правда, очень уродливый младенец."
+  },
+  {
+    "id": "1actions:317",
+    "en": "The cyclops yawns and stares at the thing that woke him up.",
+    "ru": "Циклоп зевает и смотрит на того, кто его разбудил."
+  },
+  {
+    "id": "1actions:318",
+    "en": "A hungry cyclops is standing at the foot of the stairs.",
+    "ru": "У подножия лестницы стоит голодный циклоп."
+  },
+  {
+    "id": "1actions:319",
+    "en": "The cyclops says \"Mmm Mmm. I love hot peppers! But oh, could I use\na drink. Perhaps I could drink the blood of that thing.\"  From the\ngleam in his eye, it could be surmised that you are \"that thing\".",
+    "ru": "Циклоп говорит: «М-м-м! Обожаю острый перец! Но как же хочется пить. Может, выпить кровь вон той штуки?» По блеску его глаза нетрудно догадаться, что «штука» — это вы."
+  },
+  {
+    "id": "1actions:320",
+    "en": "The cyclops takes the bottle, checks that it's open, and drinks the water.\nA moment later, he lets out a yawn that nearly blows you over, and then\nfalls fast asleep (what did you put in that drink, anyway?).",
+    "ru": "Циклоп берёт бутылку, убеждается, что она открыта, и выпивает воду. Через мгновение он зевает так, что вас чуть не сбивает с ног, и крепко засыпает. Что вы туда подмешали?"
+  },
+  {
+    "id": "1actions:321",
+    "en": "The cyclops apparently is not thirsty and refuses your generous offer.",
+    "ru": "Похоже, циклоп не хочет пить и отказывается от вашего щедрого предложения."
+  },
+  {
+    "id": "1actions:322",
+    "en": "The cyclops may be hungry, but there is a limit.",
+    "ru": "Циклоп, конечно, голоден, но всему есть предел."
+  },
+  {
+    "id": "1actions:323",
+    "en": "The cyclops is not so stupid as to eat THAT!",
+    "ru": "Циклоп не настолько глуп, чтобы съесть ЭТО!"
+  },
+  {
+    "id": "1actions:324",
+    "en": "\"Do you think I'm as stupid as my father was?\", he says, dodging.",
+    "ru": "«Думаешь, я такой же дурак, как мой отец?» — говорит он, уклоняясь."
+  },
+  {
+    "id": "1actions:325",
+    "en": "The cyclops shrugs but otherwise ignores your pitiful attempt.",
+    "ru": "Циклоп пожимает плечами, не обращая больше внимания на вашу жалкую попытку."
+  },
+  {
+    "id": "1actions:326",
+    "en": "The cyclops doesn't take kindly to being grabbed.",
+    "ru": "Циклопу очень не нравится, когда его хватают."
+  },
+  {
+    "id": "1actions:327",
+    "en": "You cannot tie the cyclops, though he is fit to be tied.",
+    "ru": "Связать циклопа не удаётся. Зато вы довели его до бешенства."
+  },
+  {
+    "id": "1actions:328",
+    "en": "You can hear his stomach rumbling.",
+    "ru": "Слышно, как урчит его живот."
+  },
+  {
+    "id": "1actions:329",
+    "en": "The cyclops, tired of all of your games and trickery, grabs you firmly.\nAs he licks his chops, he says \"Mmm. Just like Mom used to make 'em.\"\nIt's nice to be appreciated.",
+    "ru": "Устав от ваших выходок и уловок, циклоп крепко хватает вас. Облизываясь, он говорит: «М-м-м. Прямо как мама готовила». Приятно, когда тебя ценят."
+  },
+  {
+    "id": "1actions:330",
+    "en": "This room has an exit on the northwest, and a staircase leading up.",
+    "ru": "Из комнаты есть выход на северо-запад и лестница наверх."
+  },
+  {
+    "id": "1actions:331",
+    "en": "The cyclops is sleeping blissfully at the foot of the stairs.",
+    "ru": "Циклоп блаженно спит у подножия лестницы."
+  },
+  {
+    "id": "1actions:332",
+    "en": "The east wall, previously solid, now has a cyclops-sized opening in it.",
+    "ru": "В прежде сплошной восточной стене теперь дыра размером с циклопа."
+  },
+  {
+    "id": "1actions:333",
+    "en": "A cyclops, who looks prepared to eat horses (much less mere\nadventurers), blocks the staircase. From his state of health, and\nthe bloodstains on the walls, you gather that he is not very\nfriendly, though he likes people.",
+    "ru": "Лестницу преграждает циклоп, готовый, кажется, съесть лошадь — куда уж там какому-то искателю приключений. Судя по его упитанности и пятнам крови на стенах, дружелюбием он не отличается. Хотя людей, несомненно, любит."
+  },
+  {
+    "id": "1actions:334",
+    "en": "The cyclops is standing in the corner, eyeing you closely. I don't\nthink he likes you very much. He looks extremely hungry, even for a\ncyclops.",
+    "ru": "Циклоп стоит в углу и пристально смотрит на вас. Вряд ли вы ему нравитесь. Даже по меркам циклопов он выглядит ужасно голодным."
+  },
+  {
+    "id": "1actions:335",
+    "en": "The cyclops, having eaten the hot peppers, appears to be gasping.\nHis enflamed tongue protrudes from his man-sized mouth.",
+    "ru": "Съев острый перец, циклоп судорожно хватает воздух. Изо рта размером с человека вываливается воспалённый язык."
+  },
+  {
+    "id": "1actions:336",
+    "en": "The cyclops seems somewhat agitated.",
+    "ru": "Циклоп немного встревожен."
+  },
+  {
+    "id": "1actions:337",
+    "en": "The cyclops appears to be getting more agitated.",
+    "ru": "Циклоп всё больше волнуется."
+  },
+  {
+    "id": "1actions:338",
+    "en": "The cyclops is moving about the room, looking for something.",
+    "ru": "Циклоп ходит по комнате, что-то разыскивая."
+  },
+  {
+    "id": "1actions:339",
+    "en": "The cyclops was looking for salt and pepper. No doubt they are\ncondiments for his upcoming snack.",
+    "ru": "Циклоп искал соль и перец. Без сомнения, приправы к предстоящему перекусу."
+  },
+  {
+    "id": "1actions:340",
+    "en": "The cyclops is moving toward you in an unfriendly manner.",
+    "ru": "Циклоп движется к вам с явно недобрыми намерениями."
+  },
+  {
+    "id": "1actions:341",
+    "en": "You have two choices: 1. Leave  2. Become dinner.",
+    "ru": "У вас два варианта: 1. Уйти. 2. Стать ужином."
+  },
+  {
+    "id": "1actions:342",
+    "en": "SUBTITLE LOUD LOUD LOUD",
+    "ru": "ПОДЗАГОЛОВОК: ГРОМКО-ГРОМКО-ГРОМКО"
+  },
+  {
+    "id": "1actions:343",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:344",
+    "en": "This is a large room with a ceiling which cannot be detected from\nthe ground. There is a narrow passage from east to west and a stone\nstairway leading upward.",
+    "ru": "Это огромная комната. Потолок теряется так высоко, что снизу его не разглядеть. Узкий проход ведёт с востока на запад, а каменная лестница — наверх."
+  },
+  {
+    "id": "1actions:345",
+    "en": " The room is eerie in its quietness.",
+    "ru": " В комнате стоит жутковатая тишина."
+  },
+  {
+    "id": "1actions:346",
+    "en": " The room is deafeningly loud with an\nundetermined rushing sound. The sound seems to reverberate from all\nof the walls, making it difficult even to think.",
+    "ru": " Комнату оглушает непонятный гул. Он отражается от всех стен, и даже думать становится трудно."
+  },
+  {
+    "id": "1actions:347",
+    "en": "It is unbearably loud here, with an ear-splitting roar seeming to\ncome from all around you. There is a pounding in your head which won't\nstop. With a tremendous effort, you scramble out of the room.",
+    "ru": "Здесь невыносимо шумно. Пронзительный рёв, кажется, доносится со всех сторон. В голове не перестаёт стучать. С невероятным усилием вы выбираетесь из комнаты."
+  },
+  {
+    "id": "1actions:348",
+    "en": "The rest of your commands have been lost in the noise.",
+    "ru": "Остальные ваши команды потонули в шуме."
+  },
+  {
+    "id": "1actions:350",
+    "en": "I beg your pardon?",
+    "ru": "Простите, что?"
+  },
+  {
+    "id": "1actions:351",
+    "en": "That's only your opinion.",
+    "ru": "Это лишь ваше мнение."
+  },
+  {
+    "id": "1actions:352",
+    "en": "The acoustics of the room change subtly.",
+    "ru": "Акустика комнаты едва заметно меняется."
+  },
+  {
+    "id": "1actions:353",
+    "en": "You are on the south edge of a deep canyon. Passages lead off to the\neast, northwest and southwest. A stairway leads down.",
+    "ru": "Вы на южном краю глубокого каньона. Проходы ведут на восток, северо-запад и юго-запад. Лестница спускается вниз."
+  },
+  {
+    "id": "1actions:354",
+    "en": " You can hear a loud roaring sound, like that of rushing water, from\nbelow.",
+    "ru": " Снизу доносится громкий рёв, похожий на шум несущейся воды."
+  },
+  {
+    "id": "1actions:355",
+    "en": " You can hear the sound of flowing water from below.",
+    "ru": " Снизу слышен шум текущей воды."
+  },
+  {
+    "id": "1actions:356",
+    "en": "SUBTITLE A SEEDY LOOKING GENTLEMAN...",
+    "ru": "ПОДЗАГОЛОВОК: ПОДОЗРИТЕЛЬНЫЙ ГОСПОДИН…"
+  },
+  {
+    "id": "1actions:357",
+    "en": "I-THIEF moved to DEMONS",
+    "ru": "I-THIEF перенесён в DEMONS"
+  },
+  {
+    "id": "1actions:358",
+    "en": "SUBTITLE THINGS THIEF MIGHT DO",
+    "ru": "ПОДЗАГОЛОВОК: ЧТО МОЖЕТ ДЕЛАТЬ ВОР"
+  },
+  {
+    "id": "1actions:359",
+    "en": "INTERACTION WITH ADVENTURER -- RETURNS T IF THIEF FINISHED.",
+    "ru": "ВЗАИМОДЕЙСТВИЕ С ИСКАТЕЛЕМ ПРИКЛЮЧЕНИЙ — T, ЕСЛИ ВОР ЗАКОНЧИЛ."
+  },
+  {
+    "id": "1actions:360",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:361",
+    "en": "Someone carrying a large bag is casually leaning against one of the\nwalls here. He does not speak, but it is clear from his aspect that\nthe bag will be taken only over his dead body.",
+    "ru": "Кто-то с большим мешком небрежно прислонился к стене. Он молчит, но по его виду ясно: мешок можно забрать лишь через его труп."
+  },
+  {
+    "id": "1actions:362",
+    "en": "You feel a light finger-touch, and turning, notice a grinning figure\nholding a large bag in one hand and a stiletto in the other.",
+    "ru": "Вы чувствуете лёгкое прикосновение пальцев. Обернувшись, замечаете ухмыляющуюся фигуру с большим мешком в одной руке и стилетом в другой."
+  },
+  {
+    "id": "1actions:363",
+    "en": "Your opponent, determining discretion to be the better part of\nvalor, decides to terminate this little contretemps. With a rueful\nnod of his head, he steps backward into the gloom and disappears.",
+    "ru": "Противник решает, что благоразумие важнее отваги, и пора прекратить эту небольшую стычку. С сожалением кивнув, он пятится во тьму и исчезает."
+  },
+  {
+    "id": "1actions:364",
+    "en": "The holder of the large bag just left, looking disgusted.\nFortunately, he took nothing.",
+    "ru": "Человек с большим мешком только что ушёл с недовольным видом. К счастью, он ничего не взял."
+  },
+  {
+    "id": "1actions:365",
+    "en": "A seedy-looking individual with a large bag just wandered through\nthe room. On the way through, he quietly abstracted some valuables from ",
+    "ru": "Подозрительный тип с большим мешком только что прошёл через комнату. По дороге он незаметно прихватил ценности: "
+  },
+  {
+    "id": "1actions:366",
+    "en": "the room",
+    "ru": "те, что лежали в комнате"
+  },
+  {
+    "id": "1actions:367",
+    "en": "your possession",
+    "ru": "те, что были у вас"
+  },
+  {
+    "id": "1actions:368",
+    "en": ", mumbling something about\n\"Doing unto others before...\"",
+    "ru": ". Он бормотал что-то вроде: «Поступай с другими первым, пока они…»"
+  },
+  {
+    "id": "1actions:369",
+    "en": "The thief just left, still carrying his large bag. You may\nnot have noticed that he ",
+    "ru": "Вор только что ушёл, по-прежнему неся большой мешок. Возможно, вы не заметили, что перед этим он "
+  },
+  {
+    "id": "1actions:370",
+    "en": "robbed you blind first.",
+    "ru": "обчистил вас до нитки."
+  },
+  {
+    "id": "1actions:371",
+    "en": "appropriated the valuables in the room.",
+    "ru": "присвоил ценности из комнаты."
+  },
+  {
+    "id": "1actions:372",
+    "en": "The thief, finding nothing of value, left disgusted.",
+    "ru": "Не найдя ничего ценного, вор с досадой уходит."
+  },
+  {
+    "id": "1actions:373",
+    "en": "A \"lean and hungry\" gentleman just wandered through, carrying a\nlarge bag. Finding nothing of value, he left disgruntled.",
+    "ru": "Тощий и голодный господин с большим мешком только что заглянул сюда. Не найдя ничего ценного, он недовольно ушёл."
+  },
+  {
+    "id": "1actions:374",
+    "en": "Here, already announced.",
+    "ru": "Уже здесь, о нём сообщалось."
+  },
+  {
+    "id": "1actions:375",
+    "en": "The thief just left, still carrying his large bag. You may\nnot have noticed that he ",
+    "ru": "Вор только что ушёл, по-прежнему неся большой мешок. Возможно, вы не заметили, что перед этим он "
+  },
+  {
+    "id": "1actions:376",
+    "en": "robbed you blind first.",
+    "ru": "обчистил вас до нитки."
+  },
+  {
+    "id": "1actions:377",
+    "en": "appropriated the valuables in the room.",
+    "ru": "присвоил ценности из комнаты."
+  },
+  {
+    "id": "1actions:378",
+    "en": "The thief, finding nothing of value, left disgusted.",
+    "ru": "Не найдя ничего ценного, вор с досадой уходит."
+  },
+  {
+    "id": "1actions:379",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:380",
+    "en": "The thief seems to have left you in the dark.",
+    "ru": "Похоже, вор оставил вас в темноте."
+  },
+  {
+    "id": "1actions:381",
+    "en": "SNARF STILETTO IF DROPPED IT",
+    "ru": "ПОДОБРАТЬ ВЫРОНЕННЫЙ СТИЛЕТ"
+  },
+  {
+    "id": "1actions:382",
+    "en": "RECOVER-STILETTO moved to DEMONS",
+    "ru": "RECOVER-STILETTO перенесён в DEMONS"
+  },
+  {
+    "id": "1actions:383",
+    "en": "PUT HIS BOOTY IN TREASURE ROOM",
+    "ru": "ОТНЕСТИ ДОБЫЧУ В СОКРОВИЩНИЦУ"
+  },
+  {
+    "id": "1actions:384",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:385",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:386",
+    "en": "TAKE ALL OF THE VALUABLES SOMEWHERE AND PUT THEM SOMEWHERE ELSE",
+    "ru": "ПЕРЕНЕСТИ ВСЕ ЦЕННОСТИ В ДРУГОЕ МЕСТО"
+  },
+  {
+    "id": "1actions:387",
+    "en": "MOVED TO DEMONS",
+    "ru": "ПЕРЕНЕСЕНО В DEMONS"
+  },
+  {
+    "id": "1actions:388",
+    "en": "ROB MAZE",
+    "ru": "ОБЧИСТИТЬ ЛАБИРИНТ"
+  },
+  {
+    "id": "1actions:389",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:390",
+    "en": "You hear, off in the distance, someone saying \"My, I wonder what\nthis fine ",
+    "ru": "Издали доносится чей-то голос: «Интересно, что здесь делает такой славный предмет: "
+  },
+  {
+    "id": "1actions:391",
+    "en": " is doing here.\"",
+    "ru": "?»"
+  },
+  {
+    "id": "1actions:392",
+    "en": "STEAL SOME JUNK - moved to DEMONS",
+    "ru": "КРАЖА ХЛАМА — перенесено в DEMONS"
+  },
+  {
+    "id": "1actions:393",
+    "en": "DROP SOME JUNK - moved to DEMONS",
+    "ru": "ВЫБРАСЫВАНИЕ ХЛАМА — перенесено в DEMONS"
+  },
+  {
+    "id": "1actions:394",
+    "en": "ROBBER-FUNCTION -- more prosaic thiefly occupations",
+    "ru": "ROBBER-FUNCTION — обычные воровские занятия"
+  },
+  {
+    "id": "1actions:395",
+    "en": "OPTIONAL",
+    "ru": "OPTIONAL"
+  },
+  {
+    "id": "1actions:396",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:397",
+    "en": "The thief is a strong, silent type.",
+    "ru": "Вор предпочитает силу молчаливым разговорам."
+  },
+  {
+    "id": "1actions:398",
+    "en": "The thief, being temporarily incapacitated, is unable to acknowledge\nyour greeting with his usual graciousness.",
+    "ru": "Вор временно недееспособен и не может ответить на ваше приветствие с обычной учтивостью."
+  },
+  {
+    "id": "1actions:399",
+    "en": "You evidently frightened the robber, though you didn't hit him. He\nflees",
+    "ru": "Хоть вы и не попали, грабитель явно испугался. Он убегает"
+  },
+  {
+    "id": "1actions:400",
+    "en": ", but the contents of his bag fall on the floor.",
+    "ru": ", но содержимое его мешка высыпается на пол."
+  },
+  {
+    "id": "1actions:402",
+    "en": "You missed. The thief makes no attempt to take the knife, though it\nwould be a fine addition to the collection in his bag. He does seem\nangered by your attempt.",
+    "ru": "Вы промахнулись. Вор не пытается забрать нож, хотя тот неплохо дополнил бы его коллекцию. Впрочем, ваша попытка его явно разозлила."
+  },
+  {
+    "id": "1actions:403",
+    "en": "Your proposed victim suddenly recovers consciousness.",
+    "ru": "Ваша предполагаемая жертва внезапно приходит в сознание."
+  },
+  {
+    "id": "1actions:404",
+    "en": "The thief takes his stiletto and salutes you with a small nod of\nhis head.",
+    "ru": "Вор берёт свой стилет и слегка кивает вам в знак приветствия."
+  },
+  {
+    "id": "1actions:405",
+    "en": "The thief is taken aback by your unexpected generosity, but accepts\nthe ",
+    "ru": "Вор ошеломлён вашей неожиданной щедростью, но принимает подарок: "
+  },
+  {
+    "id": "1actions:406",
+    "en": " and stops to admire its beauty.",
+    "ru": " — и замирает, любуясь его красотой."
+  },
+  {
+    "id": "1actions:407",
+    "en": "The thief places the ",
+    "ru": "Вор убирает предмет: "
+  },
+  {
+    "id": "1actions:408",
+    "en": " in his bag and thanks\nyou politely.",
+    "ru": " — в мешок и вежливо благодарит вас."
+  },
+  {
+    "id": "1actions:409",
+    "en": "Once you got him, what would you do with him?",
+    "ru": "Допустим, вы его поймаете. А дальше что?"
+  },
+  {
+    "id": "1actions:410",
+    "en": "The thief is a slippery character with beady eyes that flit back\nand forth. He carries, along with an unmistakable arrogance, a large bag\nover his shoulder and a vicious stiletto, whose blade is aimed\nmenacingly in your direction. I'd watch out if I were you.",
+    "ru": "Вор — скользкий тип с бегающими глазками-бусинками. Через плечо у него перекинут большой мешок, а в руке зловещий стилет, угрожающе направленный в вашу сторону. К этому прилагается неприкрытая наглость. На вашем месте я бы поостерёгся."
+  },
+  {
+    "id": "1actions:411",
+    "en": "The thief says nothing, as you have not been formally introduced.",
+    "ru": "Вор молчит: ведь вас не представили друг другу."
+  },
+  {
+    "id": "1actions:412",
+    "en": "The robber, somewhat surprised at this turn of events, nimbly\nretrieves his stiletto.",
+    "ru": "Грабитель, несколько удивлённый таким поворотом событий, ловко подбирает свой стилет."
+  },
+  {
+    "id": "1actions:413",
+    "en": "The chalice is now safe to take.",
+    "ru": "Теперь кубок можно безопасно взять."
+  },
+  {
+    "id": "1actions:414",
+    "en": "As the thief dies, the power of his magic decreases, and his\ntreasures reappear:",
+    "ru": "Со смертью вора его волшебство слабеет, и сокровища вновь появляются:"
+  },
+  {
+    "id": "1actions:415",
+    "en": "  A ",
+    "ru": "  Предмет: "
+  },
+  {
+    "id": "1actions:416",
+    "en": ", with ",
+    "ru": ", содержимое: "
+  },
+  {
+    "id": "1actions:417",
+    "en": "His booty remains.",
+    "ru": "Его добыча осталась здесь."
+  },
+  {
+    "id": "1actions:418",
+    "en": "The robber revives, briefly feigning continued unconsciousness, and,\nwhen he sees his moment, scrambles away from you.",
+    "ru": "Грабитель приходит в себя, некоторое время притворяется, что всё ещё без сознания, и, выбрав момент, удирает от вас."
+  },
+  {
+    "id": "1actions:419",
+    "en": "There is a suspicious-looking individual, holding a bag, leaning\nagainst one wall. He is armed with a vicious-looking stiletto.",
+    "ru": "У стены стоит подозрительный тип с мешком. Он вооружён опасным на вид стилетом."
+  },
+  {
+    "id": "1actions:420",
+    "en": "There is a suspicious-looking individual lying unconscious on the\nground.",
+    "ru": "Подозрительный тип лежит на земле без сознания."
+  },
+  {
+    "id": "1actions:421",
+    "en": "Sadly for you, the robber collapsed on top of the bag. Trying to take\nit would wake him.",
+    "ru": "К несчастью для вас, грабитель рухнул прямо на мешок. Попытка забрать его разбудит владельца."
+  },
+  {
+    "id": "1actions:422",
+    "en": "The bag will be taken over his dead body.",
+    "ru": "Мешок можно забрать лишь через его труп."
+  },
+  {
+    "id": "1actions:423",
+    "en": "It would be a good trick.",
+    "ru": "Ловко бы это у вас получилось!"
+  },
+  {
+    "id": "1actions:424",
+    "en": "Getting close enough would be a good trick.",
+    "ru": "Сначала попробуйте подобраться достаточно близко."
+  },
+  {
+    "id": "1actions:425",
+    "en": "The bag is underneath the thief, so one can't say what, if anything, is\ninside.",
+    "ru": "Мешок под вором, поэтому не видно, что в нём и есть ли там вообще что-нибудь."
+  },
+  {
+    "id": "1actions:426",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:427",
+    "en": "You'd be stabbed in the back first.",
+    "ru": "Он успеет первым ударить вас в спину."
+  },
+  {
+    "id": "1actions:428",
+    "en": "You can't. It's not a very good chalice, is it?",
+    "ru": "Не получается. Не слишком-то удачная чаша, правда?"
+  },
+  {
+    "id": "1actions:429",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:430",
+    "en": "You hear a scream of anguish as you violate the robber's hideaway.\nUsing passages unknown to you, he rushes to its defense.",
+    "ru": "Вторгшись в убежище грабителя, вы слышите вопль ярости. Он спешит на защиту своих владений по неизвестным вам проходам."
+  },
+  {
+    "id": "1actions:431",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:432",
+    "en": "The thief gestures mysteriously, and the treasures in the room\nsuddenly vanish.",
+    "ru": "Вор делает таинственный жест, и сокровища в комнате внезапно исчезают."
+  },
+  {
+    "id": "1actions:433",
+    "en": "The door cannot be opened.",
+    "ru": "Эту дверь не открыть."
+  },
+  {
+    "id": "1actions:434",
+    "en": "You cannot burn this door.",
+    "ru": "Эту дверь не сжечь."
+  },
+  {
+    "id": "1actions:435",
+    "en": "You can't seem to damage the door.",
+    "ru": "Повредить дверь, похоже, не удаётся."
+  },
+  {
+    "id": "1actions:436",
+    "en": "It won't open.",
+    "ru": "Не открывается."
+  },
+  {
+    "id": "1actions:437",
+    "en": "SUBTITLE RANDOM FUNCTIONS",
+    "ru": "ПОДЗАГОЛОВОК: ПРОЧИЕ ФУНКЦИИ"
+  },
+  {
+    "id": "1actions:438",
+    "en": "A force keeps you from taking the bodies.",
+    "ru": "Какая-то сила не даёт вам взять тела."
+  },
+  {
+    "id": "1actions:439",
+    "en": "The voice of the guardian of the dungeon booms out from the darkness,\n\"Your disrespect costs you your life!\" and places your head on a sharp\npole.",
+    "ru": "Из темноты гремит голос стража подземелья: «За неуважение ты поплатишься жизнью!» Ваша голова оказывается на остром колу."
+  },
+  {
+    "id": "1actions:440",
+    "en": "The book is already open to page 569.",
+    "ru": "Книга уже открыта на странице 569."
+  },
+  {
+    "id": "1actions:441",
+    "en": "As hard as you try, the book cannot be closed.",
+    "ru": "Как вы ни стараетесь, закрыть книгу невозможно."
+  },
+  {
+    "id": "1actions:442",
+    "en": "Beside page 569, there is only one other page with any legible printing on\nit. Most of it is unreadable, but the subject seems to be the banishment of\nevil. Apparently, certain noises, lights, and prayers are efficacious in this\nregard.",
+    "ru": "Кроме страницы 569, разборчивые строки есть лишь на одной странице. Большую часть не прочесть, но речь, кажется, об изгнании зла. Для этого, по-видимому, помогают определённые звуки, свет и молитвы."
+  },
+  {
+    "id": "1actions:443",
+    "en": "A booming voice says \"Wrong, cretin!\" and you notice that you have\nturned into a pile of dust. How, I can't imagine.",
+    "ru": "Гулкий голос произносит: «Неверно, болван!» — и вы замечаете, что превратились в кучку пыли. Как это вышло, ума не приложу."
+  },
+  {
+    "id": "1actions:444",
+    "en": "There is a worthless piece of canvas here.",
+    "ru": "Здесь лежит никчёмный обрывок холста."
+  },
+  {
+    "id": "1actions:445",
+    "en": "Congratulations! Unlike the other vandals, who merely stole the\nartist's masterpieces, you have destroyed one.",
+    "ru": "Поздравляю! Другие вандалы хотя бы просто крали шедевры художника, а вы один из них уничтожили."
+  },
+  {
+    "id": "1actions:446",
+    "en": "SUBTITLE LET THERE BE LIGHT SOURCES",
+    "ru": "ПОДЗАГОЛОВОК: ДА БУДЕТ СВЕТ"
+  },
+  {
+    "id": "1actions:447",
+    "en": "The lamp appears a bit dimmer.",
+    "ru": "Кажется, фонарь стал светить чуть тусклее."
+  },
+  {
+    "id": "1actions:448",
+    "en": "The lamp is definitely dimmer now.",
+    "ru": "Теперь фонарь определённо светит тусклее."
+  },
+  {
+    "id": "1actions:449",
+    "en": "The lamp is nearly out.",
+    "ru": "Фонарь вот-вот погаснет."
+  },
+  {
+    "id": "1actions:450",
+    "en": "The lamp has smashed into the floor, and the light has gone out.",
+    "ru": "Фонарь разбивается о пол, и свет гаснет."
+  },
+  {
+    "id": "1actions:451",
+    "en": "A burned-out lamp won't light.",
+    "ru": "Выгоревший фонарь не зажечь."
+  },
+  {
+    "id": "1actions:452",
+    "en": "The lamp has already burned out.",
+    "ru": "Фонарь уже выгорел."
+  },
+  {
+    "id": "1actions:453",
+    "en": "The lamp ",
+    "ru": "Фонарь "
+  },
+  {
+    "id": "1actions:454",
+    "en": "has burned out.",
+    "ru": "выгорел."
+  },
+  {
+    "id": "1actions:455",
+    "en": "is on.",
+    "ru": "горит."
+  },
+  {
+    "id": "1actions:456",
+    "en": "is turned off.",
+    "ru": "выключен."
+  },
+  {
+    "id": "1actions:457",
+    "en": "It is securely anchored.",
+    "ru": "Он надёжно закреплён."
+  },
+  {
+    "id": "1actions:458",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:459",
+    "en": "I'm afraid that you have run out of matches.",
+    "ru": "Боюсь, спички у вас кончились."
+  },
+  {
+    "id": "1actions:460",
+    "en": "This room is drafty, and the match goes out instantly.",
+    "ru": "Здесь сквозняк: спичка мгновенно гаснет."
+  },
+  {
+    "id": "1actions:461",
+    "en": "One of the matches starts to burn.",
+    "ru": "Вы зажигаете одну спичку."
+  },
+  {
+    "id": "1actions:462",
+    "en": "The match is out.",
+    "ru": "Спичка погасла."
+  },
+  {
+    "id": "1actions:463",
+    "en": "It's pitch black in here!",
+    "ru": "Здесь кромешная тьма!"
+  },
+  {
+    "id": "1actions:464",
+    "en": "You have ",
+    "ru": "У вас "
+  },
+  {
+    "id": "1actions:466",
+    "en": " match",
+    "ru": " шт. спичек"
+  },
+  {
+    "id": "1actions:467",
+    "en": "es.",
+    "ru": "."
+  },
+  {
+    "id": "1actions:469",
+    "en": "The match is burning.",
+    "ru": "Спичка горит."
+  },
+  {
+    "id": "1actions:470",
+    "en": "The matchbook isn't very interesting, except for what's written on it.",
+    "ru": "Спичечная книжечка ничем не примечательна — разве что надписью на ней."
+  },
+  {
+    "id": "1actions:471",
+    "en": "The match has gone out.",
+    "ru": "Спичка погасла."
+  },
+  {
+    "id": "1actions:472",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:473",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:474",
+    "en": "You'd better have more light than from the ",
+    "ru": "Вам понадобится источник света получше, чем предмет: "
+  },
+  {
+    "id": "1actions:476",
+    "en": "Alas, there's not much left of the candles. Certainly not enough to\nburn.",
+    "ru": "Увы, от свечей почти ничего не осталось. Гореть тут уже нечему."
+  },
+  {
+    "id": "1actions:477",
+    "en": "(with the match)",
+    "ru": "(спичкой)"
+  },
+  {
+    "id": "1actions:478",
+    "en": "You should say what to light them with.",
+    "ru": "Укажите, чем вы хотите их зажечь."
+  },
+  {
+    "id": "1actions:479",
+    "en": "The candles are ",
+    "ru": "Свечи "
+  },
+  {
+    "id": "1actions:118",
+    "en": "up",
+    "ru": "вверх"
+  }
+]

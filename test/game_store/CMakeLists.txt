@@ -1,0 +1,6 @@
+add_executable(GameStoreModelTest GameStoreModelTest.cpp)
+target_include_directories(GameStoreModelTest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../src)
+target_link_libraries(GameStoreModelTest PRIVATE gtest_main)
+target_compile_options(GameStoreModelTest PRIVATE -Wall -Wextra -Werror)
+include(GoogleTest)
+gtest_discover_tests(GameStoreModelTest)

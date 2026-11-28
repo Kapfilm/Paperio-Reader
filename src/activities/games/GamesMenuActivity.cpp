@@ -17,9 +17,18 @@
 #include "fontIds.h"
 #include "UiFonts.h"
 #include "images/GameMenuIcons.h"
+#if FREEINK_DEVICE_X4CLASSIC
+#include "activities/games/store/GameStoreActivity.h"
+#include "activities/games/textadv/TextAdventureActivity.h"
+#endif
 
 namespace {
-constexpr int kGameCount = 9;
+constexpr int kBuiltInGameCount = 9;
+#if FREEINK_DEVICE_X4CLASSIC
+constexpr int kGameCount = kBuiltInGameCount + 1;
+#else
+constexpr int kGameCount = kBuiltInGameCount;
+#endif
 }
 
 void GamesMenuActivity::onEnter() {
@@ -68,6 +77,14 @@ void GamesMenuActivity::loop() {
       case 8:
         activityManager.replaceActivity(std::make_unique<CaseFilesActivity>(renderer, mappedInput));
         break;
+#if FREEINK_DEVICE_X4CLASSIC
+      case 9:
+        startActivityForResult(std::make_unique<GameStoreActivity>(renderer, mappedInput,
+          [this](const std::string& path, const std::string& title, const std::string& language) {
+            activityManager.pushActivity(std::make_unique<TextAdventureActivity>(renderer, mappedInput, path, title, language));
+          }), [this](const ActivityResult&) { requestUpdate(); });
+        break;
+#endif
     }
   } else if (mappedInput.wasReleased(MappedInputManager::Button::Back)) {
     activityManager.returnFromChild();
@@ -83,11 +100,11 @@ void GamesMenuActivity::render(RenderLock&&) {
   const int screenHeight = renderer.getScreenHeight();
   const int listY = metrics.topPadding + metrics.headerHeight + metrics.verticalSpacing;
   const int listH = screenHeight - listY - metrics.buttonHintsHeight - metrics.verticalSpacing;
-  constexpr StrId titles[kGameCount] = {StrId::STR_SUDOKU_TITLE, StrId::STR_SOKOBAN_TITLE, StrId::STR_KAKURO_TITLE,
+  constexpr StrId titles[kBuiltInGameCount] = {StrId::STR_SUDOKU_TITLE, StrId::STR_SOKOBAN_TITLE, StrId::STR_KAKURO_TITLE,
                                         StrId::STR_HANGMAN_TITLE, StrId::STR_FIFTEEN_TITLE,
                                         StrId::STR_PEG_TITLE, StrId::STR_DELVE_TITLE,
                                         StrId::STR_LAMP_TITLE, StrId::STR_CASE_TITLE};
-  constexpr StrId descriptions[kGameCount] = {
+  constexpr StrId descriptions[kBuiltInGameCount] = {
       StrId::STR_GAME_SUDOKU_DESCRIPTION, StrId::STR_GAME_SOKOBAN_DESCRIPTION,
       StrId::STR_GAME_KAKURO_DESCRIPTION, StrId::STR_GAME_HANGMAN_DESCRIPTION,
       StrId::STR_GAME_FIFTEEN_DESCRIPTION, StrId::STR_GAME_PEG_DESCRIPTION,
@@ -109,6 +126,7 @@ void GamesMenuActivity::render(RenderLock&&) {
     const int iconX = side + 8;
     const int iconY = y + 7;
     // Use logical pixels so icons follow the reader orientation exactly.
+    if (i < kBuiltInGameCount) {
     for (int iy = 0; iy < GAME_ICON_SIZE; ++iy) {
       for (int ix = 0; ix < GAME_ICON_SIZE; ++ix) {
         const auto bits = GAME_MENU_ICONS[i][iy * (GAME_ICON_SIZE / 8) + ix / 8];
@@ -117,14 +135,27 @@ void GamesMenuActivity::render(RenderLock&&) {
         renderer.drawPixel(iconX + ix, iconY + iy, focused ? !ink : ink);
       }
     }
+    }
+#if FREEINK_DEVICE_X4CLASSIC
+    else {
+      const bool ink = !focused;
+      renderer.drawRoundedRect(iconX + 3, iconY + 3, GAME_ICON_SIZE - 6, GAME_ICON_SIZE - 6, 3, 14, ink);
+      const int cx = iconX + GAME_ICON_SIZE / 2;
+      const int cy = iconY + GAME_ICON_SIZE / 2;
+      renderer.fillRect(cx - 3, iconY + 18, 6, GAME_ICON_SIZE / 2, ink);
+      renderer.drawLine(cx - 15, cy + 1, cx, cy + 16, 4, ink);
+      renderer.drawLine(cx, cy + 16, cx + 15, cy + 1, 4, ink);
+      renderer.fillRect(iconX + 18, iconY + GAME_ICON_SIZE - 23, GAME_ICON_SIZE - 36, 5, ink);
+    }
+#endif
     const int textX = iconX + GAME_ICON_SIZE + 20;
     const int textWidth = screenWidth - textX - side - 12;
-    const auto title = renderer.truncatedText(UI_12_FONT_ID, I18N.get(titles[i]), textWidth);
+    const auto title = renderer.truncatedText(UI_12_FONT_ID, (i < kBuiltInGameCount ? I18N.get(titles[i]) : "Магазин игр"), textWidth);
     renderer.drawText(UI_12_FONT_ID, textX, iconY, title.c_str(), !focused);
     int descriptionY = iconY + renderer.getTextHeight(UI_12_FONT_ID) + 5;
     const int lineHeight = renderer.getLineHeight(UI_HINT_FONT_ID);
     const int maxLines = std::max(0, (iconY + GAME_ICON_SIZE - descriptionY) / lineHeight);
-    const auto description = renderer.wrappedText(UI_HINT_FONT_ID, I18N.get(descriptions[i]), textWidth, maxLines);
+    const auto description = renderer.wrappedText(UI_HINT_FONT_ID, (i < kBuiltInGameCount ? I18N.get(descriptions[i]) : "Скачать, играть и удалить. Истории на SD-карте"), textWidth, maxLines);
     for (const auto& line : description) {
       renderer.drawText(UI_HINT_FONT_ID, textX, descriptionY, line.c_str(), !focused);
       descriptionY += lineHeight;

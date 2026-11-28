@@ -140,3 +140,7 @@ add_subdirectory(word_clock)
 add_subdirectory(kakuro)
 
 add_subdirectory(opds_flow)
+
+add_subdirectory(game_store)
+add_subdirectory(textadv_engine)
+add_subdirectory(textadv_ui)

@@ -1,0 +1,2647 @@
+[
+  {
+    "id": "1dungeon:0",
+    "en": "1DUNGEON for\n\t        Zork I: The Great Underground Empire\n\t(c) Copyright 1983 Infocom, Inc. All Rights Reserved.",
+    "ru": "1DUNGEON для\n\t        Zork I: Великая Подземная Империя\n\t(c) 1983 Infocom, Inc. Все права защищены."
+  },
+  {
+    "id": "1dungeon:1",
+    "en": "SUBTITLE OBJECTS",
+    "ru": "ПОДЗАГОЛОВОК ПРЕДМЕТЫ"
+  },
+  {
+    "id": "1dungeon:2",
+    "en": "board",
+    "ru": "доска"
+  },
+  {
+    "id": "1dungeon:3",
+    "en": "set of teeth",
+    "ru": "зубы"
+  },
+  {
+    "id": "1dungeon:4",
+    "en": "surrounding wall",
+    "ru": "окружающая стена"
+  },
+  {
+    "id": "1dungeon:5",
+    "en": "granite wall",
+    "ru": "гранитная стена"
+  },
+  {
+    "id": "1dungeon:6",
+    "en": "songbird",
+    "ru": "певчая птица"
+  },
+  {
+    "id": "1dungeon:7",
+    "en": "white house",
+    "ru": "белый дом"
+  },
+  {
+    "id": "1dungeon:8",
+    "en": "forest",
+    "ru": "лес"
+  },
+  {
+    "id": "1dungeon:9",
+    "en": "-TOSSED",
+    "ru": "-ПОВАЛЕННЫЙ"
+  },
+  {
+    "id": "1dungeon:10",
+    "en": "tree",
+    "ru": "дерево"
+  },
+  {
+    "id": "1dungeon:11",
+    "en": "mountain range",
+    "ru": "горный хребет"
+  },
+  {
+    "id": "1dungeon:12",
+    "en": "water",
+    "ru": "вода"
+  },
+  {
+    "id": "1dungeon:13",
+    "en": "quantity of water",
+    "ru": "немного воды"
+  },
+  {
+    "id": "1dungeon:14",
+    "en": "kitchen window",
+    "ru": "кухонное окно"
+  },
+  {
+    "id": "1dungeon:15",
+    "en": "chimney",
+    "ru": "дымоход"
+  },
+  {
+    "id": "1dungeon:16",
+    "en": "number of ghosts",
+    "ru": "несколько призраков"
+  },
+  {
+    "id": "1dungeon:17",
+    "en": "crystal skull",
+    "ru": "хрустальный череп"
+  },
+  {
+    "id": "1dungeon:18",
+    "en": "Lying in one corner of the room is a beautifully carved crystal skull.\nIt appears to be grinning at you rather nastily.",
+    "ru": "В углу комнаты лежит искусно вырезанный хрустальный череп.\nКажется, он злобно ухмыляется вам."
+  },
+  {
+    "id": "1dungeon:19",
+    "en": "From the chain is suspended a basket.",
+    "ru": "На цепи подвешена корзина."
+  },
+  {
+    "id": "1dungeon:20",
+    "en": "basket",
+    "ru": "корзина"
+  },
+  {
+    "id": "1dungeon:21",
+    "en": "basket",
+    "ru": "корзина"
+  },
+  {
+    "id": "1dungeon:22",
+    "en": "At the end of the chain is a basket.",
+    "ru": "На конце цепи висит корзина."
+  },
+  {
+    "id": "1dungeon:23",
+    "en": "lunch",
+    "ru": "обед"
+  },
+  {
+    "id": "1dungeon:24",
+    "en": "A hot pepper sandwich is here.",
+    "ru": "Здесь лежит бутерброд с острым перцем."
+  },
+  {
+    "id": "1dungeon:25",
+    "en": "bat",
+    "ru": "летучая мышь"
+  },
+  {
+    "id": "1dungeon:26",
+    "en": "brass bell",
+    "ru": "латунный колокол"
+  },
+  {
+    "id": "1dungeon:27",
+    "en": "red hot brass bell",
+    "ru": "раскалённый латунный колокол"
+  },
+  {
+    "id": "1dungeon:28",
+    "en": "On the ground is a red hot bell.",
+    "ru": "На земле лежит раскалённый колокол."
+  },
+  {
+    "id": "1dungeon:29",
+    "en": "bloody axe",
+    "ru": "окровавленный топор"
+  },
+  {
+    "id": "1dungeon:30",
+    "en": "bolt",
+    "ru": "болт"
+  },
+  {
+    "id": "1dungeon:31",
+    "en": "green bubble",
+    "ru": "зелёный пузырёк"
+  },
+  {
+    "id": "1dungeon:32",
+    "en": "altar",
+    "ru": "алтарь"
+  },
+  {
+    "id": "1dungeon:33",
+    "en": "black book",
+    "ru": "чёрная книга"
+  },
+  {
+    "id": "1dungeon:34",
+    "en": "On the altar is a large black book, open to page 569.",
+    "ru": "На алтаре лежит большая чёрная книга, раскрытая на странице 569."
+  },
+  {
+    "id": "1dungeon:35",
+    "en": "Commandment #12592|\n|\nOh ye who go about saying unto each:  \"Hello sailor\":|\nDost thou know the magnitude of thy sin before the gods?|\nYea, verily, thou shalt be ground between two stones.|\nShall the angry gods cast thy body into the whirlpool?|\nSurely, thy eye shall be put out with a sharp stick!|\nEven unto the ends of the earth shalt thou wander and|\nUnto the land of the dead shalt thou be sent at last.|\nSurely thou shalt repent of thy cunning.",
+    "ru": "Заповедь №12592|\n|\nО вы, кто всякому встречному говорит: «Привет, моряк»!|\nВедомо ли вам, сколь тяжек ваш грех пред богами?|\nИстинно, будете вы перемолоты меж двух жерновов.|\nНе бросят ли гневные боги ваше тело в водоворот?|\nВоистину, острою палкою будет выколот ваш глаз!|\nДо края земли суждено вам скитаться, и|\nВ царство мёртвых в конце концов вас отправят.|\nВоистину, раскаетесь вы в своём коварстве."
+  },
+  {
+    "id": "1dungeon:36",
+    "en": "broken lantern",
+    "ru": "сломанный фонарь"
+  },
+  {
+    "id": "1dungeon:37",
+    "en": "sceptre",
+    "ru": "скипетр"
+  },
+  {
+    "id": "1dungeon:38",
+    "en": "An ornamented sceptre, tapering to a sharp point, is here.",
+    "ru": "Здесь лежит украшенный узорами скипетр с острым концом."
+  },
+  {
+    "id": "1dungeon:39",
+    "en": "A sceptre, possibly that of ancient Egypt itself, is in the coffin. The\nsceptre is ornamented with colored enamel, and tapers to a sharp point.",
+    "ru": "В гробу лежит скипетр, возможно, из самого Древнего Египта.\nОн украшен цветной эмалью и сужается к острому концу."
+  },
+  {
+    "id": "1dungeon:40",
+    "en": "broken timber",
+    "ru": "обломок бруса"
+  },
+  {
+    "id": "1dungeon:41",
+    "en": "chute",
+    "ru": "жёлоб"
+  },
+  {
+    "id": "1dungeon:42",
+    "en": "kitchen table",
+    "ru": "кухонный стол"
+  },
+  {
+    "id": "1dungeon:43",
+    "en": "table",
+    "ru": "стол"
+  },
+  {
+    "id": "1dungeon:44",
+    "en": "brown sack",
+    "ru": "коричневый мешок"
+  },
+  {
+    "id": "1dungeon:45",
+    "en": "On the table is an elongated brown sack, smelling of hot peppers.",
+    "ru": "На столе лежит продолговатый коричневый мешок, пахнущий острым перцем."
+  },
+  {
+    "id": "1dungeon:46",
+    "en": "group of tool chests",
+    "ru": "ящики с инструментами"
+  },
+  {
+    "id": "1dungeon:47",
+    "en": "yellow button",
+    "ru": "жёлтая кнопка"
+  },
+  {
+    "id": "1dungeon:48",
+    "en": "brown button",
+    "ru": "коричневая кнопка"
+  },
+  {
+    "id": "1dungeon:49",
+    "en": "red button",
+    "ru": "красная кнопка"
+  },
+  {
+    "id": "1dungeon:50",
+    "en": "blue button",
+    "ru": "синяя кнопка"
+  },
+  {
+    "id": "1dungeon:51",
+    "en": "first obj so L.R. desc looks right.",
+    "ru": "первый предмет для правильного описания гостиной."
+  },
+  {
+    "id": "1dungeon:52",
+    "en": "trophy case",
+    "ru": "витрина для трофеев"
+  },
+  {
+    "id": "1dungeon:53",
+    "en": "carpet",
+    "ru": "ковёр"
+  },
+  {
+    "id": "1dungeon:54",
+    "en": "engravings exists...",
+    "ru": "здесь есть надписи..."
+  },
+  {
+    "id": "1dungeon:55",
+    "en": "chalice",
+    "ru": "кубок"
+  },
+  {
+    "id": "1dungeon:56",
+    "en": "There is a silver chalice, intricately engraved, here.",
+    "ru": "Здесь стоит серебряный кубок с затейливой гравировкой."
+  },
+  {
+    "id": "1dungeon:57",
+    "en": "clove of garlic",
+    "ru": "зубчик чеснока"
+  },
+  {
+    "id": "1dungeon:58",
+    "en": "crystal trident",
+    "ru": "хрустальный трезубец"
+  },
+  {
+    "id": "1dungeon:59",
+    "en": "On the shore lies Poseidon's own crystal trident.",
+    "ru": "На берегу лежит хрустальный трезубец самого Посейдона."
+  },
+  {
+    "id": "1dungeon:60",
+    "en": "cyclops",
+    "ru": "циклоп"
+  },
+  {
+    "id": "1dungeon:61",
+    "en": "dam",
+    "ru": "плотина"
+  },
+  {
+    "id": "1dungeon:62",
+    "en": "trap door",
+    "ru": "люк"
+  },
+  {
+    "id": "1dungeon:63",
+    "en": "boarded window",
+    "ru": "заколоченное окно"
+  },
+  {
+    "id": "1dungeon:64",
+    "en": "door",
+    "ru": "дверь"
+  },
+  {
+    "id": "1dungeon:65",
+    "en": "stone door",
+    "ru": "каменная дверь"
+  },
+  {
+    "id": "1dungeon:66",
+    "en": "stone barrow",
+    "ru": "каменный курган"
+  },
+  {
+    "id": "1dungeon:67",
+    "en": "glass bottle",
+    "ru": "стеклянная бутылка"
+  },
+  {
+    "id": "1dungeon:68",
+    "en": "A bottle is sitting on the table.",
+    "ru": "На столе стоит бутылка."
+  },
+  {
+    "id": "1dungeon:69",
+    "en": "crack",
+    "ru": "трещина"
+  },
+  {
+    "id": "1dungeon:70",
+    "en": "gold coffin",
+    "ru": "золотой гроб"
+  },
+  {
+    "id": "1dungeon:71",
+    "en": "The solid-gold coffin used for the burial of Ramses II is here.",
+    "ru": "Здесь стоит гроб из чистого золота, в котором был погребён Рамсес II."
+  },
+  {
+    "id": "1dungeon:72",
+    "en": "grating",
+    "ru": "решётка"
+  },
+  {
+    "id": "1dungeon:73",
+    "en": "hand-held air pump",
+    "ru": "ручной воздушный насос"
+  },
+  {
+    "id": "1dungeon:74",
+    "en": "huge diamond",
+    "ru": "огромный алмаз"
+  },
+  {
+    "id": "1dungeon:75",
+    "en": "There is an enormous diamond (perfectly cut) here.",
+    "ru": "Здесь лежит громадный алмаз безупречной огранки."
+  },
+  {
+    "id": "1dungeon:76",
+    "en": "jade figurine",
+    "ru": "нефритовая статуэтка"
+  },
+  {
+    "id": "1dungeon:77",
+    "en": "There is an exquisite jade figurine here.",
+    "ru": "Здесь стоит изящная нефритовая статуэтка."
+  },
+  {
+    "id": "1dungeon:78",
+    "en": "nasty knife",
+    "ru": "зловещий нож"
+  },
+  {
+    "id": "1dungeon:79",
+    "en": "On a table is a nasty-looking knife.",
+    "ru": "На столе лежит зловещего вида нож."
+  },
+  {
+    "id": "1dungeon:80",
+    "en": "skeleton",
+    "ru": "скелет"
+  },
+  {
+    "id": "1dungeon:81",
+    "en": "burned-out lantern",
+    "ru": "перегоревший фонарь"
+  },
+  {
+    "id": "1dungeon:82",
+    "en": "The deceased adventurer's useless lantern is here.",
+    "ru": "Здесь лежит бесполезный фонарь погибшего искателя приключений."
+  },
+  {
+    "id": "1dungeon:83",
+    "en": "leather bag of coins",
+    "ru": "кожаный мешочек с монетами"
+  },
+  {
+    "id": "1dungeon:84",
+    "en": "An old leather bag, bulging with coins, is here.",
+    "ru": "Здесь лежит старый кожаный мешочек, туго набитый монетами."
+  },
+  {
+    "id": "1dungeon:85",
+    "en": "brass lantern",
+    "ru": "латунный фонарь"
+  },
+  {
+    "id": "1dungeon:86",
+    "en": "A battery-powered brass lantern is on the trophy case.",
+    "ru": "На витрине для трофеев стоит латунный фонарь на батарейках."
+  },
+  {
+    "id": "1dungeon:87",
+    "en": "There is a brass lantern (battery-powered) here.",
+    "ru": "Здесь стоит латунный фонарь на батарейках."
+  },
+  {
+    "id": "1dungeon:88",
+    "en": "large emerald",
+    "ru": "большой изумруд"
+  },
+  {
+    "id": "1dungeon:89",
+    "en": "leaflet",
+    "ru": "листовка"
+  },
+  {
+    "id": "1dungeon:90",
+    "en": "A small leaflet is on the ground.",
+    "ru": "На земле лежит маленькая листовка."
+  },
+  {
+    "id": "1dungeon:91",
+    "en": "\"WELCOME TO ZORK!|\n|\nZORK is a game of adventure, danger, and low cunning. In it you\nwill explore some of the most amazing territory ever seen by mortals.\nNo computer should be without one!\"",
+    "ru": "«ДОБРО ПОЖАЛОВАТЬ В ЗОРК!|\n|\nЗОРК — игра о приключениях, опасностях и хитроумных уловках. Вам\nпредстоит исследовать удивительнейшие места, какие только видели смертные.\nТакая игра должна быть на каждом компьютере!»"
+  },
+  {
+    "id": "1dungeon:92",
+    "en": "leak",
+    "ru": "течь"
+  },
+  {
+    "id": "1dungeon:93",
+    "en": "machine",
+    "ru": "машина"
+  },
+  {
+    "id": "1dungeon:94",
+    "en": "magic boat",
+    "ru": "волшебная лодка"
+  },
+  {
+    "id": "1dungeon:95",
+    "en": "small mailbox",
+    "ru": "маленький почтовый ящик"
+  },
+  {
+    "id": "1dungeon:96",
+    "en": "matchbook",
+    "ru": "спичечная книжечка"
+  },
+  {
+    "id": "1dungeon:97",
+    "en": "There is a matchbook whose cover says \"Visit Beautiful FCD#3\" here.",
+    "ru": "Здесь лежит спичечная книжечка с надписью «Посетите прекрасную плотину №3»."
+  },
+  {
+    "id": "1dungeon:98",
+    "en": "|\n(Close cover before striking)|\n|\nYOU too can make BIG MONEY in the exciting field of PAPER SHUFFLING!|\n|\nMr. Anderson of Muddle, Mass. says: \"Before I took this course I\nwas a lowly bit twiddler. Now with what I learned at GUE Tech\nI feel really important and can obfuscate and confuse with the best.\"|\n|\nDr. Blank had this to say: \"Ten short days ago all I could look\nforward to was a dead-end job as a doctor. Now I have a promising\nfuture and make really big Zorkmids.\"|\n|\nGUE Tech can't promise these fantastic results to everyone. But when\nyou earn your degree from GUE Tech, your future will be brighter.",
+    "ru": "|\n(Перед зажиганием закройте обложку)|\n|\nВЫ тоже можете ЗАРАБАТЫВАТЬ МНОГО в увлекательном мире ПЕРЕКЛАДЫВАНИЯ БУМАГ!|\n|\nГосподин Андерсон из Неразберихи, Массачусетс, рассказывает: «До этих курсов\nя был простым перекладывателем битов. Теперь, благодаря знаниям из Техникума\nВПИ, я чувствую себя важной персоной и мастерски напускаю туман».|\n|\nДоктор Бланк говорит: «Всего десять дней назад меня ждала лишь\nбесперспективная работа врача. А теперь у меня блестящее будущее\nи по-настоящему большие заработки в зоркмидах».|\n|\nТехникум ВПИ не обещает таких фантастических результатов каждому. Но\nс дипломом Техникума ВПИ ваше будущее станет светлее."
+  },
+  {
+    "id": "1dungeon:99",
+    "en": "mirror",
+    "ru": "зеркало"
+  },
+  {
+    "id": "1dungeon:100",
+    "en": "mirror",
+    "ru": "зеркало"
+  },
+  {
+    "id": "1dungeon:101",
+    "en": "painting",
+    "ru": "картина"
+  },
+  {
+    "id": "1dungeon:102",
+    "en": "Fortunately, there is still one chance for you to be a vandal, for on\nthe far wall is a painting of unparalleled beauty.",
+    "ru": "К счастью, у вас ещё есть шанс проявить себя вандалом: на дальней\nстене висит картина несравненной красоты."
+  },
+  {
+    "id": "1dungeon:103",
+    "en": "A painting by a neglected genius is here.",
+    "ru": "Здесь висит картина непризнанного гения."
+  },
+  {
+    "id": "1dungeon:104",
+    "en": "pair of candles",
+    "ru": "две свечи"
+  },
+  {
+    "id": "1dungeon:105",
+    "en": "On the two ends of the altar are burning candles.",
+    "ru": "На обоих концах алтаря горят свечи."
+  },
+  {
+    "id": "1dungeon:106",
+    "en": "small piece of vitreous slag",
+    "ru": "кусочек стекловидного шлака"
+  },
+  {
+    "id": "1dungeon:107",
+    "en": "pile of bodies",
+    "ru": "груда тел"
+  },
+  {
+    "id": "1dungeon:108",
+    "en": "pile of leaves",
+    "ru": "куча листьев"
+  },
+  {
+    "id": "1dungeon:109",
+    "en": "On the ground is a pile of leaves.",
+    "ru": "На земле лежит куча листьев."
+  },
+  {
+    "id": "1dungeon:110",
+    "en": "punctured boat",
+    "ru": "проколотая лодка"
+  },
+  {
+    "id": "1dungeon:111",
+    "en": "pile of plastic",
+    "ru": "куча пластика"
+  },
+  {
+    "id": "1dungeon:112",
+    "en": "There is a folded pile of plastic here which has a small valve\nattached.",
+    "ru": "Здесь лежит сложенный лист пластика с небольшим\nклапаном."
+  },
+  {
+    "id": "1dungeon:113",
+    "en": "platinum bar",
+    "ru": "платиновый слиток"
+  },
+  {
+    "id": "1dungeon:114",
+    "en": "On the ground is a large platinum bar.",
+    "ru": "На земле лежит большой платиновый слиток."
+  },
+  {
+    "id": "1dungeon:115",
+    "en": "pot of gold",
+    "ru": "горшок с золотом"
+  },
+  {
+    "id": "1dungeon:116",
+    "en": "At the end of the rainbow is a pot of gold.",
+    "ru": "У конца радуги стоит горшок с золотом."
+  },
+  {
+    "id": "1dungeon:117",
+    "en": "prayer",
+    "ru": "молитва"
+  },
+  {
+    "id": "1dungeon:118",
+    "en": "The prayer is inscribed in an ancient script, rarely used today. It seems\nto be a philippic against small insects, absent-mindedness, and the picking\nup and dropping of small objects. The final verse consigns trespassers to\nthe land of the dead. All evidence indicates that the beliefs of the ancient\nZorkers were obscure.",
+    "ru": "Молитва начертана древним письмом, почти забытым в наши дни. Похоже,\nэто гневная отповедь мелким насекомым, рассеянности и привычке\nподнимать и ронять небольшие предметы. Последняя строфа отправляет\nнарушителей в царство мёртвых. Всё указывает на то, что верования древних\nзоркцев были весьма туманны."
+  },
+  {
+    "id": "1dungeon:119",
+    "en": "wooden railing",
+    "ru": "деревянные перила"
+  },
+  {
+    "id": "1dungeon:120",
+    "en": "rainbow",
+    "ru": "радуга"
+  },
+  {
+    "id": "1dungeon:121",
+    "en": "river",
+    "ru": "река"
+  },
+  {
+    "id": "1dungeon:122",
+    "en": "red buoy",
+    "ru": "красный буй"
+  },
+  {
+    "id": "1dungeon:123",
+    "en": "There is a red buoy here (probably a warning).",
+    "ru": "Здесь находится красный буй — вероятно, предупреждение."
+  },
+  {
+    "id": "1dungeon:124",
+    "en": "rope",
+    "ru": "верёвка"
+  },
+  {
+    "id": "1dungeon:125",
+    "en": "A large coil of rope is lying in the corner.",
+    "ru": "В углу лежит большой моток верёвки."
+  },
+  {
+    "id": "1dungeon:126",
+    "en": "rusty knife",
+    "ru": "ржавый нож"
+  },
+  {
+    "id": "1dungeon:127",
+    "en": "Beside the skeleton is a rusty knife.",
+    "ru": "Рядом со скелетом лежит ржавый нож."
+  },
+  {
+    "id": "1dungeon:128",
+    "en": "sand",
+    "ru": "песок"
+  },
+  {
+    "id": "1dungeon:129",
+    "en": "sapphire-encrusted bracelet",
+    "ru": "браслет с сапфирами"
+  },
+  {
+    "id": "1dungeon:130",
+    "en": "screwdriver",
+    "ru": "отвёртка"
+  },
+  {
+    "id": "1dungeon:131",
+    "en": "skeleton key",
+    "ru": "универсальный ключ"
+  },
+  {
+    "id": "1dungeon:132",
+    "en": "shovel",
+    "ru": "лопата"
+  },
+  {
+    "id": "1dungeon:133",
+    "en": "small pile of coal",
+    "ru": "небольшая куча угля"
+  },
+  {
+    "id": "1dungeon:134",
+    "en": "wooden ladder",
+    "ru": "деревянная лестница"
+  },
+  {
+    "id": "1dungeon:135",
+    "en": "beautiful jeweled scarab",
+    "ru": "прекрасный скарабей с драгоценными камнями"
+  },
+  {
+    "id": "1dungeon:136",
+    "en": "large bag",
+    "ru": "большой мешок"
+  },
+  {
+    "id": "1dungeon:137",
+    "en": "stiletto",
+    "ru": "стилет"
+  },
+  {
+    "id": "1dungeon:138",
+    "en": "switch",
+    "ru": "переключатель"
+  },
+  {
+    "id": "1dungeon:139",
+    "en": "wooden door",
+    "ru": "деревянная дверь"
+  },
+  {
+    "id": "1dungeon:140",
+    "en": "The engravings translate to \"This space intentionally left blank.\"",
+    "ru": "Надпись гласит: «Это место намеренно оставлено пустым»."
+  },
+  {
+    "id": "1dungeon:141",
+    "en": "sword",
+    "ru": "меч"
+  },
+  {
+    "id": "1dungeon:142",
+    "en": "Above the trophy case hangs an elvish sword of great antiquity.",
+    "ru": "Над витриной для трофеев висит древний эльфийский меч."
+  },
+  {
+    "id": "1dungeon:143",
+    "en": "ancient map",
+    "ru": "древняя карта"
+  },
+  {
+    "id": "1dungeon:144",
+    "en": "In the trophy case is an ancient parchment which appears to be a map.",
+    "ru": "В витрине для трофеев лежит древний пергамент, похожий на карту."
+  },
+  {
+    "id": "1dungeon:145",
+    "en": "The map shows a forest with three clearings. The largest clearing contains\na house. Three paths leave the large clearing. One of these paths, leading\nsouthwest, is marked \"To Stone Barrow\".",
+    "ru": "На карте изображён лес с тремя полянами. На самой большой поляне\nстоит дом. От неё отходят три тропы. Одна из них ведёт\nна юго-запад и помечена надписью «К каменному кургану»."
+  },
+  {
+    "id": "1dungeon:146",
+    "en": "tan label",
+    "ru": "бежевая этикетка"
+  },
+  {
+    "id": "1dungeon:147",
+    "en": "  !!!!FROBOZZ MAGIC BOAT COMPANY!!!!|\n|\nHello, Sailor!|\n|\nInstructions for use:|\n|\n   To get into a body of water, say \"Launch\".|\n   To get to shore, say \"Land\" or the direction in which you want\nto maneuver the boat.|\n|\nWarranty:|\n|\n  This boat is guaranteed against all defects for a period of 76\nmilliseconds from date of purchase or until first used, whichever comes first.|\n|\nWarning:|\n   This boat is made of thin plastic.|\n   Good Luck!",
+    "ru": "  !!!!КОМПАНИЯ ВОЛШЕБНЫХ ЛОДОК ФРОБОЗЗА!!!!|\n|\nПривет, моряк!|\n|\nИнструкция по применению:|\n|\n   Чтобы спустить лодку на воду, скажите «спустить лодку».|\n   Чтобы пристать к берегу, скажите «причалить» или укажите направление,\nв котором хотите направить лодку.|\n|\nГарантия:|\n|\n  На эту лодку распространяется гарантия от любых дефектов сроком на 76\nмиллисекунд с момента покупки или до первого использования — что наступит раньше.|\n|\nПредупреждение:|\n   Лодка изготовлена из тонкого пластика.|\n   Удачи!"
+  },
+  {
+    "id": "1dungeon:148",
+    "en": "thief",
+    "ru": "вор"
+  },
+  {
+    "id": "1dungeon:149",
+    "en": "There is a suspicious-looking individual, holding a large bag, leaning\nagainst one wall. He is armed with a deadly stiletto.",
+    "ru": "У стены стоит подозрительный тип с большим мешком\nв руке. Он вооружён смертоносным стилетом."
+  },
+  {
+    "id": "1dungeon:150",
+    "en": "pedestal",
+    "ru": "пьедестал"
+  },
+  {
+    "id": "1dungeon:151",
+    "en": "torch",
+    "ru": "факел"
+  },
+  {
+    "id": "1dungeon:152",
+    "en": "Sitting on the pedestal is a flaming torch, made of ivory.",
+    "ru": "На пьедестале лежит горящий факел из слоновой кости."
+  },
+  {
+    "id": "1dungeon:153",
+    "en": "tour guidebook",
+    "ru": "путеводитель"
+  },
+  {
+    "id": "1dungeon:154",
+    "en": "Some guidebooks entitled \"Flood Control Dam #3\" are on the reception\ndesk.",
+    "ru": "На стойке приёмной лежат путеводители под названием\n«Противопаводковая плотина №3»."
+  },
+  {
+    "id": "1dungeon:155",
+    "en": "\"\tFlood Control Dam #3|\n|\nFCD#3 was constructed in year 783 of the Great Underground Empire to\nharness the mighty Frigid River. This work was supported by a grant of\n37 million zorkmids from your omnipotent local tyrant Lord Dimwit\nFlathead the Excessive. This impressive structure is composed of\n370,000 cubic feet of concrete, is 256 feet tall at the center, and 193\nfeet wide at the top. The lake created behind the dam has a volume\nof 1.7 billion cubic feet, an area of 12 million square feet, and a\nshore line of 36 thousand feet.|\n|\nThe construction of FCD#3 took 112 days from ground breaking to\nthe dedication. It required a work force of 384 slaves, 34 slave\ndrivers, 12 engineers, 2 turtle doves, and a partridge in a pear\ntree. The work was managed by a command team composed of 2345\nbureaucrats, 2347 secretaries (at least two of whom could type),\n12,256 paper shufflers, 52,469 rubber stampers, 245,193 red tape\nprocessors, and nearly one million dead trees.|\n|\nWe will now point out some of the more interesting features\nof FCD#3 as we conduct you on a guided tour of the facilities:|\n|\n        1) You start your tour here in the Dam Lobby. You will notice\non your right that....",
+    "ru": "«\tПротивопаводковая плотина №3|\n|\nППП №3 была построена в 783 году Великой Подземной Империи, чтобы\nукротить могучую Ледяную реку. Работы велись на щедрое пожертвование\nв 37 миллионов зоркмидов от вашего всесильного местного тирана, лорда Тупиуса\nПлоскоголового Чрезмерного. Это внушительное сооружение включает\n370 000 кубических футов бетона, достигает 256 футов в высоту по центру\nи 193 футов в ширину по гребню. Водохранилище за плотиной вмещает\n1,7 миллиарда кубических футов воды, занимает 12 миллионов квадратных футов,\nа длина его береговой линии — 36 тысяч футов.|\n|\nОт закладки фундамента ППП №3 до торжественного открытия прошло 112 дней.\nНа строительстве трудились 384 раба, 34 надсмотрщика,\n12 инженеров, две горлицы и одна куропатка на грушевом\nдереве. Руководящий штаб состоял из 2345\nчиновников, 2347 секретарей — не менее двух умели печатать, —\n12 256 перекладывателей бумаг, 52 469 штамповщиков печатей, 245 193\nспециалистов по бюрократической волоките и почти миллиона погибших деревьев.|\n|\nТеперь, во время экскурсии, мы обратим ваше внимание на некоторые\nсамые интересные особенности ППП №3:|\n|\n        1) Экскурсия начинается здесь, в вестибюле плотины. Справа\nвы можете заметить, что...»"
+  },
+  {
+    "id": "1dungeon:156",
+    "en": "troll",
+    "ru": "тролль"
+  },
+  {
+    "id": "1dungeon:157",
+    "en": "A nasty-looking troll, brandishing a bloody axe, blocks all passages\nout of the room.",
+    "ru": "Злобного вида тролль размахивает окровавленным топором и перекрывает\nвсе выходы из комнаты."
+  },
+  {
+    "id": "1dungeon:158",
+    "en": "trunk of jewels",
+    "ru": "сундук с драгоценностями"
+  },
+  {
+    "id": "1dungeon:159",
+    "en": "Lying half buried in the mud is an old trunk, bulging with jewels.",
+    "ru": "Полузарытый в грязь старый сундук набит драгоценностями."
+  },
+  {
+    "id": "1dungeon:160",
+    "en": "There is an old trunk here, bulging with assorted jewels.",
+    "ru": "Здесь стоит старый сундук, набитый всевозможными драгоценностями."
+  },
+  {
+    "id": "1dungeon:161",
+    "en": "tube",
+    "ru": "тюбик"
+  },
+  {
+    "id": "1dungeon:162",
+    "en": "There is an object which looks like a tube of toothpaste here.",
+    "ru": "Здесь лежит предмет, похожий на тюбик зубной пасты."
+  },
+  {
+    "id": "1dungeon:163",
+    "en": "---> Frobozz Magic Gunk Company <---|\n\t  All-Purpose Gunk",
+    "ru": "---> Компания волшебной липкой массы Фробозза <---|\n\t  Универсальная липкая масса"
+  },
+  {
+    "id": "1dungeon:164",
+    "en": "viscous material",
+    "ru": "вязкое вещество"
+  },
+  {
+    "id": "1dungeon:165",
+    "en": "wall with engravings",
+    "ru": "стена с надписями"
+  },
+  {
+    "id": "1dungeon:166",
+    "en": "There are old engravings on the walls here.",
+    "ru": "На стенах вырезаны древние надписи."
+  },
+  {
+    "id": "1dungeon:167",
+    "en": "The engravings were incised in the living rock of the cave wall by\nan unknown hand. They depict, in symbolic form, the beliefs of the\nancient Zorkers. Skillfully interwoven with the bas reliefs are excerpts\nillustrating the major religious tenets of that time. Unfortunately, a\nlater age seems to have considered them blasphemous and just as skillfully\nexcised them.",
+    "ru": "Неизвестная рука высекла эти изображения прямо в скале, образующей\nстену пещеры. Они в символической форме передают верования\nдревних зоркцев. С барельефами искусно переплетаются отрывки,\nизлагающие главные религиозные догматы той эпохи. К сожалению,\nпозднее их, похоже, сочли богохульными и столь же искусно\nвырубили."
+  },
+  {
+    "id": "1dungeon:168",
+    "en": "ZORK owner's manual",
+    "ru": "руководство пользователя ЗОРКА"
+  },
+  {
+    "id": "1dungeon:169",
+    "en": "Loosely attached to a wall is a small piece of paper.",
+    "ru": "На стене едва держится маленький листок бумаги."
+  },
+  {
+    "id": "1dungeon:170",
+    "en": "Congratulations!|\n|\nYou are the privileged owner of ZORK I: The Great Underground Empire,\na self-contained and self-maintaining universe. If used and maintained\nin accordance with normal operating practices for small universes, ZORK\nwill provide many months of trouble-free operation.",
+    "ru": "Поздравляем!|\n|\nВы — счастливый обладатель ЗОРКА I: Великой Подземной Империи,\nсамостоятельной и самоподдерживающейся вселенной. При использовании\nи обслуживании по обычным правилам обращения с малыми вселенными ЗОРК\nобеспечит вам многие месяцы бесперебойной работы."
+  },
+  {
+    "id": "1dungeon:171",
+    "en": "cliff",
+    "ru": "обрыв"
+  },
+  {
+    "id": "1dungeon:172",
+    "en": "white cliffs",
+    "ru": "белые скалы"
+  },
+  {
+    "id": "1dungeon:173",
+    "en": "wrench",
+    "ru": "гаечный ключ"
+  },
+  {
+    "id": "1dungeon:174",
+    "en": "control panel",
+    "ru": "панель управления"
+  },
+  {
+    "id": "1dungeon:175",
+    "en": "bird's nest",
+    "ru": "птичье гнездо"
+  },
+  {
+    "id": "1dungeon:176",
+    "en": "Beside you on the branch is a small bird's nest.",
+    "ru": "Рядом с вами на ветке находится небольшое птичье гнездо."
+  },
+  {
+    "id": "1dungeon:177",
+    "en": "jewel-encrusted egg",
+    "ru": "яйцо с драгоценными камнями"
+  },
+  {
+    "id": "1dungeon:178",
+    "en": "In the bird's nest is a large egg encrusted with precious jewels,\napparently scavenged by a childless songbird. The egg is covered with\nfine gold inlay, and ornamented in lapis lazuli and mother-of-pearl.\nUnlike most eggs, this one is hinged and closed with a delicate looking\nclasp. The egg appears extremely fragile.",
+    "ru": "В гнезде лежит большое яйцо, усыпанное драгоценными камнями,\nкоторые, видимо, натаскала бездетная певчая птица. Яйцо украшено\nтонкой золотой инкрустацией, лазуритом и перламутром.\nВ отличие от обычных яиц, оно снабжено петлями и закрыто изящной\nзастёжкой. Яйцо кажется чрезвычайно хрупким."
+  },
+  {
+    "id": "1dungeon:179",
+    "en": "broken jewel-encrusted egg",
+    "ru": "разбитое яйцо с драгоценными камнями"
+  },
+  {
+    "id": "1dungeon:180",
+    "en": "There is a somewhat ruined egg here.",
+    "ru": "Здесь лежит довольно сильно испорченное яйцо."
+  },
+  {
+    "id": "1dungeon:181",
+    "en": "beautiful brass bauble",
+    "ru": "прекрасная латунная безделушка"
+  },
+  {
+    "id": "1dungeon:182",
+    "en": "golden clockwork canary",
+    "ru": "золотая заводная канарейка"
+  },
+  {
+    "id": "1dungeon:183",
+    "en": "There is a golden clockwork canary nestled in the egg. It has ruby\neyes and a silver beak. Through a crystal window below its left\nwing you can see intricate machinery inside. It appears to have\nwound down.",
+    "ru": "Внутри яйца примостилась золотая заводная канарейка. У неё рубиновые\nглаза и серебряный клюв. Через хрустальное окошко под левым\nкрылом виден сложный механизм. Похоже,\nзавод кончился."
+  },
+  {
+    "id": "1dungeon:184",
+    "en": "broken clockwork canary",
+    "ru": "сломанная заводная канарейка"
+  },
+  {
+    "id": "1dungeon:185",
+    "en": "There is a golden clockwork canary nestled in the egg. It seems to\nhave recently had a bad experience. The mountings for its jewel-like\neyes are empty, and its silver beak is crumpled. Through a cracked\ncrystal window below its left wing you can see the remains of\nintricate machinery. It is not clear what result winding it would\nhave, as the mainspring seems sprung.",
+    "ru": "Внутри яйца примостилась золотая заводная канарейка. Похоже,\nнедавно ей крепко досталось. Оправа её драгоценных\nглаз пуста, серебряный клюв помят. Через треснувшее\nхрустальное окошко под левым крылом видны остатки\nсложного механизма. Неясно, поможет ли завод:\nглавная пружина явно сорвана."
+  },
+  {
+    "id": "1dungeon:186",
+    "en": "SUBTITLE ROOMS",
+    "ru": "ПОДЗАГОЛОВОК КОМНАТЫ"
+  },
+  {
+    "id": "1dungeon:187",
+    "en": "SUBTITLE CONDITIONAL EXIT FLAGS",
+    "ru": "ПОДЗАГОЛОВОК УСЛОВНЫЕ ФЛАГИ ВЫХОДОВ"
+  },
+  {
+    "id": "1dungeon:188",
+    "en": "SUBTITLE FOREST AND OUTSIDE OF HOUSE",
+    "ru": "ПОДЗАГОЛОВОК ЛЕС И ОКРЕСТНОСТИ ДОМА"
+  },
+  {
+    "id": "1dungeon:189",
+    "en": "West of House",
+    "ru": "К западу от дома"
+  },
+  {
+    "id": "1dungeon:190",
+    "en": "The door is boarded and you can't remove the boards.",
+    "ru": "Дверь заколочена, и снять доски вам не удастся."
+  },
+  {
+    "id": "1dungeon:191",
+    "en": "You are standing in front of a massive barrow of stone. In the east face\nis a huge stone door which is open. You cannot see into the dark of the tomb.",
+    "ru": "Вы стоите перед массивным каменным курганом. С восточной стороны\nоткрыта огромная каменная дверь. Сквозь темноту гробницы ничего не видно."
+  },
+  {
+    "id": "1dungeon:192",
+    "en": "Stone Barrow",
+    "ru": "Каменный курган"
+  },
+  {
+    "id": "1dungeon:193",
+    "en": "You are facing the north side of a white house. There is no door here,\nand all the windows are boarded up. To the north a narrow path winds through\nthe trees.",
+    "ru": "Перед вами северная сторона белого дома. Двери здесь нет,\nвсе окна заколочены. На север между деревьями уходит узкая\nтропинка."
+  },
+  {
+    "id": "1dungeon:194",
+    "en": "North of House",
+    "ru": "К северу от дома"
+  },
+  {
+    "id": "1dungeon:195",
+    "en": "The windows are all boarded.",
+    "ru": "Все окна заколочены."
+  },
+  {
+    "id": "1dungeon:196",
+    "en": "You are facing the south side of a white house. There is no door here,\nand all the windows are boarded.",
+    "ru": "Перед вами южная сторона белого дома. Двери здесь нет,\nвсе окна заколочены."
+  },
+  {
+    "id": "1dungeon:197",
+    "en": "South of House",
+    "ru": "К югу от дома"
+  },
+  {
+    "id": "1dungeon:198",
+    "en": "The windows are all boarded.",
+    "ru": "Все окна заколочены."
+  },
+  {
+    "id": "1dungeon:199",
+    "en": "Behind House",
+    "ru": "За домом"
+  },
+  {
+    "id": "1dungeon:200",
+    "en": "This is a forest, with trees in all directions. To the east,\nthere appears to be sunlight.",
+    "ru": "Вы в лесу, деревья окружают вас со всех сторон. На востоке,\nкажется, пробивается солнечный свет."
+  },
+  {
+    "id": "1dungeon:201",
+    "en": "Forest",
+    "ru": "Лес"
+  },
+  {
+    "id": "1dungeon:202",
+    "en": "There is no tree here suitable for climbing.",
+    "ru": "Здесь нет дерева, на которое можно забраться."
+  },
+  {
+    "id": "1dungeon:203",
+    "en": "You would need a machete to go further west.",
+    "ru": "Чтобы пробраться дальше на запад, вам понадобится мачете."
+  },
+  {
+    "id": "1dungeon:204",
+    "en": "This is a dimly lit forest, with large trees all around.",
+    "ru": "Это сумрачный лес, со всех сторон высятся большие деревья."
+  },
+  {
+    "id": "1dungeon:205",
+    "en": "Forest",
+    "ru": "Лес"
+  },
+  {
+    "id": "1dungeon:206",
+    "en": "There is no tree here suitable for climbing.",
+    "ru": "Здесь нет дерева, на которое можно забраться."
+  },
+  {
+    "id": "1dungeon:207",
+    "en": "The forest becomes impenetrable to the north.",
+    "ru": "На севере лес становится непроходимым."
+  },
+  {
+    "id": "1dungeon:208",
+    "en": "The forest thins out, revealing impassable mountains.",
+    "ru": "Лес редеет, открывая вид на неприступные горы."
+  },
+  {
+    "id": "1dungeon:209",
+    "en": "Forest",
+    "ru": "Лес"
+  },
+  {
+    "id": "1dungeon:210",
+    "en": "The mountains are impassable.",
+    "ru": "Горы непроходимы."
+  },
+  {
+    "id": "1dungeon:211",
+    "en": "The mountains are impassable.",
+    "ru": "Горы непроходимы."
+  },
+  {
+    "id": "1dungeon:212",
+    "en": "This is a dimly lit forest, with large trees all around.",
+    "ru": "Это сумрачный лес, со всех сторон высятся большие деревья."
+  },
+  {
+    "id": "1dungeon:213",
+    "en": "Forest",
+    "ru": "Лес"
+  },
+  {
+    "id": "1dungeon:214",
+    "en": "There is no tree here suitable for climbing.",
+    "ru": "Здесь нет дерева, на которое можно забраться."
+  },
+  {
+    "id": "1dungeon:215",
+    "en": "The rank undergrowth prevents eastward movement.",
+    "ru": "Густой подлесок не даёт пройти на восток."
+  },
+  {
+    "id": "1dungeon:216",
+    "en": "Storm-tossed trees block your way.",
+    "ru": "Поваленные бурей деревья преграждают путь."
+  },
+  {
+    "id": "1dungeon:217",
+    "en": "This is a path winding through a dimly lit forest. The path heads\nnorth-south here. One particularly large tree with some low branches\nstands at the edge of the path.",
+    "ru": "Тропа вьётся сквозь сумрачный лес. Здесь она идёт\nс севера на юг. У её края растёт особенно большое дерево\nс низкими ветвями."
+  },
+  {
+    "id": "1dungeon:218",
+    "en": "Forest Path",
+    "ru": "Лесная тропа"
+  },
+  {
+    "id": "1dungeon:219",
+    "en": "Up a Tree",
+    "ru": "На дереве"
+  },
+  {
+    "id": "1dungeon:220",
+    "en": "You cannot climb any higher.",
+    "ru": "Выше забраться нельзя."
+  },
+  {
+    "id": "1dungeon:221",
+    "en": "Clearing",
+    "ru": "Поляна"
+  },
+  {
+    "id": "1dungeon:222",
+    "en": "The forest becomes impenetrable to the north.",
+    "ru": "На севере лес становится непроходимым."
+  },
+  {
+    "id": "1dungeon:223",
+    "en": "The grating is closed!",
+    "ru": "Решётка закрыта!"
+  },
+  {
+    "id": "1dungeon:224",
+    "en": "You can't go that way.",
+    "ru": "Туда не пройти."
+  },
+  {
+    "id": "1dungeon:225",
+    "en": "You are in a small clearing in a well marked forest path that\nextends to the east and west.",
+    "ru": "Вы на маленькой поляне, посреди хорошо заметной лесной тропы,\nкоторая тянется на восток и запад."
+  },
+  {
+    "id": "1dungeon:226",
+    "en": "Clearing",
+    "ru": "Поляна"
+  },
+  {
+    "id": "1dungeon:227",
+    "en": "There is no tree here suitable for climbing.",
+    "ru": "Здесь нет дерева, на которое можно забраться."
+  },
+  {
+    "id": "1dungeon:228",
+    "en": "SUBTITLE HOUSE",
+    "ru": "ПОДЗАГОЛОВОК ДОМ"
+  },
+  {
+    "id": "1dungeon:229",
+    "en": "Kitchen",
+    "ru": "Кухня"
+  },
+  {
+    "id": "1dungeon:230",
+    "en": "Only Santa Claus climbs down chimneys.",
+    "ru": "По дымоходам лазит только Санта-Клаус."
+  },
+  {
+    "id": "1dungeon:231",
+    "en": "This is the attic. The only exit is a stairway leading down.",
+    "ru": "Это чердак. Единственный выход — лестница вниз."
+  },
+  {
+    "id": "1dungeon:232",
+    "en": "Attic",
+    "ru": "Чердак"
+  },
+  {
+    "id": "1dungeon:233",
+    "en": "Living Room",
+    "ru": "Гостиная"
+  },
+  {
+    "id": "1dungeon:234",
+    "en": "The door is nailed shut.",
+    "ru": "Дверь наглухо заколочена."
+  },
+  {
+    "id": "1dungeon:235",
+    "en": "NAILS",
+    "ru": "ГВОЗДИ"
+  },
+  {
+    "id": "1dungeon:236",
+    "en": "NAIL",
+    "ru": "ГВОЗДЬ"
+  },
+  {
+    "id": "1dungeon:237",
+    "en": "SUBTITLE CELLAR AND VICINITY",
+    "ru": "ПОДЗАГОЛОВОК ПОДВАЛ И ОКРЕСТНОСТИ"
+  },
+  {
+    "id": "1dungeon:238",
+    "en": "Cellar",
+    "ru": "Подвал"
+  },
+  {
+    "id": "1dungeon:239",
+    "en": "You try to ascend the ramp, but it is impossible, and you slide back down.",
+    "ru": "Вы пытаетесь взобраться по скату, но это невозможно: вы соскальзываете обратно."
+  },
+  {
+    "id": "1dungeon:240",
+    "en": "This is a small room with passages to the east and south and a\nforbidding hole leading west. Bloodstains and deep scratches\n(perhaps made by an axe) mar the walls.",
+    "ru": "Это небольшая комната с проходами на восток и юг и\nзловещей дырой на западе. Стены испещрены пятнами крови\nи глубокими царапинами — возможно, от топора."
+  },
+  {
+    "id": "1dungeon:241",
+    "en": "The Troll Room",
+    "ru": "Комната тролля"
+  },
+  {
+    "id": "1dungeon:242",
+    "en": "The troll fends you off with a menacing gesture.",
+    "ru": "Тролль угрожающим жестом преграждает вам путь."
+  },
+  {
+    "id": "1dungeon:243",
+    "en": "The troll fends you off with a menacing gesture.",
+    "ru": "Тролль угрожающим жестом преграждает вам путь."
+  },
+  {
+    "id": "1dungeon:244",
+    "en": "You are on the east edge of a chasm, the bottom of which cannot be\nseen. A narrow passage goes north, and the path you are on continues\nto the east.",
+    "ru": "Вы на восточном краю пропасти, дно которой теряется\nво мраке. На север уходит узкий проход, а ваша тропа\nпродолжается на восток."
+  },
+  {
+    "id": "1dungeon:245",
+    "en": "East of Chasm",
+    "ru": "К востоку от пропасти"
+  },
+  {
+    "id": "1dungeon:246",
+    "en": "The chasm probably leads straight to the infernal regions.",
+    "ru": "Эта пропасть, вероятно, ведёт прямиком в преисподнюю."
+  },
+  {
+    "id": "1dungeon:247",
+    "en": "CHASM",
+    "ru": "ПРОПАСТЬ"
+  },
+  {
+    "id": "1dungeon:248",
+    "en": "This is an art gallery. Most of the paintings have been stolen by\nvandals with exceptional taste. The vandals left through either the\nnorth or west exits.",
+    "ru": "Это картинная галерея. Большинство полотен похитили\nвандалы с отменным вкусом. Они скрылись через северный\nили западный выход."
+  },
+  {
+    "id": "1dungeon:249",
+    "en": "Gallery",
+    "ru": "Галерея"
+  },
+  {
+    "id": "1dungeon:250",
+    "en": "This appears to have been an artist's studio. The walls and floors are\nsplattered with paints of 69 different colors. Strangely enough, nothing\nof value is hanging here. At the south end of the room is an open door\n(also covered with paint). A dark and narrow chimney leads up from a\nfireplace; although you might be able to get up it, it seems unlikely\nyou could get back down.",
+    "ru": "Похоже, здесь была мастерская художника. Стены и пол\nзабрызганы красками 69 разных цветов. Как ни странно, здесь\nне висит ничего ценного. На южной стороне комнаты открыта дверь,\nтоже испачканная краской. От камина вверх тянется тёмный узкий\nдымоход. Возможно, вы сумеете забраться по нему, но спуститься\nобратно вряд ли получится."
+  },
+  {
+    "id": "1dungeon:251",
+    "en": "Studio",
+    "ru": "Мастерская"
+  },
+  {
+    "id": "1dungeon:252",
+    "en": "DOOR",
+    "ru": "ДВЕРЬ"
+  },
+  {
+    "id": "1dungeon:253",
+    "en": "PAINT",
+    "ru": "КРАСКА"
+  },
+  {
+    "id": "1dungeon:254",
+    "en": "SUBTITLE MAZE",
+    "ru": "ПОДЗАГОЛОВОК ЛАБИРИНТ"
+  },
+  {
+    "id": "1dungeon:255",
+    "en": "This is part of a maze of twisty little passages, all alike.",
+    "ru": "Вы в лабиринте из маленьких извилистых проходов, похожих как две капли воды."
+  },
+  {
+    "id": "1dungeon:256",
+    "en": "Maze",
+    "ru": "Лабиринт"
+  },
+  {
+    "id": "1dungeon:257",
+    "en": "This is part of a maze of twisty little passages, all alike.",
+    "ru": "Вы в лабиринте из маленьких извилистых проходов, похожих как две капли воды."
+  },
+  {
+    "id": "1dungeon:258",
+    "en": "Maze",
+    "ru": "Лабиринт"
+  },
+  {
+    "id": "1dungeon:259",
+    "en": "to MAZE-4",
+    "ru": "в ЛАБИРИНТ-4"
+  },
+  {
+    "id": "1dungeon:260",
+    "en": "This is part of a maze of twisty little passages, all alike.",
+    "ru": "Вы в лабиринте из маленьких извилистых проходов, похожих как две капли воды."
+  },
+  {
+    "id": "1dungeon:261",
+    "en": "Maze",
+    "ru": "Лабиринт"
+  },
+  {
+    "id": "1dungeon:262",
+    "en": "This is part of a maze of twisty little passages, all alike.",
+    "ru": "Вы в лабиринте из маленьких извилистых проходов, похожих как две капли воды."
+  },
+  {
+    "id": "1dungeon:263",
+    "en": "Maze",
+    "ru": "Лабиринт"
+  },
+  {
+    "id": "1dungeon:264",
+    "en": "Dead End",
+    "ru": "Тупик"
+  },
+  {
+    "id": "1dungeon:265",
+    "en": "You have come to a dead end in the maze.",
+    "ru": "Вы зашли в тупик лабиринта."
+  },
+  {
+    "id": "1dungeon:266",
+    "en": "This is part of a maze of twisty little passages, all alike.\nA skeleton, probably the remains of a luckless adventurer, lies here.",
+    "ru": "Вы в лабиринте из маленьких извилистых проходов, похожих как две капли воды.\nЗдесь лежит скелет — вероятно, останки незадачливого искателя приключений."
+  },
+  {
+    "id": "1dungeon:267",
+    "en": "Maze",
+    "ru": "Лабиринт"
+  },
+  {
+    "id": "1dungeon:268",
+    "en": "Dead End",
+    "ru": "Тупик"
+  },
+  {
+    "id": "1dungeon:269",
+    "en": "You have come to a dead end in the maze.",
+    "ru": "Вы зашли в тупик лабиринта."
+  },
+  {
+    "id": "1dungeon:270",
+    "en": "This is part of a maze of twisty little passages, all alike.",
+    "ru": "Вы в лабиринте из маленьких извилистых проходов, похожих как две капли воды."
+  },
+  {
+    "id": "1dungeon:271",
+    "en": "Maze",
+    "ru": "Лабиринт"
+  },
+  {
+    "id": "1dungeon:272",
+    "en": "This is part of a maze of twisty little passages, all alike.",
+    "ru": "Вы в лабиринте из маленьких извилистых проходов, похожих как две капли воды."
+  },
+  {
+    "id": "1dungeon:273",
+    "en": "Maze",
+    "ru": "Лабиринт"
+  },
+  {
+    "id": "1dungeon:274",
+    "en": "to DEAD-END-1",
+    "ru": "в ТУПИК-1"
+  },
+  {
+    "id": "1dungeon:275",
+    "en": "This is part of a maze of twisty little passages, all alike.",
+    "ru": "Вы в лабиринте из маленьких извилистых проходов, похожих как две капли воды."
+  },
+  {
+    "id": "1dungeon:276",
+    "en": "Maze",
+    "ru": "Лабиринт"
+  },
+  {
+    "id": "1dungeon:277",
+    "en": "Dead End",
+    "ru": "Тупик"
+  },
+  {
+    "id": "1dungeon:278",
+    "en": "You have come to a dead end in the maze.",
+    "ru": "Вы зашли в тупик лабиринта."
+  },
+  {
+    "id": "1dungeon:279",
+    "en": "This is part of a maze of twisty little passages, all alike.",
+    "ru": "Вы в лабиринте из маленьких извилистых проходов, похожих как две капли воды."
+  },
+  {
+    "id": "1dungeon:280",
+    "en": "Maze",
+    "ru": "Лабиринт"
+  },
+  {
+    "id": "1dungeon:281",
+    "en": "to MAZE-11",
+    "ru": "в ЛАБИРИНТ-11"
+  },
+  {
+    "id": "1dungeon:282",
+    "en": "This is part of a maze of twisty little passages, all alike.",
+    "ru": "Вы в лабиринте из маленьких извилистых проходов, похожих как две капли воды."
+  },
+  {
+    "id": "1dungeon:283",
+    "en": "Maze",
+    "ru": "Лабиринт"
+  },
+  {
+    "id": "1dungeon:284",
+    "en": "This is part of a maze of twisty little passages, all alike.",
+    "ru": "Вы в лабиринте из маленьких извилистых проходов, похожих как две капли воды."
+  },
+  {
+    "id": "1dungeon:285",
+    "en": "Maze",
+    "ru": "Лабиринт"
+  },
+  {
+    "id": "1dungeon:286",
+    "en": "Grating Room",
+    "ru": "Комната с решёткой"
+  },
+  {
+    "id": "1dungeon:287",
+    "en": "The grating is closed.",
+    "ru": "Решётка закрыта."
+  },
+  {
+    "id": "1dungeon:288",
+    "en": "This is part of a maze of twisty little passages, all alike.",
+    "ru": "Вы в лабиринте из маленьких извилистых проходов, похожих как две капли воды."
+  },
+  {
+    "id": "1dungeon:289",
+    "en": "Maze",
+    "ru": "Лабиринт"
+  },
+  {
+    "id": "1dungeon:290",
+    "en": "to MAZE-5",
+    "ru": "в ЛАБИРИНТ-5"
+  },
+  {
+    "id": "1dungeon:291",
+    "en": "Dead End",
+    "ru": "Тупик"
+  },
+  {
+    "id": "1dungeon:292",
+    "en": "You have come to a dead end in the maze.",
+    "ru": "Вы зашли в тупик лабиринта."
+  },
+  {
+    "id": "1dungeon:293",
+    "en": "This is part of a maze of twisty little passages, all alike.",
+    "ru": "Вы в лабиринте из маленьких извилистых проходов, похожих как две капли воды."
+  },
+  {
+    "id": "1dungeon:294",
+    "en": "Maze",
+    "ru": "Лабиринт"
+  },
+  {
+    "id": "1dungeon:295",
+    "en": "This is part of a maze of twisty little passages, all alike.",
+    "ru": "Вы в лабиринте из маленьких извилистых проходов, похожих как две капли воды."
+  },
+  {
+    "id": "1dungeon:296",
+    "en": "Maze",
+    "ru": "Лабиринт"
+  },
+  {
+    "id": "1dungeon:297",
+    "en": "This is part of a maze of twisty little passages, all alike.",
+    "ru": "Вы в лабиринте из маленьких извилистых проходов, похожих как две капли воды."
+  },
+  {
+    "id": "1dungeon:298",
+    "en": "Maze",
+    "ru": "Лабиринт"
+  },
+  {
+    "id": "1dungeon:299",
+    "en": "SUBTITLE CYCLOPS AND HIDEAWAY",
+    "ru": "ПОДЗАГОЛОВОК ЦИКЛОП И ТАЙНИК"
+  },
+  {
+    "id": "1dungeon:300",
+    "en": "Cyclops Room",
+    "ru": "Комната циклопа"
+  },
+  {
+    "id": "1dungeon:301",
+    "en": "The east wall is solid rock.",
+    "ru": "Восточная стена — сплошная скала."
+  },
+  {
+    "id": "1dungeon:302",
+    "en": "The cyclops doesn't look like he'll let you past.",
+    "ru": "Циклоп явно не собирается вас пропускать."
+  },
+  {
+    "id": "1dungeon:303",
+    "en": "This is a long passage. To the west is one entrance. On the\neast there is an old wooden door, with a large opening in it (about\ncyclops sized).",
+    "ru": "Это длинный коридор. Один вход находится на западе. На\nвостоке — старая деревянная дверь с огромной дырой примерно\nс циклопа величиной."
+  },
+  {
+    "id": "1dungeon:304",
+    "en": "Strange Passage",
+    "ru": "Странный проход"
+  },
+  {
+    "id": "1dungeon:305",
+    "en": "This is a large room, whose east wall is solid granite. A number\nof discarded bags, which crumble at your touch, are scattered about\non the floor. There is an exit down a staircase.",
+    "ru": "Это большая комната со сплошной гранитной стеной на востоке.\nПо полу разбросаны выброшенные мешки, которые рассыпаются\nот прикосновения. Отсюда вниз ведёт лестница."
+  },
+  {
+    "id": "1dungeon:306",
+    "en": "Treasure Room",
+    "ru": "Сокровищница"
+  },
+  {
+    "id": "1dungeon:307",
+    "en": "CANT-HAVE-ONBIT",
+    "ru": "НЕЛЬЗЯ-ВЗЯТЬ-С-ВКЛЮЧЁННЫМ-ФЛАГОМ"
+  },
+  {
+    "id": "1dungeon:308",
+    "en": "SUBTITLE RESERVOIR AREA",
+    "ru": "ПОДЗАГОЛОВОК ВОДОХРАНИЛИЩЕ"
+  },
+  {
+    "id": "1dungeon:309",
+    "en": "Reservoir South",
+    "ru": "Южный берег водохранилища"
+  },
+  {
+    "id": "1dungeon:310",
+    "en": "You would drown.",
+    "ru": "Вы утонете."
+  },
+  {
+    "id": "1dungeon:311",
+    "en": "LAKE",
+    "ru": "ОЗЕРО"
+  },
+  {
+    "id": "1dungeon:312",
+    "en": "CHASM",
+    "ru": "ПРОПАСТЬ"
+  },
+  {
+    "id": "1dungeon:313",
+    "en": "Reservoir",
+    "ru": "Водохранилище"
+  },
+  {
+    "id": "1dungeon:314",
+    "en": "The dam blocks your way.",
+    "ru": "Плотина преграждает вам путь."
+  },
+  {
+    "id": "1dungeon:315",
+    "en": "STREAM",
+    "ru": "РУЧЕЙ"
+  },
+  {
+    "id": "1dungeon:316",
+    "en": "Reservoir North",
+    "ru": "Северный берег водохранилища"
+  },
+  {
+    "id": "1dungeon:317",
+    "en": "You would drown.",
+    "ru": "Вы утонете."
+  },
+  {
+    "id": "1dungeon:318",
+    "en": "LAKE",
+    "ru": "ОЗЕРО"
+  },
+  {
+    "id": "1dungeon:319",
+    "en": "You are standing on a path beside a gently flowing stream. The path\nfollows the stream, which flows from west to east.",
+    "ru": "Вы стоите на тропе у неторопливого ручья. Тропа тянется\nвдоль него с запада на восток."
+  },
+  {
+    "id": "1dungeon:320",
+    "en": "Stream View",
+    "ru": "У ручья"
+  },
+  {
+    "id": "1dungeon:321",
+    "en": "The stream emerges from a spot too small for you to enter.",
+    "ru": "Ручей вытекает из отверстия, слишком маленького для вас."
+  },
+  {
+    "id": "1dungeon:322",
+    "en": "STREAM",
+    "ru": "РУЧЕЙ"
+  },
+  {
+    "id": "1dungeon:323",
+    "en": "You are on the gently flowing stream. The upstream route is too narrow\nto navigate, and the downstream route is invisible due to twisting\nwalls. There is a narrow beach to land on.",
+    "ru": "Вы плывёте по неторопливому ручью. Выше по течению русло слишком узкое\nдля лодки, а путь вниз скрыт за извилистыми\nстенами. К узкому берегу можно пристать."
+  },
+  {
+    "id": "1dungeon:324",
+    "en": "Stream",
+    "ru": "Ручей"
+  },
+  {
+    "id": "1dungeon:325",
+    "en": "The channel is too narrow.",
+    "ru": "Русло слишком узкое."
+  },
+  {
+    "id": "1dungeon:326",
+    "en": "The channel is too narrow.",
+    "ru": "Русло слишком узкое."
+  },
+  {
+    "id": "1dungeon:327",
+    "en": "STREAM",
+    "ru": "РУЧЕЙ"
+  },
+  {
+    "id": "1dungeon:328",
+    "en": "SUBTITLE MIRROR ROOMS AND VICINITY",
+    "ru": "ПОДЗАГОЛОВОК ЗЕРКАЛЬНЫЕ КОМНАТЫ И ОКРЕСТНОСТИ"
+  },
+  {
+    "id": "1dungeon:329",
+    "en": "Mirror Room",
+    "ru": "Зеркальная комната"
+  },
+  {
+    "id": "1dungeon:330",
+    "en": "Mirror Room",
+    "ru": "Зеркальная комната"
+  },
+  {
+    "id": "1dungeon:331",
+    "en": "This is a tiny cave with entrances west and north, and a staircase\nleading down.",
+    "ru": "Это крохотная пещера с выходами на запад и север и лестницей\nвниз."
+  },
+  {
+    "id": "1dungeon:332",
+    "en": "Cave",
+    "ru": "Пещера"
+  },
+  {
+    "id": "1dungeon:333",
+    "en": "This is a tiny cave with entrances west and north, and a dark,\nforbidding staircase leading down.",
+    "ru": "Это крохотная пещера с выходами на запад и север и тёмной,\nзловещей лестницей вниз."
+  },
+  {
+    "id": "1dungeon:334",
+    "en": "Cave",
+    "ru": "Пещера"
+  },
+  {
+    "id": "1dungeon:335",
+    "en": "This is a cold and damp corridor where a long east-west passageway\nturns into a southward path.",
+    "ru": "Это холодный сырой коридор, где длинный проход с востока на запад\nповорачивает на юг."
+  },
+  {
+    "id": "1dungeon:336",
+    "en": "Cold Passage",
+    "ru": "Холодный проход"
+  },
+  {
+    "id": "1dungeon:337",
+    "en": "This is a long and narrow corridor where a long north-south passageway\nbriefly narrows even further.",
+    "ru": "Это длинный узкий коридор, идущий с севера на юг.\nНа коротком участке он сужается ещё сильнее."
+  },
+  {
+    "id": "1dungeon:338",
+    "en": "Narrow Passage",
+    "ru": "Узкий проход"
+  },
+  {
+    "id": "1dungeon:339",
+    "en": "This is a winding passage. It seems that there are only exits\non the east and north.",
+    "ru": "Это извилистый проход. Похоже, выходы есть только\nна востоке и севере."
+  },
+  {
+    "id": "1dungeon:340",
+    "en": "Winding Passage",
+    "ru": "Извилистый проход"
+  },
+  {
+    "id": "1dungeon:341",
+    "en": "This is a winding passage. It seems that there are only exits\non the east and north.",
+    "ru": "Это извилистый проход. Похоже, выходы есть только\nна востоке и севере."
+  },
+  {
+    "id": "1dungeon:342",
+    "en": "Twisting Passage",
+    "ru": "Петляющий проход"
+  },
+  {
+    "id": "1dungeon:343",
+    "en": "This is an ancient room, long under water. There is an exit to\nthe south and a staircase leading up.",
+    "ru": "Это древняя комната, долгое время скрытая под водой. Отсюда можно выйти\nна юг или подняться по лестнице."
+  },
+  {
+    "id": "1dungeon:344",
+    "en": "Atlantis Room",
+    "ru": "Зал Атлантиды"
+  },
+  {
+    "id": "1dungeon:345",
+    "en": "SUBTITLE ROUND ROOM AND VICINITY",
+    "ru": "ПОДЗАГОЛОВОК КРУГЛЫЙ ЗАЛ И ОКРЕСТНОСТИ"
+  },
+  {
+    "id": "1dungeon:346",
+    "en": "This is a narrow east-west passageway. There is a narrow stairway\nleading down at the north end of the room.",
+    "ru": "Это узкий проход с востока на запад. В северной части комнаты\nузкая лестница ведёт вниз."
+  },
+  {
+    "id": "1dungeon:347",
+    "en": "East-West Passage",
+    "ru": "Проход с востока на запад"
+  },
+  {
+    "id": "1dungeon:348",
+    "en": "This is a circular stone room with passages in all directions. Several\nof them have unfortunately been blocked by cave-ins.",
+    "ru": "Это круглый каменный зал с проходами во всех направлениях. Несколько\nиз них, к сожалению, перекрыты обвалами."
+  },
+  {
+    "id": "1dungeon:349",
+    "en": "Round Room",
+    "ru": "Круглый зал"
+  },
+  {
+    "id": "1dungeon:350",
+    "en": "Deep Canyon",
+    "ru": "Глубокий каньон"
+  },
+  {
+    "id": "1dungeon:351",
+    "en": "This cave has exits to the west and east, and narrows to a crack toward\nthe south. The earth is particularly damp here.",
+    "ru": "Из этой пещеры есть выходы на запад и восток, а к югу она сужается\nдо трещины. Земля здесь особенно сырая."
+  },
+  {
+    "id": "1dungeon:352",
+    "en": "Damp Cave",
+    "ru": "Сырая пещера"
+  },
+  {
+    "id": "1dungeon:353",
+    "en": "It is too narrow for most insects.",
+    "ru": "Здесь не пролезет даже большинство насекомых."
+  },
+  {
+    "id": "1dungeon:354",
+    "en": "Loud Room",
+    "ru": "Гулкая комната"
+  },
+  {
+    "id": "1dungeon:355",
+    "en": "This is a high north-south passage, which forks to the northeast.",
+    "ru": "Это высокий проход с севера на юг, от которого ответвляется ход на северо-восток."
+  },
+  {
+    "id": "1dungeon:356",
+    "en": "North-South Passage",
+    "ru": "Проход с севера на юг"
+  },
+  {
+    "id": "1dungeon:357",
+    "en": "A chasm runs southwest to northeast and the path follows it. You are\non the south side of the chasm, where a crack opens into a passage.",
+    "ru": "Пропасть тянется с юго-запада на северо-восток, а вдоль неё идёт тропа. Вы\nна южной стороне пропасти, где трещина переходит в проход."
+  },
+  {
+    "id": "1dungeon:358",
+    "en": "Chasm",
+    "ru": "Пропасть"
+  },
+  {
+    "id": "1dungeon:359",
+    "en": "Are you out of your mind?",
+    "ru": "Вы с ума сошли?"
+  },
+  {
+    "id": "1dungeon:360",
+    "en": "CHASM",
+    "ru": "ПРОПАСТЬ"
+  },
+  {
+    "id": "1dungeon:361",
+    "en": "SUBTITLE HADES ET AL",
+    "ru": "ПОДЗАГОЛОВОК АИД И ПРОЧЕЕ"
+  },
+  {
+    "id": "1dungeon:362",
+    "en": "Entrance to Hades",
+    "ru": "Вход в Аид"
+  },
+  {
+    "id": "1dungeon:363",
+    "en": "Some invisible force prevents you from passing through the gate.",
+    "ru": "Невидимая сила не даёт вам пройти через ворота."
+  },
+  {
+    "id": "1dungeon:364",
+    "en": "Some invisible force prevents you from passing through the gate.",
+    "ru": "Невидимая сила не даёт вам пройти через ворота."
+  },
+  {
+    "id": "1dungeon:365",
+    "en": "GATE",
+    "ru": "ВОРОТА"
+  },
+  {
+    "id": "1dungeon:366",
+    "en": "GATES",
+    "ru": "ВОРОТА"
+  },
+  {
+    "id": "1dungeon:367",
+    "en": "You have entered the Land of the Living Dead. Thousands of lost souls\ncan be heard weeping and moaning. In the corner are stacked the remains\nof dozens of previous adventurers less fortunate than yourself.\nA passage exits to the north.",
+    "ru": "Вы вступили в царство живых мертвецов. Слышны плач и стоны тысяч\nзаблудших душ. В углу сложены останки десятков\nискателей приключений, которым повезло меньше, чем вам.\nНа севере есть выход."
+  },
+  {
+    "id": "1dungeon:368",
+    "en": "Land of the Dead",
+    "ru": "Царство мёртвых"
+  },
+  {
+    "id": "1dungeon:369",
+    "en": "SUBTITLE DOME, TEMPLE, EGYPT",
+    "ru": "ПОДЗАГОЛОВОК КУПОЛ, ХРАМ, ЕГИПЕТ"
+  },
+  {
+    "id": "1dungeon:370",
+    "en": "was CAVE4",
+    "ru": "ранее ПЕЩЕРА4"
+  },
+  {
+    "id": "1dungeon:371",
+    "en": "You have entered a low cave with passages leading northwest and east.",
+    "ru": "Вы вошли в низкую пещеру с проходами на северо-запад и восток."
+  },
+  {
+    "id": "1dungeon:372",
+    "en": "Engravings Cave",
+    "ru": "Пещера с надписями"
+  },
+  {
+    "id": "1dungeon:373",
+    "en": "was EGYPT",
+    "ru": "ранее ЕГИПЕТ"
+  },
+  {
+    "id": "1dungeon:374",
+    "en": "This is a room which looks like an Egyptian tomb. There is an\nascending staircase to the west.",
+    "ru": "Эта комната похожа на египетскую гробницу. На западе\nлестница ведёт вверх."
+  },
+  {
+    "id": "1dungeon:375",
+    "en": "Egyptian Room",
+    "ru": "Египетская комната"
+  },
+  {
+    "id": "1dungeon:376",
+    "en": "was DOME",
+    "ru": "ранее КУПОЛ"
+  },
+  {
+    "id": "1dungeon:377",
+    "en": "Dome Room",
+    "ru": "Зал под куполом"
+  },
+  {
+    "id": "1dungeon:378",
+    "en": "You cannot go down without fracturing many bones.",
+    "ru": "Спускаться здесь — верный способ переломать себе кости."
+  },
+  {
+    "id": "1dungeon:379",
+    "en": "DOME",
+    "ru": "КУПОЛ"
+  },
+  {
+    "id": "1dungeon:380",
+    "en": "Torch Room",
+    "ru": "Комната с факелом"
+  },
+  {
+    "id": "1dungeon:381",
+    "en": "You cannot reach the rope.",
+    "ru": "Вам не дотянуться до верёвки."
+  },
+  {
+    "id": "1dungeon:382",
+    "en": "DOME",
+    "ru": "КУПОЛ"
+  },
+  {
+    "id": "1dungeon:383",
+    "en": "was TEMP1",
+    "ru": "ранее ХРАМ1"
+  },
+  {
+    "id": "1dungeon:384",
+    "en": "This is the north end of a large temple. On the east wall is an\nancient inscription, probably a prayer in a long-forgotten language.\nBelow the prayer is a staircase leading down. The west wall is solid\ngranite. The exit to the north end of the room is through huge\nmarble pillars.",
+    "ru": "Это северная часть большого храма. На восточной стене начертана\nдревняя надпись — вероятно, молитва на давно забытом языке.\nПод ней находится лестница вниз. Западная стена — сплошной\nгранит. Из северной части комнаты можно выйти между огромными\nмраморными колоннами."
+  },
+  {
+    "id": "1dungeon:385",
+    "en": "Temple",
+    "ru": "Храм"
+  },
+  {
+    "id": "1dungeon:386",
+    "en": "was TEMP2",
+    "ru": "ранее ХРАМ2"
+  },
+  {
+    "id": "1dungeon:387",
+    "en": "This is the south end of a large temple. In front of you is what\nappears to be an altar. In one corner is a small hole in the floor\nwhich leads into darkness. You probably could not get back up it.",
+    "ru": "Это южная часть большого храма. Перед вами нечто\nпохожее на алтарь. В углу виднеется маленькое отверстие в полу,\nведущее во тьму. Вероятно, подняться обратно не удастся."
+  },
+  {
+    "id": "1dungeon:388",
+    "en": "Altar",
+    "ru": "Алтарь"
+  },
+  {
+    "id": "1dungeon:389",
+    "en": "You haven't a prayer of getting the coffin down there.",
+    "ru": "Никакие молитвы не помогут вам протащить туда гроб."
+  },
+  {
+    "id": "1dungeon:390",
+    "en": "SUBTITLE FLOOD CONTROL DAM #3",
+    "ru": "ПОДЗАГОЛОВОК ПРОТИВОПАВОДКОВАЯ ПЛОТИНА №3"
+  },
+  {
+    "id": "1dungeon:391",
+    "en": "was DAM",
+    "ru": "ранее ПЛОТИНА"
+  },
+  {
+    "id": "1dungeon:392",
+    "en": "Dam",
+    "ru": "Плотина"
+  },
+  {
+    "id": "1dungeon:393",
+    "en": "was LOBBY",
+    "ru": "ранее ВЕСТИБЮЛЬ"
+  },
+  {
+    "id": "1dungeon:394",
+    "en": "This room appears to have been the waiting room for groups touring\nthe dam. There are open doorways here to the north and east marked\n\"Private\", and there is a path leading south over the top of the dam.",
+    "ru": "Похоже, здесь ожидали посетители, желавшие осмотреть\nплотину. На севере и востоке открыты двери с надписями\n«Посторонним вход воспрещён». На юг идёт дорожка по гребню плотины."
+  },
+  {
+    "id": "1dungeon:395",
+    "en": "Dam Lobby",
+    "ru": "Вестибюль плотины"
+  },
+  {
+    "id": "1dungeon:396",
+    "en": "was MAINT",
+    "ru": "ранее МАСТЕРСКАЯ"
+  },
+  {
+    "id": "1dungeon:397",
+    "en": "This is what appears to have been the maintenance room for Flood\nControl Dam #3. Apparently, this room has been ransacked recently, for\nmost of the valuable equipment is gone. On the wall in front of you is a\ngroup of buttons colored blue, yellow, brown, and red. There are doorways to\nthe west and south.",
+    "ru": "Похоже, это была мастерская по обслуживанию противопаводковой\nплотины №3. Судя по отсутствию большей части ценных инструментов,\nкомнату недавно разграбили. На стене перед вами находится\nряд кнопок: синяя, жёлтая, коричневая и красная. Есть двери\nна запад и юг."
+  },
+  {
+    "id": "1dungeon:398",
+    "en": "Maintenance Room",
+    "ru": "Мастерская плотины"
+  },
+  {
+    "id": "1dungeon:399",
+    "en": "SUBTITLE RIVER AREA",
+    "ru": "ПОДЗАГОЛОВОК ОКРЕСТНОСТИ РЕКИ"
+  },
+  {
+    "id": "1dungeon:400",
+    "en": "was DOCK",
+    "ru": "ранее ПРИЧАЛ"
+  },
+  {
+    "id": "1dungeon:401",
+    "en": "You are at the base of Flood Control Dam #3, which looms above you\nand to the north. The river Frigid is flowing by here. Along the\nriver are the White Cliffs which seem to form giant walls stretching\nfrom north to south along the shores of the river as it winds its\nway downstream.",
+    "ru": "Вы у подножия противопаводковой плотины №3. Она возвышается над вами\nс северной стороны. Мимо течёт Ледяная река. Вдоль её\nберегов Белые скалы образуют гигантские стены, тянущиеся\nс севера на юг вслед за извилистым\nруслом."
+  },
+  {
+    "id": "1dungeon:402",
+    "en": "Dam Base",
+    "ru": "Подножие плотины"
+  },
+  {
+    "id": "1dungeon:403",
+    "en": "was RIVR1",
+    "ru": "ранее РЕКА1"
+  },
+  {
+    "id": "1dungeon:404",
+    "en": "You are on the Frigid River in the vicinity of the Dam. The river\nflows quietly here. There is a landing on the west shore.",
+    "ru": "Вы на Ледяной реке неподалёку от плотины. Здесь река\nтечёт спокойно. На западном берегу можно пристать."
+  },
+  {
+    "id": "1dungeon:405",
+    "en": "Frigid River",
+    "ru": "Ледяная река"
+  },
+  {
+    "id": "1dungeon:406",
+    "en": "You cannot go upstream due to strong currents.",
+    "ru": "Сильное течение не позволяет плыть вверх по реке."
+  },
+  {
+    "id": "1dungeon:407",
+    "en": "The White Cliffs prevent your landing here.",
+    "ru": "Белые скалы не дают пристать здесь к берегу."
+  },
+  {
+    "id": "1dungeon:408",
+    "en": "was RIVR2",
+    "ru": "ранее РЕКА2"
+  },
+  {
+    "id": "1dungeon:409",
+    "en": "The river turns a corner here making it impossible to see the\nDam. The White Cliffs loom on the east bank and large rocks prevent\nlanding on the west.",
+    "ru": "Река делает поворот, и плотина скрывается из\nвиду. Над восточным берегом нависают Белые скалы, а крупные камни\nне дают пристать к западному."
+  },
+  {
+    "id": "1dungeon:410",
+    "en": "Frigid River",
+    "ru": "Ледяная река"
+  },
+  {
+    "id": "1dungeon:411",
+    "en": "You cannot go upstream due to strong currents.",
+    "ru": "Сильное течение не позволяет плыть вверх по реке."
+  },
+  {
+    "id": "1dungeon:412",
+    "en": "There is no safe landing spot here.",
+    "ru": "Здесь нет безопасного места для высадки."
+  },
+  {
+    "id": "1dungeon:413",
+    "en": "The White Cliffs prevent your landing here.",
+    "ru": "Белые скалы не дают пристать здесь к берегу."
+  },
+  {
+    "id": "1dungeon:414",
+    "en": "Just in time you steer away from the rocks.",
+    "ru": "Вы успеваете отвернуть от камней в последний миг."
+  },
+  {
+    "id": "1dungeon:415",
+    "en": "was RIVR3",
+    "ru": "ранее РЕКА3"
+  },
+  {
+    "id": "1dungeon:416",
+    "en": "The river descends here into a valley. There is a narrow beach on the\nwest shore below the cliffs. In the distance a faint rumbling can be\nheard.",
+    "ru": "Здесь река спускается в долину. Под скалами на западном\nберегу тянется узкая полоска пляжа. Издали доносится\nприглушённый грохот."
+  },
+  {
+    "id": "1dungeon:417",
+    "en": "Frigid River",
+    "ru": "Ледяная река"
+  },
+  {
+    "id": "1dungeon:418",
+    "en": "You cannot go upstream due to strong currents.",
+    "ru": "Сильное течение не позволяет плыть вверх по реке."
+  },
+  {
+    "id": "1dungeon:419",
+    "en": "was WCLF1",
+    "ru": "ранее БЕЛЫЕ-СКАЛЫ1"
+  },
+  {
+    "id": "1dungeon:420",
+    "en": "You are on a narrow strip of beach which runs along the base of the\nWhite Cliffs. There is a narrow path heading south along the Cliffs\nand a tight passage leading west into the cliffs themselves.",
+    "ru": "Вы на узкой полоске пляжа у подножия\nБелых скал. На юг вдоль скал идёт узкая тропа,\nа на запад — тесный проход в самих скалах."
+  },
+  {
+    "id": "1dungeon:421",
+    "en": "White Cliffs Beach",
+    "ru": "Пляж у Белых скал"
+  },
+  {
+    "id": "1dungeon:422",
+    "en": "The path is too narrow.",
+    "ru": "Тропа слишком узкая."
+  },
+  {
+    "id": "1dungeon:423",
+    "en": "The path is too narrow.",
+    "ru": "Тропа слишком узкая."
+  },
+  {
+    "id": "1dungeon:424",
+    "en": "was WCLF2",
+    "ru": "ранее БЕЛЫЕ-СКАЛЫ2"
+  },
+  {
+    "id": "1dungeon:425",
+    "en": "You are on a rocky, narrow strip of beach beside the Cliffs. A\nnarrow path leads north along the shore.",
+    "ru": "Вы на каменистой узкой полоске пляжа у скал. Вдоль\nберега на север идёт узкая тропа."
+  },
+  {
+    "id": "1dungeon:426",
+    "en": "White Cliffs Beach",
+    "ru": "Пляж у Белых скал"
+  },
+  {
+    "id": "1dungeon:427",
+    "en": "The path is too narrow.",
+    "ru": "Тропа слишком узкая."
+  },
+  {
+    "id": "1dungeon:428",
+    "en": "was RIVR4",
+    "ru": "ранее РЕКА4"
+  },
+  {
+    "id": "1dungeon:429",
+    "en": "The river is running faster here and the sound ahead appears to be\nthat of rushing water. On the east shore is a sandy beach. A small\narea of beach can also be seen below the cliffs on the west shore.",
+    "ru": "Здесь река течёт быстрее, а впереди, похоже,\nшумит бурный поток. На восточном берегу виден песчаный пляж. Небольшой\nучасток пляжа есть и под скалами на западном берегу."
+  },
+  {
+    "id": "1dungeon:430",
+    "en": "Frigid River",
+    "ru": "Ледяная река"
+  },
+  {
+    "id": "1dungeon:431",
+    "en": "You cannot go upstream due to strong currents.",
+    "ru": "Сильное течение не позволяет плыть вверх по реке."
+  },
+  {
+    "id": "1dungeon:432",
+    "en": "You can land either to the east or the west.",
+    "ru": "Можно пристать к восточному или западному берегу."
+  },
+  {
+    "id": "1dungeon:433",
+    "en": "was RIVR5",
+    "ru": "ранее РЕКА5"
+  },
+  {
+    "id": "1dungeon:434",
+    "en": "The sound of rushing water is nearly unbearable here. On the east\nshore is a large landing area.",
+    "ru": "Шум бурлящей воды здесь почти невыносим. На восточном\nберегу есть просторное место для высадки."
+  },
+  {
+    "id": "1dungeon:435",
+    "en": "Frigid River",
+    "ru": "Ледяная река"
+  },
+  {
+    "id": "1dungeon:436",
+    "en": "You cannot go upstream due to strong currents.",
+    "ru": "Сильное течение не позволяет плыть вверх по реке."
+  },
+  {
+    "id": "1dungeon:437",
+    "en": "was FANTE",
+    "ru": "ранее ВОСТОЧНЫЙ-БЕРЕГ"
+  },
+  {
+    "id": "1dungeon:438",
+    "en": "You are on the east shore of the river. The water here seems somewhat\ntreacherous. A path travels from north to south here, the south end\nquickly turning around a sharp corner.",
+    "ru": "Вы на восточном берегу реки. Вода здесь кажется весьма\nковарной. Тропа тянется с севера на юг, причём на юге\nбыстро скрывается за крутым поворотом."
+  },
+  {
+    "id": "1dungeon:439",
+    "en": "Shore",
+    "ru": "Берег"
+  },
+  {
+    "id": "1dungeon:440",
+    "en": "was BEACH",
+    "ru": "ранее ПЛЯЖ"
+  },
+  {
+    "id": "1dungeon:441",
+    "en": "You are on a large sandy beach on the east shore of the river, which is\nflowing quickly by. A path runs beside the river to the south here, and\na passage is partially buried in sand to the northeast.",
+    "ru": "Вы на большом песчаном пляже на восточном берегу реки, которая\nстремительно несётся мимо. На юг вдоль реки идёт тропа, а\nна северо-востоке виден наполовину засыпанный песком проход."
+  },
+  {
+    "id": "1dungeon:442",
+    "en": "Sandy Beach",
+    "ru": "Песчаный пляж"
+  },
+  {
+    "id": "1dungeon:443",
+    "en": "was TCAVE",
+    "ru": "ранее ПЕЩЕРА-С-ПЕСКОМ"
+  },
+  {
+    "id": "1dungeon:444",
+    "en": "This is a sand-filled cave whose exit is to the southwest.",
+    "ru": "Это засыпанная песком пещера с выходом на юго-запад."
+  },
+  {
+    "id": "1dungeon:445",
+    "en": "Sandy Cave",
+    "ru": "Песчаная пещера"
+  },
+  {
+    "id": "1dungeon:446",
+    "en": "was FALLS",
+    "ru": "ранее ВОДОПАД"
+  },
+  {
+    "id": "1dungeon:447",
+    "en": "Aragain Falls",
+    "ru": "Водопад Арагейн"
+  },
+  {
+    "id": "1dungeon:448",
+    "en": "It's a long way...",
+    "ru": "Далековато..."
+  },
+  {
+    "id": "1dungeon:449",
+    "en": "was RAINB",
+    "ru": "ранее РАДУГА"
+  },
+  {
+    "id": "1dungeon:450",
+    "en": "You are on top of a rainbow (I bet you never thought you would walk\non a rainbow), with a magnificent view of the Falls. The rainbow\ntravels east-west here.",
+    "ru": "Вы стоите на радуге — спорим, вы и не думали, что по ней можно ходить!\nОтсюда открывается великолепный вид на водопад. Радуга\nпротянулась с востока на запад."
+  },
+  {
+    "id": "1dungeon:451",
+    "en": "On the Rainbow",
+    "ru": "На радуге"
+  },
+  {
+    "id": "1dungeon:452",
+    "en": "was POG",
+    "ru": "ранее ГОРШОК-С-ЗОЛОТОМ"
+  },
+  {
+    "id": "1dungeon:453",
+    "en": "You are on a small, rocky beach on the continuation of the Frigid\nRiver past the Falls. The beach is narrow due to the presence of the\nWhite Cliffs. The river canyon opens here and sunlight shines in\nfrom above. A rainbow crosses over the falls to the east and a narrow\npath continues to the southwest.",
+    "ru": "Вы на маленьком каменистом пляже у Ледяной реки,\nниже водопада. Белые скалы оставляют для пляжа\nлишь узкую полоску. Здесь каньон расширяется, и сверху\nпадает солнечный свет. На востоке над водопадом перекинулась радуга,\nа на юго-запад уходит узкая тропа."
+  },
+  {
+    "id": "1dungeon:454",
+    "en": "End of Rainbow",
+    "ru": "Конец радуги"
+  },
+  {
+    "id": "1dungeon:455",
+    "en": "was CLBOT",
+    "ru": "ранее ДНО-КАНЬОНА"
+  },
+  {
+    "id": "1dungeon:456",
+    "en": "You are beneath the walls of the river canyon which may be climbable\nhere. The lesser part of the runoff of Aragain Falls flows by below.\nTo the north is a narrow path.",
+    "ru": "Вы под стенами речного каньона. Кажется, здесь можно\nвзобраться наверх. Внизу течёт меньший из потоков водопада Арагейн.\nНа севере — узкая тропа."
+  },
+  {
+    "id": "1dungeon:457",
+    "en": "Canyon Bottom",
+    "ru": "Дно каньона"
+  },
+  {
+    "id": "1dungeon:458",
+    "en": "was CLMID",
+    "ru": "ранее СЕРЕДИНА-СКЛОНА"
+  },
+  {
+    "id": "1dungeon:459",
+    "en": "You are on a ledge about halfway up the wall of the river canyon.\nYou can see from here that the main flow from Aragain Falls twists\nalong a passage which it is impossible for you to enter. Below you is the\ncanyon bottom. Above you is more cliff, which appears\nclimbable.",
+    "ru": "Вы на уступе примерно на половине высоты стены речного каньона.\nОтсюда видно, как основной поток водопада Арагейн сворачивает\nв проход, куда вам не попасть. Под вами —\nдно каньона. Выше поднимается скала, по которой, кажется,\nможно взобраться."
+  },
+  {
+    "id": "1dungeon:460",
+    "en": "Rocky Ledge",
+    "ru": "Скалистый уступ"
+  },
+  {
+    "id": "1dungeon:461",
+    "en": "was CLTOP",
+    "ru": "ранее ВЕРХ-КАНЬОНА"
+  },
+  {
+    "id": "1dungeon:462",
+    "en": "You are at the top of the Great Canyon on its west wall. From here\nthere is a marvelous view of the canyon and parts of the Frigid River\nupstream. Across the canyon, the walls of the White Cliffs join the\nmighty ramparts of the Flathead Mountains to the east. Following the\nCanyon upstream to the north, Aragain Falls may be seen, complete with\nrainbow. The mighty Frigid River flows out from a great dark cavern. To\nthe west and south can be seen an immense forest, stretching for miles\naround. A path leads northwest. It is possible to climb down into\nthe canyon from here.",
+    "ru": "Вы на вершине западной стены Большого каньона. Отсюда\nоткрывается чудесный вид на каньон и участки Ледяной реки\nвыше по течению. На другом берегу стены Белых скал сливаются\nна востоке с могучими хребтами Плоскоголовых гор. Если взглянуть\nвверх по каньону на север, виден водопад Арагейн\nс радугой. Могучая Ледяная река вытекает из огромной тёмной пещеры. К\nзападу и югу раскинулся необъятный лес, тянущийся на многие мили\nвокруг. На северо-запад уходит тропа. Отсюда можно спуститься\nв каньон."
+  },
+  {
+    "id": "1dungeon:463",
+    "en": "Canyon View",
+    "ru": "Вид на каньон"
+  },
+  {
+    "id": "1dungeon:464",
+    "en": "Storm-tossed trees block your way.",
+    "ru": "Поваленные бурей деревья преграждают путь."
+  },
+  {
+    "id": "1dungeon:465",
+    "en": "Nice view, lousy place to jump.",
+    "ru": "Прекрасный вид, но для прыжков место неудачное."
+  },
+  {
+    "id": "1dungeon:466",
+    "en": "SUBTITLE COAL MINE AREA",
+    "ru": "ПОДЗАГОЛОВОК ОКРЕСТНОСТИ УГОЛЬНОЙ ШАХТЫ"
+  },
+  {
+    "id": "1dungeon:467",
+    "en": "was ENTRA",
+    "ru": "ранее ВХОД"
+  },
+  {
+    "id": "1dungeon:468",
+    "en": "You are standing at the entrance of what might have been a coal mine.\nThe shaft enters the west wall, and there is another exit on the south\nend of the room.",
+    "ru": "Вы у входа в то, что когда-то могло быть угольной шахтой.\nШтольня уходит в западную стену, а второй выход находится в южной\nчасти комнаты."
+  },
+  {
+    "id": "1dungeon:469",
+    "en": "Mine Entrance",
+    "ru": "Вход в шахту"
+  },
+  {
+    "id": "1dungeon:470",
+    "en": "was SQUEE",
+    "ru": "ранее СКРИП"
+  },
+  {
+    "id": "1dungeon:471",
+    "en": "You are in a small room. Strange squeaky sounds may be heard coming\nfrom the passage at the north end. You may also escape to the east.",
+    "ru": "Вы в маленькой комнате. Из прохода в северной части доносятся\nстранные скрипучие звуки. Можно также выйти на восток."
+  },
+  {
+    "id": "1dungeon:472",
+    "en": "Squeaky Room",
+    "ru": "Скрипучая комната"
+  },
+  {
+    "id": "1dungeon:473",
+    "en": "was BATS",
+    "ru": "ранее ЛЕТУЧИЕ-МЫШИ"
+  },
+  {
+    "id": "1dungeon:474",
+    "en": "Bat Room",
+    "ru": "Комната летучих мышей"
+  },
+  {
+    "id": "1dungeon:475",
+    "en": "was TSHAF",
+    "ru": "ранее ВЕРХ-ШАХТЫ"
+  },
+  {
+    "id": "1dungeon:476",
+    "en": "This is a large room, in the middle of which is a small shaft\ndescending through the floor into darkness below. To the west and\nthe north are exits from this room. Constructed over the top of the\nshaft is a metal framework to which a heavy iron chain is attached.",
+    "ru": "Это большая комната. В центре пола открывается небольшая шахта,\nуходящая во тьму. На запад и\nсевер ведут выходы. Над устьем шахты установлена\nметаллическая рама с тяжёлой железной цепью."
+  },
+  {
+    "id": "1dungeon:477",
+    "en": "Shaft Room",
+    "ru": "Комната с шахтой"
+  },
+  {
+    "id": "1dungeon:478",
+    "en": "You wouldn't fit and would die if you could.",
+    "ru": "Вы туда не пролезете, а если бы смогли — погибли бы."
+  },
+  {
+    "id": "1dungeon:479",
+    "en": "CHAIN",
+    "ru": "ЦЕПЬ"
+  },
+  {
+    "id": "1dungeon:480",
+    "en": "was SMELL",
+    "ru": "ранее ЗАПАХ"
+  },
+  {
+    "id": "1dungeon:481",
+    "en": "This is a small nondescript room. However, from the direction\nof a small descending staircase a foul odor can be detected. To the\nsouth is a narrow tunnel.",
+    "ru": "Это маленькая неприметная комната. Однако со стороны\nнебольшой лестницы вниз доносится отвратительный запах. На\nюг ведёт узкий туннель."
+  },
+  {
+    "id": "1dungeon:482",
+    "en": "Smelly Room",
+    "ru": "Зловонная комната"
+  },
+  {
+    "id": "1dungeon:483",
+    "en": "ODOR",
+    "ru": "ЗАПАХ"
+  },
+  {
+    "id": "1dungeon:484",
+    "en": "GAS",
+    "ru": "ГАЗ"
+  },
+  {
+    "id": "1dungeon:485",
+    "en": "was BOOM",
+    "ru": "ранее ВЗРЫВ"
+  },
+  {
+    "id": "1dungeon:486",
+    "en": "This is a small room which smells strongly of coal gas. There is a\nshort climb up some stairs and a narrow tunnel leading east.",
+    "ru": "Это маленькая комната с сильным запахом угольного газа. Короткая\nлестница ведёт вверх, а узкий туннель — на восток."
+  },
+  {
+    "id": "1dungeon:487",
+    "en": "Gas Room",
+    "ru": "Газовая комната"
+  },
+  {
+    "id": "1dungeon:488",
+    "en": "GAS",
+    "ru": "ГАЗ"
+  },
+  {
+    "id": "1dungeon:489",
+    "en": "ODOR",
+    "ru": "ЗАПАХ"
+  },
+  {
+    "id": "1dungeon:490",
+    "en": "was TLADD",
+    "ru": "ранее ВЕРХ-ЛЕСТНИЦЫ"
+  },
+  {
+    "id": "1dungeon:491",
+    "en": "This is a very small room. In the corner is a rickety wooden\nladder, leading downward. It might be safe to descend. There is\nalso a staircase leading upward.",
+    "ru": "Это очень маленькая комната. В углу стоит шаткая деревянная\nлестница, ведущая вниз. Возможно, спуск по ней безопасен. Есть\nтакже лестница наверх."
+  },
+  {
+    "id": "1dungeon:492",
+    "en": "Ladder Top",
+    "ru": "Верх лестницы"
+  },
+  {
+    "id": "1dungeon:493",
+    "en": "was BLADD",
+    "ru": "ранее НИЗ-ЛЕСТНИЦЫ"
+  },
+  {
+    "id": "1dungeon:494",
+    "en": "This is a rather wide room. On one side is the bottom of a\nnarrow wooden ladder. To the west and the south are passages\nleaving the room.",
+    "ru": "Это довольно просторная комната. С одной стороны — нижний конец\nузкой деревянной лестницы. На запад и юг из комнаты\nуходят проходы."
+  },
+  {
+    "id": "1dungeon:495",
+    "en": "Ladder Bottom",
+    "ru": "Низ лестницы"
+  },
+  {
+    "id": "1dungeon:496",
+    "en": "was DEAD7",
+    "ru": "ранее ТУПИК7"
+  },
+  {
+    "id": "1dungeon:497",
+    "en": "Dead End",
+    "ru": "Тупик"
+  },
+  {
+    "id": "1dungeon:498",
+    "en": "You have come to a dead end in the mine.",
+    "ru": "Вы зашли в тупик шахты."
+  },
+  {
+    "id": "1dungeon:499",
+    "en": "was TIMBE",
+    "ru": "ранее БРЁВНА"
+  },
+  {
+    "id": "1dungeon:500",
+    "en": "This is a long and narrow passage, which is cluttered with broken\ntimbers. A wide passage comes from the east and turns at the\nwest end of the room into a very narrow passageway. From the west\ncomes a strong draft.",
+    "ru": "Это длинный узкий проход, заваленный обломками\nбалок. С востока в комнату входит широкий проход, который у\nзападной стены сужается до тесного лаза. С запада\nсильно сквозит."
+  },
+  {
+    "id": "1dungeon:501",
+    "en": "Timber Room",
+    "ru": "Комната с балками"
+  },
+  {
+    "id": "1dungeon:502",
+    "en": "You cannot fit through this passage with that load.",
+    "ru": "С таким грузом вы не протиснетесь в этот проход."
+  },
+  {
+    "id": "1dungeon:503",
+    "en": "was BSHAF",
+    "ru": "ранее НИЗ-ШАХТЫ"
+  },
+  {
+    "id": "1dungeon:504",
+    "en": "This is a small drafty room in which is the bottom of a long\nshaft. To the south is a passageway and to the east a very narrow\npassage. In the shaft can be seen a heavy iron chain.",
+    "ru": "Это маленькая комната на дне длинной шахты. Здесь\nгуляет сквозняк. На юг ведёт коридор, а на восток — очень узкий\nлаз. В шахте видна тяжёлая железная цепь."
+  },
+  {
+    "id": "1dungeon:505",
+    "en": "Drafty Room",
+    "ru": "Комната со сквозняком"
+  },
+  {
+    "id": "1dungeon:506",
+    "en": "You cannot fit through this passage with that load.",
+    "ru": "С таким грузом вы не протиснетесь в этот проход."
+  },
+  {
+    "id": "1dungeon:507",
+    "en": "You cannot fit through this passage with that load.",
+    "ru": "С таким грузом вы не протиснетесь в этот проход."
+  },
+  {
+    "id": "1dungeon:508",
+    "en": "CHAIN",
+    "ru": "ЦЕПЬ"
+  },
+  {
+    "id": "1dungeon:509",
+    "en": "was MACHI",
+    "ru": "ранее МАШИНА"
+  },
+  {
+    "id": "1dungeon:510",
+    "en": "Machine Room",
+    "ru": "Машинная комната"
+  },
+  {
+    "id": "1dungeon:511",
+    "en": "SUBTITLE COAL MINE",
+    "ru": "ПОДЗАГОЛОВОК УГОЛЬНАЯ ШАХТА"
+  },
+  {
+    "id": "1dungeon:512",
+    "en": "was MINE1",
+    "ru": "ранее ШАХТА1"
+  },
+  {
+    "id": "1dungeon:513",
+    "en": "This is a nondescript part of a coal mine.",
+    "ru": "Это ничем не примечательный участок угольной шахты."
+  },
+  {
+    "id": "1dungeon:514",
+    "en": "Coal Mine",
+    "ru": "Угольная шахта"
+  },
+  {
+    "id": "1dungeon:515",
+    "en": "was MINE2",
+    "ru": "ранее ШАХТА2"
+  },
+  {
+    "id": "1dungeon:516",
+    "en": "This is a nondescript part of a coal mine.",
+    "ru": "Это ничем не примечательный участок угольной шахты."
+  },
+  {
+    "id": "1dungeon:517",
+    "en": "Coal Mine",
+    "ru": "Угольная шахта"
+  },
+  {
+    "id": "1dungeon:518",
+    "en": "was MINE3",
+    "ru": "ранее ШАХТА3"
+  },
+  {
+    "id": "1dungeon:519",
+    "en": "This is a nondescript part of a coal mine.",
+    "ru": "Это ничем не примечательный участок угольной шахты."
+  },
+  {
+    "id": "1dungeon:520",
+    "en": "Coal Mine",
+    "ru": "Угольная шахта"
+  },
+  {
+    "id": "1dungeon:521",
+    "en": "was MINE4",
+    "ru": "ранее ШАХТА4"
+  },
+  {
+    "id": "1dungeon:522",
+    "en": "This is a nondescript part of a coal mine.",
+    "ru": "Это ничем не примечательный участок угольной шахты."
+  },
+  {
+    "id": "1dungeon:523",
+    "en": "Coal Mine",
+    "ru": "Угольная шахта"
+  },
+  {
+    "id": "1dungeon:524",
+    "en": "was SLIDE",
+    "ru": "ранее СКАТ"
+  },
+  {
+    "id": "1dungeon:525",
+    "en": "This is a small chamber, which appears to have been part of a\ncoal mine. On the south wall of the chamber the letters \"Granite\nWall\" are etched in the rock. To the east is a long passage, and\nthere is a steep metal slide twisting downward. To the north is\na small opening.",
+    "ru": "Это маленькая комната, некогда бывшая частью\nугольной шахты. На южной скальной стене вырезаны слова «Гранитная\nстена». На восток уходит длинный проход,\nа крутой металлический жёлоб закручивается вниз. На севере\nесть небольшое отверстие."
+  },
+  {
+    "id": "1dungeon:526",
+    "en": "Slide Room",
+    "ru": "Комната со скатом"
+  },
+  {
+    "id": "1dungeon:527",
+    "en": "RANDOM TABLES FOR WALK-AROUND",
+    "ru": "ТАБЛИЦЫ СЛУЧАЙНЫХ СОБЫТИЙ ПРИ ПЕРЕМЕЩЕНИИ"
+  },
+  {
+    "id": "1dungeon:528",
+    "en": "The GO routine must live here.",
+    "ru": "Подпрограмма ПЕРЕЙТИ должна находиться здесь."
+  }
+]

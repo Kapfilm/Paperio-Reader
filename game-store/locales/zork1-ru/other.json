@@ -1,0 +1,937 @@
+[
+  {
+    "id": "gmain:4",
+    "en": "It's too dark to see.",
+    "ru": "Здесь слишком темно, чтобы что-либо разглядеть."
+  },
+  {
+    "id": "gmain:5",
+    "en": "It's not clear what you're referring to.",
+    "ru": "Непонятно, что вы имеете в виду."
+  },
+  {
+    "id": "gmain:6",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "gmain:7",
+    "en": "other ",
+    "ru": "другой "
+  },
+  {
+    "id": "gmain:8",
+    "en": "object",
+    "ru": "предмет"
+  },
+  {
+    "id": "gmain:9",
+    "en": "s",
+    "ru": "ы"
+  },
+  {
+    "id": "gmain:10",
+    "en": " that you mentioned ",
+    "ru": " из упомянутых вами "
+  },
+  {
+    "id": "gmain:11",
+    "en": "are",
+    "ru": "находятся"
+  },
+  {
+    "id": "gmain:12",
+    "en": "is",
+    "ru": "находится"
+  },
+  {
+    "id": "gmain:13",
+    "en": "n't here.",
+    "ru": " не здесь."
+  },
+  {
+    "id": "gmain:14",
+    "en": "There's nothing here you can take.",
+    "ru": "Здесь нечего взять."
+  },
+  {
+    "id": "gmain:16",
+    "en": ": ",
+    "ru": ": "
+  },
+  {
+    "id": "gmain:25",
+    "en": "I don't see what you are referring to.",
+    "ru": "Не вижу, о чём вы говорите."
+  },
+  {
+    "id": "gmain:31",
+    "en": "I don't see what you are referring to.",
+    "ru": "Не вижу, о чём вы говорите."
+  },
+  {
+    "id": "gmain:32",
+    "en": "Not Here",
+    "ru": "Не здесь"
+  },
+  {
+    "id": "gmain:33",
+    "en": "Actor",
+    "ru": "Действующее лицо"
+  },
+  {
+    "id": "gmain:34",
+    "en": "Room (M-BEG)",
+    "ru": "Комната (начало)"
+  },
+  {
+    "id": "gmain:35",
+    "en": "Preaction",
+    "ru": "Предварительное действие"
+  },
+  {
+    "id": "gmain:36",
+    "en": "PRSI",
+    "ru": "Косвенный объект"
+  },
+  {
+    "id": "gmain:37",
+    "en": "Container",
+    "ru": "Вместилище"
+  },
+  {
+    "id": "gmain:38",
+    "en": "PRSO",
+    "ru": "Прямой объект"
+  },
+  {
+    "id": "gmain:44",
+    "en": "Fatal",
+    "ru": "Ошибка"
+  },
+  {
+    "id": "gmain:45",
+    "en": "Not handled",
+    "ru": "Не обработано"
+  },
+  {
+    "id": "gmain:46",
+    "en": "Handled",
+    "ru": "Обработано"
+  },
+  {
+    "id": "gglobals:6",
+    "en": "number",
+    "ru": "число"
+  },
+  {
+    "id": "gglobals:7",
+    "en": "pseudo",
+    "ru": "условный предмет"
+  },
+  {
+    "id": "gglobals:8",
+    "en": "random object",
+    "ru": "случайный предмет"
+  },
+  {
+    "id": "gglobals:9",
+    "en": "such thing",
+    "ru": "такой предмет"
+  },
+  {
+    "id": "gglobals:10",
+    "en": "[not here]",
+    "ru": "[не здесь]"
+  },
+  {
+    "id": "gglobals:13",
+    "en": "Those things aren't here!",
+    "ru": "Этих предметов здесь нет!"
+  },
+  {
+    "id": "gglobals:15",
+    "en": "You can't see any ",
+    "ru": "Здесь не видно: "
+  },
+  {
+    "id": "gglobals:16",
+    "en": " here!",
+    "ru": "!"
+  },
+  {
+    "id": "gglobals:17",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "gglobals:18",
+    "en": " seems confused. \\\"I don't see any ",
+    "ru": " выглядит озадаченно. «Не вижу здесь: "
+  },
+  {
+    "id": "gglobals:19",
+    "en": " here!\\\"",
+    "ru": "!»"
+  },
+  {
+    "id": "gglobals:22",
+    "en": "blessings",
+    "ru": "благословения"
+  },
+  {
+    "id": "gglobals:23",
+    "en": "stairs",
+    "ru": "лестница"
+  },
+  {
+    "id": "gglobals:24",
+    "en": "You should say whether you want to go up or down.",
+    "ru": "Уточните, хотите вы подняться или спуститься."
+  },
+  {
+    "id": "gglobals:25",
+    "en": "sailor",
+    "ru": "моряк"
+  },
+  {
+    "id": "gglobals:26",
+    "en": "You can't talk to the sailor that way.",
+    "ru": "Так с моряком не поговорить."
+  },
+  {
+    "id": "gglobals:27",
+    "en": "He looks like a sailor.",
+    "ru": "Похож на моряка."
+  },
+  {
+    "id": "gglobals:28",
+    "en": "There is no sailor to be seen.",
+    "ru": "Моряка нигде не видно."
+  },
+  {
+    "id": "gglobals:29",
+    "en": "The seaman looks up and maneuvers the boat toward shore. He cries out \\\"I\nhave waited three ages for someone to say those words and save me from\nsailing this endless ocean. Please accept this gift. You may find it\nuseful!\\\" He throws something which falls near you in the sand, then sails\noff toward the west, singing a lively, but somewhat uncouth, sailor song.",
+    "ru": "Моряк поднимает взгляд и направляет лодку к берегу. Он восклицает: «Три эпохи я ждал, когда кто-нибудь произнесёт эти слова и избавит меня от плавания по бесконечному океану. Примите этот подарок. Он может вам пригодиться!» Он бросает что-то на песок рядом с вами, а затем уплывает на запад, распевая бодрую, хотя и не слишком приличную морскую песню."
+  },
+  {
+    "id": "gglobals:30",
+    "en": "Nothing happens anymore.",
+    "ru": "Больше ничего не происходит."
+  },
+  {
+    "id": "gglobals:31",
+    "en": "Nothing happens yet.",
+    "ru": "Пока ничего не происходит."
+  },
+  {
+    "id": "gglobals:32",
+    "en": "Nothing happens here.",
+    "ru": "Здесь ничего не происходит."
+  },
+  {
+    "id": "gglobals:33",
+    "en": "You seem to be repeating yourself.",
+    "ru": "Вы, кажется, повторяетесь."
+  },
+  {
+    "id": "gglobals:34",
+    "en": "I think that phrase is getting a bit worn out.",
+    "ru": "Эта фраза уже порядком затёрлась."
+  },
+  {
+    "id": "gglobals:35",
+    "en": "Nothing happens here.",
+    "ru": "Здесь ничего не происходит."
+  },
+  {
+    "id": "gglobals:36",
+    "en": "ground",
+    "ru": "земля"
+  },
+  {
+    "id": "gglobals:37",
+    "en": "The ground is too hard for digging here.",
+    "ru": "Здесь слишком твёрдая земля, чтобы копать."
+  },
+  {
+    "id": "gglobals:38",
+    "en": "lurking grue",
+    "ru": "притаившийся гру"
+  },
+  {
+    "id": "gglobals:39",
+    "en": "The grue is a sinister, lurking presence in the dark places of the\nearth. Its favorite diet is adventurers, but its insatiable\nappetite is tempered by its fear of light. No grue has ever been\nseen by the light of day, and few have survived its fearsome jaws\nto tell the tale.",
+    "ru": "Гру — зловещее существо, скрывающееся в тёмных уголках земли. Его любимая пища — искатели приключений, но ненасытный аппетит сдерживает страх света. Никто не видел гру при дневном свете, а из тех, кто встретился с его страшными челюстями, мало кто выжил, чтобы рассказать об этом."
+  },
+  {
+    "id": "gglobals:40",
+    "en": "There is no grue here, but I'm sure there is at least one lurking\nin the darkness nearby. I wouldn't let my light go out if I were\nyou!",
+    "ru": "Здесь гру нет, но наверняка хотя бы один притаился в темноте поблизости. На вашем месте я бы не давал свету погаснуть!"
+  },
+  {
+    "id": "gglobals:41",
+    "en": "It makes no sound but is always lurking in the darkness nearby.",
+    "ru": "Он не издаёт ни звука, но всегда таится где-то рядом в темноте."
+  },
+  {
+    "id": "gglobals:42",
+    "en": "blast of air",
+    "ru": "порыв воздуха"
+  },
+  {
+    "id": "gglobals:43",
+    "en": "you",
+    "ru": "вы"
+  },
+  {
+    "id": "gglobals:44",
+    "en": "Talking to yourself is said to be a sign of impending mental collapse.",
+    "ru": "Говорят, разговоры с собой — признак надвигающегося помешательства."
+  },
+  {
+    "id": "gglobals:45",
+    "en": "Only you can do that.",
+    "ru": "Только вы можете это сделать."
+  },
+  {
+    "id": "gglobals:46",
+    "en": "You'll have to do that on your own.",
+    "ru": "С этим вам придётся справиться самостоятельно."
+  },
+  {
+    "id": "gglobals:47",
+    "en": "Auto-cannibalism is not the answer.",
+    "ru": "Поедание самого себя — не выход."
+  },
+  {
+    "id": "gglobals:48",
+    "en": "If you insist.... Poof, you're dead!",
+    "ru": "Если вы настаиваете... Пух! Вы мертвы!"
+  },
+  {
+    "id": "gglobals:49",
+    "en": "Suicide is not the answer.",
+    "ru": "Самоубийство — не выход."
+  },
+  {
+    "id": "gglobals:50",
+    "en": "Why don't you just walk like normal people?",
+    "ru": "Почему бы вам просто не идти, как обычные люди?"
+  },
+  {
+    "id": "gglobals:51",
+    "en": "How romantic!",
+    "ru": "Как романтично!"
+  },
+  {
+    "id": "gglobals:52",
+    "en": "Your image in the mirror looks tired.",
+    "ru": "Ваше отражение в зеркале выглядит усталым."
+  },
+  {
+    "id": "gglobals:53",
+    "en": "A good trick, as you are currently invisible.",
+    "ru": "Неплохой фокус, учитывая, что сейчас вы невидимы."
+  },
+  {
+    "id": "gglobals:54",
+    "en": "What you can see looks pretty much as usual, sorry to say.",
+    "ru": "Увы, всё видимое выглядит вполне обычно."
+  },
+  {
+    "id": "gglobals:55",
+    "en": "That's difficult unless your eyes are prehensile.",
+    "ru": "Это трудно, если ваши глаза не умеют хватать предметы."
+  },
+  {
+    "id": "gglobals:56",
+    "en": "cretin",
+    "ru": "болван"
+  },
+  {
+    "id": "gglobals:57",
+    "en": "passage",
+    "ru": "проход"
+  },
+  {
+    "id": "gglobals:58",
+    "en": "You must specify a direction to go.",
+    "ru": "Нужно указать направление."
+  },
+  {
+    "id": "gglobals:59",
+    "en": "I can't help you there....",
+    "ru": "Тут я вам не помощник..."
+  },
+  {
+    "id": "gglobals:60",
+    "en": "Not a chance.",
+    "ru": "Ни за что."
+  },
+  {
+    "id": "gglobals:61",
+    "en": "zorkmid",
+    "ru": "зоркмид"
+  },
+  {
+    "id": "gglobals:62",
+    "en": "The zorkmid is the unit of currency of the Great Underground Empire.",
+    "ru": "Зоркмид — денежная единица Великой Подземной Империи."
+  },
+  {
+    "id": "gglobals:63",
+    "en": "The best way to find zorkmids is to go out and look for them.",
+    "ru": "Лучший способ найти зоркмиды — отправиться на их поиски."
+  },
+  {
+    "id": "gglobals:64",
+    "en": "pair of hands",
+    "ru": "пара рук"
+  },
+  {
+    "id": "parser:36",
+    "en": "I beg your pardon?",
+    "ru": "Простите, что?"
+  },
+  {
+    "id": "parser:37",
+    "en": "I can't help your clumsiness.",
+    "ru": "С вашей неловкостью я ничем не помогу."
+  },
+  {
+    "id": "parser:38",
+    "en": "Sorry, you can't correct mistakes in quoted text.",
+    "ru": "Нельзя исправлять ошибки внутри текста в кавычках."
+  },
+  {
+    "id": "parser:39",
+    "en": "Warning: only the first word after OOPS is used.",
+    "ru": "Внимание: используется только первое слово после OOPS."
+  },
+  {
+    "id": "parser:41",
+    "en": "There was no word to replace!",
+    "ru": "Нет слова, которое можно было бы заменить!"
+  },
+  {
+    "id": "parser:42",
+    "en": "It's difficult to repeat fragments.",
+    "ru": "Отрывок команды повторить трудно."
+  },
+  {
+    "id": "parser:43",
+    "en": "That would just repeat a mistake.",
+    "ru": "Так вы лишь повторите ошибку."
+  },
+  {
+    "id": "parser:44",
+    "en": "I couldn't understand that sentence.",
+    "ru": "Я не понял эту фразу."
+  },
+  {
+    "id": "parser:48",
+    "en": "Please consult your manual for the correct way to talk to other people\nor creatures.",
+    "ru": "Пожалуйста, обратитесь к руководству: там объясняется, как разговаривать с людьми и другими существами."
+  },
+  {
+    "id": "parser:51",
+    "en": "Please consult your manual for the correct way to talk to characters.",
+    "ru": "Пожалуйста, обратитесь к руководству: там объясняется, как разговаривать с персонажами."
+  },
+  {
+    "id": "parser:55",
+    "en": "I beg your pardon?",
+    "ru": "Простите, что?"
+  },
+  {
+    "id": "parser:82",
+    "en": "You forgot a second quote.",
+    "ru": "Вы забыли закрывающую кавычку."
+  },
+  {
+    "id": "parser:83",
+    "en": "There isn't anything here with \\\"",
+    "ru": "Здесь нет ничего с надписью «"
+  },
+  {
+    "id": "parser:84",
+    "en": "\\\" written on it.",
+    "ru": "»."
+  },
+  {
+    "id": "parser:103",
+    "en": "TIME-CUBE",
+    "ru": "КУБ ВРЕМЕНИ"
+  },
+  {
+    "id": "parser:104",
+    "en": "EARTH",
+    "ru": "ЗЕМЛЯ"
+  },
+  {
+    "id": "parser:105",
+    "en": "WATER",
+    "ru": "ВОДА"
+  },
+  {
+    "id": "parser:106",
+    "en": "AIR",
+    "ru": "ВОЗДУХ"
+  },
+  {
+    "id": "parser:107",
+    "en": "FIRE",
+    "ru": "ОГОНЬ"
+  },
+  {
+    "id": "parser:108",
+    "en": "DARK",
+    "ru": "ТЬМА"
+  },
+  {
+    "id": "parser:109",
+    "en": "MIND",
+    "ru": "РАЗУМ"
+  },
+  {
+    "id": "parser:110",
+    "en": "LIGHT",
+    "ru": "СВЕТ"
+  },
+  {
+    "id": "parser:111",
+    "en": "LIFE",
+    "ru": "ЖИЗНЬ"
+  },
+  {
+    "id": "parser:112",
+    "en": "DEATH",
+    "ru": "СМЕРТЬ"
+  },
+  {
+    "id": "parser:113",
+    "en": "CHANGE",
+    "ru": "ПЕРЕМЕНА"
+  },
+  {
+    "id": "parser:114",
+    "en": "MAGIC",
+    "ru": "МАГИЯ"
+  },
+  {
+    "id": "parser:115",
+    "en": "CONNECTIVITY",
+    "ru": "СВЯЗЬ"
+  },
+  {
+    "id": "parser:122",
+    "en": "Nothing happens.",
+    "ru": "Ничего не происходит."
+  },
+  {
+    "id": "parser:124",
+    "en": "\\\".",
+    "ru": "»."
+  },
+  {
+    "id": "parser:126",
+    "en": "Nothing happens.",
+    "ru": "Ничего не происходит."
+  },
+  {
+    "id": "parser:127",
+    "en": ".\\\"",
+    "ru": ".»"
+  },
+  {
+    "id": "parser:132",
+    "en": "That sentence isn't one I recognize.",
+    "ru": "Я не понимаю такую фразу."
+  },
+  {
+    "id": "parser:133",
+    "en": "That question can't be answered.",
+    "ru": "На этот вопрос нельзя ответить."
+  },
+  {
+    "id": "parser:134",
+    "en": "I can't answer that question.",
+    "ru": "Я не могу ответить на этот вопрос."
+  },
+  {
+    "id": "parser:135",
+    "en": "tell",
+    "ru": "сказать"
+  },
+  {
+    "id": "parser:136",
+    "en": "tell",
+    "ru": "сказать"
+  },
+  {
+    "id": "parser:137",
+    "en": " ",
+    "ru": " "
+  },
+  {
+    "id": "parser:138",
+    "en": "\\\"I don't understand! What are you referring to?\\\"",
+    "ru": "«Не понимаю! Что вы имеете в виду?»"
+  },
+  {
+    "id": "parser:140",
+    "en": "That sentence isn't one I recognize.",
+    "ru": "Я не понимаю такую фразу."
+  },
+  {
+    "id": "parser:141",
+    "en": "I don't understand. What are you referring to?",
+    "ru": "Не понимаю. Что вы имеете в виду?"
+  },
+  {
+    "id": "parser:148",
+    "en": " ",
+    "ru": " "
+  },
+  {
+    "id": "parser:149",
+    "en": "the ",
+    "ru": " "
+  },
+  {
+    "id": "parser:150",
+    "en": ", ",
+    "ru": ", "
+  },
+  {
+    "id": "parser:151",
+    "en": " ",
+    "ru": " "
+  },
+  {
+    "id": "parser:152",
+    "en": "the ",
+    "ru": " "
+  },
+  {
+    "id": "parser:154",
+    "en": " ",
+    "ru": " "
+  },
+  {
+    "id": "parser:157",
+    "en": "\\\"",
+    "ru": "«"
+  },
+  {
+    "id": "parser:158",
+    "en": "\\\"",
+    "ru": "»"
+  },
+  {
+    "id": "parser:161",
+    "en": " ",
+    "ru": " "
+  },
+  {
+    "id": "parser:162",
+    "en": "through",
+    "ru": "через"
+  },
+  {
+    "id": "parser:171",
+    "en": "(",
+    "ru": "("
+  },
+  {
+    "id": "parser:172",
+    "en": "(",
+    "ru": "("
+  },
+  {
+    "id": "parser:173",
+    "en": " your hands)",
+    "ru": " ваши руки)"
+  },
+  {
+    "id": "parser:174",
+    "en": " the ",
+    "ru": " "
+  },
+  {
+    "id": "parser:175",
+    "en": ")",
+    "ru": ")"
+  },
+  {
+    "id": "parser:178",
+    "en": " ",
+    "ru": " "
+  },
+  {
+    "id": "parser:179",
+    "en": ")",
+    "ru": ")"
+  },
+  {
+    "id": "parser:180",
+    "en": ")",
+    "ru": ")"
+  },
+  {
+    "id": "parser:183",
+    "en": "<>",
+    "ru": "<>"
+  },
+  {
+    "id": "parser:184",
+    "en": ", ",
+    "ru": ", "
+  },
+  {
+    "id": "parser:191",
+    "en": "There seems to be a noun missing in that sentence.",
+    "ru": "Кажется, в этой фразе не хватает существительного."
+  },
+  {
+    "id": "parser:194",
+    "en": "There seems to be a noun missing in that sentence!",
+    "ru": "Кажется, в этой фразе не хватает существительного!"
+  },
+  {
+    "id": "parser:195",
+    "en": "(How about the ",
+    "ru": "(Может быть, "
+  },
+  {
+    "id": "parser:196",
+    "en": "?)",
+    "ru": "?)"
+  },
+  {
+    "id": "parser:197",
+    "en": "(How about ",
+    "ru": "(Может быть, "
+  },
+  {
+    "id": "parser:198",
+    "en": "?)",
+    "ru": "?)"
+  },
+  {
+    "id": "parser:199",
+    "en": "[GenIn: ",
+    "ru": "[Вход: "
+  },
+  {
+    "id": "parser:200",
+    "en": "]",
+    "ru": "]"
+  },
+  {
+    "id": "parser:201",
+    "en": "[GenOut: ",
+    "ru": "[Выход: "
+  },
+  {
+    "id": "parser:202",
+    "en": "]",
+    "ru": "]"
+  },
+  {
+    "id": "parser:203",
+    "en": " about which one you mean.",
+    "ru": " — какой именно предмет вы имеете в виду."
+  },
+  {
+    "id": "parser:205",
+    "en": "There seems to be a noun missing in that sentence!",
+    "ru": "Кажется, в этой фразе не хватает существительного!"
+  },
+  {
+    "id": "parser:207",
+    "en": "It's too dark to see!",
+    "ru": "Слишком темно, чтобы что-либо разглядеть!"
+  },
+  {
+    "id": "parser:210",
+    "en": "[GenIn: ",
+    "ru": "[Вход: "
+  },
+  {
+    "id": "parser:211",
+    "en": "]",
+    "ru": "]"
+  },
+  {
+    "id": "parser:212",
+    "en": "[GenOut: ",
+    "ru": "[Выход: "
+  },
+  {
+    "id": "parser:213",
+    "en": "]",
+    "ru": "]"
+  },
+  {
+    "id": "parser:214",
+    "en": "Which",
+    "ru": "Какой"
+  },
+  {
+    "id": "parser:215",
+    "en": " ",
+    "ru": " "
+  },
+  {
+    "id": "parser:216",
+    "en": "Which ",
+    "ru": "Какой "
+  },
+  {
+    "id": "parser:217",
+    "en": "the ",
+    "ru": " "
+  },
+  {
+    "id": "parser:218",
+    "en": ",",
+    "ru": ","
+  },
+  {
+    "id": "parser:219",
+    "en": " or ",
+    "ru": " или "
+  },
+  {
+    "id": "parser:220",
+    "en": ", ",
+    "ru": ", "
+  },
+  {
+    "id": "parser:221",
+    "en": ",",
+    "ru": ","
+  },
+  {
+    "id": "parser:222",
+    "en": " or ",
+    "ru": " или "
+  },
+  {
+    "id": "parser:223",
+    "en": ", ",
+    "ru": ", "
+  },
+  {
+    "id": "parser:232",
+    "en": "You don't have that!",
+    "ru": "У вас этого нет!"
+  },
+  {
+    "id": "parser:233",
+    "en": "You don't have the ",
+    "ru": "У вас нет: "
+  },
+  {
+    "id": "parser:234",
+    "en": ".",
+    "ru": "."
+  },
+  {
+    "id": "parser:235",
+    "en": "(Taken)",
+    "ru": "(Взято)"
+  },
+  {
+    "id": "parser:240",
+    "en": "holding all those things!",
+    "ru": "держать все эти вещи!"
+  },
+  {
+    "id": "parser:241",
+    "en": "that here!",
+    "ru": "это здесь!"
+  },
+  {
+    "id": "parser:242",
+    "en": "It doesn't look like ",
+    "ru": "Не похоже, что "
+  },
+  {
+    "id": "parser:243",
+    "en": " is ",
+    "ru": " "
+  },
+  {
+    "id": "parser:244",
+    "en": "holding ",
+    "ru": "держит "
+  },
+  {
+    "id": "parser:245",
+    "en": "that",
+    "ru": "это"
+  },
+  {
+    "id": "parser:246",
+    "en": "(Taking ",
+    "ru": "(Сначала берём: "
+  },
+  {
+    "id": "parser:247",
+    "en": " first)",
+    "ru": ")"
+  },
+  {
+    "id": "parser:249",
+    "en": "You can't use multiple ",
+    "ru": "Нельзя использовать несколько "
+  },
+  {
+    "id": "parser:250",
+    "en": "in",
+    "ru": "косвенных "
+  },
+  {
+    "id": "parser:251",
+    "en": "direct objects with \\\"",
+    "ru": "прямых объектов с командой «"
+  },
+  {
+    "id": "parser:252",
+    "en": "tell",
+    "ru": "сказать"
+  },
+  {
+    "id": "parser:253",
+    "en": "use multiple ",
+    "ru": "использовать несколько "
+  },
+  {
+    "id": "parser:254",
+    "en": "in",
+    "ru": "косвенных "
+  },
+  {
+    "id": "parser:255",
+    "en": "direct objects with \\\"",
+    "ru": "прямых объектов с командой «"
+  },
+  {
+    "id": "parser:256",
+    "en": "tell",
+    "ru": "сказать"
+  },
+  {
+    "id": "parser:268",
+    "en": " ",
+    "ru": " "
+  },
+  {
+    "id": "parser:270",
+    "en": " ",
+    "ru": " "
+  }
+]

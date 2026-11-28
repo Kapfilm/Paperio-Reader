@@ -1,0 +1,2612 @@
+[
+  {
+    "id": "gverbs:0",
+    "en": "Generic VERBS file for\n\t\t\t    The ZORK Trilogy\n\t\t       started on 7/25/83 by SEM",
+    "ru": "Общий файл ГЛАГОЛОВ для\n\t\t\t    трилогии ЗОРК\n\t\t       начат 25.07.83, автор SEM"
+  },
+  {
+    "id": "gverbs:1",
+    "en": "Verb Functions for Game Commands",
+    "ru": "Функции глаголов для игровых команд"
+  },
+  {
+    "id": "gverbs:2",
+    "en": "Maximum verbosity.",
+    "ru": "Самые подробные описания."
+  },
+  {
+    "id": "gverbs:3",
+    "en": "Brief descriptions.",
+    "ru": "Краткие описания."
+  },
+  {
+    "id": "gverbs:4",
+    "en": "Superbrief descriptions.",
+    "ru": "Предельно краткие описания."
+  },
+  {
+    "id": "gverbs:5",
+    "en": "V-DIAGNOSE is in ACTIONS.ZIL",
+    "ru": "Функция ДИАГНОСТИКА находится в ACTIONS.ZIL"
+  },
+  {
+    "id": "gverbs:6",
+    "en": "You are empty-handed.",
+    "ru": "У вас ничего нет."
+  },
+  {
+    "id": "gverbs:7",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:8",
+    "en": "Would you like to restart the game from the beginning, restore a saved\ngame position, or end this session of the game?|\n(Type RESTART, RESTORE, or QUIT):|\n>",
+    "ru": "Начать игру заново, загрузить сохранённое\nпрохождение или закончить игру?|\n(Введите ЗАНОВО, ЗАГРУЗИТЬ или ВЫХОД):|\n>"
+  },
+  {
+    "id": "gverbs:9",
+    "en": "Failed.",
+    "ru": "Не удалось."
+  },
+  {
+    "id": "gverbs:10",
+    "en": "Ok.",
+    "ru": "Хорошо."
+  },
+  {
+    "id": "gverbs:11",
+    "en": "Failed.",
+    "ru": "Не удалось."
+  },
+  {
+    "id": "gverbs:12",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:13",
+    "en": "Do you wish to leave the game? (Y is affirmative): ",
+    "ru": "Вы хотите закончить игру? (Д — да): "
+  },
+  {
+    "id": "gverbs:14",
+    "en": "Ok.",
+    "ru": "Хорошо."
+  },
+  {
+    "id": "gverbs:15",
+    "en": "Do you wish to restart? (Y is affirmative): ",
+    "ru": "Вы хотите начать заново? (Д — да): "
+  },
+  {
+    "id": "gverbs:16",
+    "en": "Restarting.",
+    "ru": "Начинаем заново."
+  },
+  {
+    "id": "gverbs:17",
+    "en": "Failed.",
+    "ru": "Не удалось."
+  },
+  {
+    "id": "gverbs:18",
+    "en": "Ok.",
+    "ru": "Хорошо."
+  },
+  {
+    "id": "gverbs:19",
+    "en": "Failed.",
+    "ru": "Не удалось."
+  },
+  {
+    "id": "gverbs:20",
+    "en": "Ok.",
+    "ru": "Хорошо."
+  },
+  {
+    "id": "gverbs:21",
+    "en": "Failed.",
+    "ru": "Не удалось."
+  },
+  {
+    "id": "gverbs:22",
+    "en": "V-SCORE is in ACTIONS.ZIL",
+    "ru": "Функция СЧЁТ находится в ACTIONS.ZIL"
+  },
+  {
+    "id": "gverbs:23",
+    "en": "Here begins a transcript of interaction with",
+    "ru": "Начало записи прохождения игры"
+  },
+  {
+    "id": "gverbs:24",
+    "en": "Here ends a transcript of interaction with",
+    "ru": "Конец записи прохождения игры"
+  },
+  {
+    "id": "gverbs:25",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:26",
+    "en": "ZORK I: The Great Underground Empire|\nInfocom interactive fiction - a fantasy story|\nCopyright (c) 1981, 1982, 1983, 1984, 1985, 1986",
+    "ru": "ЗОРК I: Великая Подземная Империя|\nИнтерактивная история Infocom — приключение в мире фэнтези|\nАвторское право (c) 1981, 1982, 1983, 1984, 1985, 1986"
+  },
+  {
+    "id": "gverbs:27",
+    "en": "ZORK II: The Wizard of Frobozz|\nInfocom interactive fiction - a fantasy story|\nCopyright (c) 1981, 1982, 1983, 1986",
+    "ru": "ЗОРК II: Волшебник Фробозза|\nИнтерактивная история Infocom — приключение в мире фэнтези|\nАвторское право (c) 1981, 1982, 1983, 1986"
+  },
+  {
+    "id": "gverbs:28",
+    "en": "ZORK III: The Dungeon Master|\nInfocom interactive fiction - a fantasy story|\nCopyright 1982, 1983, 1984, 1986",
+    "ru": "ЗОРК III: Хозяин подземелья|\nИнтерактивная история Infocom — приключение в мире фэнтези|\nАвторское право 1982, 1983, 1984, 1986"
+  },
+  {
+    "id": "gverbs:29",
+    "en": " Infocom, Inc. All rights reserved.",
+    "ru": " Infocom, Inc. Все права защищены."
+  },
+  {
+    "id": "gverbs:30",
+    "en": "ZORK is a registered trademark of Infocom, Inc.|\nRelease ",
+    "ru": "ЗОРК — зарегистрированный товарный знак Infocom, Inc.|\nВыпуск "
+  },
+  {
+    "id": "gverbs:31",
+    "en": " / Serial number ",
+    "ru": " / Серийный номер "
+  },
+  {
+    "id": "gverbs:32",
+    "en": "Verifying disk...",
+    "ru": "Проверка диска..."
+  },
+  {
+    "id": "gverbs:33",
+    "en": "The disk is correct.",
+    "ru": "Диск исправен."
+  },
+  {
+    "id": "gverbs:34",
+    "en": "** Disk Failure **",
+    "ru": "** Ошибка диска **"
+  },
+  {
+    "id": "gverbs:35",
+    "en": "Illegal call to #RND.",
+    "ru": "Недопустимый вызов функции СЛУЧАЙНОЕ."
+  },
+  {
+    "id": "gverbs:36",
+    "en": "Real Verb Functions",
+    "ru": "Функции действий"
+  },
+  {
+    "id": "gverbs:37",
+    "en": "A hollow voice says \"Fool.\"",
+    "ru": "Глухой голос произносит: «Глупец»."
+  },
+  {
+    "id": "gverbs:38",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:39",
+    "en": " is rudely awakened.",
+    "ru": " — внезапное пробуждение."
+  },
+  {
+    "id": "gverbs:40",
+    "en": "He's wide awake, or haven't you noticed...",
+    "ru": "Он и так не спит. Разве вы не заметили?.."
+  },
+  {
+    "id": "gverbs:41",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:42",
+    "en": " isn't sleeping.",
+    "ru": " — сейчас не спит."
+  },
+  {
+    "id": "gverbs:43",
+    "en": "Nobody seems to be awaiting your answer.",
+    "ru": "Похоже, никто не ждёт вашего ответа."
+  },
+  {
+    "id": "gverbs:44",
+    "en": "I've known strange people, but fighting a ",
+    "ru": "Странных людей я повидал немало, но драться с таким противником: "
+  },
+  {
+    "id": "gverbs:46",
+    "en": "Trying to attack a ",
+    "ru": "Нападать без оружия на противника: "
+  },
+  {
+    "id": "gverbs:47",
+    "en": " with your bare hands is suicidal.",
+    "ru": " — верное самоубийство."
+  },
+  {
+    "id": "gverbs:48",
+    "en": "You aren't even holding the ",
+    "ru": "У вас в руках даже нет этого предмета: "
+  },
+  {
+    "id": "gverbs:50",
+    "en": "Trying to attack the ",
+    "ru": "Атаковать противника: "
+  },
+  {
+    "id": "gverbs:51",
+    "en": " with a ",
+    "ru": " при помощи предмета: "
+  },
+  {
+    "id": "gverbs:52",
+    "en": " is suicidal.",
+    "ru": " — верное самоубийство."
+  },
+  {
+    "id": "gverbs:53",
+    "en": "You can't.",
+    "ru": "Не получится."
+  },
+  {
+    "id": "gverbs:54",
+    "en": "Sorry, my memory is poor. Please give a direction.",
+    "ru": "Простите, у меня плохая память. Укажите направление."
+  },
+  {
+    "id": "gverbs:55",
+    "en": "You can't blast anything by using words.",
+    "ru": "Одними словами ничего не взорвёшь."
+  },
+  {
+    "id": "gverbs:56",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:57",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:58",
+    "en": " must be on the ground to be boarded.",
+    "ru": " — сначала нужно положить на землю, чтобы сесть внутрь."
+  },
+  {
+    "id": "gverbs:59",
+    "en": "You are already in the ",
+    "ru": "Вы уже внутри: "
+  },
+  {
+    "id": "gverbs:61",
+    "en": "You have a theory on how to board a ",
+    "ru": "И как, по-вашему, можно сесть в этот предмет: "
+  },
+  {
+    "id": "gverbs:62",
+    "en": ", perhaps?",
+    "ru": ", интересно?"
+  },
+  {
+    "id": "gverbs:63",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:64",
+    "en": "You are now in the ",
+    "ru": "Теперь вы внутри: "
+  },
+  {
+    "id": "gverbs:66",
+    "en": "If you wish, but heaven only knows why.",
+    "ru": "Как хотите, хотя одному небу известно зачем."
+  },
+  {
+    "id": "gverbs:67",
+    "en": "Bug? Not in a flawless program like this! (Cough, cough).",
+    "ru": "Ошибка? В такой безупречной программе?! Кхм-кхм."
+  },
+  {
+    "id": "gverbs:68",
+    "en": "You didn't say with what!",
+    "ru": "Вы не сказали, чем!"
+  },
+  {
+    "id": "gverbs:69",
+    "en": "With a ",
+    "ru": "При помощи предмета: "
+  },
+  {
+    "id": "gverbs:71",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:72",
+    "en": " catches fire. Unfortunately, you were ",
+    "ru": " — загорается. К несчастью, в тот момент вы "
+  },
+  {
+    "id": "gverbs:74",
+    "en": "holding",
+    "ru": "держали"
+  },
+  {
+    "id": "gverbs:75",
+    "en": " it at the time.",
+    "ru": " этот предмет."
+  },
+  {
+    "id": "gverbs:76",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:77",
+    "en": " catches fire and is consumed.",
+    "ru": " — загорается и сгорает дотла."
+  },
+  {
+    "id": "gverbs:78",
+    "en": "You can't burn a ",
+    "ru": "Не получится сжечь этот предмет: "
+  },
+  {
+    "id": "gverbs:80",
+    "en": "Preposterous!",
+    "ru": "Нелепость!"
+  },
+  {
+    "id": "gverbs:81",
+    "en": "You can't climb onto the ",
+    "ru": "Вы не можете забраться на этот предмет: "
+  },
+  {
+    "id": "gverbs:83",
+    "en": "OPTIONAL",
+    "ru": "НЕОБЯЗАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:84",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:85",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:86",
+    "en": " do",
+    "ru": " —"
+  },
+  {
+    "id": "gverbs:88",
+    "en": "n't lead ",
+    "ru": "не ведёт "
+  },
+  {
+    "id": "gverbs:90",
+    "en": "down",
+    "ru": "вниз"
+  },
+  {
+    "id": "gverbs:91",
+    "en": "ward.",
+    "ru": "по этому направлению."
+  },
+  {
+    "id": "gverbs:92",
+    "en": "Climbing the walls is to no avail.",
+    "ru": "Лазать по стенам бесполезно."
+  },
+  {
+    "id": "gverbs:93",
+    "en": "There are no climbable trees here.",
+    "ru": "Здесь нет деревьев, на которые можно забраться."
+  },
+  {
+    "id": "gverbs:94",
+    "en": "You can't go that way.",
+    "ru": "Туда не пройти."
+  },
+  {
+    "id": "gverbs:95",
+    "en": "You can't do that!",
+    "ru": "Вы не можете этого сделать!"
+  },
+  {
+    "id": "gverbs:96",
+    "en": "You must tell me how to do that to a ",
+    "ru": "Объясните, как именно вы хотите воздействовать на предмет: "
+  },
+  {
+    "id": "gverbs:98",
+    "en": "Closed.",
+    "ru": "Закрыто."
+  },
+  {
+    "id": "gverbs:99",
+    "en": "It is now pitch black.",
+    "ru": "Теперь кругом кромешная тьма."
+  },
+  {
+    "id": "gverbs:100",
+    "en": "It is already closed.",
+    "ru": "Уже закрыто."
+  },
+  {
+    "id": "gverbs:101",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:102",
+    "en": " is now closed.",
+    "ru": " — теперь закрыто."
+  },
+  {
+    "id": "gverbs:103",
+    "en": "It is already closed.",
+    "ru": "Уже закрыто."
+  },
+  {
+    "id": "gverbs:104",
+    "en": "You cannot close that.",
+    "ru": "Закрыть это нельзя."
+  },
+  {
+    "id": "gverbs:105",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:106",
+    "en": " pays no attention.",
+    "ru": " — не обращает внимания."
+  },
+  {
+    "id": "gverbs:107",
+    "en": "You cannot talk to that!",
+    "ru": "С этим не поговоришь!"
+  },
+  {
+    "id": "gverbs:108",
+    "en": "Well, for one, you are playing Zork...",
+    "ru": "Ну, начнём с того, что вы играете в Зорк..."
+  },
+  {
+    "id": "gverbs:109",
+    "en": "You have lost your mind.",
+    "ru": "Вы потеряли рассудок."
+  },
+  {
+    "id": "gverbs:110",
+    "en": "You can't cross that!",
+    "ru": "Через это не перебраться!"
+  },
+  {
+    "id": "gverbs:111",
+    "en": "Insults of this nature won't help you.",
+    "ru": "Подобные оскорбления вам не помогут."
+  },
+  {
+    "id": "gverbs:112",
+    "en": "What a loony!",
+    "ru": "Ну и чудак!"
+  },
+  {
+    "id": "gverbs:113",
+    "en": "Such language in a high-class establishment like this!",
+    "ru": "И такие выражения в столь приличном заведении!"
+  },
+  {
+    "id": "gverbs:114",
+    "en": "Not a bright idea, especially since you're in it.",
+    "ru": "Не лучшая мысль, особенно пока вы внутри."
+  },
+  {
+    "id": "gverbs:115",
+    "en": "Your skillful ",
+    "ru": "Ваше искусное владение предметом: "
+  },
+  {
+    "id": "gverbs:116",
+    "en": "smanship slices the ",
+    "ru": "позволяет изрубить предмет: "
+  },
+  {
+    "id": "gverbs:117",
+    "en": " into innumerable slivers which blow away.",
+    "ru": " в мельчайшие щепки, которые уносит ветер."
+  },
+  {
+    "id": "gverbs:118",
+    "en": "The \"cutting edge\" of a ",
+    "ru": "Режущая кромка предмета: "
+  },
+  {
+    "id": "gverbs:119",
+    "en": " is hardly adequate.",
+    "ru": " едва ли годится для этого."
+  },
+  {
+    "id": "gverbs:120",
+    "en": "Strange concept, cutting the ",
+    "ru": "Странная идея — резать этот предмет: "
+  },
+  {
+    "id": "gverbs:122",
+    "en": "Come on, now!",
+    "ru": "Ну что вы!"
+  },
+  {
+    "id": "gverbs:123",
+    "en": "There's no reason to be digging here.",
+    "ru": "Здесь незачем копать."
+  },
+  {
+    "id": "gverbs:124",
+    "en": "Digging with the ",
+    "ru": "Копать при помощи предмета: "
+  },
+  {
+    "id": "gverbs:125",
+    "en": " is slow and tedious.",
+    "ru": " — долго и утомительно."
+  },
+  {
+    "id": "gverbs:126",
+    "en": "Digging with a ",
+    "ru": "Копать при помощи предмета: "
+  },
+  {
+    "id": "gverbs:127",
+    "en": " is silly.",
+    "ru": " — глупо."
+  },
+  {
+    "id": "gverbs:128",
+    "en": "You're not in that!",
+    "ru": "Вы не внутри!"
+  },
+  {
+    "id": "gverbs:129",
+    "en": "You are on your own feet again.",
+    "ru": "Вы снова стоите на ногах."
+  },
+  {
+    "id": "gverbs:130",
+    "en": "You realize that getting out here would be fatal.",
+    "ru": "Вы понимаете, что высадка здесь будет смертельной."
+  },
+  {
+    "id": "gverbs:131",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:132",
+    "en": " seems stronger now.",
+    "ru": " — теперь, похоже, сил прибавилось."
+  },
+  {
+    "id": "gverbs:133",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:134",
+    "en": " no longer appears clumsy.",
+    "ru": " — больше не выглядит неуклюже."
+  },
+  {
+    "id": "gverbs:135",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:136",
+    "en": " no longer appears afraid.",
+    "ru": " — больше не выглядит испуганно."
+  },
+  {
+    "id": "gverbs:137",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:138",
+    "en": " moves again.",
+    "ru": " — снова движется."
+  },
+  {
+    "id": "gverbs:139",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:140",
+    "en": " stops swaying.",
+    "ru": " — больше не шатается."
+  },
+  {
+    "id": "gverbs:141",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:142",
+    "en": " appears more peaceful.",
+    "ru": " — выглядит спокойнее."
+  },
+  {
+    "id": "gverbs:143",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:144",
+    "en": " sinks to the ground.",
+    "ru": " — опускается на землю."
+  },
+  {
+    "id": "gverbs:145",
+    "en": "The sweet smell has dispersed.",
+    "ru": "Сладкий запах рассеялся."
+  },
+  {
+    "id": "gverbs:146",
+    "en": "Nothing happens.",
+    "ru": "Ничего не происходит."
+  },
+  {
+    "id": "gverbs:147",
+    "en": "How peculiar!",
+    "ru": "Как странно!"
+  },
+  {
+    "id": "gverbs:148",
+    "en": "Dropped.",
+    "ru": "Брошено."
+  },
+  {
+    "id": "gverbs:149",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:150",
+    "en": "You're not holding that.",
+    "ru": "У вас этого нет."
+  },
+  {
+    "id": "gverbs:151",
+    "en": "How can you drink that?",
+    "ru": "Как вы собираетесь это пить?"
+  },
+  {
+    "id": "gverbs:152",
+    "en": "Thank you very much. It really hit the spot.",
+    "ru": "Большое спасибо. Как раз то, что нужно."
+  },
+  {
+    "id": "gverbs:153",
+    "en": "There isn't any water here.",
+    "ru": "Здесь нет воды."
+  },
+  {
+    "id": "gverbs:154",
+    "en": "You have to be holding the ",
+    "ru": "Нужно взять в руки предмет: "
+  },
+  {
+    "id": "gverbs:155",
+    "en": " first.",
+    "ru": " — перед этим."
+  },
+  {
+    "id": "gverbs:156",
+    "en": "You'll have to open the ",
+    "ru": "Нужно открыть предмет: "
+  },
+  {
+    "id": "gverbs:157",
+    "en": " first.",
+    "ru": " — сначала."
+  },
+  {
+    "id": "gverbs:158",
+    "en": "I don't think that the ",
+    "ru": "Сомневаюсь, что вам понравится предмет: "
+  },
+  {
+    "id": "gverbs:159",
+    "en": " would agree with you.",
+    "ru": " в качестве угощения."
+  },
+  {
+    "id": "gverbs:160",
+    "en": "Thank you very much. I was rather thirsty (from all this talking,\nprobably).",
+    "ru": "Большое спасибо. Я изрядно захотел пить — наверное,\nот всей этой болтовни."
+  },
+  {
+    "id": "gverbs:161",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:164",
+    "en": "echo echo ...",
+    "ru": "эхо эхо ..."
+  },
+  {
+    "id": "gverbs:165",
+    "en": "echo echo ...",
+    "ru": "эхо эхо ..."
+  },
+  {
+    "id": "gverbs:166",
+    "en": "You must be more specific.",
+    "ru": "Выразитесь точнее."
+  },
+  {
+    "id": "gverbs:167",
+    "en": "The wand stops glowing, but there is no other obvious effect.",
+    "ru": "Палочка перестаёт светиться, но других заметных изменений нет."
+  },
+  {
+    "id": "gverbs:168",
+    "en": "That might have done something, but it's hard to tell with a ",
+    "ru": "Возможно, что-то и произошло, но с таким предметом трудно судить: "
+  },
+  {
+    "id": "gverbs:170",
+    "en": "A strong odor of chocolate permeates the room.",
+    "ru": "Комнату наполняет сильный запах шоколада."
+  },
+  {
+    "id": "gverbs:171",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:172",
+    "en": " begins to glow.",
+    "ru": " — начинает светиться."
+  },
+  {
+    "id": "gverbs:173",
+    "en": "Filched!",
+    "ru": "Стащено!"
+  },
+  {
+    "id": "gverbs:174",
+    "en": "You can't filch the ",
+    "ru": "Не получится стащить предмет: "
+  },
+  {
+    "id": "gverbs:176",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:177",
+    "en": " floats serenely in midair.",
+    "ru": " — безмятежно парит в воздухе."
+  },
+  {
+    "id": "gverbs:178",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:179",
+    "en": " goes up in a puff of smoke.",
+    "ru": " — исчезает в клубах дыма."
+  },
+  {
+    "id": "gverbs:180",
+    "en": "The wand stops glowing, but there is no other apparent effect.",
+    "ru": "Палочка перестаёт светиться, но других видимых изменений нет."
+  },
+  {
+    "id": "gverbs:181",
+    "en": "Nothing happens.",
+    "ru": "Ничего не происходит."
+  },
+  {
+    "id": "gverbs:182",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:183",
+    "en": "You are left in the dark...",
+    "ru": "Вы остаётесь в темноте..."
+  },
+  {
+    "id": "gverbs:184",
+    "en": "There's nothing special about the ",
+    "ru": "Ничего особенного в этом предмете нет: "
+  },
+  {
+    "id": "gverbs:186",
+    "en": "What a bizarre concept!",
+    "ru": "Какая причудливая идея!"
+  },
+  {
+    "id": "gverbs:187",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:188",
+    "en": "There is nothing to fill it with.",
+    "ru": "Наполнить нечем."
+  },
+  {
+    "id": "gverbs:189",
+    "en": "There's nothing to fill it with.",
+    "ru": "Наполнить нечем."
+  },
+  {
+    "id": "gverbs:190",
+    "en": "You may know how to do that, but I don't.",
+    "ru": "Может, вы и знаете, как это сделать, но я — нет."
+  },
+  {
+    "id": "gverbs:191",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:192",
+    "en": "Within six feet of your head, assuming you haven't left that\nsomewhere.",
+    "ru": "Не дальше пары метров от вашей головы — если только вы не\nзабыли её где-нибудь."
+  },
+  {
+    "id": "gverbs:193",
+    "en": "You're around here somewhere...",
+    "ru": "Вы где-то здесь..."
+  },
+  {
+    "id": "gverbs:194",
+    "en": "You find it.",
+    "ru": "Вот и нашлось."
+  },
+  {
+    "id": "gverbs:195",
+    "en": "You have it.",
+    "ru": "Это у вас."
+  },
+  {
+    "id": "gverbs:196",
+    "en": "It's right here.",
+    "ru": "Это прямо здесь."
+  },
+  {
+    "id": "gverbs:197",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:198",
+    "en": " has it.",
+    "ru": " — держит это у себя."
+  },
+  {
+    "id": "gverbs:199",
+    "en": "It's on the ",
+    "ru": "Это лежит на предмете: "
+  },
+  {
+    "id": "gverbs:201",
+    "en": "It's in the ",
+    "ru": "Это находится внутри: "
+  },
+  {
+    "id": "gverbs:203",
+    "en": "Beats me.",
+    "ru": "Понятия не имею."
+  },
+  {
+    "id": "gverbs:204",
+    "en": "You're nuts!",
+    "ru": "Вы ненормальный!"
+  },
+  {
+    "id": "gverbs:205",
+    "en": "The FROBOZZ Corporation created, owns, and operates this dungeon.",
+    "ru": "Корпорация ФРОБОЗЗ создала это подземелье, владеет им и управляет."
+  },
+  {
+    "id": "gverbs:206",
+    "en": "That's easy for you to say since you don't even have the ",
+    "ru": "Легко вам говорить, ведь у вас даже нет предмета: "
+  },
+  {
+    "id": "gverbs:208",
+    "en": "You can't give a ",
+    "ru": "Не получится отдать предмет: "
+  },
+  {
+    "id": "gverbs:209",
+    "en": " to a ",
+    "ru": " такому получателю: "
+  },
+  {
+    "id": "gverbs:211",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:212",
+    "en": " refuses it politely.",
+    "ru": " — вежливо отказывается."
+  },
+  {
+    "id": "gverbs:213",
+    "en": "Bizarre!",
+    "ru": "Причудливо!"
+  },
+  {
+    "id": "gverbs:214",
+    "en": "counts occurences of HELLO, SAILOR",
+    "ru": "считает упоминания фразы ПРИВЕТ, МОРЯК"
+  },
+  {
+    "id": "gverbs:215",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:216",
+    "en": " bows his head to you in greeting.",
+    "ru": " — приветствует вас поклоном."
+  },
+  {
+    "id": "gverbs:217",
+    "en": "It's a well known fact that only schizophrenics say \"Hello\" to a ",
+    "ru": "Всем известно: только безумцы здороваются с таким предметом: "
+  },
+  {
+    "id": "gverbs:219",
+    "en": "Nothing happens.",
+    "ru": "Ничего не происходит."
+  },
+  {
+    "id": "gverbs:220",
+    "en": "The wand glows very brightly for a moment.",
+    "ru": "На мгновение палочка вспыхивает очень ярко."
+  },
+  {
+    "id": "gverbs:221",
+    "en": "The incantation echoes back faintly, but nothing else happens.",
+    "ru": "Заклинание едва слышно отзывается эхом, но больше ничего не происходит."
+  },
+  {
+    "id": "gverbs:222",
+    "en": "The incantation echoes back faintly, but nothing else happens.",
+    "ru": "Заклинание едва слышно отзывается эхом, но больше ничего не происходит."
+  },
+  {
+    "id": "gverbs:223",
+    "en": "How can you inflate that?",
+    "ru": "Как вы собираетесь это надуть?"
+  },
+  {
+    "id": "gverbs:224",
+    "en": "Kicking the ",
+    "ru": "Пинать этот предмет: "
+  },
+  {
+    "id": "gverbs:225",
+    "en": "I'd sooner kiss a pig.",
+    "ru": "Я бы скорее поцеловал свинью."
+  },
+  {
+    "id": "gverbs:226",
+    "en": "Nobody's home.",
+    "ru": "Никого нет дома."
+  },
+  {
+    "id": "gverbs:227",
+    "en": "Why knock on a ",
+    "ru": "Зачем стучать в этот предмет: "
+  },
+  {
+    "id": "gverbs:229",
+    "en": "It is already off.",
+    "ru": "Уже выключено."
+  },
+  {
+    "id": "gverbs:230",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:231",
+    "en": " is now off.",
+    "ru": " — теперь выключено."
+  },
+  {
+    "id": "gverbs:232",
+    "en": "It is now pitch black.",
+    "ru": "Теперь кругом кромешная тьма."
+  },
+  {
+    "id": "gverbs:233",
+    "en": "You can't turn that off.",
+    "ru": "Это нельзя выключить."
+  },
+  {
+    "id": "gverbs:234",
+    "en": "It is already on.",
+    "ru": "Уже включено."
+  },
+  {
+    "id": "gverbs:235",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:236",
+    "en": " is now on.",
+    "ru": " — теперь включено."
+  },
+  {
+    "id": "gverbs:237",
+    "en": "If you wish to burn the ",
+    "ru": "Если хотите поджечь предмет: "
+  },
+  {
+    "id": "gverbs:238",
+    "en": ", you should say so.",
+    "ru": ", так и скажите."
+  },
+  {
+    "id": "gverbs:239",
+    "en": "You can't turn that on.",
+    "ru": "Это нельзя включить."
+  },
+  {
+    "id": "gverbs:240",
+    "en": "You can't launch that by saying \"launch\"!",
+    "ru": "Одним словом «спустить» это на воду не спустишь!"
+  },
+  {
+    "id": "gverbs:241",
+    "en": "That's pretty weird.",
+    "ru": "Довольно странно."
+  },
+  {
+    "id": "gverbs:242",
+    "en": "Getting tired?",
+    "ru": "Устали?"
+  },
+  {
+    "id": "gverbs:243",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:244",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:245",
+    "en": " is too big to jump over.",
+    "ru": " — слишком велико, чтобы перепрыгнуть."
+  },
+  {
+    "id": "gverbs:246",
+    "en": "That would be a good trick.",
+    "ru": "Вот это был бы трюк."
+  },
+  {
+    "id": "gverbs:247",
+    "en": "This was not a very safe place to try jumping.",
+    "ru": "Для прыжков вы выбрали не самое безопасное место."
+  },
+  {
+    "id": "gverbs:248",
+    "en": "In a feat of unaccustomed daring, you manage to land on your feet without\nkilling yourself.",
+    "ru": "Проявив несвойственную вам отвагу, вы умудряетесь приземлиться на ноги\nи остаться в живых."
+  },
+  {
+    "id": "gverbs:249",
+    "en": "You should have looked before you leaped.",
+    "ru": "Стоило посмотреть, прежде чем прыгать."
+  },
+  {
+    "id": "gverbs:250",
+    "en": "In the movies, your life would be passing before your eyes.",
+    "ru": "В кино перед вашими глазами сейчас пронеслась бы вся жизнь."
+  },
+  {
+    "id": "gverbs:251",
+    "en": "Geronimo...",
+    "ru": "Геронимо..."
+  },
+  {
+    "id": "gverbs:252",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:253",
+    "en": " makes no sound.",
+    "ru": " — не издаёт ни звука."
+  },
+  {
+    "id": "gverbs:254",
+    "en": "It doesn't seem to work.",
+    "ru": "Кажется, это не работает."
+  },
+  {
+    "id": "gverbs:255",
+    "en": "There is nothing behind the ",
+    "ru": "За этим предметом ничего нет: "
+  },
+  {
+    "id": "gverbs:257",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:258",
+    "en": " is open, but I can't tell what's beyond it.",
+    "ru": " — открыто, но что за ним, не видно."
+  },
+  {
+    "id": "gverbs:259",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:260",
+    "en": " is closed.",
+    "ru": " — закрыто."
+  },
+  {
+    "id": "gverbs:261",
+    "en": "There is nothing special to be seen.",
+    "ru": "Ничего особенного не видно."
+  },
+  {
+    "id": "gverbs:262",
+    "en": "There is nothing on the ",
+    "ru": "Ничего нет на предмете: "
+  },
+  {
+    "id": "gverbs:264",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:265",
+    "en": " is empty.",
+    "ru": " — внутри пусто."
+  },
+  {
+    "id": "gverbs:266",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:267",
+    "en": " is closed.",
+    "ru": " — закрыто."
+  },
+  {
+    "id": "gverbs:268",
+    "en": "You can't look inside a ",
+    "ru": "Нельзя заглянуть внутрь такого предмета: "
+  },
+  {
+    "id": "gverbs:270",
+    "en": "Look on a ",
+    "ru": "Посмотреть поверх предмета: "
+  },
+  {
+    "id": "gverbs:272",
+    "en": "There is nothing but dust there.",
+    "ru": "Там нет ничего, кроме пыли."
+  },
+  {
+    "id": "gverbs:273",
+    "en": "Playing in this way with the ",
+    "ru": "Такие игры с предметом: "
+  },
+  {
+    "id": "gverbs:274",
+    "en": "You can't do that.",
+    "ru": "Вы не можете этого сделать."
+  },
+  {
+    "id": "gverbs:275",
+    "en": "It's not clear that a ",
+    "ru": "Неясно, можно ли расплавить предмет: "
+  },
+  {
+    "id": "gverbs:276",
+    "en": " can be melted.",
+    "ru": " подобным образом."
+  },
+  {
+    "id": "gverbs:277",
+    "en": "You aren't an accomplished enough juggler.",
+    "ru": "Вы недостаточно искусный жонглёр."
+  },
+  {
+    "id": "gverbs:278",
+    "en": "Moving the ",
+    "ru": "Перемещение предмета: "
+  },
+  {
+    "id": "gverbs:279",
+    "en": " reveals nothing.",
+    "ru": " ничего не открывает."
+  },
+  {
+    "id": "gverbs:280",
+    "en": "You can't move the ",
+    "ru": "Не получится сдвинуть этот предмет: "
+  },
+  {
+    "id": "gverbs:282",
+    "en": "You'll have to speak up if you expect me to hear you!",
+    "ru": "Говорите громче, если хотите, чтобы я вас услышал!"
+  },
+  {
+    "id": "gverbs:283",
+    "en": "Trying to destroy the ",
+    "ru": "Пытаться уничтожить предмет: "
+  },
+  {
+    "id": "gverbs:284",
+    "en": " with ",
+    "ru": " при помощи "
+  },
+  {
+    "id": "gverbs:285",
+    "en": "your bare hands",
+    "ru": "голых рук"
+  },
+  {
+    "id": "gverbs:287",
+    "en": " is futile.",
+    "ru": " — бесполезно."
+  },
+  {
+    "id": "gverbs:288",
+    "en": "Nice try.",
+    "ru": "Неплохая попытка."
+  },
+  {
+    "id": "gverbs:289",
+    "en": "The cyclops, hearing the name of his father's deadly nemesis, flees the room\nby knocking down the wall on the east of the room.",
+    "ru": "Услышав имя заклятого врага своего отца, циклоп бежит из комнаты,\nпроломив восточную стену."
+  },
+  {
+    "id": "gverbs:290",
+    "en": "Wasn't he a sailor?",
+    "ru": "Разве он не был моряком?"
+  },
+  {
+    "id": "gverbs:291",
+    "en": "You probably put spinach in your gas tank, too.",
+    "ru": "Вы, наверное, и в бензобак шпинат кладёте."
+  },
+  {
+    "id": "gverbs:292",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:293",
+    "en": "It is already open.",
+    "ru": "Уже открыто."
+  },
+  {
+    "id": "gverbs:294",
+    "en": "Opened.",
+    "ru": "Открыто."
+  },
+  {
+    "id": "gverbs:295",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:296",
+    "en": " opens.",
+    "ru": " — открывается."
+  },
+  {
+    "id": "gverbs:297",
+    "en": "Opening the ",
+    "ru": "Открываете предмет: "
+  },
+  {
+    "id": "gverbs:298",
+    "en": " reveals ",
+    "ru": " и обнаруживаете "
+  },
+  {
+    "id": "gverbs:300",
+    "en": "It is already open.",
+    "ru": "Уже открыто."
+  },
+  {
+    "id": "gverbs:301",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:302",
+    "en": " opens.",
+    "ru": " — открывается."
+  },
+  {
+    "id": "gverbs:303",
+    "en": "You must tell me how to do that to a ",
+    "ru": "Объясните, как именно вы хотите воздействовать на предмет: "
+  },
+  {
+    "id": "gverbs:305",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:306",
+    "en": "Ahoy -- ",
+    "ru": "Эй! "
+  },
+  {
+    "id": "gverbs:307",
+    "en": " overboard!",
+    "ru": " за бортом!"
+  },
+  {
+    "id": "gverbs:308",
+    "en": "You're not in anything!",
+    "ru": "Вы ни во что не забирались!"
+  },
+  {
+    "id": "gverbs:309",
+    "en": "Huh?",
+    "ru": "Что?"
+  },
+  {
+    "id": "gverbs:310",
+    "en": "You can't pick that.",
+    "ru": "Это нельзя взломать."
+  },
+  {
+    "id": "gverbs:311",
+    "en": "You become so engrossed in the role of the ",
+    "ru": "Вы так увлекаетесь ролью персонажа: "
+  },
+  {
+    "id": "gverbs:312",
+    "en": " that\nyou kill yourself, just as he might have done!",
+    "ru": " , что\nубиваете себя — как, вероятно, сделал бы и он!"
+  },
+  {
+    "id": "gverbs:314",
+    "en": "That's silly!",
+    "ru": "Это глупо!"
+  },
+  {
+    "id": "gverbs:315",
+    "en": "This has no effect.",
+    "ru": "Никакого эффекта."
+  },
+  {
+    "id": "gverbs:316",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:317",
+    "en": " is extinguished.",
+    "ru": " — пламя погасло."
+  },
+  {
+    "id": "gverbs:318",
+    "en": "The water spills over the ",
+    "ru": "Вода проливается на предмет: "
+  },
+  {
+    "id": "gverbs:319",
+    "en": ", to the floor, and evaporates.",
+    "ru": ", стекает на пол и испаряется."
+  },
+  {
+    "id": "gverbs:320",
+    "en": "You can't pour that.",
+    "ru": "Это нельзя вылить."
+  },
+  {
+    "id": "gverbs:321",
+    "en": "If you pray enough, your prayers may be answered.",
+    "ru": "Если усердно молиться, ваши молитвы могут быть услышаны."
+  },
+  {
+    "id": "gverbs:322",
+    "en": "Pump it up with a ",
+    "ru": "Надуть это при помощи предмета: "
+  },
+  {
+    "id": "gverbs:324",
+    "en": "It's really not clear how.",
+    "ru": "Совершенно неясно, как."
+  },
+  {
+    "id": "gverbs:325",
+    "en": "Pushing the ",
+    "ru": "Толкать этот предмет: "
+  },
+  {
+    "id": "gverbs:326",
+    "en": "You can't push things to that.",
+    "ru": "Нельзя толкать вещи в эту сторону."
+  },
+  {
+    "id": "gverbs:327",
+    "en": "That's easy for you to say...",
+    "ru": "Легко вам говорить..."
+  },
+  {
+    "id": "gverbs:328",
+    "en": "You can't do that.",
+    "ru": "Вы не можете этого сделать."
+  },
+  {
+    "id": "gverbs:329",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:330",
+    "en": " isn't open.",
+    "ru": " — не открыто."
+  },
+  {
+    "id": "gverbs:331",
+    "en": "How can you do that?",
+    "ru": "Как вы собираетесь это сделать?"
+  },
+  {
+    "id": "gverbs:332",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:333",
+    "en": " is already in the ",
+    "ru": " — уже находится внутри: "
+  },
+  {
+    "id": "gverbs:335",
+    "en": "There's no room.",
+    "ru": "Нет места."
+  },
+  {
+    "id": "gverbs:336",
+    "en": "You don't have the ",
+    "ru": "У вас нет предмета: "
+  },
+  {
+    "id": "gverbs:338",
+    "en": "Done.",
+    "ru": "Готово."
+  },
+  {
+    "id": "gverbs:339",
+    "en": "That hiding place is too obvious.",
+    "ru": "Это слишком очевидный тайник."
+  },
+  {
+    "id": "gverbs:340",
+    "en": "There's no good surface on the ",
+    "ru": "Нет подходящей поверхности у предмета: "
+  },
+  {
+    "id": "gverbs:342",
+    "en": "You can't do that.",
+    "ru": "Вы не можете этого сделать."
+  },
+  {
+    "id": "gverbs:343",
+    "en": "What a (ahem!) strange idea.",
+    "ru": "Какая, кхм, странная мысль."
+  },
+  {
+    "id": "gverbs:344",
+    "en": "It is impossible to read in the dark.",
+    "ru": "В темноте читать невозможно."
+  },
+  {
+    "id": "gverbs:345",
+    "en": "How does one look through a ",
+    "ru": "Как можно смотреть сквозь такой предмет: "
+  },
+  {
+    "id": "gverbs:347",
+    "en": "How does one read a ",
+    "ru": "Как можно читать такой предмет: "
+  },
+  {
+    "id": "gverbs:349",
+    "en": "It could very well be too late!",
+    "ru": "Вполне возможно, уже слишком поздно!"
+  },
+  {
+    "id": "gverbs:350",
+    "en": "It is hardly likely that the ",
+    "ru": "Едва ли это интересно существу: "
+  },
+  {
+    "id": "gverbs:351",
+    "en": " is interested.",
+    "ru": " хоть сколько-нибудь."
+  },
+  {
+    "id": "gverbs:352",
+    "en": "How, exactly, can you ring that?",
+    "ru": "И как именно вы собираетесь в это звонить?"
+  },
+  {
+    "id": "gverbs:353",
+    "en": "Fiddling with the ",
+    "ru": "Возиться с предметом: "
+  },
+  {
+    "id": "gverbs:354",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:355",
+    "en": "Nothing happens.",
+    "ru": "Ничего не происходит."
+  },
+  {
+    "id": "gverbs:356",
+    "en": "Say what?",
+    "ru": "Что сказать?"
+  },
+  {
+    "id": "gverbs:357",
+    "en": "You must address the ",
+    "ru": "Нужно обратиться к собеседнику: "
+  },
+  {
+    "id": "gverbs:358",
+    "en": " directly.",
+    "ru": " напрямую."
+  },
+  {
+    "id": "gverbs:359",
+    "en": "Talking to yourself is a sign of impending mental collapse.",
+    "ru": "Разговоры с собой — признак надвигающегося помешательства."
+  },
+  {
+    "id": "gverbs:360",
+    "en": "You find nothing unusual.",
+    "ru": "Ничего необычного не обнаружено."
+  },
+  {
+    "id": "gverbs:361",
+    "en": "Why would you send for the ",
+    "ru": "Зачем вам вызывать этот предмет: "
+  },
+  {
+    "id": "gverbs:363",
+    "en": "That doesn't make sends.",
+    "ru": "Такая посылка лишена смысла."
+  },
+  {
+    "id": "gverbs:364",
+    "en": "Foo!",
+    "ru": "Фу!"
+  },
+  {
+    "id": "gverbs:365",
+    "en": "This seems to have no effect.",
+    "ru": "Похоже, никакого эффекта."
+  },
+  {
+    "id": "gverbs:366",
+    "en": "You can't take it; thus, you can't shake it!",
+    "ru": "Это нельзя взять, а значит, и потрясти не получится!"
+  },
+  {
+    "id": "gverbs:367",
+    "en": "The contents of the ",
+    "ru": "Содержимое предмета: "
+  },
+  {
+    "id": "gverbs:368",
+    "en": " spill ",
+    "ru": " высыпается "
+  },
+  {
+    "id": "gverbs:369",
+    "en": "out and disappears",
+    "ru": "наружу и исчезает"
+  },
+  {
+    "id": "gverbs:370",
+    "en": "to the ground",
+    "ru": "на землю"
+  },
+  {
+    "id": "gverbs:372",
+    "en": "Shaken.",
+    "ru": "Встряхнуто."
+  },
+  {
+    "id": "gverbs:373",
+    "en": "It sounds like there is something inside the ",
+    "ru": "Похоже, что-то есть внутри предмета: "
+  },
+  {
+    "id": "gverbs:375",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:376",
+    "en": " sounds empty.",
+    "ru": " — судя по звуку, пусто."
+  },
+  {
+    "id": "gverbs:377",
+    "en": "Shaken.",
+    "ru": "Встряхнуто."
+  },
+  {
+    "id": "gverbs:378",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:379",
+    "en": "Very good. Now you can go to the second grade.",
+    "ru": "Отлично. Теперь можно переходить во второй класс."
+  },
+  {
+    "id": "gverbs:380",
+    "en": "Are you enjoying yourself?",
+    "ru": "Вам весело?"
+  },
+  {
+    "id": "gverbs:381",
+    "en": "Wheeeeeeeeee!!!!!",
+    "ru": "Уи-и-и-и-и!!!!!"
+  },
+  {
+    "id": "gverbs:382",
+    "en": "Do you expect me to applaud?",
+    "ru": "Вы ждёте аплодисментов?"
+  },
+  {
+    "id": "gverbs:383",
+    "en": "It smells like a ",
+    "ru": "Пахнет как предмет: "
+  },
+  {
+    "id": "gverbs:385",
+    "en": "You can't spin that!",
+    "ru": "Это нельзя раскрутить!"
+  },
+  {
+    "id": "gverbs:386",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:387",
+    "en": " does not understand this.",
+    "ru": " — не понимает этого."
+  },
+  {
+    "id": "gverbs:388",
+    "en": "How singularly useless.",
+    "ru": "Как исключительно бесполезно."
+  },
+  {
+    "id": "gverbs:389",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:390",
+    "en": "No doubt you propose to stab the ",
+    "ru": "Вы, конечно, собираетесь заколоть противника: "
+  },
+  {
+    "id": "gverbs:391",
+    "en": " with your pinky?",
+    "ru": " мизинцем?"
+  },
+  {
+    "id": "gverbs:392",
+    "en": "You are already standing, I think.",
+    "ru": "По-моему, вы уже стоите."
+  },
+  {
+    "id": "gverbs:393",
+    "en": "You will be lost without me!",
+    "ru": "Без меня вы пропадёте!"
+  },
+  {
+    "id": "gverbs:394",
+    "en": "Since you aren't versed in hand-to-hand combat, you'd better attack the ",
+    "ru": "Раз уж вы не мастер рукопашного боя, лучше атаковать противника: "
+  },
+  {
+    "id": "gverbs:395",
+    "en": " with a weapon.",
+    "ru": " с оружием в руках."
+  },
+  {
+    "id": "gverbs:396",
+    "en": "Swimming isn't usually allowed in the ",
+    "ru": "Плавать обычно запрещено в "
+  },
+  {
+    "id": "gverbs:398",
+    "en": "dungeon.",
+    "ru": "подземелье."
+  },
+  {
+    "id": "gverbs:399",
+    "en": "What do you think you're doing?",
+    "ru": "Что, по-вашему, вы делаете?"
+  },
+  {
+    "id": "gverbs:400",
+    "en": "Between the rocks and waves, you wouldn't last a minute!",
+    "ru": "Среди этих камней и волн вы не протянете и минуты!"
+  },
+  {
+    "id": "gverbs:401",
+    "en": "Go jump in a lake!",
+    "ru": "Да прыгните вы в озеро!"
+  },
+  {
+    "id": "gverbs:402",
+    "en": "Whoosh!",
+    "ru": "Вжух!"
+  },
+  {
+    "id": "gverbs:403",
+    "en": "You are already wearing it.",
+    "ru": "Это уже на вас."
+  },
+  {
+    "id": "gverbs:404",
+    "en": "You already have that!",
+    "ru": "Это уже у вас!"
+  },
+  {
+    "id": "gverbs:405",
+    "en": "You can't reach something that's inside a closed container.",
+    "ru": "Не получится достать то, что находится в закрытом вместилище."
+  },
+  {
+    "id": "gverbs:406",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:407",
+    "en": " isn't in the ",
+    "ru": " — не находится внутри: "
+  },
+  {
+    "id": "gverbs:409",
+    "en": "You're inside of it!",
+    "ru": "Вы внутри!"
+  },
+  {
+    "id": "gverbs:410",
+    "en": "You are now wearing the ",
+    "ru": "Теперь на вас: "
+  },
+  {
+    "id": "gverbs:412",
+    "en": "Taken.",
+    "ru": "Взято."
+  },
+  {
+    "id": "gverbs:413",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:414",
+    "en": " pauses for a moment, perhaps thinking that you should reread\nthe manual.",
+    "ru": " — замирает на мгновение, вероятно, подумав, что вам стоило бы\nперечитать руководство."
+  },
+  {
+    "id": "gverbs:415",
+    "en": "You can't talk to the ",
+    "ru": "Нельзя поговорить с таким предметом: "
+  },
+  {
+    "id": "gverbs:417",
+    "en": "OPTIONAL",
+    "ru": "НЕОБЯЗАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:418",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:419",
+    "en": "You can't go more than part way through the curtain.",
+    "ru": "Сквозь занавес удаётся пройти лишь частично."
+  },
+  {
+    "id": "gverbs:420",
+    "en": "You hit your head against the ",
+    "ru": "При этой попытке вы ударяетесь головой о предмет: "
+  },
+  {
+    "id": "gverbs:421",
+    "en": " as you attempt this feat.",
+    "ru": " со всего размаху."
+  },
+  {
+    "id": "gverbs:422",
+    "en": "That would involve quite a contortion!",
+    "ru": "Для этого пришлось бы изрядно извернуться!"
+  },
+  {
+    "id": "gverbs:423",
+    "en": "A terrific throw! The ",
+    "ru": "Отличный бросок! Предмет: "
+  },
+  {
+    "id": "gverbs:424",
+    "en": " hits you squarely in the head. Normally,\nthis wouldn't do much damage, but by incredible mischance, you fall over\nbackwards trying to duck, and break your neck, justice being swift and\nmerciful in the Great Underground Empire.",
+    "ru": " попадает вам точно в голову. Обычно\nэто не причинило бы особого вреда, но по невероятному невезению вы падаете\nнавзничь, пытаясь уклониться, и ломаете шею. Правосудие в Великой Подземной Империи\nскоро и милосердно."
+  },
+  {
+    "id": "gverbs:425",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:426",
+    "en": " ducks as the ",
+    "ru": " — пригибается, пока предмет: "
+  },
+  {
+    "id": "gverbs:427",
+    "en": " flies by and crashes to the ground.",
+    "ru": " пролетает мимо и с грохотом падает на землю."
+  },
+  {
+    "id": "gverbs:428",
+    "en": "Thrown.",
+    "ru": "Брошено."
+  },
+  {
+    "id": "gverbs:429",
+    "en": "Huh?",
+    "ru": "Что?"
+  },
+  {
+    "id": "gverbs:430",
+    "en": "You can't throw anything off of that!",
+    "ru": "С этого ничего не сбросить!"
+  },
+  {
+    "id": "gverbs:431",
+    "en": "You can't tie anything to yourself.",
+    "ru": "Нельзя ничего привязать к себе."
+  },
+  {
+    "id": "gverbs:432",
+    "en": "You can't tie the ",
+    "ru": "Не получится привязать предмет: "
+  },
+  {
+    "id": "gverbs:433",
+    "en": " to that.",
+    "ru": " к этому."
+  },
+  {
+    "id": "gverbs:434",
+    "en": "You could certainly never tie it with that!",
+    "ru": "Этим точно ничего не привязать!"
+  },
+  {
+    "id": "gverbs:435",
+    "en": "Nothing happens.",
+    "ru": "Ничего не происходит."
+  },
+  {
+    "id": "gverbs:436",
+    "en": "You should turn the ",
+    "ru": "Укажите, во что повернуть предмет: "
+  },
+  {
+    "id": "gverbs:437",
+    "en": " to something.",
+    "ru": " — нужно выбрать положение."
+  },
+  {
+    "id": "gverbs:438",
+    "en": "Your bare hands don't appear to be enough.",
+    "ru": "Голых рук, похоже, недостаточно."
+  },
+  {
+    "id": "gverbs:439",
+    "en": "You can't turn that!",
+    "ru": "Это нельзя повернуть!"
+  },
+  {
+    "id": "gverbs:440",
+    "en": "This has no effect.",
+    "ru": "Никакого эффекта."
+  },
+  {
+    "id": "gverbs:441",
+    "en": "This cannot be tied, so it cannot be untied!",
+    "ru": "Если это нельзя привязать, то и отвязать не получится!"
+  },
+  {
+    "id": "gverbs:442",
+    "en": "OPTIONAL",
+    "ru": "НЕОБЯЗАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:443",
+    "en": "Time passes...",
+    "ru": "Время идёт..."
+  },
+  {
+    "id": "gverbs:444",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:445",
+    "en": "You can't go that way.",
+    "ru": "Туда не пройти."
+  },
+  {
+    "id": "gverbs:446",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:447",
+    "en": " is closed.",
+    "ru": " — закрыто."
+  },
+  {
+    "id": "gverbs:448",
+    "en": "There are odd noises in the darkness, and there is no exit in that\ndirection.",
+    "ru": "Из темноты доносятся странные звуки, и в том направлении\nвыхода нет."
+  },
+  {
+    "id": "gverbs:449",
+    "en": "Oh, no! You have walked into a den of hungry grues and it's dinner time!",
+    "ru": "О нет! Вы забрели в логово голодных гру, а у них как раз время обеда!"
+  },
+  {
+    "id": "gverbs:450",
+    "en": "Oh, no! You have walked into the slavering fangs of a lurking grue!",
+    "ru": "О нет! Вы угодили прямо в слюнявую пасть притаившегося гру!"
+  },
+  {
+    "id": "gverbs:451",
+    "en": "You can't go that way.",
+    "ru": "Туда не пройти."
+  },
+  {
+    "id": "gverbs:452",
+    "en": "Use compass directions for movement.",
+    "ru": "Для перемещения используйте стороны света."
+  },
+  {
+    "id": "gverbs:453",
+    "en": "It's here!",
+    "ru": "Это здесь!"
+  },
+  {
+    "id": "gverbs:454",
+    "en": "You should supply a direction!",
+    "ru": "Нужно указать направление!"
+  },
+  {
+    "id": "gverbs:455",
+    "en": "Waving the ",
+    "ru": "Махать предметом: "
+  },
+  {
+    "id": "gverbs:456",
+    "en": "You can't wear the ",
+    "ru": "Нельзя надеть такой предмет: "
+  },
+  {
+    "id": "gverbs:458",
+    "en": "Naturally!",
+    "ru": "Разумеется!"
+  },
+  {
+    "id": "gverbs:459",
+    "en": "You cannot wind up a ",
+    "ru": "Нельзя завести такой предмет: "
+  },
+  {
+    "id": "gverbs:461",
+    "en": "With luck, your wish will come true.",
+    "ru": "Если повезёт, желание исполнится."
+  },
+  {
+    "id": "gverbs:462",
+    "en": "Aaaarrrrgggghhhh!",
+    "ru": "А-а-а-а-ар-р-р-гх!"
+  },
+  {
+    "id": "gverbs:463",
+    "en": "At your service!",
+    "ru": "К вашим услугам!"
+  },
+  {
+    "id": "gverbs:464",
+    "en": "Verb-Associated Routines",
+    "ru": "Подпрограммы, связанные с действиями"
+  },
+  {
+    "id": "gverbs:465",
+    "en": "Descriptions",
+    "ru": "Описания"
+  },
+  {
+    "id": "gverbs:466",
+    "en": "OPTIONAL",
+    "ru": "НЕОБЯЗАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:467",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:468",
+    "en": "It is pitch black.",
+    "ru": "Кромешная тьма."
+  },
+  {
+    "id": "gverbs:469",
+    "en": " You are likely to be eaten by a grue.",
+    "ru": " Вас, скорее всего, съест гру."
+  },
+  {
+    "id": "gverbs:470",
+    "en": "The ground continues to slope upwards away from the lake. You can barely\ndetect a dim light from the east.",
+    "ru": "Земля постепенно поднимается по мере удаления от озера. Вы едва\nразличаете тусклый свет на востоке."
+  },
+  {
+    "id": "gverbs:471",
+    "en": "Was <TELL D ,HERE CR>",
+    "ru": "Ранее <ВЫВЕСТИ ОПИСАНИЕ ТЕКУЩЕЙ КОМНАТЫ>"
+  },
+  {
+    "id": "gverbs:472",
+    "en": ", in the ",
+    "ru": ", внутри: "
+  },
+  {
+    "id": "gverbs:473",
+    "en": "(You are in the ",
+    "ru": "(Вы внутри: "
+  },
+  {
+    "id": "gverbs:475",
+    "en": "OPTIONAL",
+    "ru": "НЕОБЯЗАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:476",
+    "en": "Only bats can see in the dark. And you're not one.",
+    "ru": "Только летучие мыши видят в темноте. А вы не из них."
+  },
+  {
+    "id": "gverbs:477",
+    "en": "DESCRIBE-OBJECT -- takes object and flag.  if flag is true will print a\nlong description (fdesc or ldesc), otherwise will print short.",
+    "ru": "ОПИСАТЬ-ПРЕДМЕТ принимает предмет и флаг. Если флаг установлен, выводится\nподробное описание; иначе — краткое."
+  },
+  {
+    "id": "gverbs:478",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:479",
+    "en": "There is a ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:480",
+    "en": " here",
+    "ru": " — здесь"
+  },
+  {
+    "id": "gverbs:481",
+    "en": " (providing light)",
+    "ru": " (даёт свет)"
+  },
+  {
+    "id": "gverbs:484",
+    "en": " (providing light)",
+    "ru": " (даёт свет)"
+  },
+  {
+    "id": "gverbs:485",
+    "en": " (being worn)",
+    "ru": " (надето)"
+  },
+  {
+    "id": "gverbs:486",
+    "en": " (floating in midair)",
+    "ru": " (парит в воздухе)"
+  },
+  {
+    "id": "gverbs:487",
+    "en": " (outside the ",
+    "ru": " (снаружи: "
+  },
+  {
+    "id": "gverbs:489",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:491",
+    "en": "and ",
+    "ru": "и "
+  },
+  {
+    "id": "gverbs:493",
+    "en": "OPTIONAL",
+    "ru": "НЕОБЯЗАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:494",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:495",
+    "en": "There is a ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:496",
+    "en": " here.",
+    "ru": " — здесь."
+  },
+  {
+    "id": "gverbs:497",
+    "en": "not in Zork III",
+    "ru": "не используется в Зорке III"
+  },
+  {
+    "id": "gverbs:498",
+    "en": "not in Zork III",
+    "ru": "не используется в Зорке III"
+  },
+  {
+    "id": "gverbs:499",
+    "en": "not in Zork III",
+    "ru": "не используется в Зорке III"
+  },
+  {
+    "id": "gverbs:500",
+    "en": "Your collection of treasures consists of:",
+    "ru": "Ваша коллекция сокровищ:"
+  },
+  {
+    "id": "gverbs:501",
+    "en": "You are carrying:",
+    "ru": "Вы несёте:"
+  },
+  {
+    "id": "gverbs:502",
+    "en": "Sitting on the ",
+    "ru": "На предмете: "
+  },
+  {
+    "id": "gverbs:503",
+    "en": " is: ",
+    "ru": " находится: "
+  },
+  {
+    "id": "gverbs:504",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:505",
+    "en": " is holding: ",
+    "ru": " — держит: "
+  },
+  {
+    "id": "gverbs:506",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:507",
+    "en": " contains:",
+    "ru": " — содержит:"
+  },
+  {
+    "id": "gverbs:508",
+    "en": "Scoring",
+    "ru": "Подсчёт очков"
+  },
+  {
+    "id": "gverbs:509",
+    "en": "An almost inaudible voice whispers in your ear, \"Look to your treasures\nfor the final secret.\"",
+    "ru": "Почти неслышный голос шепчет вам на ухо: «Ищите последнюю тайну\nсреди своих сокровищ»."
+  },
+  {
+    "id": "gverbs:510",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:512",
+    "en": "Death",
+    "ru": "Смерть"
+  },
+  {
+    "id": "gverbs:513",
+    "en": "JIGS-UP is in ACTIONS.ZIL",
+    "ru": "Функция ГИБЕЛЬ находится в ACTIONS.ZIL"
+  },
+  {
+    "id": "gverbs:514",
+    "en": "RANDOMIZE-OBJECTS is in ACTIONS.ZIL",
+    "ru": "Функция ПЕРЕМЕШАТЬ-ПРЕДМЕТЫ находится в ACTIONS.ZIL"
+  },
+  {
+    "id": "gverbs:515",
+    "en": "KILL-INTERRUPTS is in ACTIONS.ZIL",
+    "ru": "Функция ОТКЛЮЧИТЬ-СОБЫТИЯ находится в ACTIONS.ZIL"
+  },
+  {
+    "id": "gverbs:516",
+    "en": "Object Manipulation",
+    "ru": "Действия с предметами"
+  },
+  {
+    "id": "gverbs:517",
+    "en": "OPTIONAL",
+    "ru": "НЕОБЯЗАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:518",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:519",
+    "en": "Your hand passes through its object.",
+    "ru": "Ваша рука проходит сквозь предмет."
+  },
+  {
+    "id": "gverbs:520",
+    "en": "You can't reach that. It's floating above your head.",
+    "ru": "Не достать: это парит у вас над головой."
+  },
+  {
+    "id": "gverbs:521",
+    "en": "It seems rooted to the spot.",
+    "ru": "Похоже, это намертво прикреплено."
+  },
+  {
+    "id": "gverbs:522",
+    "en": "Kludge for parser calling itake",
+    "ru": "Обходной путь для вызова функции взять из анализатора команд"
+  },
+  {
+    "id": "gverbs:523",
+    "en": "Your load is too heavy",
+    "ru": "Ваша ноша слишком тяжела"
+  },
+  {
+    "id": "gverbs:524",
+    "en": ", especially in light of your condition.",
+    "ru": ", особенно с учётом вашего состояния."
+  },
+  {
+    "id": "gverbs:526",
+    "en": "You're holding too many things already!",
+    "ru": "Вы и так несёте слишком много вещей!"
+  },
+  {
+    "id": "gverbs:527",
+    "en": "When you touch the ",
+    "ru": "Стоит вам коснуться предмета: "
+  },
+  {
+    "id": "gverbs:528",
+    "en": " it immediately disappears!",
+    "ru": " — как он тут же исчезает!"
+  },
+  {
+    "id": "gverbs:529",
+    "en": "You're not carrying the ",
+    "ru": "У вас нет предмета: "
+  },
+  {
+    "id": "gverbs:531",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:532",
+    "en": " is closed.",
+    "ru": " — закрыто."
+  },
+  {
+    "id": "gverbs:533",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:534",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:535",
+    "en": "Miscellaneous",
+    "ru": "Разное"
+  },
+  {
+    "id": "gverbs:542",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:543",
+    "en": " isn't here!",
+    "ru": " — здесь отсутствует!"
+  },
+  {
+    "id": "gverbs:544",
+    "en": " doesn't seem to work.",
+    "ru": " — похоже, не работает."
+  },
+  {
+    "id": "gverbs:545",
+    "en": " isn't notably helpful.",
+    "ru": " — особой пользы нет."
+  },
+  {
+    "id": "gverbs:546",
+    "en": " has no effect.",
+    "ru": " — никакого эффекта."
+  },
+  {
+    "id": "gverbs:547",
+    "en": "You can't go there in a ",
+    "ru": "Туда нельзя попасть, находясь внутри: "
+  },
+  {
+    "id": "gverbs:549",
+    "en": "You can't go there without a vehicle.",
+    "ru": "Без транспорта туда не попасть."
+  },
+  {
+    "id": "gverbs:550",
+    "en": "OPTIONAL",
+    "ru": "НЕОБЯЗАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:551",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:552",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:553",
+    "en": " comes to a rest on the shore.",
+    "ru": " — останавливается у берега."
+  },
+  {
+    "id": "gverbs:554",
+    "en": "The balloon lands.",
+    "ru": "Воздушный шар приземляется."
+  },
+  {
+    "id": "gverbs:555",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:556",
+    "en": " comes to a stop.",
+    "ru": " — останавливается."
+  },
+  {
+    "id": "gverbs:557",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:558",
+    "en": " comes to a stop.",
+    "ru": " — останавливается."
+  },
+  {
+    "id": "gverbs:559",
+    "en": "There are sinister gurgling noises in the darkness all around you!",
+    "ru": "Вокруг вас из темноты доносится зловещее бульканье!"
+  },
+  {
+    "id": "gverbs:560",
+    "en": "Oh, no! Dozen of lurking grues attack and devour you! You must have\nstumbled into an authentic grue lair!",
+    "ru": "О нет! На вас набрасывается десяток притаившихся гру и пожирает вас! Вы, должно быть,\nзабрели в самое настоящее логово гру!"
+  },
+  {
+    "id": "gverbs:561",
+    "en": "Oh, no! A lurking grue slithered into the ",
+    "ru": "О нет! Притаившийся гру проскользнул в "
+  },
+  {
+    "id": "gverbs:562",
+    "en": "room",
+    "ru": "комнату"
+  },
+  {
+    "id": "gverbs:563",
+    "en": " and devoured you!",
+    "ru": " и сожрал вас!"
+  },
+  {
+    "id": "gverbs:564",
+    "en": "You have moved into a dark place.",
+    "ru": "Вы оказались в тёмном месте."
+  },
+  {
+    "id": "gverbs:565",
+    "en": "The ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "gverbs:566",
+    "en": " leaves the room.",
+    "ru": " — покидает комнату."
+  },
+  {
+    "id": "gverbs:567",
+    "en": "no double description",
+    "ru": "без повторного описания"
+  },
+  {
+    "id": "gverbs:568",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:569",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:570",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:571",
+    "en": "AUX",
+    "ru": "ВСПОМОГАТЕЛЬНЫЕ"
+  },
+  {
+    "id": "gverbs:572",
+    "en": "finds room beyond given door",
+    "ru": "находит комнату за указанной дверью"
+  },
+  {
+    "id": "gverbs:573",
+    "en": "You can't swim in the dungeon.",
+    "ru": "В подземелье нельзя плавать."
+  },
+  {
+    "id": "gverbs:574",
+    "en": "Hello.",
+    "ru": "Здравствуйте."
+  },
+  {
+    "id": "gverbs:575",
+    "en": "Good day.",
+    "ru": "Добрый день."
+  },
+  {
+    "id": "gverbs:576",
+    "en": "Nice weather we've been having lately.",
+    "ru": "В последнее время стоит хорошая погода."
+  },
+  {
+    "id": "gverbs:577",
+    "en": "Goodbye.",
+    "ru": "До свидания."
+  },
+  {
+    "id": "gverbs:578",
+    "en": "A valiant attempt.",
+    "ru": "Отважная попытка."
+  },
+  {
+    "id": "gverbs:579",
+    "en": "You can't be serious.",
+    "ru": "Вы ведь не всерьёз."
+  },
+  {
+    "id": "gverbs:580",
+    "en": "Not bloody likely.",
+    "ru": "Как бы не так."
+  },
+  {
+    "id": "gverbs:581",
+    "en": "An interesting idea...",
+    "ru": "Интересная мысль..."
+  },
+  {
+    "id": "gverbs:582",
+    "en": "What a concept!",
+    "ru": "Вот это идея!"
+  },
+  {
+    "id": "gverbs:583",
+    "en": "Look around.",
+    "ru": "Осмотритесь."
+  },
+  {
+    "id": "gverbs:584",
+    "en": "Too late for that.",
+    "ru": "Для этого уже поздно."
+  },
+  {
+    "id": "gverbs:585",
+    "en": "Have your eyes checked.",
+    "ru": "Проверьте зрение."
+  }
+]

@@ -1,0 +1,597 @@
+[
+  {
+    "id": "gparser:0",
+    "en": "Generic PARSER file for\n\t\t\t    The ZORK Trilogy\n\t\t       started on 7/28/83 by MARC",
+    "ru": "Общий файл PARSER для\n\t\t\t    трилогии ЗОРК\n\t\t       начат 28.07.1983, MARC"
+  },
+  {
+    "id": "gparser:1",
+    "en": "WHICH and TRAP retrofixes installed",
+    "ru": "Установлены исправления WHICH и TRAP"
+  },
+  {
+    "id": "gparser:2",
+    "en": "Parser global variable convention:  All parser globals will\n  begin with 'P-'.  Local variables are not restricted in any\n  way.\n",
+    "ru": "Правило глобальных переменных парсера: все они\n  начинаются с P-. Локальные переменные не ограничены\n  этим правилом.\n"
+  },
+  {
+    "id": "gparser:4",
+    "en": "pointers used by CLAUSE-COPY (source/destination beginning/end pointers)",
+    "ru": "указатели CLAUSE-COPY (начало и конец источника и назначения)"
+  },
+  {
+    "id": "gparser:5",
+    "en": "INBUF - Input buffer for READ",
+    "ru": "INBUF — буфер ввода READ"
+  },
+  {
+    "id": "gparser:6",
+    "en": "word pointer to unknown token in P-LEXV",
+    "ru": "указатель на неизвестное слово в P-LEXV"
+  },
+  {
+    "id": "gparser:7",
+    "en": "word pointer to sentence start in P-LEXV",
+    "ru": "указатель на начало предложения в P-LEXV"
+  },
+  {
+    "id": "gparser:8",
+    "en": "byte length of unparsed tokens in P-LEXV",
+    "ru": "длина неразобранных слов в P-LEXV в байтах"
+  },
+  {
+    "id": "gparser:9",
+    "en": "byte pointer to first free byte in OOPS-INBUF",
+    "ru": "указатель на первый свободный байт OOPS-INBUF"
+  },
+  {
+    "id": "gparser:10",
+    "en": "Parse-cont variable",
+    "ru": "Переменная продолжения разбора"
+  },
+  {
+    "id": "gparser:11",
+    "en": "Orphan flag",
+    "ru": "Флаг неполной фразы"
+  },
+  {
+    "id": "gparser:12",
+    "en": "Parser variables and temporaries",
+    "ru": "Переменные парсера и временные значения"
+  },
+  {
+    "id": "gparser:13",
+    "en": "Byte offset to # of entries in LEXV",
+    "ru": "Смещение числа записей LEXV в байтах"
+  },
+  {
+    "id": "gparser:14",
+    "en": "Word offset to start of LEXV entries",
+    "ru": "Смещение начала записей LEXV в словах"
+  },
+  {
+    "id": "gparser:15",
+    "en": "Number of words per LEXV entry",
+    "ru": "Количество слов в записи LEXV"
+  },
+  {
+    "id": "gparser:16",
+    "en": "Offset to parts of speech byte",
+    "ru": "Смещение байта частей речи"
+  },
+  {
+    "id": "gparser:17",
+    "en": "Offset to first part of speech",
+    "ru": "Смещение первой части речи"
+  },
+  {
+    "id": "gparser:18",
+    "en": "First part of speech bit mask in PSOFF byte",
+    "ru": "Битовая маска первой части речи в байте PSOFF"
+  },
+  {
+    "id": "gparser:19",
+    "en": " Grovel down the input finding the verb, prepositions, and noun clauses.\n   If the input is <direction> or <walk> <direction>, fall out immediately\n   setting PRSA to ,V?WALK and PRSO to <direction>.  Otherwise, perform\n   all required orphaning, syntax checking, and noun clause lookup.",
+    "ru": " Просмотреть ввод, находя глагол, предлоги и группы существительных.\n   Если введено направление или движение в направлении, сразу выйти,\n   задав PRSA значение V?WALK, а PRSO — направление. Иначе выполнить\n   дополнение неполных фраз, проверку синтаксиса и поиск существительных."
+  },
+  {
+    "id": "gparser:20",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:22",
+    "en": "I beg your pardon?",
+    "ru": "Простите?"
+  },
+  {
+    "id": "gparser:23",
+    "en": "I can't help your clumsiness.",
+    "ru": "Я не могу исправить вашу неуклюжесть."
+  },
+  {
+    "id": "gparser:24",
+    "en": "Sorry, you can't correct mistakes in quoted text.",
+    "ru": "Извините, исправить ошибку внутри цитаты нельзя."
+  },
+  {
+    "id": "gparser:25",
+    "en": "Warning: only the first word after OOPS is used.",
+    "ru": "Внимание: после команды исправления используется только первое слово."
+  },
+  {
+    "id": "gparser:26",
+    "en": "maybe fix oops vs. chars.?",
+    "ru": "возможно, исправить обработку oops и символов?"
+  },
+  {
+    "id": "gparser:27",
+    "en": "There was no word to replace!",
+    "ru": "Нет слова, которое можно заменить!"
+  },
+  {
+    "id": "gparser:28",
+    "en": "Beg pardon?",
+    "ru": "Простите?"
+  },
+  {
+    "id": "gparser:29",
+    "en": "It's difficult to repeat fragments.",
+    "ru": "Трудно повторить незавершённую фразу."
+  },
+  {
+    "id": "gparser:30",
+    "en": "That would just repeat a mistake.",
+    "ru": "Так вы лишь повторите ошибку."
+  },
+  {
+    "id": "gparser:31",
+    "en": "I couldn't understand that sentence.",
+    "ru": "Не удалось понять эту фразу."
+  },
+  {
+    "id": "gparser:32",
+    "en": "Last NOT added 7/3",
+    "ru": "Последний NOT добавлен 03.07"
+  },
+  {
+    "id": "gparser:33",
+    "en": "There were too many nouns in that sentence.",
+    "ru": "В этой фразе слишком много предметов."
+  },
+  {
+    "id": "gparser:34",
+    "en": "Please consult your manual for the correct way to talk to other people\nor creatures.",
+    "ru": "Правила обращения к другим людям и существам\nможно найти в руководстве к игре."
+  },
+  {
+    "id": "gparser:35",
+    "en": "For AGAIN purposes, put contents of one LEXV table into another.",
+    "ru": "Для AGAIN скопировать содержимое одной таблицы LEXV в другую."
+  },
+  {
+    "id": "gparser:36",
+    "en": "OPTIONAL",
+    "ru": "OPTIONAL"
+  },
+  {
+    "id": "gparser:37",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:38",
+    "en": "Put contents of one INBUF into another",
+    "ru": "Скопировать содержимое одного INBUF в другой"
+  },
+  {
+    "id": "gparser:39",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:40",
+    "en": "Put the word in the positions specified from P-INBUF to the end of\nOOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV",
+    "ru": "Скопировать слово из указанных позиций P-INBUF в конец\nOOPS-INBUF, сохранив нужные указатели в AGAIN-LEXV"
+  },
+  {
+    "id": "gparser:41",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:42",
+    "en": "Check whether word pointed at by PTR is the correct part of speech.\n   The second argument is the part of speech (,PS?<part of speech>).  The\n   3rd argument (,P1?<part of speech>), if given, causes the value\n   for that part of speech to be returned.",
+    "ru": "Проверить часть речи слова, на которое указывает PTR.\n   Второй аргумент задаёт часть речи (,PS?<часть речи>).\n   Если указан третий аргумент (,P1?<часть речи>), вернуть\n   значение для этой части речи."
+  },
+  {
+    "id": "gparser:43",
+    "en": "OPTIONAL",
+    "ru": "OPTIONAL"
+  },
+  {
+    "id": "gparser:44",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:45",
+    "en": " Scan through a noun clause, leave a pointer to its starting location",
+    "ru": " Просмотреть группу существительного и оставить указатель на её начало"
+  },
+  {
+    "id": "gparser:46",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:47",
+    "en": "ADDED 4/27 FOR TURTLE,UP",
+    "ru": "ДОБАВЛЕНО 27.04 ДЛЯ TURTLE,UP"
+  },
+  {
+    "id": "gparser:48",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:49",
+    "en": "New ORPHAN-MERGE for TRAP Retrofix 6/21/84",
+    "ru": "Новый ORPHAN-MERGE для исправления TRAP от 21.06.1984"
+  },
+  {
+    "id": "gparser:50",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:51",
+    "en": "New ACLAUSE-WIN for TRAP retrofix 6/21/84",
+    "ru": "Новый ACLAUSE-WIN для исправления TRAP от 21.06.1984"
+  },
+  {
+    "id": "gparser:52",
+    "en": "Print undefined word in input.\n   PTR points to the unknown word in P-LEXV",
+    "ru": "Вывести неизвестное слово из ввода.\n   PTR указывает на неизвестное слово в P-LEXV"
+  },
+  {
+    "id": "gparser:53",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:54",
+    "en": "Nothing happens.",
+    "ru": "Ничего не происходит."
+  },
+  {
+    "id": "gparser:55",
+    "en": "I don't know the word \"",
+    "ru": "Мне неизвестно слово «"
+  },
+  {
+    "id": "gparser:57",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:58",
+    "en": "Nothing happens.",
+    "ru": "Ничего не происходит."
+  },
+  {
+    "id": "gparser:59",
+    "en": "You used the word \"",
+    "ru": "Слово «"
+  },
+  {
+    "id": "gparser:60",
+    "en": "\" in a way that I don't understand.",
+    "ru": "» использовано в непонятном для меня смысле."
+  },
+  {
+    "id": "gparser:61",
+    "en": " Perform syntax matching operations, using P-ITBL as the source of\n   the verb and adjectives for this input.  Returns false if no\n   syntax matches, and does it's own orphaning.  If return is true,\n   the syntax is saved in P-SYNTAX.",
+    "ru": " Проверить синтаксис, используя P-ITBL как источник\n   глагола и прилагательных текущего ввода. Вернуть false, если\n   подходящего синтаксиса нет, и самостоятельно дополнить неполную фразу.\n   При true сохранить найденный синтаксис в P-SYNTAX."
+  },
+  {
+    "id": "gparser:62",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:63",
+    "en": "There was no verb in that sentence!",
+    "ru": "В этой фразе нет действия!"
+  },
+  {
+    "id": "gparser:64",
+    "en": "That sentence isn't one I recognize.",
+    "ru": "Такая фраза мне непонятна."
+  },
+  {
+    "id": "gparser:65",
+    "en": "That question can't be answered.",
+    "ru": "На этот вопрос нельзя ответить."
+  },
+  {
+    "id": "gparser:66",
+    "en": "What do you want to ",
+    "ru": "Что вы хотите сделать: "
+  },
+  {
+    "id": "gparser:67",
+    "en": "tell",
+    "ru": "сказать"
+  },
+  {
+    "id": "gparser:70",
+    "en": "\"I don't understand! What are you referring to?\"",
+    "ru": "«Не понимаю! Что вы имеете в виду?»"
+  },
+  {
+    "id": "gparser:71",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:72",
+    "en": "OPTIONAL",
+    "ru": "OPTIONAL"
+  },
+  {
+    "id": "gparser:73",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:74",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:77",
+    "en": "the ",
+    "ru": " "
+  },
+  {
+    "id": "gparser:78",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:80",
+    "en": "through",
+    "ru": "через"
+  },
+  {
+    "id": "gparser:81",
+    "en": "OPTIONAL",
+    "ru": "OPTIONAL"
+  },
+  {
+    "id": "gparser:82",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:83",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:84",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:85",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:87",
+    "en": " of",
+    "ru": " из"
+  },
+  {
+    "id": "gparser:89",
+    "en": "your hands",
+    "ru": "ваши руки"
+  },
+  {
+    "id": "gparser:90",
+    "en": "the ",
+    "ru": " "
+  },
+  {
+    "id": "gparser:93",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:94",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:95",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:96",
+    "en": "OPTIONAL",
+    "ru": "OPTIONAL"
+  },
+  {
+    "id": "gparser:97",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:98",
+    "en": "There seems to be a noun missing in that sentence!",
+    "ru": "Кажется, в этой фразе не хватает предмета!"
+  },
+  {
+    "id": "gparser:99",
+    "en": "(How about the ",
+    "ru": "(Может быть, предмет "
+  },
+  {
+    "id": "gparser:101",
+    "en": "There seems to be a noun missing in that sentence!",
+    "ru": "Кажется, в этой фразе не хватает предмета!"
+  },
+  {
+    "id": "gparser:102",
+    "en": "next added 1/2/85 by JW",
+    "ru": "next добавлен 02.01.1985, JW"
+  },
+  {
+    "id": "gparser:103",
+    "en": "Changed 6/10/83 - MARC",
+    "ru": "Изменено 10.06.1983, MARC"
+  },
+  {
+    "id": "gparser:104",
+    "en": "It's too dark to see!",
+    "ru": "Слишком темно, ничего не видно!"
+  },
+  {
+    "id": "gparser:105",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:106",
+    "en": "Which ",
+    "ru": "Какой именно предмет "
+  },
+  {
+    "id": "gparser:107",
+    "en": " do you mean, ",
+    "ru": " вы имеете в виду: "
+  },
+  {
+    "id": "gparser:108",
+    "en": "the ",
+    "ru": " "
+  },
+  {
+    "id": "gparser:110",
+    "en": " or ",
+    "ru": " или "
+  },
+  {
+    "id": "gparser:113",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:114",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:115",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:116",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:117",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:118",
+    "en": "I don't see what you're referring to.",
+    "ru": "Я не вижу, что вы имеете в виду."
+  },
+  {
+    "id": "gparser:119",
+    "en": "You don't have that!",
+    "ru": "У вас этого нет!"
+  },
+  {
+    "id": "gparser:120",
+    "en": "You don't have the ",
+    "ru": "У вас нет предмета "
+  },
+  {
+    "id": "gparser:122",
+    "en": "(Taken)",
+    "ru": "(Взято)"
+  },
+  {
+    "id": "gparser:123",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:124",
+    "en": "You can't use multiple ",
+    "ru": "Здесь нельзя указать несколько "
+  },
+  {
+    "id": "gparser:126",
+    "en": "direct objects with \"",
+    "ru": "прямых дополнений с действием «"
+  },
+  {
+    "id": "gparser:127",
+    "en": "tell",
+    "ru": "сказать"
+  },
+  {
+    "id": "gparser:129",
+    "en": "OPTIONAL",
+    "ru": "OPTIONAL"
+  },
+  {
+    "id": "gparser:130",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:131",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:132",
+    "en": "OPTIONAL",
+    "ru": "OPTIONAL"
+  },
+  {
+    "id": "gparser:133",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:134",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:135",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "gparser:136",
+    "en": "can player TOUCH object?",
+    "ru": "может ли игрок ДОТРОНУТЬСЯ до предмета?"
+  },
+  {
+    "id": "gparser:137",
+    "en": "revised 5/2/84 by SEM and SWG",
+    "ru": "изменено 02.05.1984, SEM и SWG"
+  }
+]

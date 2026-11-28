@@ -1,0 +1,2312 @@
+[
+  {
+    "id": "1actions:480",
+    "en": "already lit.",
+    "ru": "уже зажжены."
+  },
+  {
+    "id": "1actions:481",
+    "en": "lit.",
+    "ru": "зажжены."
+  },
+  {
+    "id": "1actions:482",
+    "en": "You realize, just in time, that the candles are already lighted.",
+    "ru": "Вы вовремя замечаете, что свечи уже горят."
+  },
+  {
+    "id": "1actions:483",
+    "en": "The heat from the torch is so intense that the candles are vaporized.",
+    "ru": "Жар факела настолько силён, что свечи испаряются."
+  },
+  {
+    "id": "1actions:484",
+    "en": "You have to light them with something that's burning, you know.",
+    "ru": "Чтобы зажечь свечи, нужен какой-нибудь огонь."
+  },
+  {
+    "id": "1actions:485",
+    "en": "Let's see, how many objects in a pair? Don't tell me, I'll get it.",
+    "ru": "Посмотрим, сколько предметов в паре? Не подсказывайте, я сам догадаюсь."
+  },
+  {
+    "id": "1actions:486",
+    "en": "The flame is extinguished.",
+    "ru": "Пламя погасло."
+  },
+  {
+    "id": "1actions:487",
+    "en": " It's really dark in here....",
+    "ru": " Здесь совсем темно...."
+  },
+  {
+    "id": "1actions:488",
+    "en": "The candles are not lighted.",
+    "ru": "Свечи не зажжены."
+  },
+  {
+    "id": "1actions:489",
+    "en": "That wouldn't be smart.",
+    "ru": "Это было бы неразумно."
+  },
+  {
+    "id": "1actions:490",
+    "en": "The candles are ",
+    "ru": "Свечи "
+  },
+  {
+    "id": "1actions:491",
+    "en": "burning.",
+    "ru": "горят."
+  },
+  {
+    "id": "1actions:492",
+    "en": "out.",
+    "ru": "погасли."
+  },
+  {
+    "id": "1actions:493",
+    "en": "The candles grow shorter.",
+    "ru": "Свечи становятся короче."
+  },
+  {
+    "id": "1actions:494",
+    "en": "The candles are becoming quite short.",
+    "ru": "От свечей осталось совсем немного."
+  },
+  {
+    "id": "1actions:495",
+    "en": "The candles won't last long now.",
+    "ru": "Свечи скоро догорят."
+  },
+  {
+    "id": "1actions:496",
+    "en": "A gust of wind blows out your candles!",
+    "ru": "Порыв ветра задувает свечи!"
+  },
+  {
+    "id": "1actions:497",
+    "en": "It is now completely dark.",
+    "ru": "Теперь стало совершенно темно."
+  },
+  {
+    "id": "1actions:498",
+    "en": "SUBTITLE ASSORTED WEAPONS",
+    "ru": "ПОДЗАГОЛОВОК РАЗНОЕ ОРУЖИЕ"
+  },
+  {
+    "id": "1actions:499",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:500",
+    "en": "Your sword is glowing with a faint blue glow.",
+    "ru": "Ваш меч слабо светится голубым."
+  },
+  {
+    "id": "1actions:501",
+    "en": "Your sword is glowing very brightly.",
+    "ru": "Ваш меч ярко сияет."
+  },
+  {
+    "id": "1actions:502",
+    "en": "SUBTITLE COAL MINE",
+    "ru": "ПОДЗАГОЛОВОК УГОЛЬНАЯ ШАХТА"
+  },
+  {
+    "id": "1actions:503",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:504",
+    "en": "How sad for an aspiring adventurer to light a ",
+    "ru": "Как печально для начинающего искателя приключений зажечь "
+  },
+  {
+    "id": "1actions:505",
+    "en": " in a room which\nreeks of gas. Fortunately, there is justice in the world.",
+    "ru": " в комнате,\nпропахшей газом. К счастью, справедливость в мире ещё существует."
+  },
+  {
+    "id": "1actions:506",
+    "en": "Oh dear. It appears that the smell coming from this room was coal gas.\nI would have thought twice about carrying flaming objects in here.",
+    "ru": "Ох. Похоже, в этой комнате пахло угольным газом.\nЯ бы дважды подумал, прежде чем входить сюда с открытым огнём."
+  },
+  {
+    "id": "1actions:507",
+    "en": "|\n      ** BOOOOOOOOOOOM **",
+    "ru": "|\n      ** БА-БА-А-А-А-АХ **"
+  },
+  {
+    "id": "1actions:508",
+    "en": "OPTIONAL",
+    "ru": "OPTIONAL"
+  },
+  {
+    "id": "1actions:509",
+    "en": "In the corner of the room on the ceiling is a large vampire bat who\nis obviously deranged and holding his nose.",
+    "ru": "В углу под потолком висит огромная летучая мышь-вампир.\nОна явно не в себе и зажимает нос."
+  },
+  {
+    "id": "1actions:510",
+    "en": "A large vampire bat, hanging from the ceiling, swoops down at you!",
+    "ru": "Огромная летучая мышь-вампир срывается с потолка и пикирует на вас!"
+  },
+  {
+    "id": "1actions:511",
+    "en": "You are in a small room which has doors only to the east and south.",
+    "ru": "Вы в маленькой комнате с выходами только на восток и юг."
+  },
+  {
+    "id": "1actions:512",
+    "en": "This is a large, cold room whose sole exit is to the north. In one\ncorner there is a machine which is reminiscent of a clothes\ndryer. On its face is a switch which is labelled \"START\".\nThe switch does not appear to be manipulable by any human hand (unless the\nfingers are about 1/16 by 1/4 inch). On the front of the machine is a large\nlid, which is ",
+    "ru": "Это большая холодная комната с единственным выходом на север. В одном\nуглу стоит машина, напоминающая сушилку для белья.\nНа передней панели есть переключатель с надписью «ПУСК».\nСудя по его размерам, повернуть его пальцами невозможно (разве что\nпальцы у вас толщиной полтора миллиметра). Спереди у машины большая\nкрышка. Сейчас она "
+  },
+  {
+    "id": "1actions:513",
+    "en": "open.",
+    "ru": "открыта."
+  },
+  {
+    "id": "1actions:514",
+    "en": "closed.",
+    "ru": "закрыта."
+  },
+  {
+    "id": "1actions:515",
+    "en": "It is far too large to carry.",
+    "ru": "Этот предмет слишком велик, чтобы его нести."
+  },
+  {
+    "id": "1actions:516",
+    "en": "The lid opens, revealing ",
+    "ru": "Крышка открывается. Внутри "
+  },
+  {
+    "id": "1actions:518",
+    "en": "The lid opens.",
+    "ru": "Крышка открывается."
+  },
+  {
+    "id": "1actions:519",
+    "en": "The lid closes.",
+    "ru": "Крышка закрывается."
+  },
+  {
+    "id": "1actions:520",
+    "en": "It's not clear how to turn it on with your bare hands.",
+    "ru": "Непонятно, как включить это голыми руками."
+  },
+  {
+    "id": "1actions:521",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:522",
+    "en": "The machine doesn't seem to want to do anything.",
+    "ru": "Машина, похоже, ничего не собирается делать."
+  },
+  {
+    "id": "1actions:523",
+    "en": "The machine comes to life (figuratively) with a dazzling display of\ncolored lights and bizarre noises. After a few moments, the\nexcitement abates.",
+    "ru": "Машина оживает — образно говоря — в ослепительном мелькании\nразноцветных огней и под странный грохот. Через несколько мгновений\nвсё стихает."
+  },
+  {
+    "id": "1actions:524",
+    "en": "It seems that a ",
+    "ru": "Похоже, предмет "
+  },
+  {
+    "id": "1actions:525",
+    "en": " won't do.",
+    "ru": " не подходит."
+  },
+  {
+    "id": "1actions:526",
+    "en": "The slag was rather insubstantial, and crumbles into dust at your touch.",
+    "ru": "Шлак оказался очень хрупким и рассыпался в пыль от вашего прикосновения."
+  },
+  {
+    "id": "1actions:527",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:528",
+    "en": "SUBTITLE OLD MAN RIVER, THAT OLD MAN RIVER...",
+    "ru": "ПОДЗАГОЛОВОК СТАРИК РЕКА, ЭТОТ СТАРИК РЕКА..."
+  },
+  {
+    "id": "1actions:529",
+    "en": "Suddenly, the rainbow appears to become solid and, I venture,\nwalkable (I think the giveaway was the stairs and bannister).",
+    "ru": "Внезапно радуга становится твёрдой. Кажется, по ней\nможно пройти (на это намекают лестница и перила)."
+  },
+  {
+    "id": "1actions:530",
+    "en": "A shimmering pot of gold appears at the end of the rainbow.",
+    "ru": "У конца радуги появляется сверкающий горшок с золотом."
+  },
+  {
+    "id": "1actions:531",
+    "en": "The rainbow seems to have become somewhat run-of-the-mill.",
+    "ru": "Радуга снова стала самой обыкновенной."
+  },
+  {
+    "id": "1actions:532",
+    "en": "The structural integrity of the rainbow is severely compromised,\nleaving you hanging in midair, supported only by water vapor. Bye.",
+    "ru": "Прочность радуги оставляет желать лучшего. Вы повисаете\nв воздухе, опираясь лишь на водяной пар. Прощайте."
+  },
+  {
+    "id": "1actions:533",
+    "en": "A dazzling display of color briefly emanates from the sceptre.",
+    "ru": "Скипетр на мгновение испускает ослепительную вспышку разноцветного света."
+  },
+  {
+    "id": "1actions:534",
+    "en": "You are at the top of Aragain Falls, an enormous waterfall with a\ndrop of about 450 feet. The only path here is on the north end.",
+    "ru": "Вы на вершине водопада Арагайн. Вода обрушивается здесь\nс высоты около 140 метров. Единственная тропа уходит на север."
+  },
+  {
+    "id": "1actions:535",
+    "en": "A solid rainbow spans the falls.",
+    "ru": "Над водопадом перекинулась твёрдая радуга."
+  },
+  {
+    "id": "1actions:536",
+    "en": "A beautiful rainbow can be seen over the falls and to the west.",
+    "ru": "Над водопадом на западе видна прекрасная радуга."
+  },
+  {
+    "id": "1actions:537",
+    "en": "From here?!?",
+    "ru": "Прямо отсюда?!?"
+  },
+  {
+    "id": "1actions:538",
+    "en": "You'll have to say which way...",
+    "ru": "Укажите направление..."
+  },
+  {
+    "id": "1actions:539",
+    "en": "Can you walk on water vapor?",
+    "ru": "Вы умеете ходить по водяному пару?"
+  },
+  {
+    "id": "1actions:540",
+    "en": "The Frigid River flows under the rainbow.",
+    "ru": "Под радугой течёт Ледяная река."
+  },
+  {
+    "id": "1actions:541",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:542",
+    "en": "No chance. Some moron punctured it.",
+    "ru": "Ничего не выйдет. Какой-то болван её проткнул."
+  },
+  {
+    "id": "1actions:543",
+    "en": "Well done. The boat is repaired.",
+    "ru": "Отлично. Лодка починена."
+  },
+  {
+    "id": "1actions:544",
+    "en": "You splash around for a while, fighting the current, then you drown.",
+    "ru": "Вы некоторое время барахтаетесь, борясь с течением, а затем тонете."
+  },
+  {
+    "id": "1actions:545",
+    "en": "You should get in the boat then launch it.",
+    "ru": "Сначала нужно сесть в лодку, а затем отчалить."
+  },
+  {
+    "id": "1actions:546",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:547",
+    "en": " floats for a moment, then sinks.",
+    "ru": " немного держится на воде, а затем тонет."
+  },
+  {
+    "id": "1actions:548",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:549",
+    "en": " splashes into the water and is gone forever.",
+    "ru": " падает в воду и исчезает навсегда."
+  },
+  {
+    "id": "1actions:550",
+    "en": "A look before leaping reveals that the river is wide and dangerous,\nwith swift currents and large, half-hidden rocks. You decide to forgo your\nswim.",
+    "ru": "Прежде чем прыгнуть, вы присматриваетесь: река широка и опасна,\nтечение быстрое, а из воды торчат огромные камни. Вы решаете\nвоздержаться от купания."
+  },
+  {
+    "id": "1actions:551",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:552",
+    "en": "The flow of the river carries you downstream.",
+    "ru": "Течение уносит вас вниз по реке."
+  },
+  {
+    "id": "1actions:553",
+    "en": "Unfortunately, the magic boat doesn't provide protection from\nthe rocks and boulders one meets at the bottom of waterfalls.\nIncluding this one.",
+    "ru": "К сожалению, волшебная лодка не спасает от скал\nи валунов, подстерегающих у подножия водопада.\nИ этого водопада тоже."
+  },
+  {
+    "id": "1actions:554",
+    "en": "OPTIONAL",
+    "ru": "OPTIONAL"
+  },
+  {
+    "id": "1actions:555",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:556",
+    "en": "Read the label for the boat's instructions.",
+    "ru": "Инструкция к лодке написана на ярлыке."
+  },
+  {
+    "id": "1actions:557",
+    "en": "You are on the ",
+    "ru": "Вы сейчас на воде: "
+  },
+  {
+    "id": "1actions:558",
+    "en": "reservoir",
+    "ru": "водохранилище"
+  },
+  {
+    "id": "1actions:559",
+    "en": "stream",
+    "ru": "ручей"
+  },
+  {
+    "id": "1actions:560",
+    "en": "river",
+    "ru": "река"
+  },
+  {
+    "id": "1actions:561",
+    "en": ", or have you forgotten?",
+    "ru": ", или вы забыли?"
+  },
+  {
+    "id": "1actions:562",
+    "en": "You can't launch it here.",
+    "ru": "Здесь нельзя спустить лодку на воду."
+  },
+  {
+    "id": "1actions:563",
+    "en": "It seems that the ",
+    "ru": "Похоже, предмет "
+  },
+  {
+    "id": "1actions:564",
+    "en": " didn't agree with the boat, as evidenced\nby the loud hissing noise issuing therefrom. With a pathetic sputter, the\nboat deflates, leaving you without.",
+    "ru": " не поладил с лодкой, судя\nпо громкому шипению. Жалобно сипя,\nлодка сдувается, оставляя вас без опоры."
+  },
+  {
+    "id": "1actions:565",
+    "en": "Another pathetic sputter, this time from you, heralds your drowning.",
+    "ru": "Следующий жалобный хрип — уже ваш: вы тонете."
+  },
+  {
+    "id": "1actions:566",
+    "en": "In other words, fighting the fierce currents of the Frigid River. You\nmanage to hold your own for a bit, but then you are carried over a\nwaterfall and into some nasty rocks. Ouch!",
+    "ru": "Иными словами, вы вступаете в схватку с бурным течением Ледяной реки.\nНекоторое время удаётся держаться, но затем вас сносит с\nводопада на весьма неприятные камни. Ай!"
+  },
+  {
+    "id": "1actions:567",
+    "en": "You're not in the boat!",
+    "ru": "Вы не в лодке!"
+  },
+  {
+    "id": "1actions:568",
+    "en": "Oops! Something sharp seems to have slipped and punctured the boat.\nThe boat deflates to the sounds of hissing, sputtering, and cursing.",
+    "ru": "Ой! Что-то острое соскользнуло и проткнуло лодку.\nОна сдувается под шипение, бульканье и проклятия."
+  },
+  {
+    "id": "1actions:569",
+    "en": "Inflating it further would probably burst it.",
+    "ru": "Если надувать дальше, лодка, скорее всего, лопнет."
+  },
+  {
+    "id": "1actions:570",
+    "en": "You can't deflate the boat while you're in it.",
+    "ru": "Нельзя сдувать лодку, сидя в ней."
+  },
+  {
+    "id": "1actions:571",
+    "en": "The boat must be on the ground to be deflated.",
+    "ru": "Чтобы сдуть лодку, сначала положите её на землю."
+  },
+  {
+    "id": "1actions:572",
+    "en": "The boat deflates.",
+    "ru": "Лодка сдувается."
+  },
+  {
+    "id": "1actions:573",
+    "en": "The boat must be on the ground to be inflated.",
+    "ru": "Чтобы надуть лодку, сначала положите её на землю."
+  },
+  {
+    "id": "1actions:574",
+    "en": "The boat inflates and appears seaworthy.",
+    "ru": "Лодка надувается и выглядит вполне пригодной для плавания."
+  },
+  {
+    "id": "1actions:575",
+    "en": "A tan label is lying inside the boat.",
+    "ru": "В лодке лежит светло-коричневый ярлык."
+  },
+  {
+    "id": "1actions:576",
+    "en": "You don't have enough lung power to inflate it.",
+    "ru": "Ваших лёгких не хватит, чтобы её надуть."
+  },
+  {
+    "id": "1actions:577",
+    "en": "With a ",
+    "ru": "С помощью предмета "
+  },
+  {
+    "id": "1actions:578",
+    "en": "? Surely you jest!",
+    "ru": "? Вы, конечно, шутите!"
+  },
+  {
+    "id": "1actions:579",
+    "en": "You notice something funny about the feel of the buoy.",
+    "ru": "На ощупь в буе есть что-то странное."
+  },
+  {
+    "id": "1actions:580",
+    "en": "The hole collapses, smothering you.",
+    "ru": "Стены ямы обрушиваются и погребают вас под песком."
+  },
+  {
+    "id": "1actions:581",
+    "en": "You can see a scarab here in the sand.",
+    "ru": "Здесь в песке виден скарабей."
+  },
+  {
+    "id": "1actions:582",
+    "en": "You seem to be digging a hole here.",
+    "ru": "Похоже, вы копаете яму."
+  },
+  {
+    "id": "1actions:583",
+    "en": "The hole is getting deeper, but that's about it.",
+    "ru": "Яма стала глубже, но только и всего."
+  },
+  {
+    "id": "1actions:584",
+    "en": "You are surrounded by a wall of sand on all sides.",
+    "ru": "Со всех сторон вас окружают стены песка."
+  },
+  {
+    "id": "1actions:585",
+    "en": "SUBTITLE TOITY POIPLE BOIDS A CHOIPIN' AN' A BOIPIN' ... ",
+    "ru": "ПОДЗАГОЛОВОК ПТИЧКИ ЩЕБЕЧУТ И ЧИРИКАЮТ... "
+  },
+  {
+    "id": "1actions:586",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:587",
+    "en": "You are about 10 feet above the ground nestled among some large\nbranches. The nearest branch above you is above your reach.",
+    "ru": "Вы устроились среди больших ветвей примерно в трёх метрах\nнад землёй. До ближайшей верхней ветки не дотянуться."
+  },
+  {
+    "id": "1actions:588",
+    "en": "On the ground below you can see:  ",
+    "ru": "Внизу на земле видно:  "
+  },
+  {
+    "id": "1actions:590",
+    "en": "The nest falls to the ground, and the egg spills out of it, seriously\ndamaged.",
+    "ru": "Гнездо падает на землю, яйцо выкатывается из него и сильно\nповреждается."
+  },
+  {
+    "id": "1actions:591",
+    "en": "The egg falls to the ground and springs open, seriously damaged.",
+    "ru": "Яйцо падает на землю и раскрывается, сильно повреждённое."
+  },
+  {
+    "id": "1actions:592",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:593",
+    "en": " falls to the ground.",
+    "ru": " падает на землю."
+  },
+  {
+    "id": "1actions:594",
+    "en": "That was just a bit too far down.",
+    "ru": "Высота оказалась слишком большой."
+  },
+  {
+    "id": "1actions:595",
+    "en": "The egg is already open.",
+    "ru": "Яйцо уже открыто."
+  },
+  {
+    "id": "1actions:596",
+    "en": "You have neither the tools nor the expertise.",
+    "ru": "У вас нет ни подходящих инструментов, ни необходимых навыков."
+  },
+  {
+    "id": "1actions:597",
+    "en": "I doubt you could do that without damaging it.",
+    "ru": "Сомневаюсь, что вы сможете сделать это, не повредив его."
+  },
+  {
+    "id": "1actions:598",
+    "en": "The egg is now open, but the clumsiness of your attempt has seriously\ncompromised its esthetic appeal.",
+    "ru": "Яйцо открыто, но ваша неуклюжая попытка серьёзно\nиспортила его внешний вид."
+  },
+  {
+    "id": "1actions:599",
+    "en": "Not to say that using the ",
+    "ru": "Хотя использование предмета "
+  },
+  {
+    "id": "1actions:600",
+    "en": " isn't original too...",
+    "ru": " — тоже оригинальная мысль..."
+  },
+  {
+    "id": "1actions:601",
+    "en": "The concept of using a ",
+    "ru": "Идея использовать предмет "
+  },
+  {
+    "id": "1actions:602",
+    "en": " is certainly original.",
+    "ru": " определённо оригинальна."
+  },
+  {
+    "id": "1actions:603",
+    "en": "There is a noticeable crunch from beneath you, and inspection reveals\nthat the egg is lying open, badly damaged.",
+    "ru": "Под вами раздаётся отчётливый хруст. Осмотр показывает,\nчто яйцо раскрылось и сильно повреждено."
+  },
+  {
+    "id": "1actions:604",
+    "en": "Your rather indelicate handling of the egg has caused it some damage,\nalthough you have succeeded in opening it.",
+    "ru": "Грубоватое обращение повредило яйцо,\nхотя открыть его вам всё же удалось."
+  },
+  {
+    "id": "1actions:605",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:607",
+    "en": "The canary chirps, slightly off-key, an aria from a forgotten opera.\nFrom out of the greenery flies a lovely songbird. It perches on a\nlimb just over your head and opens its beak to sing. As it does so\na beautiful brass bauble drops from its mouth, bounces off the top of\nyour head, and lands glimmering in the grass. As the canary winds\ndown, the songbird flies away.",
+    "ru": "Канарейка слегка фальшиво выводит арию из забытой оперы.\nИз листвы вылетает прекрасная певчая птица. Она садится\nна ветку прямо над вашей головой и раскрывает клюв, чтобы запеть.\nИз клюва выпадает красивая латунная безделушка, отскакивает от вашей\nголовы и остаётся блестеть в траве. Когда завод канарейки\nкончается, певчая птица улетает."
+  },
+  {
+    "id": "1actions:608",
+    "en": "The canary chirps blithely, if somewhat tinnily, for a short time.",
+    "ru": "Канарейка некоторое время весело чирикает, хотя и несколько жестяным голосом."
+  },
+  {
+    "id": "1actions:609",
+    "en": "There is an unpleasant grinding noise from inside the canary.",
+    "ru": "Из канарейки доносится неприятный скрежет."
+  },
+  {
+    "id": "1actions:610",
+    "en": "You hear in the distance the chirping of a song bird.",
+    "ru": "Вдалеке слышится чириканье певчей птицы."
+  },
+  {
+    "id": "1actions:611",
+    "en": "The cliff is too steep for climbing.",
+    "ru": "Утёс слишком крут, чтобы взобраться."
+  },
+  {
+    "id": "1actions:612",
+    "en": "That would be very unwise. Perhaps even fatal.",
+    "ru": "Это было бы весьма неразумно. Возможно, даже смертельно."
+  },
+  {
+    "id": "1actions:613",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:614",
+    "en": " tumbles into the river and is seen no more.",
+    "ru": " падает в реку и исчезает."
+  },
+  {
+    "id": "1actions:615",
+    "en": "SUBTITLE CHUTES AND LADDERS",
+    "ru": "ПОДЗАГОЛОВОК ГОРКИ И ЛЕСТНИЦЫ"
+  },
+  {
+    "id": "1actions:616",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:617",
+    "en": "You can't tie the rope to that.",
+    "ru": "К этому нельзя привязать верёвку."
+  },
+  {
+    "id": "1actions:618",
+    "en": "The rope is already tied to it.",
+    "ru": "Верёвка уже привязана."
+  },
+  {
+    "id": "1actions:619",
+    "en": "The rope drops over the side and comes within ten feet of the floor.",
+    "ru": "Верёвка свешивается с края, но до пола ей не хватает около трёх метров."
+  },
+  {
+    "id": "1actions:620",
+    "en": "Your attempt to tie up the ",
+    "ru": "Ваша попытка связать персонажа "
+  },
+  {
+    "id": "1actions:621",
+    "en": " awakens him.",
+    "ru": " будит его."
+  },
+  {
+    "id": "1actions:622",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:623",
+    "en": " struggles and you cannot tie him up.",
+    "ru": " сопротивляется, и связать его не удаётся."
+  },
+  {
+    "id": "1actions:624",
+    "en": "Why would you tie up a ",
+    "ru": "Зачем связывать персонажа "
+  },
+  {
+    "id": "1actions:626",
+    "en": "The rope is now untied.",
+    "ru": "Теперь верёвка отвязана."
+  },
+  {
+    "id": "1actions:627",
+    "en": "It is not tied to anything.",
+    "ru": "Она ни к чему не привязана."
+  },
+  {
+    "id": "1actions:628",
+    "en": "The rope drops gently to the floor below.",
+    "ru": "Верёвка мягко опускается на пол внизу."
+  },
+  {
+    "id": "1actions:629",
+    "en": "The rope is tied to the railing.",
+    "ru": "Верёвка привязана к перилам."
+  },
+  {
+    "id": "1actions:630",
+    "en": "It's not attached to that!",
+    "ru": "Она привязана не к этому!"
+  },
+  {
+    "id": "1actions:631",
+    "en": "You tumble down the slide....",
+    "ru": "Вы скатываетесь по жёлобу...."
+  },
+  {
+    "id": "1actions:632",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:633",
+    "en": " falls into the slide and is gone.",
+    "ru": " падает в жёлоб и исчезает."
+  },
+  {
+    "id": "1actions:634",
+    "en": "It smells of hot peppers.",
+    "ru": "Пахнет острым перцем."
+  },
+  {
+    "id": "1actions:635",
+    "en": "MORE RANDOMNESS",
+    "ru": "ПРОЧИЕ СЛУЧАЙНОСТИ"
+  },
+  {
+    "id": "1actions:636",
+    "en": "OPTIONAL",
+    "ru": "OPTIONAL"
+  },
+  {
+    "id": "1actions:637",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:638",
+    "en": "You cannot enter in your condition.",
+    "ru": "В вашем состоянии туда не попасть."
+  },
+  {
+    "id": "1actions:639",
+    "en": "All such attacks are vain in your condition.",
+    "ru": "В вашем состоянии любые такие атаки бесполезны."
+  },
+  {
+    "id": "1actions:640",
+    "en": "Even such an action is beyond your capabilities.",
+    "ru": "Даже это действие вам уже не под силу."
+  },
+  {
+    "id": "1actions:641",
+    "en": "Might as well. You've got an eternity.",
+    "ru": "Почему бы и нет. В вашем распоряжении целая вечность."
+  },
+  {
+    "id": "1actions:642",
+    "en": "You need no light to guide you.",
+    "ru": "Вам не нужен свет, чтобы найти дорогу."
+  },
+  {
+    "id": "1actions:643",
+    "en": "You're dead! How can you think of your score?",
+    "ru": "Вы мертвы! Как можно думать об очках?"
+  },
+  {
+    "id": "1actions:644",
+    "en": "Your hand passes through its object.",
+    "ru": "Ваша рука проходит сквозь предмет."
+  },
+  {
+    "id": "1actions:645",
+    "en": "You have no possessions.",
+    "ru": "У вас ничего нет."
+  },
+  {
+    "id": "1actions:646",
+    "en": "You are dead.",
+    "ru": "Вы мертвы."
+  },
+  {
+    "id": "1actions:647",
+    "en": "The room looks strange and unearthly",
+    "ru": "Комната выглядит странной и потусторонней"
+  },
+  {
+    "id": "1actions:649",
+    "en": " and objects appear indistinct.",
+    "ru": " , а предметы видны нечётко."
+  },
+  {
+    "id": "1actions:650",
+    "en": "Although there is no light, the room seems dimly illuminated.",
+    "ru": "Хотя света нет, комната словно слабо освещена."
+  },
+  {
+    "id": "1actions:651",
+    "en": "From the distance the sound of a lone trumpet is heard. The room\nbecomes very bright and you feel disembodied. In a moment, the\nbrightness fades and you find yourself rising as if from a long\nsleep, deep in the woods. In the distance you can faintly hear a\nsongbird and the sounds of the forest.",
+    "ru": "Вдалеке раздаётся звук одинокой трубы. Комната\nнаполняется ярким светом, и вы словно покидаете своё тело. Через миг\nсвет меркнет. Вы чувствуете, будто просыпаетесь после долгого\nсна в глубине леса. Вдалеке едва слышны\nпевчая птица и лесные звуки."
+  },
+  {
+    "id": "1actions:652",
+    "en": "Your prayers are not heard.",
+    "ru": "Ваши молитвы остались без ответа."
+  },
+  {
+    "id": "1actions:653",
+    "en": "You can't even do that.",
+    "ru": "Даже этого вы не можете."
+  },
+  {
+    "id": "1actions:654",
+    "en": "Pseudo-object routines",
+    "ru": "Обработчики псевдообъектов"
+  },
+  {
+    "id": "1actions:655",
+    "en": "There's not much lake left....",
+    "ru": "От озера почти ничего не осталось...."
+  },
+  {
+    "id": "1actions:656",
+    "en": "It's too wide to cross.",
+    "ru": "Слишком широко, чтобы перебраться."
+  },
+  {
+    "id": "1actions:657",
+    "en": "You can't swim in this lake.",
+    "ru": "В этом озере плавать нельзя."
+  },
+  {
+    "id": "1actions:658",
+    "en": "You can't swim in the stream.",
+    "ru": "В этом ручье плавать нельзя."
+  },
+  {
+    "id": "1actions:659",
+    "en": "The other side is a sheer rock cliff.",
+    "ru": "На другом берегу — отвесная скала."
+  },
+  {
+    "id": "1actions:660",
+    "en": "You look before leaping, and realize that you would never survive.",
+    "ru": "Прежде чем прыгнуть, вы присматриваетесь и понимаете, что не выживете."
+  },
+  {
+    "id": "1actions:661",
+    "en": "It's too far to jump, and there's no bridge.",
+    "ru": "Для прыжка слишком далеко, а моста нет."
+  },
+  {
+    "id": "1actions:662",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:663",
+    "en": " drops out of sight into the chasm.",
+    "ru": " падает в пропасть и исчезает из виду."
+  },
+  {
+    "id": "1actions:664",
+    "en": "No.",
+    "ru": "Нет."
+  },
+  {
+    "id": "1actions:665",
+    "en": "The gate is protected by an invisible force. It makes your\nteeth ache to touch it.",
+    "ru": "Ворота защищены невидимой силой. От прикосновения к ним\nу вас ломит зубы."
+  },
+  {
+    "id": "1actions:666",
+    "en": "in Studio",
+    "ru": "в Мастерской"
+  },
+  {
+    "id": "1actions:667",
+    "en": "The door won't budge.",
+    "ru": "Дверь не поддаётся."
+  },
+  {
+    "id": "1actions:668",
+    "en": "Some paint chips away, revealing more paint.",
+    "ru": "Краска осыпается, открывая ещё один слой краски."
+  },
+  {
+    "id": "1actions:669",
+    "en": "REALLY BLOW",
+    "ru": "ДЕЙСТВИТЕЛЬНО ДУТЬ"
+  },
+  {
+    "id": "1actions:670",
+    "en": "There is too much gas to blow away.",
+    "ru": "Здесь слишком много газа, его не выдуть."
+  },
+  {
+    "id": "1actions:671",
+    "en": "It smells like coal gas in here.",
+    "ru": "Здесь пахнет угольным газом."
+  },
+  {
+    "id": "1actions:672",
+    "en": "SUBTITLE MELEE",
+    "ru": "ПОДЗАГОЛОВОК РУКОПАШНАЯ"
+  },
+  {
+    "id": "1actions:673",
+    "en": "melee actions (object functions for villains called with these",
+    "ru": "действия рукопашной (с ними вызываются функции злодеев)"
+  },
+  {
+    "id": "1actions:674",
+    "en": "busy recovering weapon?",
+    "ru": "занят возвратом оружия?"
+  },
+  {
+    "id": "1actions:675",
+    "en": "mistah kurtz, he dead.",
+    "ru": "мистер Курц, он умер."
+  },
+  {
+    "id": "1actions:676",
+    "en": "into dreamland",
+    "ru": "в царство снов"
+  },
+  {
+    "id": "1actions:677",
+    "en": "rise and shine",
+    "ru": "пора вставать"
+  },
+  {
+    "id": "1actions:678",
+    "en": "strike first?",
+    "ru": "ударить первым?"
+  },
+  {
+    "id": "1actions:679",
+    "en": "blow results",
+    "ru": "результаты удара"
+  },
+  {
+    "id": "1actions:680",
+    "en": "attacker misses",
+    "ru": "атакующий промахивается"
+  },
+  {
+    "id": "1actions:681",
+    "en": "defender unconscious",
+    "ru": "защитник без сознания"
+  },
+  {
+    "id": "1actions:682",
+    "en": "defender dead",
+    "ru": "защитник мёртв"
+  },
+  {
+    "id": "1actions:683",
+    "en": "defender lightly wounded",
+    "ru": "защитник легко ранен"
+  },
+  {
+    "id": "1actions:684",
+    "en": "defender seriously wounded",
+    "ru": "защитник тяжело ранен"
+  },
+  {
+    "id": "1actions:685",
+    "en": "defender staggered (miss turn)",
+    "ru": "защитник ошеломлён (пропускает ход)"
+  },
+  {
+    "id": "1actions:686",
+    "en": "defender loses weapon",
+    "ru": "защитник теряет оружие"
+  },
+  {
+    "id": "1actions:687",
+    "en": "hesitates (miss on free swing)",
+    "ru": "медлит (промах при свободной атаке)"
+  },
+  {
+    "id": "1actions:688",
+    "en": "sitting duck (crunch!)",
+    "ru": "лёгкая мишень (хрясь!)"
+  },
+  {
+    "id": "1actions:689",
+    "en": "tables of melee results",
+    "ru": "таблицы результатов рукопашной"
+  },
+  {
+    "id": "1actions:690",
+    "en": "useful constants",
+    "ru": "полезные константы"
+  },
+  {
+    "id": "1actions:691",
+    "en": "I-FIGHT moved to DEMONS",
+    "ru": "I-FIGHT перенесено в DEMONS"
+  },
+  {
+    "id": "1actions:692",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:693",
+    "en": "takes a remark, defender, and good-guy's weapon",
+    "ru": "принимает реплику, защитника и оружие героя"
+  },
+  {
+    "id": "1actions:694",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:695",
+    "en": "Strength of the player is a basic value (S) adjusted by his P?STRENGTH\nproperty, which is normally 0",
+    "ru": "Сила игрока — базовое значение (S), изменяемое свойством\nP?STRENGTH, которое обычно равно 0"
+  },
+  {
+    "id": "1actions:696",
+    "en": "OPTIONAL",
+    "ru": "OPTIONAL"
+  },
+  {
+    "id": "1actions:697",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:698",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:699",
+    "en": "find a weapon (if any) in possession of argument",
+    "ru": "найти оружие (если есть) у переданного персонажа"
+  },
+  {
+    "id": "1actions:700",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:701",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:702",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:703",
+    "en": " slowly regains his feet.",
+    "ru": " медленно поднимается на ноги."
+  },
+  {
+    "id": "1actions:704",
+    "en": "Fortunately, you still have a ",
+    "ru": "К счастью, у вас всё ещё есть предмет "
+  },
+  {
+    "id": "1actions:706",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:707",
+    "en": "You are still recovering from that last blow, so your attack is\nineffective.",
+    "ru": "Вы ещё не оправились от последнего удара, поэтому ваша атака\nне достигает цели."
+  },
+  {
+    "id": "1actions:708",
+    "en": "Well, you really did it that time. Is suicide painless?",
+    "ru": "Ну, в этот раз вы постарались. Говорят, самоубийство безболезненно?"
+  },
+  {
+    "id": "1actions:709",
+    "en": "Attacking the ",
+    "ru": "Нападать на персонажа "
+  },
+  {
+    "id": "1actions:710",
+    "en": " is pointless.",
+    "ru": " бессмысленно."
+  },
+  {
+    "id": "1actions:711",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:712",
+    "en": "unconscious",
+    "ru": "без сознания"
+  },
+  {
+    "id": "1actions:713",
+    "en": "unarmed",
+    "ru": "без оружия"
+  },
+  {
+    "id": "1actions:715",
+    "en": " cannot defend himself: He dies.",
+    "ru": " не может защититься и погибает."
+  },
+  {
+    "id": "1actions:716",
+    "en": "It appears that that last blow was too much for you. I'm afraid you\nare dead.",
+    "ru": "Похоже, последний удар оказался для вас слишком сильным. Боюсь, вы\nмертвы."
+  },
+  {
+    "id": "1actions:717",
+    "en": "Almost as soon as the ",
+    "ru": "Едва персонаж "
+  },
+  {
+    "id": "1actions:718",
+    "en": " breathes his last breath, a cloud\nof sinister black fog envelops him, and when the fog lifts, the\ncarcass has disappeared.",
+    "ru": " испускает последний вздох, его окутывает\nзловещий чёрный туман. Когда туман рассеивается,\nтело исчезает."
+  },
+  {
+    "id": "1actions:719",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:720",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:721",
+    "en": "FIGHTS",
+    "ru": "СХВАТКИ"
+  },
+  {
+    "id": "1actions:722",
+    "en": "messages for winner",
+    "ru": "сообщения для победителя"
+  },
+  {
+    "id": "1actions:723",
+    "en": "means print weapon name",
+    "ru": "означает вывести название оружия"
+  },
+  {
+    "id": "1actions:724",
+    "en": "means print defender name (villain, e.g.)",
+    "ru": "означает вывести имя защитника (например, злодея)"
+  },
+  {
+    "id": "1actions:725",
+    "en": "Your ",
+    "ru": "Ваше оружие — "
+  },
+  {
+    "id": "1actions:726",
+    "en": " misses the ",
+    "ru": " — не задевает цель: "
+  },
+  {
+    "id": "1actions:727",
+    "en": " by an inch.",
+    "ru": " ; промах на пару сантиметров."
+  },
+  {
+    "id": "1actions:728",
+    "en": "A good slash, but it misses the ",
+    "ru": "Хороший замах, но цель — "
+  },
+  {
+    "id": "1actions:729",
+    "en": " by a mile.",
+    "ru": " — остаётся далеко в стороне."
+  },
+  {
+    "id": "1actions:730",
+    "en": "You charge, but the ",
+    "ru": "Вы бросаетесь вперёд, но "
+  },
+  {
+    "id": "1actions:731",
+    "en": " jumps nimbly aside.",
+    "ru": " ловко отскакивает."
+  },
+  {
+    "id": "1actions:732",
+    "en": "Clang! Crash! The ",
+    "ru": "Звон! Грохот! "
+  },
+  {
+    "id": "1actions:733",
+    "en": " parries.",
+    "ru": " парирует удар."
+  },
+  {
+    "id": "1actions:734",
+    "en": "A quick stroke, but the ",
+    "ru": "Быстрый выпад, но "
+  },
+  {
+    "id": "1actions:735",
+    "en": " is on guard.",
+    "ru": " начеку."
+  },
+  {
+    "id": "1actions:736",
+    "en": "A good stroke, but it's too slow; the ",
+    "ru": "Хороший удар, но слишком медленный: "
+  },
+  {
+    "id": "1actions:737",
+    "en": " dodges.",
+    "ru": " уклоняется."
+  },
+  {
+    "id": "1actions:738",
+    "en": "Your ",
+    "ru": "Ваше оружие — "
+  },
+  {
+    "id": "1actions:739",
+    "en": " crashes down, knocking the ",
+    "ru": " — обрушивается на цель: "
+  },
+  {
+    "id": "1actions:740",
+    "en": " into dreamland.",
+    "ru": " теряет сознание."
+  },
+  {
+    "id": "1actions:741",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:742",
+    "en": " is battered into unconsciousness.",
+    "ru": " теряет сознание под ударами."
+  },
+  {
+    "id": "1actions:743",
+    "en": "A furious exchange, and the ",
+    "ru": "В яростной схватке "
+  },
+  {
+    "id": "1actions:744",
+    "en": " is knocked out!",
+    "ru": " теряет сознание!"
+  },
+  {
+    "id": "1actions:745",
+    "en": "The haft of your ",
+    "ru": "Рукоять вашего оружия — "
+  },
+  {
+    "id": "1actions:746",
+    "en": " knocks out the ",
+    "ru": " — оглушает противника: "
+  },
+  {
+    "id": "1actions:748",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:749",
+    "en": " is knocked out!",
+    "ru": " без сознания!"
+  },
+  {
+    "id": "1actions:750",
+    "en": "It's curtains for the ",
+    "ru": "Всё кончено для противника: "
+  },
+  {
+    "id": "1actions:751",
+    "en": " as your ",
+    "ru": " , ведь ваше оружие — "
+  },
+  {
+    "id": "1actions:752",
+    "en": " removes his head.",
+    "ru": " — сносит ему голову."
+  },
+  {
+    "id": "1actions:753",
+    "en": "The fatal blow strikes the ",
+    "ru": "Смертельный удар точно в сердце противника: "
+  },
+  {
+    "id": "1actions:754",
+    "en": " square in the heart: He dies.",
+    "ru": " погибает."
+  },
+  {
+    "id": "1actions:755",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:756",
+    "en": " takes a fatal blow and slumps to the floor dead.",
+    "ru": " получает смертельный удар и безжизненно падает на пол."
+  },
+  {
+    "id": "1actions:757",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:758",
+    "en": " is struck on the arm; blood begins to trickle down.",
+    "ru": " ранен в руку; начинает сочиться кровь."
+  },
+  {
+    "id": "1actions:759",
+    "en": "Your ",
+    "ru": "Ваше оружие — "
+  },
+  {
+    "id": "1actions:760",
+    "en": " pinks the ",
+    "ru": " — слегка ранит противника: "
+  },
+  {
+    "id": "1actions:761",
+    "en": " on the wrist, but it's not serious.",
+    "ru": " в запястье. Рана несерьёзная."
+  },
+  {
+    "id": "1actions:762",
+    "en": "Your stroke lands, but it was only the flat of the blade.",
+    "ru": "Ваш удар достиг цели, но пришёлся плашмя."
+  },
+  {
+    "id": "1actions:763",
+    "en": "The blow lands, making a shallow gash in the ",
+    "ru": "Удар оставляет неглубокую рану на руке противника: "
+  },
+  {
+    "id": "1actions:764",
+    "en": "'s arm!",
+    "ru": "!"
+  },
+  {
+    "id": "1actions:765",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:766",
+    "en": " receives a deep gash in his side.",
+    "ru": " получает глубокую рану в боку."
+  },
+  {
+    "id": "1actions:767",
+    "en": "A savage blow on the thigh! The ",
+    "ru": "Жестокий удар по бедру! "
+  },
+  {
+    "id": "1actions:768",
+    "en": " is stunned but can still fight!",
+    "ru": " ошеломлён, но всё ещё способен драться!"
+  },
+  {
+    "id": "1actions:769",
+    "en": "Slash! Your blow lands! That one hit an artery, it could be serious!",
+    "ru": "Вжик! Удар достиг цели! Задета артерия, это может быть серьёзно!"
+  },
+  {
+    "id": "1actions:770",
+    "en": "Slash! Your stroke connects! This could be serious!",
+    "ru": "Вжик! Удар достиг цели! Это может быть серьёзно!"
+  },
+  {
+    "id": "1actions:771",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:772",
+    "en": " is staggered, and drops to his knees.",
+    "ru": " пошатнулся и упал на колени."
+  },
+  {
+    "id": "1actions:773",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:774",
+    "en": " is momentarily disoriented and can't fight back.",
+    "ru": " на миг теряется и не может ответить."
+  },
+  {
+    "id": "1actions:775",
+    "en": "The force of your blow knocks the ",
+    "ru": "Сила вашего удара отбрасывает противника: "
+  },
+  {
+    "id": "1actions:776",
+    "en": " back, stunned.",
+    "ru": " ошеломлён."
+  },
+  {
+    "id": "1actions:777",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:778",
+    "en": " is confused and can't fight back.",
+    "ru": " растерян и не может ответить."
+  },
+  {
+    "id": "1actions:779",
+    "en": "The quickness of your thrust knocks the ",
+    "ru": "Быстрый выпад отбрасывает противника: "
+  },
+  {
+    "id": "1actions:780",
+    "en": " back, stunned.",
+    "ru": " ошеломлён."
+  },
+  {
+    "id": "1actions:781",
+    "en": "The ",
+    "ru": "Оружие противника — "
+  },
+  {
+    "id": "1actions:782",
+    "en": "'s weapon is knocked to the floor, leaving him unarmed.",
+    "ru": "— выбито на пол, и он остаётся безоружным."
+  },
+  {
+    "id": "1actions:783",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:784",
+    "en": " is disarmed by a subtle feint past his guard.",
+    "ru": " обезоружен ловким финтом."
+  },
+  {
+    "id": "1actions:785",
+    "en": "messages for cyclops (note that he has no weapon",
+    "ru": "сообщения для циклопа (учтите, что он без оружия)"
+  },
+  {
+    "id": "1actions:786",
+    "en": "The Cyclops misses, but the backwash almost knocks you over.",
+    "ru": "Циклоп промахивается, но порыв воздуха едва не сбивает вас с ног."
+  },
+  {
+    "id": "1actions:787",
+    "en": "The Cyclops rushes you, but runs into the wall.",
+    "ru": "Циклоп бросается на вас, но врезается в стену."
+  },
+  {
+    "id": "1actions:788",
+    "en": "The Cyclops sends you crashing to the floor, unconscious.",
+    "ru": "Циклоп швыряет вас на пол, и вы теряете сознание."
+  },
+  {
+    "id": "1actions:789",
+    "en": "The Cyclops breaks your neck with a massive smash.",
+    "ru": "Могучим ударом циклоп ломает вам шею."
+  },
+  {
+    "id": "1actions:790",
+    "en": "A quick punch, but it was only a glancing blow.",
+    "ru": "Быстрый удар, но лишь вскользь."
+  },
+  {
+    "id": "1actions:791",
+    "en": "A glancing blow from the Cyclops' fist.",
+    "ru": "Кулак циклопа задевает вас вскользь."
+  },
+  {
+    "id": "1actions:792",
+    "en": "The monster smashes his huge fist into your chest, breaking several\nribs.",
+    "ru": "Чудовище бьёт огромным кулаком вам в грудь и ломает несколько\nрёбер."
+  },
+  {
+    "id": "1actions:793",
+    "en": "The Cyclops almost knocks the wind out of you with a quick punch.",
+    "ru": "Быстрый удар циклопа едва не выбивает из вас дух."
+  },
+  {
+    "id": "1actions:794",
+    "en": "The Cyclops lands a punch that knocks the wind out of you.",
+    "ru": "Удар циклопа выбивает из вас дух."
+  },
+  {
+    "id": "1actions:795",
+    "en": "Heedless of your weapons, the Cyclops tosses you against the rock\nwall of the room.",
+    "ru": "Не обращая внимания на оружие, циклоп швыряет вас о каменную\nстену комнаты."
+  },
+  {
+    "id": "1actions:796",
+    "en": "The Cyclops grabs your ",
+    "ru": "Циклоп хватает ваше оружие — "
+  },
+  {
+    "id": "1actions:797",
+    "en": ", tastes it, and throws it to the\nground in disgust.",
+    "ru": ", пробует на вкус и с отвращением бросает\nна землю."
+  },
+  {
+    "id": "1actions:798",
+    "en": "The monster grabs you on the wrist, squeezes, and you drop your\n",
+    "ru": "Чудовище хватает вас за запястье и сжимает его. От боли вы роняете\nпредмет\n"
+  },
+  {
+    "id": "1actions:799",
+    "en": " in pain.",
+    "ru": " ."
+  },
+  {
+    "id": "1actions:800",
+    "en": "The Cyclops seems unable to decide whether to broil or stew his\ndinner.",
+    "ru": "Циклоп никак не решит, зажарить ему\nобед или сварить."
+  },
+  {
+    "id": "1actions:801",
+    "en": "The Cyclops, no sportsman, dispatches his unconscious victim.",
+    "ru": "Не отличаясь благородством, циклоп добивает потерявшую сознание жертву."
+  },
+  {
+    "id": "1actions:802",
+    "en": "messages for troll",
+    "ru": "сообщения для тролля"
+  },
+  {
+    "id": "1actions:803",
+    "en": "The troll swings his axe, but it misses.",
+    "ru": "Тролль размахивает топором, но промахивается."
+  },
+  {
+    "id": "1actions:804",
+    "en": "The troll's axe barely misses your ear.",
+    "ru": "Топор тролля проходит впритирку к вашему уху."
+  },
+  {
+    "id": "1actions:805",
+    "en": "The axe sweeps past as you jump aside.",
+    "ru": "Вы отпрыгиваете, и топор проносится мимо."
+  },
+  {
+    "id": "1actions:806",
+    "en": "The axe crashes against the rock, throwing sparks!",
+    "ru": "Топор ударяет по скале, высекая искры!"
+  },
+  {
+    "id": "1actions:807",
+    "en": "The flat of the troll's axe hits you delicately on the head, knocking\nyou out.",
+    "ru": "Тролль деликатно бьёт вас обухом топора по голове,\nи вы теряете сознание."
+  },
+  {
+    "id": "1actions:808",
+    "en": "The troll neatly removes your head.",
+    "ru": "Тролль аккуратно сносит вам голову."
+  },
+  {
+    "id": "1actions:809",
+    "en": "The troll's axe stroke cleaves you from the nave to the chops.",
+    "ru": "Топор тролля разрубает вас от живота до подбородка."
+  },
+  {
+    "id": "1actions:810",
+    "en": "The troll's axe removes your head.",
+    "ru": "Топор тролля сносит вам голову."
+  },
+  {
+    "id": "1actions:811",
+    "en": "The axe gets you right in the side. Ouch!",
+    "ru": "Топор попадает прямо в бок. Ай!"
+  },
+  {
+    "id": "1actions:812",
+    "en": "The flat of the troll's axe skins across your forearm.",
+    "ru": "Лезвие топора скользит по вашему предплечью."
+  },
+  {
+    "id": "1actions:813",
+    "en": "The troll's swing almost knocks you over as you barely parry\nin time.",
+    "ru": "Вы едва успеваете парировать удар тролля, но от его силы\nчуть не падаете."
+  },
+  {
+    "id": "1actions:814",
+    "en": "The troll swings his axe, and it nicks your arm as you dodge.",
+    "ru": "Тролль размахивает топором и задевает вашу руку, когда вы уклоняетесь."
+  },
+  {
+    "id": "1actions:815",
+    "en": "The troll charges, and his axe slashes you on your ",
+    "ru": "Тролль бросается вперёд, и его топор ранит вашу "
+  },
+  {
+    "id": "1actions:816",
+    "en": " arm.",
+    "ru": " руку."
+  },
+  {
+    "id": "1actions:817",
+    "en": "An axe stroke makes a deep wound in your leg.",
+    "ru": "Удар топора оставляет глубокую рану на ноге."
+  },
+  {
+    "id": "1actions:818",
+    "en": "The troll's axe swings down, gashing your shoulder.",
+    "ru": "Тролль опускает топор и рассекает вам плечо."
+  },
+  {
+    "id": "1actions:819",
+    "en": "The troll hits you with a glancing blow, and you are momentarily\nstunned.",
+    "ru": "Тролль задевает вас вскользь, и на мгновение вы\nтеряете ориентацию."
+  },
+  {
+    "id": "1actions:820",
+    "en": "The troll swings; the blade turns on your armor but crashes\nbroadside into your head.",
+    "ru": "Тролль наносит удар: лезвие скользит по доспеху, но обух\nсо всего маха врезается вам в голову."
+  },
+  {
+    "id": "1actions:821",
+    "en": "You stagger back under a hail of axe strokes.",
+    "ru": "Вы отступаете под градом ударов топора."
+  },
+  {
+    "id": "1actions:822",
+    "en": "The troll's mighty blow drops you to your knees.",
+    "ru": "Могучий удар тролля ставит вас на колени."
+  },
+  {
+    "id": "1actions:823",
+    "en": "The axe hits your ",
+    "ru": "Топор ударяет по вашему оружию — "
+  },
+  {
+    "id": "1actions:824",
+    "en": " and knocks it spinning.",
+    "ru": " — и выбивает его, заставляя крутиться."
+  },
+  {
+    "id": "1actions:825",
+    "en": "The troll swings, you parry, but the force of his blow knocks your ",
+    "ru": "Вы парируете удар тролля, но его сила выбивает ваше оружие — "
+  },
+  {
+    "id": "1actions:826",
+    "en": " away.",
+    "ru": " — из рук."
+  },
+  {
+    "id": "1actions:827",
+    "en": "The axe knocks your ",
+    "ru": "Топор выбивает ваше оружие — "
+  },
+  {
+    "id": "1actions:828",
+    "en": " out of your hand. It falls to the floor.",
+    "ru": " — из руки. Оно падает на пол."
+  },
+  {
+    "id": "1actions:829",
+    "en": "The troll hesitates, fingering his axe.",
+    "ru": "Тролль медлит, поигрывая топором."
+  },
+  {
+    "id": "1actions:830",
+    "en": "The troll scratches his head ruminatively:  Might you be magically\nprotected, he wonders?",
+    "ru": "Тролль задумчиво чешет голову: а не защищены ли вы\nмагией?"
+  },
+  {
+    "id": "1actions:831",
+    "en": "Conquering his fears, the troll puts you to death.",
+    "ru": "Преодолев страх, тролль убивает вас."
+  },
+  {
+    "id": "1actions:832",
+    "en": "messages for thief",
+    "ru": "сообщения для вора"
+  },
+  {
+    "id": "1actions:833",
+    "en": "The thief stabs nonchalantly with his stiletto and misses.",
+    "ru": "Вор небрежно колет стилетом и промахивается."
+  },
+  {
+    "id": "1actions:834",
+    "en": "You dodge as the thief comes in low.",
+    "ru": "Вы уклоняетесь от низкого выпада вора."
+  },
+  {
+    "id": "1actions:835",
+    "en": "You parry a lightning thrust, and the thief salutes you with\na grim nod.",
+    "ru": "Вы парируете молниеносный выпад. Вор салютует вам\nмрачным кивком."
+  },
+  {
+    "id": "1actions:836",
+    "en": "The thief tries to sneak past your guard, but you twist away.",
+    "ru": "Вор пытается обойти вашу защиту, но вы уворачиваетесь."
+  },
+  {
+    "id": "1actions:837",
+    "en": "Shifting in the midst of a thrust, the thief knocks you unconscious\nwith the haft of his stiletto.",
+    "ru": "Меняя положение во время выпада, вор ударяет вас рукоятью стилета,\nи вы теряете сознание."
+  },
+  {
+    "id": "1actions:838",
+    "en": "The thief knocks you out.",
+    "ru": "Вор оглушает вас."
+  },
+  {
+    "id": "1actions:839",
+    "en": "Finishing you off, the thief inserts his blade into your heart.",
+    "ru": "Добивая вас, вор вонзает клинок прямо в сердце."
+  },
+  {
+    "id": "1actions:840",
+    "en": "The thief comes in from the side, feints, and inserts the blade\ninto your ribs.",
+    "ru": "Вор подступает сбоку, делает обманное движение и вонзает клинок\nвам в рёбра."
+  },
+  {
+    "id": "1actions:841",
+    "en": "The thief bows formally, raises his stiletto, and with a wry grin,\nends the battle and your life.",
+    "ru": "Вор церемонно кланяется, поднимает стилет и с кривой усмешкой\nзавершает бой и вашу жизнь."
+  },
+  {
+    "id": "1actions:842",
+    "en": "A quick thrust pinks your left arm, and blood starts to\ntrickle down.",
+    "ru": "Быстрый выпад задевает левую руку. По ней начинает\nсочиться кровь."
+  },
+  {
+    "id": "1actions:843",
+    "en": "The thief draws blood, raking his stiletto across your arm.",
+    "ru": "Вор пускает кровь, полоснув стилетом по вашей руке."
+  },
+  {
+    "id": "1actions:844",
+    "en": "The stiletto flashes faster than you can follow, and blood wells\nfrom your leg.",
+    "ru": "Стилет мелькает быстрее, чем успевает следить взгляд, и из раны\nна ноге выступает кровь."
+  },
+  {
+    "id": "1actions:845",
+    "en": "The thief slowly approaches, strikes like a snake, and leaves\nyou wounded.",
+    "ru": "Вор медленно приближается, разит, как змея, и оставляет\nвас раненым."
+  },
+  {
+    "id": "1actions:846",
+    "en": "The thief strikes like a snake! The resulting wound is serious.",
+    "ru": "Вор разит, как змея! Рана серьёзная."
+  },
+  {
+    "id": "1actions:847",
+    "en": "The thief stabs a deep cut in your upper arm.",
+    "ru": "Стилет вора оставляет глубокий порез выше локтя."
+  },
+  {
+    "id": "1actions:848",
+    "en": "The stiletto touches your forehead, and the blood obscures your\nvision.",
+    "ru": "Стилет касается вашего лба, и кровь застилает\nглаза."
+  },
+  {
+    "id": "1actions:849",
+    "en": "The thief strikes at your wrist, and suddenly your grip is slippery\nwith blood.",
+    "ru": "Вор бьёт по запястью. Внезапно рукоять становится скользкой\nот крови."
+  },
+  {
+    "id": "1actions:850",
+    "en": "The butt of his stiletto cracks you on the skull, and you stagger\nback.",
+    "ru": "Рукоять стилета ударяет вас по черепу. Вы\nпошатываетесь."
+  },
+  {
+    "id": "1actions:851",
+    "en": "The thief rams the haft of his blade into your stomach, leaving\nyou out of breath.",
+    "ru": "Вор бьёт рукоятью в живот, и вы\nзадыхаетесь."
+  },
+  {
+    "id": "1actions:852",
+    "en": "The thief attacks, and you fall back desperately.",
+    "ru": "Вор атакует, и вы отчаянно отступаете."
+  },
+  {
+    "id": "1actions:853",
+    "en": "A long, theatrical slash. You catch it on your ",
+    "ru": "Длинный театральный взмах. Вы принимаете его на своё оружие — "
+  },
+  {
+    "id": "1actions:854",
+    "en": ", but the\nthief twists his knife, and the ",
+    "ru": ", но вор\nповорачивает клинок, и "
+  },
+  {
+    "id": "1actions:855",
+    "en": " goes flying.",
+    "ru": " вылетает из рук."
+  },
+  {
+    "id": "1actions:856",
+    "en": "The thief neatly flips your ",
+    "ru": "Вор ловким движением выбивает ваше оружие — "
+  },
+  {
+    "id": "1actions:857",
+    "en": " out of your hands, and it drops\nto the floor.",
+    "ru": " — из рук. Оно падает\nна пол."
+  },
+  {
+    "id": "1actions:858",
+    "en": "You parry a low thrust, and your ",
+    "ru": "Вы парируете низкий выпад, но ваше оружие — "
+  },
+  {
+    "id": "1actions:859",
+    "en": " slips out of your hand.",
+    "ru": " — выскальзывает из руки."
+  },
+  {
+    "id": "1actions:860",
+    "en": "The thief, a man of superior breeding, pauses for a moment to consider the propriety of finishing you off.",
+    "ru": "Вор, человек благородного воспитания, на миг задумывается, прилично ли добивать вас."
+  },
+  {
+    "id": "1actions:861",
+    "en": "The thief amuses himself by searching your pockets.",
+    "ru": "Вор развлекается, обыскивая ваши карманы."
+  },
+  {
+    "id": "1actions:862",
+    "en": "The thief entertains himself by rifling your pack.",
+    "ru": "Вор забавляется, роясь в вашем рюкзаке."
+  },
+  {
+    "id": "1actions:863",
+    "en": "The thief, forgetting his essentially genteel upbringing, cuts your\nthroat.",
+    "ru": "Позабыв о своём изысканном воспитании, вор перерезает вам\nгорло."
+  },
+  {
+    "id": "1actions:864",
+    "en": "The thief, a pragmatist, dispatches you as a threat to his\nlivelihood.",
+    "ru": "Вор, человек практичный, устраняет угрозу своему\nремеслу."
+  },
+  {
+    "id": "1actions:865",
+    "en": "each table entry is:",
+    "ru": "каждая строка таблицы содержит:"
+  },
+  {
+    "id": "1actions:866",
+    "en": "villain",
+    "ru": "злодей"
+  },
+  {
+    "id": "1actions:867",
+    "en": "best weapon",
+    "ru": "лучшее оружие"
+  },
+  {
+    "id": "1actions:868",
+    "en": "advantage it confers",
+    "ru": "даваемое преимущество"
+  },
+  {
+    "id": "1actions:869",
+    "en": "prob of waking if unconscious",
+    "ru": "вероятность очнуться после потери сознания"
+  },
+  {
+    "id": "1actions:870",
+    "en": "messages for that villain",
+    "ru": "сообщения для этого злодея"
+  },
+  {
+    "id": "1actions:871",
+    "en": "This table must be after TROLL-MELEE, THIEF-MELEE, CYCLOPS-MELEE defined!",
+    "ru": "Эта таблица должна находиться после определений TROLL-MELEE, THIEF-MELEE, CYCLOPS-MELEE!"
+  },
+  {
+    "id": "1actions:872",
+    "en": "DEMONS",
+    "ru": "ДЕМОНЫ"
+  },
+  {
+    "id": "1actions:873",
+    "en": "Fighting demon",
+    "ru": "Демон боя"
+  },
+  {
+    "id": "1actions:874",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:875",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:876",
+    "en": "SWORD demon",
+    "ru": "Демон меча"
+  },
+  {
+    "id": "1actions:877",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:878",
+    "en": "Your sword has begun to glow very brightly.",
+    "ru": "Ваш меч начал ярко сиять."
+  },
+  {
+    "id": "1actions:879",
+    "en": "Your sword is glowing with a faint blue glow.",
+    "ru": "Ваш меч слабо светится голубым."
+  },
+  {
+    "id": "1actions:880",
+    "en": "Your sword is no longer glowing.",
+    "ru": "Ваш меч больше не светится."
+  },
+  {
+    "id": "1actions:881",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:882",
+    "en": "THIEF demon",
+    "ru": "Демон вора"
+  },
+  {
+    "id": "1actions:883",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:884",
+    "en": "silent",
+    "ru": "беззвучно"
+  },
+  {
+    "id": "1actions:885",
+    "en": "Leave if victim left",
+    "ru": "Уйти, если жертва ушла"
+  },
+  {
+    "id": "1actions:886",
+    "en": "Hack the adventurer's belongings",
+    "ru": "Обработать вещи искателя приключений"
+  },
+  {
+    "id": "1actions:887",
+    "en": "Move to next room, and hack.",
+    "ru": "Перейти в следующую комнату и обработать вещи."
+  },
+  {
+    "id": "1actions:888",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:889",
+    "en": "The robber, rummaging through his bag, dropped a few items he found\nvalueless.",
+    "ru": "Порывшись в мешке, грабитель выбросил несколько вещей,\nкоторые счёл бесполезными."
+  },
+  {
+    "id": "1actions:890",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:891",
+    "en": "You suddenly notice that the ",
+    "ru": "Вы вдруг замечаете, что предмет "
+  },
+  {
+    "id": "1actions:892",
+    "en": " vanished.",
+    "ru": " исчез."
+  },
+  {
+    "id": "1actions:893",
+    "en": "OPTIONAL",
+    "ru": "OPTIONAL"
+  },
+  {
+    "id": "1actions:894",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:895",
+    "en": "special-cased routines",
+    "ru": "особые обработчики"
+  },
+  {
+    "id": "1actions:896",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:897",
+    "en": "You are in perfect health.",
+    "ru": "Вы совершенно здоровы."
+  },
+  {
+    "id": "1actions:898",
+    "en": "You have ",
+    "ru": "У вас "
+  },
+  {
+    "id": "1actions:899",
+    "en": "a light wound,",
+    "ru": "лёгкая рана,"
+  },
+  {
+    "id": "1actions:900",
+    "en": "a serious wound,",
+    "ru": "серьёзная рана,"
+  },
+  {
+    "id": "1actions:901",
+    "en": "several wounds,",
+    "ru": "несколько ран,"
+  },
+  {
+    "id": "1actions:902",
+    "en": "serious wounds,",
+    "ru": "тяжёлые раны,"
+  },
+  {
+    "id": "1actions:903",
+    "en": " which will be cured after ",
+    "ru": " которые заживут через "
+  },
+  {
+    "id": "1actions:904",
+    "en": " moves.",
+    "ru": " ходов."
+  },
+  {
+    "id": "1actions:905",
+    "en": "You can ",
+    "ru": "Вы можете "
+  },
+  {
+    "id": "1actions:906",
+    "en": "expect death soon",
+    "ru": "скоро умереть"
+  },
+  {
+    "id": "1actions:907",
+    "en": "be killed by one more light wound",
+    "ru": "погибнуть от ещё одной лёгкой раны"
+  },
+  {
+    "id": "1actions:908",
+    "en": "be killed by a serious wound",
+    "ru": "погибнуть от серьёзной раны"
+  },
+  {
+    "id": "1actions:909",
+    "en": "survive one serious wound",
+    "ru": "пережить одну серьёзную рану"
+  },
+  {
+    "id": "1actions:910",
+    "en": "survive several wounds",
+    "ru": "пережить несколько ран"
+  },
+  {
+    "id": "1actions:912",
+    "en": "You have been killed ",
+    "ru": "Вас уже убивали "
+  },
+  {
+    "id": "1actions:913",
+    "en": "once",
+    "ru": "один раз"
+  },
+  {
+    "id": "1actions:914",
+    "en": "twice",
+    "ru": "два раза"
+  },
+  {
+    "id": "1actions:916",
+    "en": "OPTIONAL",
+    "ru": "OPTIONAL"
+  },
+  {
+    "id": "1actions:917",
+    "en": "Your score is ",
+    "ru": "Ваш счёт: "
+  },
+  {
+    "id": "1actions:918",
+    "en": " (total of 350 points), in ",
+    "ru": " (из 350 очков), за "
+  },
+  {
+    "id": "1actions:919",
+    "en": " move.",
+    "ru": " ход."
+  },
+  {
+    "id": "1actions:920",
+    "en": " moves.",
+    "ru": " ходов."
+  },
+  {
+    "id": "1actions:921",
+    "en": "This gives you the rank of ",
+    "ru": "Ваше звание — "
+  },
+  {
+    "id": "1actions:922",
+    "en": "Master Adventurer",
+    "ru": "Мастер приключений"
+  },
+  {
+    "id": "1actions:923",
+    "en": "Wizard",
+    "ru": "Волшебник"
+  },
+  {
+    "id": "1actions:924",
+    "en": "Master",
+    "ru": "Мастер"
+  },
+  {
+    "id": "1actions:925",
+    "en": "Adventurer",
+    "ru": "Искатель приключений"
+  },
+  {
+    "id": "1actions:926",
+    "en": "Junior Adventurer",
+    "ru": "Младший искатель приключений"
+  },
+  {
+    "id": "1actions:927",
+    "en": "Novice Adventurer",
+    "ru": "Неопытный искатель приключений"
+  },
+  {
+    "id": "1actions:928",
+    "en": "Amateur Adventurer",
+    "ru": "Любитель приключений"
+  },
+  {
+    "id": "1actions:929",
+    "en": "Beginner",
+    "ru": "Новичок"
+  },
+  {
+    "id": "1actions:931",
+    "en": "OPTIONAL",
+    "ru": "OPTIONAL"
+  },
+  {
+    "id": "1actions:932",
+    "en": "|\nIt takes a talented person to be killed while already dead. YOU are such\na talent. Unfortunately, it takes a talented person to deal with it.\nI am not such a talent. Sorry.",
+    "ru": "|\nНужен особый талант, чтобы погибнуть, уже будучи мёртвым. У ВАС он\nесть. К сожалению, нужен талант и для исправления такой ситуации.\nУ меня его нет. Извините."
+  },
+  {
+    "id": "1actions:933",
+    "en": "Bad luck, huh?",
+    "ru": "Не повезло, да?"
+  },
+  {
+    "id": "1actions:934",
+    "en": "\n|    ****  You have died  ****\n|\n|",
+    "ru": "\n|    ****  Вы погибли  ****\n|\n|"
+  },
+  {
+    "id": "1actions:935",
+    "en": "You clearly are a suicidal maniac.  We don't allow psychotics in the\ncave, since they may harm other adventurers.  Your remains will be\ninstalled in the Land of the Living Dead, where your fellow\nadventurers may gloat over them.",
+    "ru": "Вы явно помешаны на самоубийстве. Мы не пускаем безумцев в\nпещеру: они могут навредить другим искателям приключений. Ваши останки\nбудут выставлены в Стране Живых Мертвецов, где\nваши товарищи смогут позлорадствовать\nнад ними."
+  },
+  {
+    "id": "1actions:936",
+    "en": "As you take your last breath, you feel relieved of your burdens. The\nfeeling passes as you find yourself before the gates of Hell, where\nthe spirits jeer at you and deny you entry.  Your senses are\ndisturbed.  The objects in the dungeon appear indistinct, bleached of\ncolor, even unreal.",
+    "ru": "С последним вздохом вы чувствуете, что избавились от всех тягот.\nОщущение проходит, когда вы оказываетесь у врат Ада. Духи\nнасмехаются над вами и не пускают внутрь. Ваши чувства\nпутаются. Предметы в подземелье кажутся смутными, бесцветными\nи даже нереальными."
+  },
+  {
+    "id": "1actions:937",
+    "en": "Now, let's take a look here...\nWell, you probably deserve another chance.  I can't quite fix you\nup completely, but you can't have everything.",
+    "ru": "Ну-ка, посмотрим...\nЧто ж, пожалуй, вы заслуживаете ещё одного шанса. Полностью\nвосстановить вас я не смогу, но нельзя же получить всё сразу."
+  },
+  {
+    "id": "1actions:938",
+    "en": "AUX",
+    "ru": "AUX"
+  },
+  {
+    "id": "1actions:939",
+    "en": "coins",
+    "ru": "монеты"
+  },
+  {
+    "id": "1actions:940",
+    "en": "jewels",
+    "ru": "драгоценности"
+  },
+  {
+    "id": "1actions:941",
+    "en": "The ",
+    "ru": " "
+  },
+  {
+    "id": "1actions:942",
+    "en": " are safely inside; there's no need to do that.",
+    "ru": " уже в безопасности внутри; нет нужды это делать."
+  },
+  {
+    "id": "1actions:943",
+    "en": "There are lots of ",
+    "ru": "Там много предметов: "
+  },
+  {
+    "id": "1actions:944",
+    "en": " in there.",
+    "ru": " ."
+  },
+  {
+    "id": "1actions:945",
+    "en": "Don't be silly. It wouldn't be a ",
+    "ru": "Не глупите. Тогда это будет уже не "
+  },
+  {
+    "id": "1actions:946",
+    "en": " anymore.",
+    "ru": " ."
+  },
+  {
+    "id": "1actions:947",
+    "en": "You can't do that.",
+    "ru": "Это невозможно."
+  },
+  {
+    "id": "1actions:948",
+    "en": "It looks pretty much like a ",
+    "ru": "Выглядит примерно как "
+  },
+  {
+    "id": "1actions:950",
+    "en": "What the heck! You won't make friends this way, but nobody around\nhere is too friendly anyhow. Gulp!",
+    "ru": "Какого чёрта! Так друзей не заведёшь, но здесь\nникто и не отличается дружелюбием. Глоток!"
+  },
+  {
+    "id": "1actions:951",
+    "en": "The chain is secure.",
+    "ru": "Цепь надёжно закреплена."
+  },
+  {
+    "id": "1actions:952",
+    "en": "Perhaps you should do that to the basket.",
+    "ru": "Возможно, стоит проделать это с корзиной."
+  },
+  {
+    "id": "1actions:953",
+    "en": "The chain secures a basket within the shaft.",
+    "ru": "Цепь удерживает корзину внутри шахты."
+  }
+]

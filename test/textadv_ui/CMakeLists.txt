@@ -1,0 +1,4 @@
+add_executable(TextAdventureCommandsTest TextAdventureCommandsTest.cpp)
+target_compile_features(TextAdventureCommandsTest PRIVATE cxx_std_17)
+target_compile_options(TextAdventureCommandsTest PRIVATE -Wall -Wextra -Werror)
+add_test(NAME TextAdventureCommandsTest COMMAND TextAdventureCommandsTest)
