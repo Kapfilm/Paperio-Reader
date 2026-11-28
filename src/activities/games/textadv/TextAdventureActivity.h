@@ -23,6 +23,9 @@ class TextAdventureActivity final : public Activity {
   void render(RenderLock&&) override;
   bool shouldSkipPeriodicUpdate() const override { return true; }
   bool preventAutoSleep() override { return busy && screen == Screen::Reading; }
+  // USB diagnostic: exercises the actual SD loader and first reply without
+  // changing the screen or touching saved progress.
+  static std::string checkInstalledPackage(GfxRenderer& renderer, MappedInputManager& input);
 
  private:
   enum class Screen { Reading, Commands, Menu, Help, Restart, Error, Keyboard };

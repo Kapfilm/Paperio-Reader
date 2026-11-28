@@ -4,6 +4,7 @@
 #if FREEINK_DEVICE_X4CLASSIC
 #include <HalStorage.h>
 #include <ArduinoJson.h>
+#include "TextAdventureLocale.h"
 #include <esp_heap_caps.h>
 #include <I18n.h>
 #include <algorithm>
@@ -86,6 +87,22 @@ struct TextAdventureActivity::Locale {
 };
 TextAdventureActivity::~TextAdventureActivity() = default;
 
+std::string TextAdventureActivity::checkInstalledPackage(GfxRenderer& renderer, MappedInputManager& input) {
+  TextAdventureActivity probe(renderer, input, "/games/textadv/zork1-ru.pgt", "Зорк I", "ru");
+  if (!probe.loadStory()) return "TEXTADV_CHECK:FAIL " + probe.errorMessage;
+  for (unsigned slice = 0; slice < 1000; ++slice) {
+    const auto state = probe.machine.run(2000);
+    if (state == textadv::ZMachine::State::Running) { delay(1); continue; }
+    if (state == textadv::ZMachine::State::Error) return "TEXTADV_CHECK:FAIL " + probe.machine.error();
+    const auto output = probe.machine.takeOutput();
+    if (state != textadv::ZMachine::State::Input || output.find("Вы стоите") == std::string::npos)
+      return "TEXTADV_CHECK:FAIL unexpected initial reply";
+    return "TEXTADV_CHECK:PASS locale=ru location=" + probe.machine.statusLeft() +
+           " output_bytes=" + std::to_string(output.size());
+  }
+  return "TEXTADV_CHECK:FAIL instruction budget";
+}
+
 TextAdventureActivity::TextAdventureActivity(GfxRenderer& renderer, MappedInputManager& input,
                                              std::string path, std::string title, std::string language)
     : Activity("TextAdventure", renderer, input), storyPath(std::move(path)),
@@ -147,9 +164,10 @@ bool TextAdventureActivity::loadStory() {
   BoundedReader reader{file, localeBytes};
   const auto jsonError = deserializeJson(locale->document, reader, DeserializationOption::NestingLimit(6));
   const auto& doc = locale->document;
-  if (jsonError || !doc.is<JsonObject>() || doc["schema"].as<int>() != 1 ||
-      !doc["language"].is<const char*>() || std::string(doc["language"].as<const char*>()) != storyLanguage ||
-      !doc["strings"].is<JsonObjectConst>() || !doc["commands"].is<JsonObjectConst>()) {
+  if (jsonError || !textadv::validLocaleRoot(doc, storyLanguage)) {
+    LOG_ERR("TEXTADV", "Locale rejected: parse=%s remaining=%u object=%d language=%s",
+            jsonError.c_str(), static_cast<unsigned>(reader.remaining), doc.is<JsonObjectConst>(),
+            doc["language"].as<const char*>() ? doc["language"].as<const char*>() : "?");
     errorMessage = "Не удалось прочитать перевод истории"; screen = Screen::Error; return false;
   }
   size_t stringCount = 0;

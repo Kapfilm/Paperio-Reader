@@ -39,6 +39,9 @@
 #include "GlobalBookmarkIndex.h"
 #include "KOReaderCredentialStore.h"
 #include "MappedInputManager.h"
+#if FREEINK_DEVICE_X4CLASSIC
+#include "activities/games/textadv/TextAdventureActivity.h"
+#endif
 #include "OpdsServerStore.h"
 #include "ReadingSessionTracker.h"
 #include "ReadingStats.h"
@@ -1351,7 +1354,14 @@ void loop() {
           // Framebuffers are released during the web server session — nothing to send.
           logSerial.printf("SCREENSHOT_ERROR:framebuffer released\n");
         }
-      } else if (cmd == "BOOTLOG") {
+      }
+#if FREEINK_DEVICE_X4CLASSIC
+      else if (cmd == "TEXTADV_CHECK" && std::strstr(CROSSPOINT_VERSION, "game-store-test")) {
+        powerManager.setPowerSaving(false);
+        logSerial.println(TextAdventureActivity::checkInstalledPackage(renderer, mappedInputManager).c_str());
+      }
+#endif
+      else if (cmd == "BOOTLOG") {
         // On-demand replay of this session's boot summary, for when the monitor was
         // attached too late to catch it and the automatic repeats are used up.
         logBootSummary();
