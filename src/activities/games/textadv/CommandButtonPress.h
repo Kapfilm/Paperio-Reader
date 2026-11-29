@@ -2,11 +2,13 @@
 #include <cstdint>
 
 namespace textadv_ui {
-// Keep the release suppression across the Commands -> Reading transition.
-// Otherwise releasing a hold that sent a command opens the composer again.
-class CommandConfirmPress {
+// Suppress the short release following a hold, including screen transitions.
+// Sending must not reopen the composer; erasing must not leave it.
+class CommandButtonPress {
  public:
-  enum class Action { None, Choose, Send, IgnoreRelease };
+  enum class Action { None, Short, Long, IgnoreRelease };
+  bool longHandled() const { return ignoreRelease_; }
+  void consumeLong() { tracking_ = false; ignoreRelease_ = true; }
   Action update(bool enabled, bool pressed, bool held, bool released, uint32_t now) {
     if (ignoreRelease_) {
       if (released || !held) { ignoreRelease_ = false; return Action::IgnoreRelease; }
@@ -15,11 +17,11 @@ class CommandConfirmPress {
     if (!enabled) { tracking_ = false; return Action::None; }
     if (pressed) { tracking_ = true; started_ = now; }
     if (tracking_ && held && uint32_t(now - started_) >= 1000) {
-      tracking_ = false; ignoreRelease_ = true; return Action::Send;
+      tracking_ = false; ignoreRelease_ = true; return Action::Long;
     }
     if (released) {
       const bool choose = tracking_; tracking_ = false;
-      return choose ? Action::Choose : Action::None;
+      return choose ? Action::Short : Action::None;
     }
     return Action::None;
   }

@@ -1,6 +1,7 @@
 #include "TextAdventureActivity.h"
 #include "TextAdventureCommands.h"
 #include "CommandChipLayout.h"
+#include "ZorkCommandVocabulary.h"
 
 #if FREEINK_DEVICE_X4CLASSIC
 #include <HalStorage.h>
@@ -204,7 +205,8 @@ bool TextAdventureActivity::loadStory() {
   commandLabels["turn on"] = "включить";
   commandLabels["turn off"] = "выключить";
   commandLabels["inventory"] = "инвентарь";
-  commandLabels["use"] = "использовать";
+  if (storyLanguage == "ru" && storyId(storyPath) == "zork1-ru")
+    textadv_ui::correctZorkCommandLabels(commandLabels);
   machine.setTranslationLookup([this](uint32_t address) {
     const auto key = std::to_string(address);
     const char* translated = locale->document["strings"][key].as<const char*>();
@@ -373,10 +375,10 @@ std::vector<TextAdventureActivity::Choice> TextAdventureActivity::choices() cons
                              {"Стереть слово", "#delete"}, {"Очистить", "#clear"}};
 
   if (category == 0) {
-    const char* labels[] = {"Осмотреться", "Инвентарь", "Взять", "Положить", "Изучить", "Открыть", "Закрыть",
-                            "Прочитать", "Включить", "Выключить", "Использовать", "Ждать", "Да", "Нет"};
-    const char* en[] = {"look", "inventory", "take", "drop", "examine", "open", "close", "read", "turn on", "turn off", "use", "wait", "yes", "no"};
-    for (int i = 0; i < 14; ++i) result.push_back({labels[i], en[i]});
+    const char* labels[] = {"Осмотреться", "Инвентарь", "Взять", "Оставить", "Положить", "Осмотреть", "Открыть", "Закрыть",
+                            "Прочитать", "Включить", "Выключить", "Дать", "Ждать", "Да", "Нет"};
+    const char* en[] = {"look", "inventory", "take", "drop", "put", "examine", "open", "close", "read", "turn on", "turn off", "give", "wait", "yes", "no"};
+    for (size_t i = 0; i < sizeof(en) / sizeof(en[0]); ++i) result.push_back({labels[i], en[i]});
   } else if (category == 1) {
     for (const auto& word : words) {
       const auto found = commandLabels.find(word);
@@ -409,9 +411,7 @@ void TextAdventureActivity::activateCommand() {
   if (word == "#send") { sendCommand(draft); return; }
   if (word == "#keys") { openKeyboard(); return; }
   if (word == "#delete") {
-    while (!draft.empty() && draft.back() == ' ') draft.pop_back();
-    const auto space = draft.find_last_of(' ');
-    draft = space == std::string::npos ? "" : draft.substr(0, space);
+    textadv_ui::eraseLastCommandWord(draft, commandLabels);
   } else if (word == "#clear") draft.clear();
   else if (category == 2 && draft.empty()) { sendCommand(word); return; }
   else if (draft.size() + word.size() + 1 <= MaxCommandBytes) {
@@ -485,13 +485,30 @@ void TextAdventureActivity::keyboardInput() {
   requestUpdate();
 }
 
+bool TextAdventureActivity::onLongBack() {
+  RenderLock lock(*this);
+  if (screen != Screen::Commands) return false;
+  // Reserve this hold before main's configured global Back action.
+  // Also handles a complete hold/release received while a redraw was busy.
+  if (!commandBack.longHandled()) {
+    textadv_ui::eraseLastCommandWord(draft, commandLabels);
+    commandBack.consumeLong(); notice.clear(); requestUpdate();
+  }
+  return true;
+}
+
 void TextAdventureActivity::loop() {
   RenderLock lock(*this);
   const auto confirm = commandConfirm.update(screen == Screen::Commands,
       mappedInput.wasPressed(MappedInputManager::Button::Confirm),
       mappedInput.isPressed(MappedInputManager::Button::Confirm),
       mappedInput.wasReleased(MappedInputManager::Button::Confirm), millis());
-  if (confirm == textadv_ui::CommandConfirmPress::Action::IgnoreRelease) return;
+  const auto back = commandBack.update(screen == Screen::Commands,
+      mappedInput.wasPressed(MappedInputManager::Button::Back),
+      mappedInput.isPressed(MappedInputManager::Button::Back),
+      mappedInput.wasReleased(MappedInputManager::Button::Back), millis());
+  if (confirm == textadv_ui::CommandButtonPress::Action::IgnoreRelease ||
+      back == textadv_ui::CommandButtonPress::Action::IgnoreRelease) return;
   if (screen == Screen::Error) {
     if (mappedInput.wasReleased(MappedInputManager::Button::Back) || mappedInput.wasReleased(MappedInputManager::Button::Confirm)) finish();
     return;
@@ -512,7 +529,14 @@ void TextAdventureActivity::loop() {
     return;
   }
   if (screen == Screen::Commands) {
-    if (confirm == textadv_ui::CommandConfirmPress::Action::Send) {
+    if (back == textadv_ui::CommandButtonPress::Action::Long) {
+      textadv_ui::eraseLastCommandWord(draft, commandLabels);
+      notice.clear(); requestUpdate(); return;
+    }
+    if (back == textadv_ui::CommandButtonPress::Action::Short) {
+      screen = Screen::Reading; requestUpdate(); return;
+    }
+    if (confirm == textadv_ui::CommandButtonPress::Action::Long) {
       if (draft.empty()) { notice = "Сначала составьте команду"; requestUpdate(); }
       else sendCommand(draft);
       return;
@@ -521,8 +545,7 @@ void TextAdventureActivity::loop() {
     else if (mappedInput.wasPressed(MappedInputManager::Button::Right)) { category = (category + 1) % 3; selected = 0; notice.clear(); requestUpdate(); }
     navigator.onPressAndContinuous({MappedInputManager::Button::Down}, [this] { selected = ButtonNavigator::nextIndex(selected, choices().size()); notice.clear(); requestUpdate(); });
     navigator.onPressAndContinuous({MappedInputManager::Button::Up}, [this] { selected = ButtonNavigator::previousIndex(selected, choices().size()); notice.clear(); requestUpdate(); });
-    if (mappedInput.wasReleased(MappedInputManager::Button::Back)) { screen = Screen::Reading; requestUpdate(); }
-    else if (confirm == textadv_ui::CommandConfirmPress::Action::Choose) activateCommand();
+    if (confirm == textadv_ui::CommandButtonPress::Action::Short) activateCommand();
     return;
   }
   const auto count = int(menuItems().size());
@@ -611,11 +634,18 @@ void TextAdventureActivity::drawCommands() {
   GUI.drawHeader(renderer, Rect{0, m.topPadding, w, m.headerHeight}, "Составить команду");
   int top = m.topPadding + m.headerHeight + 10;
   const char* tabs[] = {"Действия", "Слова", "Направления"};
+  constexpr int tabGap = 6;
+  const int tabWidth = (w - 32 - tabGap * 2) / 3;
+  const int tabsLeft = (w - (tabWidth * 3 + tabGap * 2)) / 2;
   for (int i = 0; i < 3; ++i) {
-    const int x = 16 + i * (w - 32) / 3;
-    if (category == i) renderer.fillRect(x, top, (w - 32) / 3, 36, true);
-    const auto text = renderer.truncatedText(STATUS_LARGE_FONT_ID, tabs[i], (w - 32) / 3 - 12);
-    renderer.drawText(STATUS_LARGE_FONT_ID, x + 6, top + 5, text.c_str(), category != i);
+    const int x = tabsLeft + i * (tabWidth + tabGap);
+    const bool active = category == i;
+    if (active) renderer.fillRect(x, top, tabWidth, 36, true);
+    else renderer.drawRect(x, top, tabWidth, 36, 2, true);
+    const auto text = renderer.truncatedText(STATUS_LARGE_FONT_ID, tabs[i], tabWidth - 12);
+    const int textWidth = renderer.getTextWidth(STATUS_LARGE_FONT_ID, text.c_str());
+    renderer.drawText(STATUS_LARGE_FONT_ID, x + (tabWidth - textWidth) / 2,
+                      top + (36 - renderer.getLineHeight(STATUS_LARGE_FONT_ID)) / 2, text.c_str(), !active);
   }
   top += 48;
   const int boxHeight = renderer.getLineHeight(CommandFont) * 3 + 20;
@@ -673,7 +703,7 @@ void TextAdventureActivity::drawCommands() {
   for (const auto& line : renderer.wrappedText(UI_HINT_FONT_ID, selectedLabel.c_str(), areaWidth, 2)) {
     renderer.drawText(UI_HINT_FONT_ID, 16, labelY, line.c_str()); labelY += hintHeight;
   }
-  renderer.drawText(UI_HINT_FONT_ID, 16, sendHintY, "Удерж. Выбор — отправить команду");
+  renderer.drawText(UI_HINT_FONT_ID, 16, sendHintY, "Удерж.: Выбор — отправить, Назад — стереть");
   hints("Назад", "Выбор", "Вкладка <", "Вкладка >");
 }
 void TextAdventureActivity::drawMenu() {
@@ -695,7 +725,7 @@ void TextAdventureActivity::drawHelp() {
   GUI.drawHeader(renderer, Rect{0, m.topPadding, w, m.headerHeight}, "Как играть");
   const std::string text = "Это текстовое приключение: читайте описание места и задавайте действия.\n\n"
       "На странице: Вверх/Вниз или боковые кнопки перелистывают текст. Выбор открывает составление команды, Назад — меню.\n\n"
-      "В окне команды: Влево/Вправо меняют вкладку, Вверх/Вниз выбирают карточку слева направо, затем на следующей строке. Выбор добавляет слово. Чтобы отправить составленную команду, удерживайте Выбор одну секунду. Отпускание после отправки не добавляет слово. Направление отправляется сразу, если команда пуста.\n\n"
+      "В окне команды: Влево/Вправо меняют вкладку, Вверх/Вниз выбирают карточку слева направо, затем на следующей строке. Выбор добавляет слово. Удерживайте Выбор одну секунду, чтобы отправить команду, или Назад — чтобы стереть последнее слово. Короткое нажатие Назад возвращает к истории. Направление отправляется сразу, если команда пуста.\n\n"
       "Клавиатура позволяет ввести любую команду. Боковые кнопки меняют ряд, Влево/Вправо — букву, Выбор вводит её. В нижнем ряду есть пробел, стирание, смена языка и отправка.\n\n"
       "Прогресс сохраняется после каждого ответа. Выход и удаление установленной истории в каталоге сохраняют прохождение на SD. После повторной установки можно продолжить.\n\n"
       "Язык текста и принимаемых слов определяется самой историей. Русское меню не переводит английскую историю.";

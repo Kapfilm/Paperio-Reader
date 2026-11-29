@@ -40,11 +40,22 @@ inline bool containsPhrase(const std::string& text, const std::string& phrase) {
 // Longest phrases win: "почтовый ящик" is one dictionary object, not two
 // independently translated tokens. Unknown Cyrillic input is reported, never
 // silently stripped or sent as bytes to an English Z-machine dictionary.
+inline int commandPriority(const std::string& token) {
+  for (const auto* preferred : {"in", "on", "with", "from", "to", "all", "look", "examine", "inventory",
+                                 "take", "drop", "put", "give", "say", "hit", "kill", "attack", "read", "open", "close",
+                                 "wait", "yes", "no", "turn on", "turn off", "pump up"})
+    if (token == preferred) return 20;
+  return token.size() > 6 ? 1 : 0;
+}
 inline bool toStoryCommand(const std::string& input, const std::map<std::string, std::string>& labels,
                            std::string& output) {
   std::vector<std::pair<std::string,std::string>> aliases;
   for (const auto& entry : labels) aliases.emplace_back(lower(entry.second), entry.first);
-  std::stable_sort(aliases.begin(), aliases.end(), [](const auto& a, const auto& b) { return a.first.size() > b.first.size(); });
+  aliases.emplace_back("внутрь", "in");
+  std::stable_sort(aliases.begin(), aliases.end(), [](const auto& a, const auto& b) {
+    if (a.first.size() != b.first.size()) return a.first.size() > b.first.size();
+    return commandPriority(a.second) > commandPriority(b.second);
+  });
   const auto text = lower(input);
   output.clear();
   size_t i = 0;
@@ -63,6 +74,7 @@ inline bool toStoryCommand(const std::string& input, const std::map<std::string,
   return true;
 }
 inline std::string displayCommand(const std::string& input, const std::map<std::string, std::string>& labels) {
+  if (input == "in") return "внутрь";
   std::vector<std::pair<std::string,std::string>> phrases(labels.begin(), labels.end());
   std::stable_sort(phrases.begin(), phrases.end(), [](const auto& a, const auto& b) { return a.first.size() > b.first.size(); });
   std::string output;
@@ -77,6 +89,24 @@ inline std::string displayCommand(const std::string& input, const std::map<std::
     if (!matched) output += input[i++];
   }
   return output;
+}
+
+inline void eraseLastCommandWord(std::string& command, const std::map<std::string, std::string>& labels) {
+  while (!command.empty() && command.back() == ' ') command.pop_back();
+  if (command.empty()) return;
+  // A displayed action such as "включить" is the two-token phrase "turn on".
+  // Delete that card as a whole rather than leave a different action, "turn".
+  size_t removeAt = command.find_last_of(' ');
+  removeAt = removeAt == std::string::npos ? 0 : removeAt + 1;
+  for (const auto& entry : labels) {
+    const auto& token = entry.first;
+    if (token.find(' ') == std::string::npos || token.size() > command.size()) continue;
+    const size_t at = command.size() - token.size();
+    if (at <= removeAt && (at == 0 || command[at - 1] == ' ') && command.compare(at, token.size(), token) == 0)
+      removeAt = at;
+  }
+  command.resize(removeAt);
+  while (!command.empty() && command.back() == ' ') command.pop_back();
 }
 
 }

@@ -47,8 +47,8 @@ int main() {
   }
 
   const std::vector<std::string> actions = {"Отправить команду", "Клавиатура", "Стереть слово", "Очистить команду",
-      "Осмотреться", "Инвентарь", "Взять", "Положить", "Изучить", "Открыть", "Закрыть", "Прочитать",
-      "Включить", "Выключить", "Использовать", "Ждать", "Да", "Нет"};
+      "Осмотреться", "Инвентарь", "Взять", "Оставить", "Положить", "Осмотреть", "Открыть", "Закрыть", "Прочитать",
+      "Включить", "Выключить", "Дать", "Ждать", "Да", "Нет"};
   const std::vector<std::string> directions = {"Отправить команду", "Клавиатура", "Стереть слово", "Очистить команду",
       "Север", "Юг", "Запад", "Восток", "Северо-восток", "Северо-запад", "Юго-восток", "Юго-запад",
       "Вверх", "Вниз", "Внутрь", "Наружу"};
@@ -71,6 +71,15 @@ int main() {
     for (bool bold : {false, true}) {
       registerUiFonts(renderer);
       applyUiTextSize(renderer, size, bold);
+      for (const auto* caption : {"Действия", "Слова", "Направления"}) {
+        int width = 0, height = 0;
+        renderer.fonts.at(STATUS_LARGE_FONT_ID).getTextDimensions(caption, &width, &height);
+        assert(width <= (448 - 12) / 3 - 12);
+      }
+      int footerWidth = 0, footerHeight = 0;
+      renderer.fonts.at(UI_HINT_FONT_ID).getTextDimensions(
+          "Удерж.: Выбор — отправить, Назад — стереть", &footerWidth, &footerHeight);
+      assert(footerWidth <= 448);
       if (!bold) {
         std::cout << "size=" << int(size);
         for (int fontId : {UI_10_FONT_ID, STATUS_LARGE_FONT_ID, UI_HINT_FONT_ID}) {

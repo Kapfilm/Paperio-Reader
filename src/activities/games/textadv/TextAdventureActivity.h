@@ -8,7 +8,7 @@
 
 #include "activities/Activity.h"
 #include "activities/games/textadv/engine/ZMachine.h"
-#include "CommandConfirmPress.h"
+#include "CommandButtonPress.h"
 #include "util/ButtonNavigator.h"
 
 // Data-only story packages live on the SD card; the interpreter is released with
@@ -24,6 +24,7 @@ class TextAdventureActivity final : public Activity {
   void render(RenderLock&&) override;
   bool shouldSkipPeriodicUpdate() const override { return true; }
   bool preventAutoSleep() override { return busy && screen == Screen::Reading; }
+  bool onLongBack() override;
   // USB diagnostic: exercises the actual SD loader and first reply without
   // changing the screen or touching saved progress.
   static std::string checkInstalledPackage(GfxRenderer& renderer, MappedInputManager& input);
@@ -40,7 +41,7 @@ class TextAdventureActivity final : public Activity {
   std::vector<std::string> words;
   Screen screen = Screen::Reading;
   ButtonNavigator navigator;
-  textadv_ui::CommandConfirmPress commandConfirm;
+  textadv_ui::CommandButtonPress commandConfirm, commandBack;
   int selected = 0, category = 0, page = 0, pageCount = 1, helpPage = 0;
   int keyboardRow = 0, keyboardColumn = 0;
   bool keyboardRussian = false, loaded = false, busy = false, saveFailed = false;
