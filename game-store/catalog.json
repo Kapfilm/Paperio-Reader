@@ -7,8 +7,8 @@
       "description": "Исследуйте подземный мир, находите сокровища и решайте загадки.",
       "version": "0.1.1-test",
       "language": "ru",
-      "bytes": 282283,
-      "sha256": "78ae0af9722b53ec6230104863ee2067fbd7da8fb5d0c05b9340b3f835e21c64",
+      "bytes": 282285,
+      "sha256": "9d73b63a78e7b149d4e510c947a66636a493ce2a15e4746573e55fde174d6d15",
       "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/zork1-ru.pgt"
     }
   ]
