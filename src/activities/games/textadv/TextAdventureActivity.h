@@ -8,6 +8,7 @@
 
 #include "activities/Activity.h"
 #include "activities/games/textadv/engine/ZMachine.h"
+#include "CommandConfirmPress.h"
 #include "util/ButtonNavigator.h"
 
 // Data-only story packages live on the SD card; the interpreter is released with
@@ -39,6 +40,7 @@ class TextAdventureActivity final : public Activity {
   std::vector<std::string> words;
   Screen screen = Screen::Reading;
   ButtonNavigator navigator;
+  textadv_ui::CommandConfirmPress commandConfirm;
   int selected = 0, category = 0, page = 0, pageCount = 1, helpPage = 0;
   int keyboardRow = 0, keyboardColumn = 0;
   bool keyboardRussian = false, loaded = false, busy = false, saveFailed = false;

@@ -1,0 +1,140 @@
+#include "activities/games/textadv/CommandChipLayout.h"
+#include <GfxRenderer.h>
+#include "UiFonts.h"
+#include "fontIds.h"
+#include <cassert>
+#include <climits>
+#include <iostream>
+#include <string>
+#include <vector>
+
+using textadv_ui::chips::layout;
+static void bounds(const textadv_ui::chips::Layout& result, int width, int height, size_t count) {
+  assert(result.fits && result.labelsFit && result.boxes.size() == count);
+  for (size_t i = 0; i < result.boxes.size(); ++i) {
+    const auto& box = result.boxes[i];
+    assert(box.x >= 0 && box.y >= 0 && box.width >= 0 && box.height > 0);
+    assert(box.x + box.width <= width && box.y + box.height <= height && !box.truncated);
+    if (i) {
+      const auto& before = result.boxes[i - 1];
+      assert(box.y > before.y || (box.y == before.y && box.x >= before.x + before.width));
+    }
+  }
+}
+int main() {
+  assert(layout(0, 0, {}, 0).fits);
+  auto exact = layout(100, 20, {40, 40}, 12, 5, 4, 0);
+  bounds(exact, 100, 20, 2);
+  assert(exact.rows == 1 && exact.boxes[1].x == 50);
+  auto wrapped = layout(100, 46, {34, 34, 34}, 12, 5, 4, 6);
+  bounds(wrapped, 100, 46, 3);
+  assert(wrapped.rows == 2 && wrapped.boxes.back().y == 26);
+  // Two exact-width chips plus a gap need separate lines; no overflow item is hidden.
+  auto overflow = layout(100, 20, {90, 90}, 12, 5, 4, 6);
+  assert(!overflow.fits && overflow.boxes.size() == 2 && overflow.requiredHeight == 46);
+  auto longWord = layout(100, 20, {120}, 12, 5, 4, 6);
+  assert(longWord.fits && !longWord.labelsFit && longWord.boxes[0].truncated && longWord.boxes[0].width == 100);
+  auto invalid = layout(0, 20, {10, 20}, 12);
+  assert(!invalid.fits && invalid.boxes.size() == 2);
+  auto huge = layout(100, 20, {INT_MAX, INT_MAX}, INT_MAX, INT_MAX, INT_MAX, INT_MAX);
+  assert(!huge.fits && !huge.labelsFit && huge.requiredHeight == INT_MAX && huge.boxes.size() == 2);
+  auto dense = layout(448, 400, std::vector<int>(80, 500), 16, 1, 1, 2, 110);
+  assert(dense.fits && !dense.labelsFit && dense.rows == 20 && dense.boxes.size() == 80);
+  for (size_t i = 0; i < dense.boxes.size(); ++i) {
+    const auto& box = dense.boxes[i];
+    assert(box.x + box.width <= 448 && box.y + box.height <= 400 && box.truncated);
+    assert(box.y == int(i / 4) * 20 && box.x == int(i % 4) * 112);
+  }
+
+  const std::vector<std::string> actions = {"Отправить команду", "Клавиатура", "Стереть слово", "Очистить команду",
+      "Осмотреться", "Инвентарь", "Взять", "Положить", "Изучить", "Открыть", "Закрыть", "Прочитать",
+      "Включить", "Выключить", "Использовать", "Ждать", "Да", "Нет"};
+  const std::vector<std::string> directions = {"Отправить команду", "Клавиатура", "Стереть слово", "Очистить команду",
+      "Север", "Юг", "Запад", "Восток", "Северо-восток", "Северо-запад", "Юго-восток", "Юго-запад",
+      "Вверх", "Вниз", "Внутрь", "Наружу"};
+  std::vector<std::string> words = {"Отправить команду", "Клавиатура", "Стереть слово", "Очистить команду",
+      "почтовый ящик", "белый дом", "лес", "окно", "кухня", "бутылка", "вода", "мешок", "перец", "стол",
+      "гостиная", "фонарь", "меч", "ковёр", "люк", "витрина", "трофеи", "дверь", "надпись", "тролль",
+      "топор", "лестница", "подвал", "темнота", "проход", "плотина", "затворы", "колпачок", "болт",
+      "путеводитель", "отвёртка", "ключ", "тюбик", "клей", "кнопка", "мастерская", "в", "на", "из", "с", "к", "всё"};
+  // Exercise the 70-word source limit using realistic short translated labels.
+  const std::vector<std::string> shortLabels = {"свет", "река", "камень", "путь", "яма", "дух", "мост", "лодка",
+      "цепь", "вор", "гру", "звон", "свеча", "книга", "соль", "огонь", "земля", "голос", "вход", "выход",
+      "пещера", "скала", "ручей", "ветер", "листок", "яйцо", "гнездо", "птица", "цвет", "взять"};
+  words.insert(words.end(), shortLabels.begin(), shortLabels.end());
+  // 398px is the smallest chip area: Lyra header, enlarged command font,
+  // three draft lines, two selected-label lines and all footer hints reserved.
+  const std::vector<std::string>* scenarios[] = {&actions, &directions, &words};
+  GfxRenderer renderer;
+  int cases = 0;
+  for (uint8_t size : {UiTextSize::Normal, UiTextSize::Medium, UiTextSize::Enlarged}) {
+    for (bool bold : {false, true}) {
+      registerUiFonts(renderer);
+      applyUiTextSize(renderer, size, bold);
+      if (!bold) {
+        std::cout << "size=" << int(size);
+        for (int fontId : {UI_10_FONT_ID, STATUS_LARGE_FONT_ID, UI_HINT_FONT_ID}) {
+          const auto* data = renderer.fonts.at(fontId).getData();
+          std::cout << " font=" << fontId << " line=" << int(data->advanceY)
+                    << " ascender=" << data->ascender << " descender=" << data->descender;
+        }
+        std::cout << '\n';
+      }
+      for (const auto* labels : scenarios) {
+        bool fitted = false;
+        for (int fontId : {UI_10_FONT_ID, STATUS_LARGE_FONT_ID, UI_HINT_FONT_ID}) {
+          const auto& font = renderer.fonts.at(fontId);
+          std::vector<int> widths;
+          for (const auto& label : *labels) {
+            int w = 0, h = 0;
+            font.getTextDimensions(label.c_str(), &w, &h);
+            widths.push_back(w);
+          }
+          const auto result = layout(448, 398, widths, font.getData()->advanceY, 7, 3, 5);
+          if (result.fits && result.labelsFit) {
+            bounds(result, 448, 398, labels->size());
+            fitted = true;
+            break;
+          }
+        }
+        if (!fitted) {
+          const auto& font = renderer.fonts.at(UI_HINT_FONT_ID);
+          const int rowHeight = font.getData()->advanceY + 2;
+          const int maxRows = (398 + 2) / (rowHeight + 2);
+          const int columns = (int(labels->size()) + maxRows - 1) / maxRows;
+          const int cap = (448 - (columns - 1) * 2) / columns;
+          std::vector<int> widths;
+          for (const auto& label : *labels) {
+            int w = 0, h = 0;
+            font.getTextDimensions(label.c_str(), &w, &h);
+            widths.push_back(w);
+          }
+          const auto compact = layout(448, 398, widths, font.getData()->advanceY, 1, 1, 2, cap);
+          assert(compact.fits && compact.boxes.size() == labels->size());
+          for (const auto& box : compact.boxes)
+            assert(box.x + box.width <= 448 && box.y + box.height <= 398);
+          fitted = true;
+        }
+        assert(fitted);
+        ++cases;
+      }
+      // Worst legal composer population: 70 context words, six prepositions,
+      // four utilities. Even when every label is long, every card stays visible.
+      const auto& compactFont = renderer.fonts.at(UI_HINT_FONT_ID);
+      int longWidth = 0, longHeight = 0;
+      compactFont.getTextDimensions("противопаводковая плотина", &longWidth, &longHeight);
+      const int maxRows = (398 + 2) / (compactFont.getData()->advanceY + 4);
+      const int columns = (80 + maxRows - 1) / maxRows;
+      const int cap = (448 - (columns - 1) * 2) / columns;
+      const auto worst = layout(448, 398, std::vector<int>(80, longWidth),
+                                compactFont.getData()->advanceY, 3, 1, 2, cap);
+      assert(worst.fits && worst.boxes.size() == 80);
+      for (const auto& box : worst.boxes) {
+        assert(box.x >= 0 && box.y >= 0 && box.x + box.width <= 448 && box.y + box.height <= 398);
+        assert(box.truncated);
+      }
+    }
+  }
+  std::cout << "PASS: chip geometry, overflow retention, oversized labels, and " << cases
+            << " actual-font layouts across all interface sizes/styles\n";
+}

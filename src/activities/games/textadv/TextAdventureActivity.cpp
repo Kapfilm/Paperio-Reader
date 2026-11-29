@@ -1,5 +1,6 @@
 #include "TextAdventureActivity.h"
 #include "TextAdventureCommands.h"
+#include "CommandChipLayout.h"
 
 #if FREEINK_DEVICE_X4CLASSIC
 #include <HalStorage.h>
@@ -335,11 +336,24 @@ void TextAdventureActivity::sendCommand(std::string command) {
 }
 void TextAdventureActivity::updateWords() {
   words.clear();
+  auto remember = [&](const std::string& token) {
+    if (token.size() < 2 || token.size() >= 48 || !machine.knowsWord(token)) return;
+    const auto found = commandLabels.find(token);
+    const auto label = textadv_ui::lower(found == commandLabels.end() ? token : found->second);
+    for (auto& existing : words) {
+      const auto entry = commandLabels.find(existing);
+      if (textadv_ui::lower(entry == commandLabels.end() ? existing : entry->second) == label) {
+        // Prefer a complete dictionary token over its six-letter Z3 alias.
+        if (token.size() > existing.size()) existing = token;
+        return;
+      }
+    }
+    if (words.size() < 70) words.push_back(token);
+  };
   const size_t start = std::max(std::min(replyStart, transcript.size()), transcript.size() > 5000 ? transcript.size() - 5000 : size_t(0));
   std::string word;
   auto add = [&] {
-    if (word.size() >= 2 && word.size() < 48 && words.size() < 70 && machine.knowsWord(word) &&
-        std::find(words.begin(), words.end(), word) == words.end()) words.push_back(word);
+    remember(word);
     word.clear();
   };
   for (size_t i = start; i < transcript.size(); ++i) {
@@ -350,15 +364,13 @@ void TextAdventureActivity::updateWords() {
   add();
   const auto description = textadv_ui::lower(transcript.substr(start));
   for (const auto& entry : commandLabels) {
-    if (words.size() >= 70) break;
-    if (machine.knowsWord(entry.first) && textadv_ui::containsPhrase(description, textadv_ui::lower(entry.second)) &&
-        std::find(words.begin(), words.end(), entry.first) == words.end()) words.push_back(entry.first);
+    if (textadv_ui::containsPhrase(description, textadv_ui::lower(entry.second))) remember(entry.first);
   }
 }
 
 std::vector<TextAdventureActivity::Choice> TextAdventureActivity::choices() const {
-  std::vector<Choice> result{{"Отправить команду", "#send"}, {"Клавиатура", "#keys"},
-                             {"Стереть слово", "#delete"}, {"Очистить команду", "#clear"}};
+  std::vector<Choice> result{{"Отправить", "#send"}, {"Клавиатура", "#keys"},
+                             {"Стереть слово", "#delete"}, {"Очистить", "#clear"}};
 
   if (category == 0) {
     const char* labels[] = {"Осмотреться", "Инвентарь", "Взять", "Положить", "Изучить", "Открыть", "Закрыть",
@@ -372,7 +384,10 @@ std::vector<TextAdventureActivity::Choice> TextAdventureActivity::choices() cons
     }
     for (const auto* word : {"in", "on", "from", "with", "to", "all"}) {
       const auto found = commandLabels.find(word);
-      result.push_back({found == commandLabels.end() ? word : found->second, word});
+      const std::string label = found == commandLabels.end() ? word : found->second;
+      if (std::none_of(result.begin(), result.end(), [&](const Choice& c) {
+            return textadv_ui::lower(c.label) == textadv_ui::lower(label);
+          })) result.push_back({label, word});
     }
   } else {
     const char* labels[] = {"Север", "Юг", "Запад", "Восток", "Северо-восток", "Северо-запад", "Юго-восток", "Юго-запад", "Вверх", "Вниз", "Внутрь", "Наружу"};
@@ -387,6 +402,7 @@ std::vector<std::string> TextAdventureActivity::menuItems() const {
           "Сохранить прогресс", "Восстановить прогресс", "Как играть", "Начать заново", "Вернуться в каталог"};
 }
 void TextAdventureActivity::activateCommand() {
+  notice.clear();
   const auto items = choices();
   if (selected < 0 || selected >= int(items.size())) return;
   const auto word = items[selected].word;
@@ -419,7 +435,7 @@ void TextAdventureActivity::activateMenu() {
   }
   switch (selected) {
     case 0: screen = Screen::Reading; break;
-    case 1: screen = Screen::Commands; selected = 0; break;
+    case 1: screen = Screen::Commands; selected = 0; notice.clear(); break;
     case 2: openKeyboard(); return;
     case 3: sendCommand("look"); return;
     case 4: sendCommand("inventory"); return;
@@ -471,6 +487,11 @@ void TextAdventureActivity::keyboardInput() {
 
 void TextAdventureActivity::loop() {
   RenderLock lock(*this);
+  const auto confirm = commandConfirm.update(screen == Screen::Commands,
+      mappedInput.wasPressed(MappedInputManager::Button::Confirm),
+      mappedInput.isPressed(MappedInputManager::Button::Confirm),
+      mappedInput.wasReleased(MappedInputManager::Button::Confirm), millis());
+  if (confirm == textadv_ui::CommandConfirmPress::Action::IgnoreRelease) return;
   if (screen == Screen::Error) {
     if (mappedInput.wasReleased(MappedInputManager::Button::Back) || mappedInput.wasReleased(MappedInputManager::Button::Confirm)) finish();
     return;
@@ -479,7 +500,7 @@ void TextAdventureActivity::loop() {
   if (screen == Screen::Reading) {
     if (mappedInput.wasReleased(MappedInputManager::Button::Back)) { screen = Screen::Menu; selected = 0; requestUpdate(); return; }
     if (busy) { advance(); return; }
-    if (mappedInput.wasReleased(MappedInputManager::Button::Confirm)) { screen = Screen::Commands; selected = 0; requestUpdate(); return; }
+    if (mappedInput.wasReleased(MappedInputManager::Button::Confirm)) { screen = Screen::Commands; selected = 0; notice.clear(); requestUpdate(); return; }
     navigator.onNext([this] { page = std::min(page + 1, pageCount - 1); jumpToReply = false; requestUpdate(); });
     navigator.onPrevious([this] { page = std::max(0, page - 1); jumpToReply = false; requestUpdate(); });
     return;
@@ -491,12 +512,17 @@ void TextAdventureActivity::loop() {
     return;
   }
   if (screen == Screen::Commands) {
-    if (mappedInput.wasPressed(MappedInputManager::Button::Left)) { category = (category + 2) % 3; selected = 0; requestUpdate(); }
-    else if (mappedInput.wasPressed(MappedInputManager::Button::Right)) { category = (category + 1) % 3; selected = 0; requestUpdate(); }
-    navigator.onPressAndContinuous({MappedInputManager::Button::Down}, [this] { selected = ButtonNavigator::nextIndex(selected, choices().size()); requestUpdate(); });
-    navigator.onPressAndContinuous({MappedInputManager::Button::Up}, [this] { selected = ButtonNavigator::previousIndex(selected, choices().size()); requestUpdate(); });
+    if (confirm == textadv_ui::CommandConfirmPress::Action::Send) {
+      if (draft.empty()) { notice = "Сначала составьте команду"; requestUpdate(); }
+      else sendCommand(draft);
+      return;
+    }
+    if (mappedInput.wasPressed(MappedInputManager::Button::Left)) { category = (category + 2) % 3; selected = 0; notice.clear(); requestUpdate(); }
+    else if (mappedInput.wasPressed(MappedInputManager::Button::Right)) { category = (category + 1) % 3; selected = 0; notice.clear(); requestUpdate(); }
+    navigator.onPressAndContinuous({MappedInputManager::Button::Down}, [this] { selected = ButtonNavigator::nextIndex(selected, choices().size()); notice.clear(); requestUpdate(); });
+    navigator.onPressAndContinuous({MappedInputManager::Button::Up}, [this] { selected = ButtonNavigator::previousIndex(selected, choices().size()); notice.clear(); requestUpdate(); });
     if (mappedInput.wasReleased(MappedInputManager::Button::Back)) { screen = Screen::Reading; requestUpdate(); }
-    else if (mappedInput.wasReleased(MappedInputManager::Button::Confirm)) activateCommand();
+    else if (confirm == textadv_ui::CommandConfirmPress::Action::Choose) activateCommand();
     return;
   }
   const auto count = int(menuItems().size());
@@ -601,7 +627,53 @@ void TextAdventureActivity::drawCommands() {
   }
   top += boxHeight + 12;
   const auto items = choices();
-  GUI.drawList(renderer, Rect{0, top, w, h - m.buttonHintsHeight - top - 8}, items.size(), selected, [&](int i) { return items[i].label; });
+  selected = std::clamp(selected, 0, int(items.size()) - 1);
+  const int hintHeight = renderer.getLineHeight(UI_HINT_FONT_ID);
+  const int sendHintY = h - m.buttonHintsHeight - hintHeight - 6;
+  const int selectedTop = sendHintY - hintHeight * 2 - 8;
+  const int areaWidth = w - 32, areaHeight = std::max(1, selectedTop - 10 - top);
+  int chipFont = UI_10_FONT_ID, paddingX = 7, paddingY = 3;
+  textadv_ui::chips::Layout cards;
+  std::vector<int> widths;
+  const auto measure = [&](int font) {
+    widths.clear();
+    for (const auto& item : items) widths.push_back(renderer.getTextWidth(font, item.label.c_str()));
+  };
+  for (const int font : {UI_10_FONT_ID, STATUS_LARGE_FONT_ID, UI_HINT_FONT_ID}) {
+    chipFont = font;
+    measure(font);
+    cards = textadv_ui::chips::layout(areaWidth, areaHeight, widths,
+                                      renderer.getLineHeight(font), paddingX, paddingY, 5);
+    if (cards.fits && cards.labelsFit) break;
+  }
+  if (!cards.fits || !cards.labelsFit) {
+    // Retain every choice on this page even for the largest possible word set.
+    // Long dense labels are expanded in the dedicated selection line below.
+    chipFont = UI_HINT_FONT_ID; paddingX = 3; paddingY = 1;
+    measure(chipFont);
+    const int maxRows = std::max(1, (areaHeight + 2) / (renderer.getLineHeight(chipFont) + 4));
+    const int columns = std::max(1, (int(items.size()) + maxRows - 1) / maxRows);
+    const int cap = std::max(1, (areaWidth - (columns - 1) * 2) / columns);
+    cards = textadv_ui::chips::layout(areaWidth, areaHeight, widths,
+                                      renderer.getLineHeight(chipFont), paddingX, paddingY, 2, cap);
+  }
+  for (size_t i = 0; i < cards.boxes.size(); ++i) {
+    const auto& card = cards.boxes[i];
+    const int x = 16 + card.x, y = top + card.y;
+    const bool active = int(i) == selected;
+    if (active) renderer.fillRect(x, y, card.width, card.height, true);
+    else renderer.drawRect(x, y, card.width, card.height, 1, true);
+    const auto label = renderer.truncatedText(chipFont, items[i].label.c_str(),
+                                               std::max(1, card.width - paddingX * 2));
+    renderer.drawText(chipFont, x + paddingX, y + paddingY, label.c_str(), !active);
+  }
+  renderer.drawLine(16, selectedTop - 5, w - 16, selectedTop - 5, 1, true);
+  const auto selectedLabel = notice.empty() ? "Выбрано: " + items[selected].label : notice;
+  int labelY = selectedTop;
+  for (const auto& line : renderer.wrappedText(UI_HINT_FONT_ID, selectedLabel.c_str(), areaWidth, 2)) {
+    renderer.drawText(UI_HINT_FONT_ID, 16, labelY, line.c_str()); labelY += hintHeight;
+  }
+  renderer.drawText(UI_HINT_FONT_ID, 16, sendHintY, "Удерж. Выбор — отправить команду");
   hints("Назад", "Выбор", "Вкладка <", "Вкладка >");
 }
 void TextAdventureActivity::drawMenu() {
@@ -623,7 +695,7 @@ void TextAdventureActivity::drawHelp() {
   GUI.drawHeader(renderer, Rect{0, m.topPadding, w, m.headerHeight}, "Как играть");
   const std::string text = "Это текстовое приключение: читайте описание места и задавайте действия.\n\n"
       "На странице: Вверх/Вниз или боковые кнопки перелистывают текст. Выбор открывает составление команды, Назад — меню.\n\n"
-      "В окне команды: Влево/Вправо меняют вкладку, Вверх/Вниз выбирают строку. Выбор добавляет слово. Сначала выберите действие, затем предмет во вкладке Слова, затем Отправить команду. Направление отправляется сразу, если команда пуста.\n\n"
+      "В окне команды: Влево/Вправо меняют вкладку, Вверх/Вниз выбирают карточку слева направо, затем на следующей строке. Выбор добавляет слово. Чтобы отправить составленную команду, удерживайте Выбор одну секунду. Отпускание после отправки не добавляет слово. Направление отправляется сразу, если команда пуста.\n\n"
       "Клавиатура позволяет ввести любую команду. Боковые кнопки меняют ряд, Влево/Вправо — букву, Выбор вводит её. В нижнем ряду есть пробел, стирание, смена языка и отправка.\n\n"
       "Прогресс сохраняется после каждого ответа. Выход и удаление установленной истории в каталоге сохраняют прохождение на SD. После повторной установки можно продолжить.\n\n"
       "Язык текста и принимаемых слов определяется самой историей. Русское меню не переводит английскую историю.";
