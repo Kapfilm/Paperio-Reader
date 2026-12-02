@@ -50,7 +50,9 @@ def build_package(app: Path) -> tuple[bytes, dict]:
         raise ValueError("package too large")
     entry = {key: manifest[key] for key in ("id", "title", "description", "version", "language", "runtime")}
     entry.update(api=1, bytes=len(package), sha256=hashlib.sha256(package).hexdigest(), url=PACKAGE_URL + game_id + ".pga")
-    entry["url"] += "?sha256=" + entry["sha256"]
+    if not re.fullmatch(r"[0-9A-Za-z][0-9A-Za-z.-]{0,31}", entry["version"]):
+        raise ValueError("version must be safe for immutable package filenames")
+    entry["url"] = PACKAGE_URL + game_id + "-" + entry["version"] + ".pga"
     return package, entry
 
 
@@ -61,7 +63,7 @@ def main() -> None:
     parser.add_argument("--catalog-entry", type=Path)
     args = parser.parse_args()
     package, entry = build_package(args.app)
-    output = args.output or REPO_ROOT / "game-store/packages" / (entry["id"] + ".pga")
+    output = args.output or REPO_ROOT / "game-store/packages" / (entry["id"] + "-" + entry["version"] + ".pga")
     catalog = args.catalog_entry or args.app / "catalog-entry.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     catalog.parent.mkdir(parents=True, exist_ok=True)

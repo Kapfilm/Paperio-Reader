@@ -23,7 +23,7 @@
 `python3 scripts/build_lua_game_package.py`
 
 Вход: `game-store/apps/yoga/main.lua`, `manifest.json`.
-Выход: `game-store/packages/yoga.pga`, `game-store/apps/yoga/catalog-entry.json`.
+Выход: `game-store/packages/yoga-<версия>.pga`, `game-store/apps/yoga/catalog-entry.json`.
 Публиковать пакет и новый SHA-256/размер/версию в каталоге следует одним коммитом.
 
 Формат: `PGA1`, little-endian API version (1), длина UTF-8 Lua-кода,
@@ -36,3 +36,7 @@
 
 Первая прошивка добавляет общий движок и может стать больше. Следующие игры
 смогут использовать его без обновления прошивки, пока хватает API 1.
+
+Каждая версия публикуется под отдельным неизменяемым именем файла. Это
+исключает подмену обновления старым ответом CDN. Установленный путь на SD
+остаётся `/games/apps/yoga.pga`; сохранения не зависят от версии пакета.
