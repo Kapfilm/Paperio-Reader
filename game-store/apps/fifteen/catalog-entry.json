@@ -1,0 +1,12 @@
+{
+  "id": "fifteen",
+  "title": "Пятнашки",
+  "description": "Расставьте фишки от 1 до 15. Два режима управления, отмена ходов и сохранение партии на SD-карте.",
+  "version": "1.0.0",
+  "language": "ru",
+  "runtime": "lua",
+  "api": 1,
+  "bytes": 12347,
+  "sha256": "883b14de4ca76974e28017b81c8a6220374a260d198287e56bba00fbe0194f3c",
+  "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/fifteen-1.0.0.pga"
+}
