@@ -1,0 +1,12 @@
+{
+  "id": "kakuro",
+  "title": "Какуро",
+  "description": "Суммы без повторов: 600 головоломок трёх уровней. Подсказки, комбинации, отмена ходов и сохранения на SD-карте.",
+  "version": "1.0.0",
+  "language": "ru",
+  "runtime": "lua",
+  "api": 1,
+  "entry": "main.lua",
+  "license": "MIT",
+  "credits": "Puzzle banks © 2026 Omer Faruk Inel. Paperio Lua adaptation © 2026 Kapfilm."
+}

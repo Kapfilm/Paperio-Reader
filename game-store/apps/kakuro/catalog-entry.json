@@ -1,0 +1,12 @@
+{
+  "id": "kakuro",
+  "title": "Какуро",
+  "description": "Суммы без повторов: 600 головоломок трёх уровней. Подсказки, комбинации, отмена ходов и сохранения на SD-карте.",
+  "version": "1.0.0",
+  "language": "ru",
+  "runtime": "lua",
+  "api": 1,
+  "bytes": 52654,
+  "sha256": "e1158e8a884e2da90debd511084d8ff84c9fb78312a0742fa22898f67235e513",
+  "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/kakuro-1.0.0.pga"
+}
