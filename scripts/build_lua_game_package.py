@@ -50,6 +50,7 @@ def build_package(app: Path) -> tuple[bytes, dict]:
         raise ValueError("package too large")
     entry = {key: manifest[key] for key in ("id", "title", "description", "version", "language", "runtime")}
     entry.update(api=1, bytes=len(package), sha256=hashlib.sha256(package).hexdigest(), url=PACKAGE_URL + game_id + ".pga")
+    entry["url"] += "?sha256=" + entry["sha256"]
     return package, entry
 
 

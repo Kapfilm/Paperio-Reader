@@ -226,7 +226,7 @@ local function textLines(lines,x,y,font,lineHeight,maxLines)
 end
 function render(width,height)
   paper.header("Йога")
-  local lineHeight=40;local columns=math.max(16,(width-40)//14)
+  local lineHeight=40;local columns=math.max(16,(width-40)//15)
   if S.screen=="menu" then
     local top=112;local pitch=math.min(60,(height-190)//6)
     for i,title in ipairs(menuNames) do
