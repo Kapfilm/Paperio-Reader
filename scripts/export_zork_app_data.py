@@ -25,7 +25,7 @@ def build():
     labels.update(dict(re.findall(r'out\["([^"]+)"\]="([^"]+)"', (SOURCE / 'ZorkCommandActions.h').read_text())))
     grammar = [['put','in',True], ['give','to',True], ['tie','to',True]]
     grammar += [[v,'with',True] for v in ('attack','unlock','lock','turn','dig','inflate','plug','cut','burn','break')]
-    grammar += [[v,'with',False] for v in ('light','fill','turn on')]
+    grammar += [[v,'with',False] for v in ('light','fill','turn on','brush')]
     grammar += [[v,link,False] for v,link in (('squeeze','on'),('throw','at'),('pour','in'))]
     renderer = (SOURCE / 'ZorkMapRenderer.h').read_text()
     routes = [[int(a),int(b),[[int(x),int(y)] for x,y in re.findall(r'\{(\d+),(\d+)\}',points)]] for a,b,points in re.findall(r'exterior\((\d+),(\d+),\{(.*?)\}\)',renderer)]
@@ -40,7 +40,7 @@ def build():
       'rewards':{'maxScore':350,'ranks':list(map(list,zip((0,26,51,101,201,301,331,350),names)))},'routes':routes,
       'attribution':'Room coordinates follow PaulloDEC Zork I vector redraw, June 2026; https://www.reddit.com/r/zork/comments/1liy1kg/ . Russian labels and bindings by Paperio.'
     }
-    assert len(places)==110 and len(nouns)>100 and len(actions)==62 and len(links)==12 and len(routes)==4 and len(names)==8
+    assert len(places)==110 and len(nouns)>100 and len(actions)==76 and len(links)==12 and len(routes)==4 and len(names)==8
     return result
 
 if __name__ == '__main__':

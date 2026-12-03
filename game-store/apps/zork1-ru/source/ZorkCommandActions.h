@@ -7,6 +7,7 @@ inline constexpr Action Actions[]={
   {"look","Осмотреться",0},
   {"inventory","Инвентарь",0},
   {"examine","Осмотреть",0},
+  {"touch","Прикоснуться",0},
   {"take","Взять",0},
   {"drop","Оставить",0},
   {"move","Сдвинуть",0},
@@ -22,12 +23,18 @@ inline constexpr Action Actions[]={
   {"wait","Подождать",0},
   {"yes","Да",0},
   {"no","Нет",0},
+  {"count","Посчитать",0},
+  {"smell","Понюхать",0},
+  {"find","Найти",0},
   {"search","Обыскать",1},
   {"look in","Заглянуть внутрь",1},
   {"look under","Посмотреть под",1},
   {"look behind","Посмотреть за",1},
   {"turn","Повернуть",1},
   {"push","Нажать",1},
+  {"pull","Потянуть",1},
+  {"knock on","Постучать в",1},
+  {"brush","Почистить",1},
   {"unlock","Отпереть",1},
   {"lock","Запереть",1},
   {"tie","Привязать",1},
@@ -49,6 +56,12 @@ inline constexpr Action Actions[]={
   {"board","Сесть в",2},
   {"disembark","Выйти из",2},
   {"launch","Спустить на воду",2},
+  {"climb","Взобраться на",2},
+  {"follow","Следовать за",2},
+  {"jump","Прыгнуть",2},
+  {"jump over","Перепрыгнуть",2},
+  {"swim","Плыть",2},
+  {"swim in","Плыть в",2},
   {"climb up","Подняться по",2},
   {"climb down","Спуститься по",2},
   {"enter","Войти через",2},
@@ -57,6 +70,7 @@ inline constexpr Action Actions[]={
   {"drink","Выпить",2},
   {"pray","Помолиться",2},
   {"say","Произнести",2},
+  {"odysseus","Одиссей",2},
   {"diagnose","Здоровье",2},
   {"score","Счёт",2},
   {"burn","Поджечь",2},
@@ -105,7 +119,7 @@ inline void appendObject(std::string& draft,const std::string& word){
   else if(verb=="attack" || verb=="unlock" || verb=="lock" || verb=="turn" ||
           verb=="dig" || verb=="inflate" || verb=="plug" || verb=="cut" || verb=="burn" || verb=="break"){
     link="with";required=true;
-  } else if(verb=="light" || verb=="fill" || verb=="turn on")link="with";
+  } else if(verb=="light" || verb=="fill" || verb=="turn on" || verb=="brush")link="with";
   else if(verb=="squeeze")link="on";
   else if(verb=="throw")link="at";
   else if(verb=="pour")link="in";
