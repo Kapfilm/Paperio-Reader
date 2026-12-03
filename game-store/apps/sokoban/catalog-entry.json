@@ -1,0 +1,12 @@
+{
+  "id": "sokoban",
+  "title": "Сокобан",
+  "description": "Расставьте ящики по местам. Все 155 уровней, отмена ходов и сохранение текущего поля на SD-карте.",
+  "version": "1.0.0",
+  "language": "ru",
+  "runtime": "lua",
+  "api": 1,
+  "bytes": 28122,
+  "sha256": "45f4276e6c27cbc8f3f17acc4e47d9e7d1b7847e065b1de578daba1cfd2af313",
+  "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/sokoban-1.0.0.pga"
+}

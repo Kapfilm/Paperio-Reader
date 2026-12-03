@@ -1,0 +1,12 @@
+{
+  "id": "sokoban",
+  "title": "Сокобан",
+  "description": "Расставьте ящики по местам. Все 155 уровней, отмена ходов и сохранение текущего поля на SD-карте.",
+  "version": "1.0.0",
+  "language": "ru",
+  "runtime": "lua",
+  "api": 1,
+  "entry": "main.lua",
+  "license": "MIT",
+  "credits": "Adapted from CrossMux cfdf9825e2efef6489fb81251b7daa02439d13db (MIT). Paperio Lua adaptation: Kapfilm."
+}
