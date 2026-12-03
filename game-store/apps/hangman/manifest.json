@@ -1,1 +1,12 @@
-{"id":"hangman","title":"Виселица","description":"Угадайте слово по буквам. Русский и английский языки, три темы, два уровня сложности и игра для двоих.","version":"1.0.0","language":"ru","runtime":"lua","api":1,"entry":"main.lua","license":"MIT","credits":"Paperio Lua adaptation © 2026 Kapfilm."}
+{
+  "id": "hangman",
+  "title": "Виселица",
+  "description": "Угадайте слово по буквам. Русский и английский языки, три темы, два уровня сложности и игра для двоих.",
+  "version": "1.0.1",
+  "language": "ru",
+  "runtime": "lua",
+  "api": 1,
+  "entry": "main.lua",
+  "license": "MIT",
+  "credits": "Paperio Lua adaptation © 2026 Kapfilm."
+}

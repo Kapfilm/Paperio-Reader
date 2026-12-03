@@ -236,11 +236,19 @@ local function gallows()
  if S.misses>=5 then paper.line(x+100,y+115,x+77,y+145,3) end
  if S.misses>=6 or S.diff==1 and S.misses>=5 then paper.line(x+100,y+115,x+123,y+145,3) end
 end
+local function menuLabel(text,width)
+ if paper.text_width(text,2)<=width then return text end
+ local out='';for _,cp in utf8.codes(text)do local next=out..utf8.char(cp);if paper.text_width(next..'…',2)>width then break end;out=next end
+ return out..'…'
+end
 function render(width,height)
  paper.header('Виселица')
  if S.screen=='menu' then
-  local items=mainItems();local pitch=math.min(67,(height-160)//#items)
-  for i,item in ipairs(items) do local y=108+(i-1)*pitch;paper.rect(16,y,width-32,pitch-4,i==S.selected,false,1);paper.text(28,y+8,item[2],2,i==S.selected) end
+  local items=mainItems();local top=110;local pitch=math.max(42,paper.line_height(2)+18)
+  local rows=math.max(1,(height-56-top)//pitch);local first=((S.selected-1)//rows)*rows+1
+  for i=first,math.min(#items,first+rows-1)do local y=top+(i-first)*pitch;local active=i==S.selected
+   paper.rect(16,y,width-32,pitch-5,active,false,2);paper.text(28,y+7,menuLabel(items[i][2],width-60),2,active)
+  end
   paper.hints('Назад','Выбор','Вверх','Вниз')
  elseif S.screen=='stats' then
   paper.text(24,140,'Побед: '..stats.wins,1,false);paper.text(24,200,'Поражений: '..stats.losses,1,false);paper.hints('Назад','Назад','','')

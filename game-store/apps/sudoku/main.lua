@@ -234,6 +234,16 @@ local rules='Заполните поле цифрами от 1 до 9. В каж
 -- Each bitmap is 16x16, with transparent padding; one draw command per digit.
 local noteBitmaps={'0c000c003c003c000c000c000c000c000c000c000c000c003f003f0000000000','3f003f00c0c0c0c000c000c0030003000c000c0030003000ffc0ffc000000000','ff00ff0000c000c000c000c03f003f0000c000c000c000c0ff00ff0000000000','030003000f000f0033003300c300c300ffc0ffc0030003000300030000000000','ffc0ffc0c000c000c000c000ff00ff0000c000c000c000c0ff00ff0000000000','3f003f00c000c000c000c000ff00ff00c0c0c0c0c0c0c0c03f003f0000000000','ffc0ffc000c000c0030003000c000c0030003000300030003000300000000000','3f003f00c0c0c0c0c0c0c0c03f003f00c0c0c0c0c0c0c0c03f003f0000000000','3f003f00c0c0c0c0c0c0c0c03fc03fc000c000c000c000c03f003f0000000000'}
 local function noteDigit(x,y,d) paper.bitmap(x,y,16,noteBitmaps[d]) end
+local function ruleLines(width)
+ local result,line={},''
+ for word in rules:gmatch('%S+')do
+  local next=line..(line==''and''or' ')..word
+  if line~=''and paper.text_width(next,2)>width then result[#result+1]=line;line=word else line=next end
+ end
+ if line~=''then result[#result+1]=line end
+ return result
+end
+
 function render(width,height)
  clock();paper.header('Судоку')
  if S.screen=='generating' then
@@ -277,8 +287,10 @@ function render(width,height)
   for n=1,3 do local y=170+(n-1)*150;paper.text(20,y,names[n],2,false);paper.text(20,y+40,'Решено: '..stats.count[n]..' · Начато: '..stats.started[n],3,false);paper.text(20,y+75,stats.best[n]>0 and ('Лучшее: '..string.format('%02d:%02d',stats.best[n]//60,stats.best[n]%60)) or 'Рекорда пока нет',3,false) end
   paper.hints('Назад','Назад','','')
  elseif S.screen=='rules' then
-  local lines=wrap(rules,30);local count=(height-200)//34;S.scroll=math.min(S.scroll,math.max(0,#lines-count))
-  for i=S.scroll+1,math.min(#lines,S.scroll+count) do paper.text(20,112+(i-S.scroll-1)*34,lines[i],3,false) end;paper.hints('Назад','Далее','Вверх','Вниз')
+  local top=110;local pitch=paper.line_height(2)+4;local lines=ruleLines(width-40)
+  local count=math.max(1,(height-56-top)//pitch);S.scroll=math.min(S.scroll,math.max(0,#lines-count))
+  for i=S.scroll+1,math.min(#lines,S.scroll+count)do paper.text(20,top+(i-S.scroll-1)*pitch,lines[i],2,false)end
+  paper.hints('Назад','Далее','Вверх','Вниз')
  else local text=S.screen=='restart' and 'Начать эту головоломку заново?' or 'Создать новую головоломку?';for i,line in ipairs(wrap(text,25)) do paper.text(20,160+(i-1)*40,line,2,false) end;paper.hints('Отмена','Начать','','') end
  if S.saveFailed then paper.text(20,height-68,'Ошибка сохранения на SD',3,false) end
 end

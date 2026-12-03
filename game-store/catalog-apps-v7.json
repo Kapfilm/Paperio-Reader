@@ -15,25 +15,25 @@
       "id": "yoga",
       "title": "Йога",
       "description": "Уберите фишки прыжками, оставив одну. Английское и треугольное поля, отмена ходов и отдельные сохранения.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "language": "ru",
       "runtime": "lua",
       "api": 1,
-      "bytes": 14629,
-      "sha256": "20b1bc801a9a988d81b37ddb90d77e91b2674b315865748461961c7d48544082",
-      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/yoga-1.0.1.pga"
+      "bytes": 15064,
+      "sha256": "9e8dcc605e6f545a0b1cc8ddbcf02c5b1f7b23600c3ca15f56c3a5c6defa4569",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/yoga-1.0.2.pga"
     },
     {
       "id": "fifteen",
       "title": "Пятнашки",
       "description": "Расставьте фишки от 1 до 15. Два режима управления, отмена ходов и сохранение партии на SD-карте.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "language": "ru",
       "runtime": "lua",
       "api": 1,
-      "bytes": 12347,
-      "sha256": "883b14de4ca76974e28017b81c8a6220374a260d198287e56bba00fbe0194f3c",
-      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/fifteen-1.0.0.pga"
+      "bytes": 12785,
+      "sha256": "45d2f645e96c6aee6f1170a41f6e3dc128eecbefea5077c4410ee9ff3fd6b327",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/fifteen-1.0.1.pga"
     },
     {
       "id": "kakuro",
@@ -51,13 +51,13 @@
       "id": "sudoku",
       "title": "Судоку",
       "description": "Три уровня, новые уникальные головоломки, заметки, подсказки, отмена ходов и статистика.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "language": "ru",
       "runtime": "lua",
       "api": 1,
-      "bytes": 23598,
-      "sha256": "807f6e8f05a0f45f5f9b365ba663c23180c077b8c72980ee40dbd6dad54970a4",
-      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/sudoku-1.0.1.pga"
+      "bytes": 23987,
+      "sha256": "21843e8a8d68d2bd925f4eb50c0d65527e9faf8f0a7b15af785dcbe884dafc82",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/sudoku-1.0.2.pga"
     },
     {
       "id": "sokoban",
@@ -75,13 +75,13 @@
       "id": "hangman",
       "title": "Виселица",
       "description": "Угадайте слово по буквам. Русский и английский языки, три темы, два уровня сложности и игра для двоих.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "language": "ru",
       "runtime": "lua",
       "api": 1,
-      "bytes": 22817,
-      "sha256": "5089410e199cb7952440b94b28e901b453d64c36ad6f29920fb6a911ae71f5b4",
-      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/hangman-1.0.0.pga"
+      "bytes": 23244,
+      "sha256": "be318d28a9a4c087b4b7c14de4927067f45b7417f8748b1904f248ab3ef1b72a",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/hangman-1.0.1.pga"
     },
     {
       "id": "delve",

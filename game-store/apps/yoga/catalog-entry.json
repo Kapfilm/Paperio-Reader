@@ -2,11 +2,11 @@
   "id": "yoga",
   "title": "Йога",
   "description": "Уберите фишки прыжками, оставив одну. Английское и треугольное поля, отмена ходов и отдельные сохранения.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "language": "ru",
   "runtime": "lua",
   "api": 1,
-  "bytes": 14629,
-  "sha256": "20b1bc801a9a988d81b37ddb90d77e91b2674b315865748461961c7d48544082",
-  "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/yoga-1.0.1.pga"
+  "bytes": 15064,
+  "sha256": "9e8dcc605e6f545a0b1cc8ddbcf02c5b1f7b23600c3ca15f56c3a5c6defa4569",
+  "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/yoga-1.0.2.pga"
 }
