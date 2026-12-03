@@ -226,20 +226,26 @@ local function truncate(text,columns)
  if (utf8.len(text) or #text)<=columns then return text end
  return text:sub(1,(utf8.offset(text,columns) or #text)-1)..'…'
 end
+local function menuLabel(text,width)
+ if paper.text_width(text,2)<=width then return text end
+ local out='';for _,cp in utf8.codes(text)do local next=out..utf8.char(cp);if paper.text_width(next..'…',2)>width then break end;out=next end
+ return out..'…'
+end
 local function list(title,items,width,height,subtitle)
  paper.header(title);local y=110
  if subtitle then
-  local lines=wrap(subtitle,math.max(16,(width-40)//11));for i=1,math.min(#lines,3) do paper.text(20,y,lines[i],3,false);y=y+24 end;y=y+10
+  local lines=wrap(subtitle,math.max(16,(width-40)//11));for i=1,math.min(#lines,3) do paper.text(20,y,lines[i],3,false);y=y+paper.line_height(3) end;y=y+10
  end
- local pitch=64;local page=math.max(1,(height-68-y)//pitch);S.selected=math.max(1,math.min(S.selected,#items))
+ local pitch=math.max(42,paper.line_height(2)+18);local page=math.max(1,(height-56-y)//pitch);S.selected=math.max(1,math.min(S.selected,#items))
  local first=((S.selected-1)//page)*page+1
  for i=first,math.min(#items,first+page-1) do
   local rowY=y+(i-first)*pitch;local focused=i==S.selected
-  paper.rect(16,rowY,width-32,pitch-5,focused,false,1)
-  paper.text(28,rowY+10,truncate(items[i],math.max(16,(width-56)//18)),2,focused)
+  paper.rect(16,rowY,width-32,pitch-5,focused,false,2)
+  paper.text(28,rowY+7,menuLabel(items[i],width-60),2,focused)
  end
  paper.hints(T.BACK,T.SELECT,T.UP,T.DOWN)
 end
+
 local function sprite(name,x,y,size) paper.bitmap(x,y,size,art[name]) end
 local function drawGame(width,height)
  local r=game.run;local font=S.large and 5 or 3;local pitch=S.large and 28 or 24

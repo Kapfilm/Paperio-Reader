@@ -1,6 +1,12 @@
 {
- "id":"delve","title":"Delve: Подземелье",
- "description":"Десять этажей подземелья: монстры, сокровища, снаряжение и Амулет. Два масштаба, подземелье дня и сохранение похода.",
- "version":"1.0.0","language":"ru","runtime":"lua","api":1,"entry":"main.lua","license":"MIT",
- "credits":"Delve and pixel art © 2026 Omer Faruk Inel; Paperio adaptation © 2026 Kapfilm."
+  "id": "delve",
+  "title": "Delve: Подземелье",
+  "description": "Десять этажей подземелья: монстры, сокровища, снаряжение и Амулет. Два масштаба, подземелье дня и сохранение похода.",
+  "version": "1.0.1",
+  "language": "ru",
+  "runtime": "lua",
+  "api": 1,
+  "entry": "main.lua",
+  "license": "MIT",
+  "credits": "Delve and pixel art © 2026 Omer Faruk Inel; Paperio adaptation © 2026 Kapfilm."
 }

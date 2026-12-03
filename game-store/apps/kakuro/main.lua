@@ -261,11 +261,20 @@ end
 local function textLines(text,x,y,font,pitch,columns,maxLines)
  local list=wrap(text,columns);for i=1,math.min(#list,maxLines or #list) do paper.text(x,y+(i-1)*pitch,list[i],font,false) end
 end
+local function menuLabel(text,width)
+ if paper.text_width(text,2)<=width then return text end
+ local out='';for _,cp in utf8.codes(text) do local next=out..utf8.char(cp);if paper.text_width(next..'…',2)>width then break end;out=next end
+ return out..'…'
+end
 local function list(items,width,height)
- local pitch=math.min(68,(height-180)//#items)
- for i,title in ipairs(items) do local y=110+(i-1)*pitch;paper.rect(16,y,width-32,pitch-5,i==S.selected,false,1);paper.text(28,y+8,title,2,i==S.selected) end
+ local top=110;local pitch=math.max(42,paper.line_height(2)+18)
+ local rows=math.max(1,(height-56-top)//pitch);local first=((S.selected-1)//rows)*rows+1
+ for i=first,math.min(#items,first+rows-1) do local y=top+(i-first)*pitch;local active=i==S.selected
+  paper.rect(16,y,width-32,pitch-5,active,false,2);paper.text(28,y+7,menuLabel(items[i],width-60),2,active)
+ end
  paper.hints("Назад","Выбор","Вверх","Вниз")
 end
+
 function render(width,height)
  clock();paper.header("Какуро")
  if S.screen=="menu" then list(mainItems(),width,height)

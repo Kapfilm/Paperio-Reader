@@ -39,13 +39,13 @@
       "id": "kakuro",
       "title": "Какуро",
       "description": "Суммы без повторов: 600 головоломок трёх уровней. Подсказки, комбинации, отмена ходов и сохранения на SD-карте.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "language": "ru",
       "runtime": "lua",
       "api": 1,
-      "bytes": 52654,
-      "sha256": "e1158e8a884e2da90debd511084d8ff84c9fb78312a0742fa22898f67235e513",
-      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/kakuro-1.0.0.pga"
+      "bytes": 53079,
+      "sha256": "021f0c2710a690c2513e989ee3e57240c41afa910a543a5af9e0fc96046259a9",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/kakuro-1.0.1.pga"
     },
     {
       "id": "sudoku",
@@ -87,13 +87,13 @@
       "id": "delve",
       "title": "Delve: Подземелье",
       "description": "Десять этажей подземелья: монстры, сокровища, снаряжение и Амулет. Два масштаба, подземелье дня и сохранение похода.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "language": "ru",
       "runtime": "lua",
       "api": 1,
-      "bytes": 55054,
-      "sha256": "f6d72b7c2d3bebd86bbaca50e82b6a328910c33d5571fdc9eba8d0fd0cc6728e",
-      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/delve-1.0.0.pga"
+      "bytes": 55349,
+      "sha256": "6dfc434a7243b009723245116e1271d2eb2adb3a888308ab394603968e6c14f9",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/delve-1.0.1.pga"
     },
     {
       "id": "casefiles",
@@ -111,13 +111,13 @@
       "id": "lamplighter",
       "title": "Электросеть",
       "description": "Соедините источник со всеми лампами. 600 задач на полях 5×5, 7×7 и 9×9, закрепление проводов, подсказки и отмена ходов.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "language": "ru",
       "runtime": "lua",
       "api": 1,
-      "bytes": 63386,
-      "sha256": "9fbfeca00212684337b317ec349bdad7161c58a2543ef5f31cf30ccd81adb4d1",
-      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/lamplighter-1.0.0.pga"
+      "bytes": 63363,
+      "sha256": "66fd768047f456a250c51c6c2329a8a795746f04ed8c0dad2bdb602545b3b393",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/lamplighter-1.0.1.pga"
     }
   ]
 }

@@ -321,13 +321,13 @@ local function menuItems()
 end
 local function drawMenu(w,h)
  paper.header(T.TITLE)
- local top=100
+ local top=110
  if S.saveFailed then for _,line in ipairs(wrap(T.SAVE_ERROR,3,w-32))do paper.text(16,top,line,3);top=top+lh(3)end;top=top+8 end
- local items=menuItems();local row=math.max(44,lh(2)+14);local count=math.max(1,(h-56-top)//row);local first=(S.selected//count)*count
+ local items=menuItems();local row=math.max(42,lh(2)+18);local count=math.max(1,(h-56-top)//row);local first=(S.selected//count)*count
  for i=first,math.min(#items-1,first+count-1)do
   local y=top+(i-first)*row;local chosen=i==S.selected
-  if chosen then rect(12,y,w-24,row-4,true)end
-  paper.text(20,y+(row-4-lh(2))//2,trunc(items[i+1],2,w-40),2,chosen)
+  rect(16,y,w-32,row-5,chosen,false,2)
+  paper.text(28,y+7,trunc(items[i+1],2,w-60),2,chosen)
  end
  if first>0 or first+count<#items then rect(w-8,top+(first*math.max(1,h-56-top))//#items,3,math.max(8,(count*(h-56-top))//#items),true)end
  paper.hints(T.BACK,T.SELECT,T.UP,T.DOWN)
