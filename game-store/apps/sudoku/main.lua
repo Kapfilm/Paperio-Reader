@@ -230,7 +230,10 @@ local function wrap(text,columns)
  local out,line,length={},'',0;for word in text:gmatch('%S+') do local n=utf8.len(word);if length>0 and length+n+1>columns then out[#out+1]=line;line='';length=0 end;line=line..(length>0 and ' ' or '')..word;length=length+(length>0 and 1 or 0)+n end;if line~='' then out[#out+1]=line end;return out
 end
 local rules='Заполните поле цифрами от 1 до 9. В каждой строке, столбце и квадрате 3 на 3 каждая цифра встречается один раз. Исходные цифры изменить нельзя. Выберите клетку стрелками, затем нажмите Выбор: откроется панель цифр. X стирает запись. Заметки включаются в меню: выбирайте возможные цифры, повторный выбор убирает заметку. Неправильные цифры отмечены крестом. Ошибки считаются, но партия не прерывается. В каждой партии доступны три подсказки. Меню позволяет отменить ход, начать заново и сохранить игру. Таймер идёт только во время игры, а в меню и во сне останавливается.'
-local function noteDigit(x,y,d) paper.text(x,y,tostring(d),4,false) end
+-- Notes use a fixed 10x14-pixel glyph: readable at every interface size.
+-- Each bitmap is 16x16, with transparent padding; one draw command per digit.
+local noteBitmaps={'0c000c003c003c000c000c000c000c000c000c000c000c003f003f0000000000','3f003f00c0c0c0c000c000c0030003000c000c0030003000ffc0ffc000000000','ff00ff0000c000c000c000c03f003f0000c000c000c000c0ff00ff0000000000','030003000f000f0033003300c300c300ffc0ffc0030003000300030000000000','ffc0ffc0c000c000c000c000ff00ff0000c000c000c000c0ff00ff0000000000','3f003f00c000c000c000c000ff00ff00c0c0c0c0c0c0c0c03f003f0000000000','ffc0ffc000c000c0030003000c000c0030003000300030003000300000000000','3f003f00c0c0c0c0c0c0c0c03f003f00c0c0c0c0c0c0c0c03f003f0000000000','3f003f00c0c0c0c0c0c0c0c03fc03fc000c000c000c000c03f003f0000000000'}
+local function noteDigit(x,y,d) paper.bitmap(x,y,16,noteBitmaps[d]) end
 function render(width,height)
  clock();paper.header('Судоку')
  if S.screen=='generating' then
@@ -239,15 +242,22 @@ function render(width,height)
   paper.text(18,104,names[S.level+1]..' · '..string.format('%02d:%02d',S.elapsed//60,S.elapsed%60),3,false)
   paper.text(260,104,'Ошибки: '..S.mistakes,3,false)
   if S.screen=='won' then paper.rect(18,240,width-36,200,false,false,3);paper.text(40,270,'Судоку решено!',1,false);paper.text(40,328,'Хорошая работа!',2,false);paper.hints('Меню','Новая','','');return end
-  local cell=math.min(46,(width-40)//9);local left=(width-cell*9)//2;local top=145
+  local cell=math.min(48,(width-40)//9);local left=(width-cell*9)//2;local top=145
   for i=1,81 do local r,c=(i-1)//9,(i-1)%9;local x,y=left+c*cell,top+r*cell
-   if i==S.cursor then paper.rect(x+2,y+2,cell-4,cell-4,false,false,3) end
+   if i==S.cursor then
+    if S.notes[i]~=0 and value(i)==0 then paper.rect(x+1,y+1,cell-2,cell-2,false,false,1)
+    else paper.rect(x+2,y+2,cell-4,cell-4,false,false,3) end
+   end
    local v=value(i)
    if v~=0 then local font=S.fixed[i]~=0 and 1 or 2;paper.text(x+(cell-18)//2,y+7,tostring(v),font,false)
     if S.fixed[i]==0 and v~=S.solution[i] then paper.line(x+5,y+5,x+cell-6,y+cell-6,2);paper.line(x+cell-6,y+5,x+5,y+cell-6,2) end
-   else for d=1,9 do if S.notes[i]&(1<<d)~=0 then noteDigit(x+5+((d-1)%3)*13,y+4+((d-1)//3)*13,d) end end end
+   else for d=1,9 do if S.notes[i]&(1<<d)~=0 then noteDigit(x+3+((d-1)%3)*14,y+2+((d-1)//3)*15,d) end end end
   end
-  for n=0,9 do local line=n%3==0 and 3 or 1;paper.line(left,top+n*cell,left+9*cell,top+n*cell,line);paper.line(left+n*cell,top,left+n*cell,top+9*cell,line) end
+  -- Rectangular strokes keep vertical and horizontal separators equally thick.
+  for n=0,9 do local stroke=n%3==0 and 3 or 1;local half=stroke//2
+   paper.rect(left-half,top+n*cell-half,9*cell+stroke,stroke,true)
+   paper.rect(left+n*cell-half,top-half,stroke,9*cell+stroke,true)
+  end
   paper.text(20,top+9*cell+8,(S.notesMode and 'Заметки: вкл.' or 'Заметки: выкл.')..' · Подсказки: '..S.hints,3,false)
   local pcell=(width-40)//5;local py=height-178
   for i=0,9 do local x=20+(i%5)*pcell;local y=py+(i//5)*47;local active=S.palette and i==S.paletteIndex
@@ -255,8 +265,12 @@ function render(width,height)
   end
   paper.hints('Меню',S.palette and 'Ввод' or 'Цифры','Влево','Вправо')
  elseif S.screen=='menu' or S.screen=='game_menu' then
-  local items=S.screen=='menu' and mainItems() or gameItems;local pitch=math.min(66,(height-178)//#items)
-  for i,title in ipairs(items) do local y=108+(i-1)*pitch;local active=i==S.selected;paper.rect(16,y,width-32,pitch-5,active,false,1);paper.text(28,y+8,title,2,active) end
+  local items=S.screen=='menu' and mainItems() or gameItems
+  local top=110;local pitch=math.max(42,paper.line_height(2)+18)
+  local rows=math.max(1,(height-56-top)//pitch);local first=((S.selected-1)//rows)*rows+1
+  for i=first,math.min(#items,first+rows-1) do local title=items[i];local y=top+(i-first)*pitch;local active=i==S.selected
+   paper.rect(16,y,width-32,pitch-5,active,false,2);paper.text(28,y+7,title,2,active)
+  end
   paper.hints('Назад','Выбор','Вверх','Вниз')
  elseif S.screen=='stats' then
   paper.text(20,110,'Статистика',1,false)
