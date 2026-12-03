@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 APP=ROOT/'game-store/apps/delve'
 def literal(value): return json.dumps(value,ensure_ascii=False)
 def assemble():
-    source=ROOT/'src/activities/games/delve'
+    source=APP/'assets'
     license=(source/'LICENSE-Delve.txt').read_text()
     translations=json.loads((source/'translations.json').read_text())
     labels={k.removeprefix('STR_DELVE_'):v['ru'] for k,v in translations.items()}
