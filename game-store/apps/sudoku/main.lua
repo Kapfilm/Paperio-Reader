@@ -233,7 +233,27 @@ local rules='Заполните поле цифрами от 1 до 9. В каж
 -- Notes use a fixed 10x14-pixel glyph: readable at every interface size.
 -- Each bitmap is 16x16, with transparent padding; one draw command per digit.
 local noteBitmaps={'0c000c003c003c000c000c000c000c000c000c000c000c003f003f0000000000','3f003f00c0c0c0c000c000c0030003000c000c0030003000ffc0ffc000000000','ff00ff0000c000c000c000c03f003f0000c000c000c000c0ff00ff0000000000','030003000f000f0033003300c300c300ffc0ffc0030003000300030000000000','ffc0ffc0c000c000c000c000ff00ff0000c000c000c000c0ff00ff0000000000','3f003f00c000c000c000c000ff00ff00c0c0c0c0c0c0c0c03f003f0000000000','ffc0ffc000c000c0030003000c000c0030003000300030003000300000000000','3f003f00c0c0c0c0c0c0c0c03f003f00c0c0c0c0c0c0c0c03f003f0000000000','3f003f00c0c0c0c0c0c0c0c03fc03fc000c000c000c000c03f003f0000000000'}
-local function noteDigit(x,y,d) paper.bitmap(x,y,16,noteBitmaps[d]) end
+local function noteDigit(x,y,d,white) paper.bitmap(x,y,16,noteBitmaps[d],white or false) end
+-- Match the native LightGray fill: one dark pixel in each 2x2 square.
+-- Tiling at native pixel scale preserves an even gray texture on e-paper.
+local grayTiles={}
+local function gray(x,y,width,height)
+ for dy=0,height-1,16 do for dx=0,width-1,16 do
+  local w,h=math.min(16,width-dx),math.min(16,height-dy)
+  local px,py=(x+dx)%2,(y+dy)%2;local key=w..':'..h..':'..px..':'..py
+  local bitmap=grayTiles[key]
+  if not bitmap then
+   local rows={}
+   for row=0,15 do
+    local mask=0
+    if row<h and (py+row)%2==0 then for col=0,w-1 do if (px+col)%2==0 then mask=mask|(1<<(15-col)) end end end
+    rows[#rows+1]=string.format('%04x',mask)
+   end
+   bitmap=table.concat(rows);grayTiles[key]=bitmap
+  end
+  paper.bitmap(x+dx,y+dy,16,bitmap)
+ end end
+end
 local function ruleLines(width)
  local result,line={},''
  for word in rules:gmatch('%S+')do
@@ -253,15 +273,26 @@ function render(width,height)
   paper.text(260,104,'Ошибки: '..S.mistakes,3,false)
   if S.screen=='won' then paper.rect(18,240,width-36,200,false,false,3);paper.text(40,270,'Судоку решено!',1,false);paper.text(40,328,'Хорошая работа!',2,false);paper.hints('Меню','Новая','','');return end
   local cell=math.min(48,(width-40)//9);local left=(width-cell*9)//2;local top=145
+  local row,col=(S.cursor-1)//9,(S.cursor-1)%9
+  if not S.palette then
+   for n=0,8 do
+    if n~=col then gray(left+n*cell+1,top+row*cell+1,cell-2,cell-2) end
+    if n~=row then gray(left+col*cell+1,top+n*cell+1,cell-2,cell-2) end
+   end
+  end
+  local selectedDigit=S.palette and S.paletteIndex<9 and S.paletteIndex+1 or 0
   for i=1,81 do local r,c=(i-1)//9,(i-1)%9;local x,y=left+c*cell,top+r*cell
-   if i==S.cursor then
-    if S.notes[i]~=0 and value(i)==0 then paper.rect(x+1,y+1,cell-2,cell-2,false,false,1)
+   local cursor=i==S.cursor;local inverted=cursor and not S.palette
+   if cursor then
+    if inverted then paper.rect(x+1,y+1,cell-2,cell-2,true)
+    elseif S.notes[i]~=0 and value(i)==0 then paper.rect(x+1,y+1,cell-2,cell-2,false,false,1)
     else paper.rect(x+2,y+2,cell-4,cell-4,false,false,3) end
    end
    local v=value(i)
-   if v~=0 then local font=S.fixed[i]~=0 and 1 or 2;paper.text(x+(cell-18)//2,y+7,tostring(v),font,false)
+   if selectedDigit~=0 and v==selectedDigit then paper.rect(x+2,y+2,cell-4,cell-4,false,false,2) end
+   if v~=0 then local font=S.fixed[i]~=0 and 1 or 2;paper.text(x+(cell-18)//2,y+7,tostring(v),font,inverted)
     if S.fixed[i]==0 and v~=S.solution[i] then paper.line(x+5,y+5,x+cell-6,y+cell-6,2);paper.line(x+cell-6,y+5,x+5,y+cell-6,2) end
-   else for d=1,9 do if S.notes[i]&(1<<d)~=0 then noteDigit(x+3+((d-1)%3)*14,y+2+((d-1)//3)*15,d) end end end
+   else for d=1,9 do if S.notes[i]&(1<<d)~=0 then noteDigit(x+3+((d-1)%3)*14,y+2+((d-1)//3)*15,d,inverted) end end end
   end
   -- Rectangular strokes keep vertical and horizontal separators equally thick.
   for n=0,9 do local stroke=n%3==0 and 3 or 1;local half=stroke//2
@@ -271,6 +302,7 @@ function render(width,height)
   paper.text(20,top+9*cell+8,(S.notesMode and 'Заметки: вкл.' or 'Заметки: выкл.')..' · Подсказки: '..S.hints,3,false)
   local pcell=(width-40)//5;local py=height-178
   for i=0,9 do local x=20+(i%5)*pcell;local y=py+(i//5)*47;local active=S.palette and i==S.paletteIndex
+   if not active and i<9 and remaining(i+1)==0 then gray(x+3,y+1,pcell-6,40) end
    paper.rect(x+2,y,pcell-4,42,active,false,2);paper.text(x+pcell//2-9,y+5,i==9 and 'X' or tostring(i+1),1,active)
   end
   paper.hints('Меню',S.palette and 'Ввод' or 'Цифры','Влево','Вправо')
