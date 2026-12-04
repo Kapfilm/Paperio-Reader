@@ -31,7 +31,8 @@ inline bool compareNumericVersions(const std::string& left,const std::string& ri
   size_t a=0,b=0;result=0;
   while(a<left.size() || b<right.size()){
     auto ae=left.find('.',a),be=right.find('.',b);
-    if(ae==std::string::npos)ae=left.size();if(be==std::string::npos)be=right.size();
+    if (ae == std::string::npos) ae = left.size();
+    if (be == std::string::npos) be = right.size();
     size_t as=a,bs=b;
     while(as<ae && left[as]=='0')++as;
     while(bs<be && right[bs]=='0')++bs;
