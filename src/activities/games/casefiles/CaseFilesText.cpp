@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "CaseFilesText.h"
 #include "CaseFilesTextData.h"
 #include <initializer_list>
@@ -60,3 +61,5 @@ std::string clueText(const Puzzle&p,const Clue&c){
  return subject(p,a)+" "+relation+" "+entity(p,b)+".";
 }
 }
+
+#endif

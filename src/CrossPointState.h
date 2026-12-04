@@ -2,6 +2,7 @@
 #include <cstdint>
 #include <iosfwd>
 #include <string>
+#include "GameSleepState.h"
 
 enum class KOReaderSyncIntentState : uint8_t {
   COMPARE = 0,
@@ -113,6 +114,7 @@ class CrossPointState {
   // saved framebuffer overlaid with a loading icon (Quick Resume).
   bool showBootScreen = true;
   HomeSleepState quickSleepHome;
+  GameSleepState quickSleepGame;
   KOReaderSyncSessionState koReaderSyncSession;
   PendingBookmarkJumpState pendingBookmarkJump;
   ~CrossPointState() = default;

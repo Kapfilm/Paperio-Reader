@@ -1,5 +1,6 @@
 #include "util/SectionHeading.h"
 #include "ReaderBuildBuffer.h"
+#include "ReaderIdleRefreshPolicy.h"
 #ifndef DEBUG_MEMORY_CONSUMPTION
 #define DEBUG_MEMORY_CONSUMPTION 0
 #endif
@@ -4794,6 +4795,7 @@ bool EpubReaderActivity::shouldSkipPeriodicUpdate() const {
   if (lastStatusBarPage < 0) return false;    // no baseline yet — let the first render happen
   const int currentPage = section ? section->currentPage + 1 : -1;
   if (currentPage != lastStatusBarPage) return false;
+  if (ReaderIdleRefreshPolicy::deferStatusUpdate(FREEINK_DEVICE_X4CLASSIC, lastStatusBarPage, currentPage)) return true;
   if (SETTINGS.statusBarBattery) {
     if (static_cast<int>(powerManager.getBatteryPercentage()) != lastStatusBarBattery) return false;
   }

@@ -1,4 +1,6 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "SokobanGameActivity.h"
+#include "SokobanSleepSnapshot.h"
 
 #include <I18n.h>
 #include <Logging.h>
@@ -60,7 +62,17 @@ void SokobanGameActivity::onEnter() {
     currentLevel = savedLevel;
   }
   loadLevel(currentLevel);
+  restoreQuickSleep();
   requestUpdate();
+}
+
+std::string SokobanGameActivity::quickSleepSnapshot() const {
+  return sokoban_sleep::encode(board,currentLevel,moves);
+}
+
+void SokobanGameActivity::restoreQuickSleep() {
+  if(sokoban_sleep::restore(sleepResume,currentLevel,board,moves))state=board.isWin()?State::Won:State::Playing;
+  sleepResume.clear();
 }
 
 void SokobanGameActivity::onExit() {
@@ -283,3 +295,5 @@ void SokobanGameActivity::drawLevelSelect() {
   const auto labels = mappedInput.mapLabels(tr(STR_BACK), tr(STR_SELECT), tr(STR_DIR_UP), tr(STR_DIR_DOWN));
   GUI.drawButtonHints(renderer, labels.btn1, labels.btn2, labels.btn3, labels.btn4, /*equalWidths=*/true);
 }
+
+#endif

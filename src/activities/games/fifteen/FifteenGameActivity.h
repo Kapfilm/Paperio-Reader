@@ -12,6 +12,7 @@ class FifteenGameActivity final : public Activity {
                       bool startNew)
       : Activity("Fifteen", renderer, mappedInput), controlMode(controlMode), startNew(startNew) {}
 
+  int sleepControlMode() const { return static_cast<int>(controlMode); }
   void onEnter() override;
   void onExit() override;
   void loop() override;

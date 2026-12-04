@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "KakuroBoard.h"
 #include "KakuroData.h"
 #include <cstring>
@@ -194,3 +195,5 @@ bool KakuroBoard::undo() {
   }
   return false;
 }
+
+#endif

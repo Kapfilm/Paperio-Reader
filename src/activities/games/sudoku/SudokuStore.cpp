@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "SudokuStore.h"
 
 #include <HalStorage.h>
@@ -140,3 +141,5 @@ void SudokuStore::recordCompletion(SudokuBoard::Difficulty d, uint16_t timeSec) 
   }
   saveStats(stats);
 }
+
+#endif

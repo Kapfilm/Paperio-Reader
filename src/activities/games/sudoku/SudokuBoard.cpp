@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "SudokuBoard.h"
 
 #include <cstring>
@@ -116,3 +117,5 @@ bool SudokuBoard::readFrom(HalFile& f) {
   if (f.read(solution, NUM_CELLS) != NUM_CELLS) return false;
   return true;
 }
+
+#endif

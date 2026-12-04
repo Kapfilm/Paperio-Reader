@@ -1,0 +1,1 @@
+{"id":"casefiles","title":"Дело №","description":"600 логических расследований: улики, таблицы соответствий, подсказки и сохранение прогресса. Все тексты на русском языке.","version":"1.0.0","language":"ru","runtime":"lua","api":1,"entry":"main.lua","license":"MIT","credits":"Case Files © 2026 Omer Faruk Inel; Russian text and Paperio adaptation © 2026 Kapfilm."}

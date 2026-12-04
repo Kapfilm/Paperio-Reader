@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "SudokuGenerator.h"
 
 #include <Logging.h>
@@ -163,3 +164,5 @@ bool SudokuGenerator::generate(SudokuBoard& board, SudokuBoard::Difficulty diff)
   LOG_INF("SDK", "Generated puzzle: empties=%d (target=%d)", empties, target);
   return true;
 }
+
+#endif

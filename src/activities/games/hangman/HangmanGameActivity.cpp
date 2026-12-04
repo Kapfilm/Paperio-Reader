@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "HangmanGameActivity.h"
 
 #include <Arduino.h>
@@ -463,3 +464,5 @@ void HangmanGameActivity::renderResult() {
       mappedInput.mapLabels(tr(STR_GAME_HOME), multiplayer ? tr(STR_HANGMAN_NEW_WORD) : tr(STR_GAME_PLAY_AGAIN), "", "");
   GUI.drawButtonHints(renderer, labels.btn1, labels.btn2, labels.btn3, labels.btn4, /*equalWidths=*/true);
 }
+
+#endif

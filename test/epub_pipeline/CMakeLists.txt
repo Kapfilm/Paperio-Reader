@@ -92,6 +92,7 @@ add_executable(EpubPipelineTest
   BookmarkStoreTest.cpp
   FingerprintTest.cpp
   BookMetadataCacheTest.cpp
+  CoverRecoveryTest.cpp
   ImageExtractionTest.cpp
   ${PIPELINE_SOURCES}
 )

@@ -36,11 +36,14 @@
 #include "ButtonEventManager.h"
 #include "CrossPointSettings.h"
 #include "CrossPointState.h"
+#include "activities/reader/ReaderIdleRefreshPolicy.h"
 #include "GlobalBookmarkIndex.h"
 #include "KOReaderCredentialStore.h"
 #include "MappedInputManager.h"
 #if FREEINK_DEVICE_X4CLASSIC
 #include "activities/games/textadv/TextAdventureActivity.h"
+#include "activities/games/apps/LuaGameActivity.h"
+#include "util/ClassicCoverDiagnostic.h"
 #endif
 #include "OpdsServerStore.h"
 #include "ReadingSessionTracker.h"
@@ -609,6 +612,7 @@ void enterDeepSleep(bool fromTimeout = false) {
                                SETTINGS.sleepScreen == CrossPointSettings::FLIP_CLOCK ||
                                SETTINGS.sleepScreen == CrossPointSettings::CALENDAR_WEATHER_CLOCK);
   APP_STATE.quickSleepHome = isQuickResumeSleep ? activityManager.captureHomeForQuickSleep() : HomeSleepState{};
+  APP_STATE.quickSleepGame = isQuickResumeSleep ? activityManager.captureGameForQuickSleep() : GameSleepState{};
   const bool calendarSleep = !isQuickResumeSleep &&
                              (SETTINGS.sleepScreen == CrossPointSettings::SLEEP_SCREEN_MODE::CALENDAR ||
                               SETTINGS.sleepScreen == CrossPointSettings::SLEEP_SCREEN_MODE::CALENDAR_WEATHER ||
@@ -1092,6 +1096,7 @@ void setup() {
                             : !APP_STATE.showBootScreen ? BootResume::QuickResume
                                                         : BootResume::Splash;
   const HomeSleepState quickSleepHome = APP_STATE.quickSleepHome;
+  const GameSleepState quickSleepGame = APP_STATE.quickSleepGame;
   if (resume == BootResume::QuickResume && SETTINGS.darkMode == CrossPointSettings::DARK_MODE_READER_ONLY) {
     // The saved framebuffer is logical; restore its previous page polarity before painting it.
     display.setDarkMode(APP_STATE.lastSleepFromReader);
@@ -1120,6 +1125,7 @@ void setup() {
       // us in a quick-resume-with-no-frame loop on the next boot.
       APP_STATE.showBootScreen = true;
       APP_STATE.quickSleepHome = {};
+      APP_STATE.quickSleepGame = {};
       APP_STATE.saveToFile();
       if (loadSleepFrameBuffer()) {
         // Frame restored: swap the sleep moon for the loading icon.
@@ -1188,6 +1194,10 @@ void setup() {
     // through to the sleep-wake "resume reader" logic, which fires on stale
     // openEpubPath + lastSleepFromReader from a prior session.
     activityManager.goHome();
+  } else if (resume == BootResume::QuickResume &&
+             !mappedInputManager.isPressed(MappedInputManager::Button::Back) &&
+             activityManager.resumeGameFromQuickSleep(quickSleepGame)) {
+    // The one-shot route was cleared above before constructing a game.
   } else if (APP_STATE.openEpubPath.empty() || !APP_STATE.lastSleepFromReader ||
              mappedInputManager.isPressed(MappedInputManager::Button::Back) || APP_STATE.readerActivityLoadCount > 0) {
     if (resume == BootResume::QuickResume && quickSleepHome.selectorIndex >= 0) {
@@ -1331,6 +1341,8 @@ void loop() {
       String cmd = line.substring(4);
       cmd.trim();
       if (cmd == "SCREENSHOT") {
+        RenderLock captureLock;
+        activityManager.prepareFramebufferForCapture();
         uint8_t* buf = display.getFrameBuffer();
         if (buf) {
           const uint16_t width = display.getDisplayWidth();
@@ -1356,7 +1368,69 @@ void loop() {
         }
       }
 #if FREEINK_DEVICE_X4CLASSIC
+      else if (cmd == "COVER_CHECK" && std::strstr(CROSSPOINT_VERSION, "game-store-test")) {
+        RenderLock coverDiagnosticLock;
+        powerManager.setPowerSaving(false);
+        logSerial.println(checkClassicRegressionCover().c_str());
+      }
+      else if (cmd == "LUA_INSTALL_TEST" && std::strstr(CROSSPOINT_VERSION, "game-store-test")) {
+        RenderLock appInstallDiagnosticLock;
+        powerManager.setPowerSaving(false);
+        logSerial.println(LuaGameActivity::installYogaForTest(renderer).c_str());
+      }
+      else if (cmd.startsWith("APP_INSTALL ") && std::strstr(CROSSPOINT_VERSION, "game-store-test")) {
+        const std::string id=cmd.substring(12).c_str();
+        if(id=="sudoku" || id=="sokoban" || id=="hangman" || id=="delve" || id=="casefiles" || id=="lamplighter"){
+          RenderLock appInstallDiagnosticLock;powerManager.setPowerSaving(false);
+          logSerial.println(LuaGameActivity::installYogaForTest(renderer,id).c_str());
+        }
+      }
+      else if (cmd.startsWith("APP_OPEN ") && std::strstr(CROSSPOINT_VERSION, "game-store-test")) {
+        const std::string id=cmd.substring(9).c_str();
+        if(id=="sudoku" || id=="sokoban" || id=="hangman" || id=="delve" || id=="casefiles" || id=="lamplighter"){
+          powerManager.setPowerSaving(false);
+          const std::string title=id=="lamplighter"?"Электросеть":id=="casefiles"?"Дело №":id=="delve"?"Delve":id=="sudoku"?"Судоку":id=="sokoban"?"Сокобан":"Виселица";
+          activityManager.replaceActivity(std::make_unique<LuaGameActivity>(renderer,mappedInputManager,"/games/apps/"+id+".pga",title,"ru",true));
+        }
+      }
+      else if (cmd == "LUA_INSTALL_KAKURO" && std::strstr(CROSSPOINT_VERSION, "game-store-test")) {
+        RenderLock appInstallDiagnosticLock;
+        powerManager.setPowerSaving(false);
+        logSerial.println(LuaGameActivity::installYogaForTest(renderer,"kakuro").c_str());
+      }
+      else if (cmd == "LUA_OPEN_KAKURO" && std::strstr(CROSSPOINT_VERSION, "game-store-test")) {
+        powerManager.setPowerSaving(false);
+        activityManager.replaceActivity(std::make_unique<LuaGameActivity>(renderer,mappedInputManager,"/games/apps/kakuro.pga","Какуро","ru",true));
+      }
+      else if (cmd == "LUA_INSTALL_FIFTEEN" && std::strstr(CROSSPOINT_VERSION, "game-store-test")) {
+        RenderLock appInstallDiagnosticLock;
+        powerManager.setPowerSaving(false);
+        logSerial.println(LuaGameActivity::installYogaForTest(renderer,"fifteen").c_str());
+      }
+      else if (cmd == "LUA_OPEN_FIFTEEN" && std::strstr(CROSSPOINT_VERSION, "game-store-test")) {
+        powerManager.setPowerSaving(false);
+        activityManager.replaceActivity(std::make_unique<LuaGameActivity>(renderer,mappedInputManager,"/games/apps/fifteen.pga","Пятнашки","ru",true));
+      }
+      else if (cmd == "LUA_OPEN_YOGA" && std::strstr(CROSSPOINT_VERSION, "game-store-test")) {
+        logSerial.println("LUA_OPEN:REQUEST");
+        activityManager.replaceActivity(std::make_unique<LuaGameActivity>(renderer,mappedInputManager,"/games/apps/yoga.pga","Йога","ru",true));
+      }
+      else if (cmd == "LUA_CHECK" && std::strstr(CROSSPOINT_VERSION, "game-store-test")) {
+        RenderLock appDiagnosticLock;
+        powerManager.setPowerSaving(false);
+        logSerial.println(LuaGameActivity::checkInstalledYoga().c_str());
+      }
+      else if (cmd == "ZORK_INSTALL" && std::strstr(CROSSPOINT_VERSION, "game-store-test")) {
+        RenderLock storyInstallDiagnosticLock;
+        powerManager.setPowerSaving(false);
+        logSerial.println(LuaGameActivity::installYogaForTest(renderer,"zork1-ru").c_str());
+      }
+      else if (cmd == "ZORK_OPEN" && std::strstr(CROSSPOINT_VERSION, "game-store-test")) {
+        powerManager.setPowerSaving(false);
+        activityManager.replaceActivity(std::make_unique<TextAdventureActivity>(renderer,mappedInputManager,"/games/textadv/zork1-ru.pgt","Зорк I: Великая подземная империя","ru"));
+      }
       else if (cmd == "TEXTADV_CHECK" && std::strstr(CROSSPOINT_VERSION, "game-store-test")) {
+        RenderLock storyDiagnosticLock;
         powerManager.setPowerSaving(false);
         logSerial.println(TextAdventureActivity::checkInstalledPackage(renderer, mappedInputManager).c_str());
       }
@@ -1416,9 +1490,10 @@ void loop() {
   // Placed after sleep guards so we never queue a render that won't be processed.
   if (gpio.wasUsbStateChanged()) {
     activityManager.requestUpdate();
-  } else if (batteryPercentChanged && SETTINGS.statusBarBattery && !gpio.deviceIsX4()) {
-    // X4 ADC/charging changes must not repaint an idle page every few seconds.
-    // Its battery value is still updated on input, USB changes and clock ticks.
+  } else if (batteryPercentChanged && SETTINGS.statusBarBattery &&
+             ReaderIdleRefreshPolicy::redrawOnBatteryChange(gpio.deviceIsX4(), gpio.deviceIsX4Classic())) {
+    // X4/Classic battery changes must not repaint an idle page every few seconds.
+    // Cached battery readings still update; UI values refresh on user actions.
     activityManager.requestUpdate();
   }
 

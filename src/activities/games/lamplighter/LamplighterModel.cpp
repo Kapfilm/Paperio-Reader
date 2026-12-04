@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "LamplighterModel.h"
 #include "LamplighterData.h"
 #include <algorithm>
@@ -50,3 +51,5 @@ bool Model::decode(const std::vector<uint8_t>&b){
  *this=std::move(next);recordWin();return true;
 }
 }
+
+#endif

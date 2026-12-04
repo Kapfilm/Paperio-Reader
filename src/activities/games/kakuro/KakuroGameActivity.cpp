@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "KakuroGameActivity.h"
 #include <Arduino.h>
 #include <I18n.h>
@@ -64,3 +65,5 @@ void KakuroGameActivity::renderList(){const auto&m=UITheme::getInstance().getMet
 std::string KakuroGameActivity::helpText()const{return tr(STR_KAKURO_RULES);}
 void KakuroGameActivity::renderText(){const auto&m=UITheme::getInstance().getMetrics();int w=renderer.getScreenWidth(),top=m.topPadding+m.headerHeight+12,lh=renderer.getLineHeight(small);const char*title=I18N.get(state==State::Rules?StrId::STR_KAKURO_HOW_TO:state==State::Combinations?StrId::STR_KAKURO_COMBINATIONS:StrId::STR_KAKURO_RESTART);GUI.drawHeader(renderer,Rect{0,m.topPadding,w,m.headerHeight},title);std::string text=state==State::Rules?helpText():state==State::Combinations?runText(true)+"\n\n"+runText(false):tr(STR_KAKURO_RESTART_QUESTION);auto lines=renderer.wrappedText(small,text.c_str(),w-40,1000);int count=std::max(1,(renderer.getScreenHeight()-m.buttonHintsHeight-top-10)/lh);scroll=std::clamp(scroll,0,std::max(0,int(lines.size())-count));for(int i=scroll;i<int(lines.size())&&i<scroll+count;++i)renderer.drawText(small,20,top+(i-scroll)*lh,lines[i].c_str());buttons(tr(STR_BACK),state==State::ConfirmRestart?tr(STR_SELECT):tr(STR_DIR_DOWN),tr(STR_DIR_UP),tr(STR_DIR_DOWN));}
 void KakuroGameActivity::renderWon(){drawHeader();int y=renderer.getScreenHeight()/2-70;renderer.drawCenteredText(UI_12_FONT_ID,y,tr(STR_KAKURO_SOLVED),true,EpdFontFamily::BOLD);renderer.drawCenteredText(small,y+50,tr(STR_KAKURO_NEXT_PROMPT));buttons(tr(STR_GAME_HOME),tr(STR_KAKURO_NEXT),"","");}
+
+#endif

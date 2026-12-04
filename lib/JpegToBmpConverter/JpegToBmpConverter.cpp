@@ -33,9 +33,11 @@ namespace {
 
 // Max MCU height supported by any JPEG (4:2:0 chroma = 16 rows, 4:4:4 = 8 rows)
 constexpr int MAX_MCU_HEIGHT = 16;
-// TJpgDec work area. With JD_FASTDECODE=2 the huffman LUTs (~6 KB for a colour JPEG)
-// come from this pool on top of the ~3 KB base; 12 KB leaves headroom.
-constexpr size_t TJPG_WORK_POOL_SIZE = 12 * 1024;
+// The input buffer is allocated INSIDE TJpgDec's work area, alongside Huffman
+// LUTs and MCU buffers. Classic increased JD_SZBUF from 512 to 4096: leaving
+// this pool at 12 KB then rejected valid colour covers with JDR_MEM1. Preserve
+// the established decoder headroom while accounting for the actual buffer.
+constexpr size_t TJPG_WORK_POOL_SIZE = (12 * 1024 - 512) + JD_SZBUF;
 constexpr size_t MIN_FREE_HEAP = TJPG_WORK_POOL_SIZE + 28 * 1024;
 
 struct BmpConvertCtx;  // forward decl for the session below

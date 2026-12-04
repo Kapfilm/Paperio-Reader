@@ -1,6 +1,20 @@
 #include <gtest/gtest.h>
 
 #include "../../src/activities/reader/ReaderUtils.h"
+#include "../../src/activities/reader/ReaderIdleRefreshPolicy.h"
+
+TEST(ReaderIdleRefresh, ClassicDefersStatusOnlyOnAnAlreadyDisplayedPage) {
+  EXPECT_FALSE(ReaderIdleRefreshPolicy::deferStatusUpdate(true, -1, 1));
+  EXPECT_FALSE(ReaderIdleRefreshPolicy::deferStatusUpdate(true, 1, 2));
+  EXPECT_TRUE(ReaderIdleRefreshPolicy::deferStatusUpdate(true, 2, 2));
+  EXPECT_FALSE(ReaderIdleRefreshPolicy::deferStatusUpdate(false, 2, 2));
+}
+
+TEST(ReaderIdleRefresh, BatteryKeepsX3UpdatesAndDoesNotRepaintX4OrClassic) {
+  EXPECT_TRUE(ReaderIdleRefreshPolicy::redrawOnBatteryChange(false, false));
+  EXPECT_FALSE(ReaderIdleRefreshPolicy::redrawOnBatteryChange(true, false));
+  EXPECT_FALSE(ReaderIdleRefreshPolicy::redrawOnBatteryChange(false, true));
+}
 
 TEST(ReaderRefreshCycle, X3DarkFifteenRefreshesAt15And30And45) {
   SETTINGS.frequency = 15;

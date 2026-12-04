@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <string>
 
 #include "SokobanBoard.h"
 #include "activities/Activity.h"
@@ -10,8 +11,10 @@
 
 class SokobanGameActivity final : public Activity {
  public:
-  SokobanGameActivity(GfxRenderer& renderer, MappedInputManager& mappedInput)
-      : Activity("Sokoban", renderer, mappedInput) {}
+  SokobanGameActivity(GfxRenderer& renderer, MappedInputManager& mappedInput, std::string resume = "")
+      : Activity("Sokoban", renderer, mappedInput), sleepResume(std::move(resume)) {}
+
+  std::string quickSleepSnapshot() const;
 
   void onEnter() override;
   void onExit() override;
@@ -22,6 +25,8 @@ class SokobanGameActivity final : public Activity {
   enum class State : uint8_t { Playing, Won, LevelSelect };
 
   State state = State::Playing;
+  std::string sleepResume;
+  void restoreQuickSleep();
   SokobanBoard board;
   int currentLevel = 0;
   int selectedLevel = 0;

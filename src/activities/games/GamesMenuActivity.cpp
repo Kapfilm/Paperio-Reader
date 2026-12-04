@@ -4,30 +4,47 @@
 #include <algorithm>
 #include <cstdio>
 
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "activities/games/fifteen/FifteenMenuActivity.h"
 #include "activities/games/pegsolitaire/PegSolitaireActivity.h"
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "activities/games/delve/DelveGameActivity.h"
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "activities/games/lamplighter/LamplighterActivity.h"
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "activities/games/casefiles/CaseFilesActivity.h"
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "activities/games/hangman/HangmanMenuActivity.h"
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "activities/games/kakuro/KakuroMenuActivity.h"
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "activities/games/sokoban/SokobanGameActivity.h"
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "activities/games/sudoku/SudokuMenuActivity.h"
+#endif
 #include "components/UITheme.h"
 #include "fontIds.h"
 #include "UiFonts.h"
 #include "images/GameMenuIcons.h"
 #if FREEINK_DEVICE_X4CLASSIC
 #include "activities/games/store/GameStoreActivity.h"
+#include "activities/games/store/GameStoreBackend.h"
+#include "activities/games/apps/LuaGameActivity.h"
 #include "activities/games/textadv/TextAdventureActivity.h"
 #endif
 
 namespace {
 constexpr int kBuiltInGameCount = 9;
 #if FREEINK_DEVICE_X4CLASSIC
-constexpr int kGameCount = kBuiltInGameCount + 1;
-#else
-constexpr int kGameCount = kBuiltInGameCount;
+constexpr int kStoreItem = kBuiltInGameCount;
+constexpr int kInstalledItemStart = kBuiltInGameCount + 1;
 #endif
 }
 
@@ -35,27 +52,70 @@ void GamesMenuActivity::onEnter() {
   Activity::onEnter();
   renderer.setOrientation(GfxRenderer::Orientation::Portrait);
   selected = 0;
+#if FREEINK_DEVICE_X4CLASSIC
+  refreshGames();
+#endif
   requestUpdate();
 }
 
+int GamesMenuActivity::gameCount() const {
+#if FREEINK_DEVICE_X4CLASSIC
+  return static_cast<int>(visibleGames.size());
+#else
+  return kBuiltInGameCount;
+#endif
+}
+int GamesMenuActivity::gameId(const int index) const {
+#if FREEINK_DEVICE_X4CLASSIC
+  return visibleGames[index];
+#else
+  return index;
+#endif
+}
+
 void GamesMenuActivity::loop() {
+#if FREEINK_DEVICE_X4CLASSIC
+  if(!launchError.empty()) {
+    if(mappedInput.wasReleased(MappedInputManager::Button::Back) || mappedInput.wasReleased(MappedInputManager::Button::Confirm)) {
+      { RenderLock lock;launchError.clear(); }
+      requestUpdate();
+    }
+    return;
+  }
+#endif
   buttonNavigator.onNext([this] {
-    selected = ButtonNavigator::nextIndex(selected, kGameCount);
+    selected = ButtonNavigator::nextIndex(selected, gameCount());
     requestUpdate();
   });
   buttonNavigator.onPrevious([this] {
-    selected = ButtonNavigator::previousIndex(selected, kGameCount);
+    selected = ButtonNavigator::previousIndex(selected, gameCount());
     requestUpdate();
   });
 
   if (mappedInput.wasReleased(MappedInputManager::Button::Confirm)) {
-    switch (selected) {
+#if FREEINK_DEVICE_X4CLASSIC
+    const int id = gameId(selected);
+    if (id >= kInstalledItemStart) {
+      const auto game = installedGames[id - kInstalledItemStart];
+      // Check only the selected package; listing games must not hash every file.
+      std::string error;
+      if(!game_store::verifyInstalled(game,error)) {
+        { RenderLock lock;launchError=std::move(error); }
+        requestUpdate();return;
+      }
+      launchStoreGame(game_store::packagePath(game),game.title,game.language,game.runtime);
+      return;
+    }
+#endif
+    switch (gameId(selected)) {
+#if !FREEINK_DEVICE_X4CLASSIC
       case 0:
         activityManager.replaceActivity(std::make_unique<SudokuMenuActivity>(renderer, mappedInput));
         break;
       case 1:
         activityManager.replaceActivity(std::make_unique<SokobanGameActivity>(renderer, mappedInput));
         break;
+
       case 2:
         activityManager.replaceActivity(std::make_unique<KakuroMenuActivity>(renderer, mappedInput));
         break;
@@ -68,21 +128,25 @@ void GamesMenuActivity::loop() {
       case 5:
         activityManager.replaceActivity(std::make_unique<PegSolitaireActivity>(renderer, mappedInput));
         break;
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
       case 6:
         activityManager.replaceActivity(std::make_unique<DelveGameActivity>(renderer, mappedInput));
         break;
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
       case 7:
         activityManager.replaceActivity(std::make_unique<LamplighterActivity>(renderer, mappedInput));
         break;
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
       case 8:
         activityManager.replaceActivity(std::make_unique<CaseFilesActivity>(renderer, mappedInput));
         break;
+#endif
 #if FREEINK_DEVICE_X4CLASSIC
-      case 9:
-        startActivityForResult(std::make_unique<GameStoreActivity>(renderer, mappedInput,
-          [this](const std::string& path, const std::string& title, const std::string& language) {
-            activityManager.pushActivity(std::make_unique<TextAdventureActivity>(renderer, mappedInput, path, title, language));
-          }), [this](const ActivityResult&) { requestUpdate(); });
+      case kStoreItem:
+        openStore();
         break;
 #endif
     }
@@ -91,6 +155,34 @@ void GamesMenuActivity::loop() {
   }
 }
 
+#if FREEINK_DEVICE_X4CLASSIC
+void GamesMenuActivity::refreshGames() {
+  std::vector<int> visible;
+  std::vector<game_store::Game> catalog, installed;
+  if(game_store::loadCachedCatalog(catalog))for(const auto& game : catalog) {
+    if(game_store::installed(game)) {
+      visible.push_back(kInstalledItemStart + static_cast<int>(installed.size()));
+      installed.push_back(game);
+    }
+  }
+  visible.push_back(kStoreItem);
+  RenderLock lock;
+  visibleGames.swap(visible);
+  installedGames.swap(installed);
+  selected = std::max(0,std::min(selected,gameCount()-1));
+}
+void GamesMenuActivity::launchStoreGame(const std::string& path,const std::string& title,const std::string& language,const std::string& runtime){
+  auto returned = [this](const ActivityResult&) { refreshGames(); requestUpdate(); };
+  if(runtime=="lua")startActivityForResult(std::make_unique<LuaGameActivity>(renderer,mappedInput,path,title,language),returned);
+  else startActivityForResult(std::make_unique<TextAdventureActivity>(renderer,mappedInput,path,title,language),returned);
+}
+void GamesMenuActivity::openStore(std::string focus){
+  startActivityForResult(std::make_unique<GameStoreActivity>(renderer,mappedInput,
+    [this](const std::string& path,const std::string& title,const std::string& language,const std::string& runtime){
+      launchStoreGame(path,title,language,runtime);
+    },std::move(focus)),[this](const ActivityResult&){refreshGames();requestUpdate();});
+}
+#endif
 void GamesMenuActivity::render(RenderLock&&) {
   renderer.setOrientation(GfxRenderer::Orientation::Portrait);
   renderer.clearScreen();
@@ -98,6 +190,18 @@ void GamesMenuActivity::render(RenderLock&&) {
   const auto& metrics = UITheme::getInstance().getMetrics();
   const int screenWidth = renderer.getScreenWidth();
   const int screenHeight = renderer.getScreenHeight();
+#if FREEINK_DEVICE_X4CLASSIC
+  if(!launchError.empty()) {
+    GUI.drawHeader(renderer,Rect{0,metrics.topPadding,screenWidth,metrics.headerHeight},tr(STR_GAMES));
+    int y=metrics.topPadding+metrics.headerHeight+20;
+    for(const auto& line:renderer.wrappedText(UI_10_FONT_ID,launchError.c_str(),screenWidth-32,12)) {
+      renderer.drawText(UI_10_FONT_ID,16,y,line.c_str());y+=renderer.getLineHeight(UI_10_FONT_ID)+4;
+    }
+    const auto labels=mappedInput.mapLabels(tr(STR_BACK),"","","");
+    GUI.drawButtonHints(renderer,labels.btn1,labels.btn2,labels.btn3,labels.btn4,true);
+    return;
+  }
+#endif
   const int listY = metrics.topPadding + metrics.headerHeight + metrics.verticalSpacing;
   const int listH = screenHeight - listY - metrics.buttonHintsHeight - metrics.verticalSpacing;
   constexpr StrId titles[kBuiltInGameCount] = {StrId::STR_SUDOKU_TITLE, StrId::STR_SOKOBAN_TITLE, StrId::STR_KAKURO_TITLE,
@@ -112,13 +216,26 @@ void GamesMenuActivity::render(RenderLock&&) {
       StrId::STR_GAME_CASE_DESCRIPTION};
   constexpr int rowHeight = GAME_ICON_SIZE + 18;
   const int pageItems = std::max(1, listH / rowHeight);
+  const int count = gameCount();
   const int pageStart = (selected / pageItems) * pageItems;
   char pageLabel[20];
   snprintf(pageLabel, sizeof(pageLabel), "%d/%d", selected / pageItems + 1,
-           (kGameCount + pageItems - 1) / pageItems);
+           (count + pageItems - 1) / pageItems);
   GUI.drawHeader(renderer, Rect{0, metrics.topPadding, screenWidth, metrics.headerHeight}, tr(STR_GAMES), pageLabel);
   const int side = metrics.contentSidePadding;
-  for (int i = pageStart; i < kGameCount && i < pageStart + pageItems; ++i) {
+  for (int i = pageStart; i < count && i < pageStart + pageItems; ++i) {
+    const int id = gameId(i);
+    int icon = id < kBuiltInGameCount ? id : -1;
+    const char* titleText = id < kBuiltInGameCount ? I18N.get(titles[id]) : "Магазин игр";
+    const char* descriptionText = id < kBuiltInGameCount ? I18N.get(descriptions[id]) : "Скачать, играть и удалить. Игры на SD-карте";
+#if FREEINK_DEVICE_X4CLASSIC
+    if(id >= kInstalledItemStart) {
+      const auto& game = installedGames[id-kInstalledItemStart];
+      titleText = game.title.c_str();descriptionText = game.description.c_str();
+      icon = game.id=="lamplighter" ? 7 : game.id=="casefiles" ? 8 : game.id=="delve" ? 6 : game.id=="sudoku" ? 0 : game.id=="sokoban" ? 1 : game.id=="hangman" ? 3 : game.id=="yoga" ? 5 : game.id=="fifteen" ? 4 : game.id=="kakuro" ? 2 :
+        (game.id=="zork1" || game.id=="zork1-ru") ? GAME_ICON_ZORK : -1;
+    }
+#endif
     const int y = listY + (i - pageStart) * rowHeight;
     const bool focused = i == selected;
     if (focused) renderer.fillRoundedRect(side, y, screenWidth - side * 2, rowHeight - 4, 10,
@@ -126,10 +243,10 @@ void GamesMenuActivity::render(RenderLock&&) {
     const int iconX = side + 8;
     const int iconY = y + 7;
     // Use logical pixels so icons follow the reader orientation exactly.
-    if (i < kBuiltInGameCount) {
+    if (icon >= 0) {
     for (int iy = 0; iy < GAME_ICON_SIZE; ++iy) {
       for (int ix = 0; ix < GAME_ICON_SIZE; ++ix) {
-        const auto bits = GAME_MENU_ICONS[i][iy * (GAME_ICON_SIZE / 8) + ix / 8];
+        const auto bits = GAME_MENU_ICONS[icon][iy * (GAME_ICON_SIZE / 8) + ix / 8];
         const bool ink = (bits & (0x80 >> (ix % 8))) == 0;
         // Match the row background, including the rounded icon corners.
         renderer.drawPixel(iconX + ix, iconY + iy, focused ? !ink : ink);
@@ -150,12 +267,12 @@ void GamesMenuActivity::render(RenderLock&&) {
 #endif
     const int textX = iconX + GAME_ICON_SIZE + 20;
     const int textWidth = screenWidth - textX - side - 12;
-    const auto title = renderer.truncatedText(UI_12_FONT_ID, (i < kBuiltInGameCount ? I18N.get(titles[i]) : "Магазин игр"), textWidth);
+    const auto title = renderer.truncatedText(UI_12_FONT_ID, titleText, textWidth);
     renderer.drawText(UI_12_FONT_ID, textX, iconY, title.c_str(), !focused);
     int descriptionY = iconY + renderer.getTextHeight(UI_12_FONT_ID) + 5;
     const int lineHeight = renderer.getLineHeight(UI_HINT_FONT_ID);
     const int maxLines = std::max(0, (iconY + GAME_ICON_SIZE - descriptionY) / lineHeight);
-    const auto description = renderer.wrappedText(UI_HINT_FONT_ID, (i < kBuiltInGameCount ? I18N.get(descriptions[i]) : "Скачать, играть и удалить. Истории на SD-карте"), textWidth, maxLines);
+    const auto description = renderer.wrappedText(UI_HINT_FONT_ID, descriptionText, textWidth, maxLines);
     for (const auto& line : description) {
       renderer.drawText(UI_HINT_FONT_ID, textX, descriptionY, line.c_str(), !focused);
       descriptionY += lineHeight;

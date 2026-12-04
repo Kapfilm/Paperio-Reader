@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "KakuroMenuActivity.h"
 
 #include <I18n.h>
@@ -159,3 +160,5 @@ void KakuroMenuActivity::renderStats() {
   const auto labels = mappedInput.mapLabels(tr(STR_BACK), tr(STR_SELECT), "", "");
   GUI.drawButtonHints(renderer, labels.btn1, labels.btn2, labels.btn3, labels.btn4, /*equalWidths=*/true);
 }
+
+#endif

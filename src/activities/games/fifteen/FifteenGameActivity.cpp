@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "FifteenGameActivity.h"
 
 #include <Arduino.h>
@@ -197,3 +198,5 @@ void FifteenGameActivity::renderWon() {
   const auto labels = mappedInput.mapLabels(tr(STR_GAME_HOME), tr(STR_GAME_NEW_SHORT), "", "");
   GUI.drawButtonHints(renderer, labels.btn1, labels.btn2, labels.btn3, labels.btn4, /*equalWidths=*/true);
 }
+
+#endif

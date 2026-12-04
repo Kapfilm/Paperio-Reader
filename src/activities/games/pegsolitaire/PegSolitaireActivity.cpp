@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "PegSolitaireActivity.h"
 
 #include <HalStorage.h>
@@ -63,7 +64,7 @@ void PegSolitaireActivity::onEnter() {
     break;
   }
   load(type);
-  screen = Screen::Menu;
+  screen = resumeRequested ? Screen::Playing : Screen::Menu;
   requestUpdate();
 }
 
@@ -281,3 +282,5 @@ void PegSolitaireActivity::render(RenderLock&&) {
   GUI.drawButtonHints(renderer, labels.btn1, labels.btn2, labels.btn3, labels.btn4, true);
   renderer.displayBuffer(HalDisplay::FAST_REFRESH);
 }
+
+#endif

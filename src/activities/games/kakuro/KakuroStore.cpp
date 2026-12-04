@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "KakuroStore.h"
 #include "KakuroCodec.h"
 #include <HalStorage.h>
@@ -28,3 +29,5 @@ KakuroStats KakuroStore::loadStats(){for(const auto&p:{std::string(statsPath),st
 bool KakuroStore::saveStats(const KakuroStats&s){Bytes b{'S',2};for(auto n:s.bestTimeSec)u16(b,n);for(auto n:s.completedCount)u16(b,n);for(auto n:s.startedCount)u16(b,n);for(auto n:s.positions)b.push_back(n);for(const auto&l:s.completed)for(auto n:l)b.push_back(n);seal(b);return write(statsPath,b);}
 void KakuroStore::recordStart(KakuroBoard::Difficulty d){auto s=loadStats();int l=int(d);if(l>2)return;if(s.startedCount[l]<65535)++s.startedCount[l];saveStats(s);}
 void KakuroStore::recordCompletion(KakuroBoard::Difficulty d,uint16_t time,uint8_t index){auto s=loadStats();int l=int(d);if(l>2||index>=200)return;auto&byte=s.completed[l][index/8];if(!(byte&(1<<(index%8)))){byte|=1<<(index%8);++s.completedCount[l];}if(!s.bestTimeSec[l]||time<s.bestTimeSec[l])s.bestTimeSec[l]=time;saveStats(s);}
+
+#endif

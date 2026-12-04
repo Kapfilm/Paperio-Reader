@@ -35,3 +35,12 @@ target_link_libraries(JpegDecoderTest PRIVATE
 )
 
 gtest_discover_tests(JpegDecoderTest)
+
+# The device uses a 4096-byte TJpgDec input buffer, not the host/C3 512-byte
+# configuration. Compile the actual converter and decoder with that setting.
+add_executable(JpegDecoderClassicTest $<TARGET_PROPERTY:JpegDecoderTest,SOURCES>)
+target_include_directories(JpegDecoderClassicTest PRIVATE $<TARGET_PROPERTY:JpegDecoderTest,INCLUDE_DIRECTORIES>)
+target_compile_definitions(JpegDecoderClassicTest PRIVATE
+  $<TARGET_PROPERTY:JpegDecoderTest,COMPILE_DEFINITIONS> FREEINK_DEVICE_X4CLASSIC=1)
+target_link_libraries(JpegDecoderClassicTest PRIVATE crosspoint_test_common GTest::gtest_main)
+gtest_discover_tests(JpegDecoderClassicTest TEST_PREFIX X4Classic.)

@@ -1,0 +1,12 @@
+{
+  "id": "hangman",
+  "title": "Виселица",
+  "description": "Угадайте слово по буквам. Русский и английский языки, три темы, два уровня сложности и игра для двоих.",
+  "version": "1.0.1",
+  "language": "ru",
+  "runtime": "lua",
+  "api": 1,
+  "bytes": 23244,
+  "sha256": "be318d28a9a4c087b4b7c14de4927067f45b7417f8748b1904f248ab3ef1b72a",
+  "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/hangman-1.0.1.pga"
+}

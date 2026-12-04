@@ -44,6 +44,28 @@ class ZMachine {
   void setEchoInput(bool enabled) { echoInput_ = enabled; }
   std::string takeOutput();
   std::string statusLeft() const;
+  // Read-only VM inspection for contextual command pickers. No story code runs.
+  uint16_t objectParent(uint16_t id) const { return id && id<=255 && version_==3 ? link(id,1) : 0; }
+  bool objectFlag(uint16_t id,unsigned bit) const { return id && id<=255 && version_==3 && attribute(id,bit); }
+  std::string objectTitle(uint16_t id) const { return id && id<=255 && version_==3 ? objectName(id) : std::string(); }
+  std::vector<uint8_t> objectProperty(uint16_t id,uint16_t num) const {
+    std::vector<uint8_t> out;
+    if(!id || id>255 || version_!=3)return out;
+    const auto prop=findProperty(id,num);
+    for(unsigned i=0;i<prop.len;++i)out.push_back(rb(prop.data+i));
+    return out;
+  }
+  // Dictionary tokens have no abbreviations and must bypass prose translation.
+  std::string dictionaryWord(uint16_t address) const { return address && address+4u<memory_.size()?decode(address,1).first:std::string(); }
+  bool matchesStory(uint16_t release, const std::string& serial, uint16_t checksum) const {
+    if(story_.size()<64 || story_[0]!=3 || serial.size()!=6) return false;
+    if(((uint16_t(story_[2])<<8)|story_[3])!=release || ((uint16_t(story_[28])<<8)|story_[29])!=checksum) return false;
+    for(size_t i=0;i<6;++i)if(story_[18+i]!=uint8_t(serial[i]))return false;
+    return true;
+  }
+  uint32_t restartGeneration() const { return restartGeneration_; }
+  uint16_t currentRoomId() const { return !memory_.empty() && version_ <= 3 ? rw(rw(0x0c)) : 0; }
+  int currentScore() const { return !memory_.empty() && version_<=3 ? static_cast<int16_t>(rw(rw(0x0c)+2)) : 0; }
   std::string statusRight() const;
   std::vector<uint8_t> snapshot() const;
   bool restore(const std::vector<uint8_t>& data);
@@ -73,6 +95,7 @@ class ZMachine {
   uint8_t version_ = 0, window_ = 0;
   State state_ = State::Error;
   bool echoInput_ = true;
+  uint32_t restartGeneration_ = 0;
   static constexpr unsigned Columns = 64, Rows = 40;
   void fail(const std::string& message);
   void reset();

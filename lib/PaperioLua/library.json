@@ -1,0 +1,1 @@
+{"name": "PaperioLua", "version": "5.4.9", "license": "MIT", "build": {"srcFilter": ["+<*>", "-<liolib.c>", "-<loslib.c>", "-<loadlib.c>", "-<ldblib.c>", "-<linit.c>"]}}

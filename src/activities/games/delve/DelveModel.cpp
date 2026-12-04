@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "DelveModel.h"
 #include <algorithm>
 #include <cmath>
@@ -175,3 +176,5 @@ bool Game::decode(const std::vector<uint8_t>&b){
  g.updateSight();g.say(Event::Welcome,r.depth);*this=std::move(g);return true;
 }
 }  // namespace delve
+
+#endif

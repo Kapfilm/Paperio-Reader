@@ -68,6 +68,7 @@ namespace textadv {
     return state_!=State::Error;
   }
   void ZMachine::reset() {
+    ++restartGeneration_;
     memory_=story_;
     stack_.clear();
     frames_.clear();

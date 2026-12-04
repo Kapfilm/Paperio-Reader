@@ -144,3 +144,7 @@ add_subdirectory(opds_flow)
 add_subdirectory(game_store)
 add_subdirectory(textadv_engine)
 add_subdirectory(textadv_ui)
+
+add_subdirectory(game_sleep)
+
+add_subdirectory(lua_apps)

@@ -1,0 +1,12 @@
+{
+  "id": "casefiles",
+  "title": "Дело №",
+  "description": "600 логических расследований: улики, таблицы соответствий, подсказки и сохранение прогресса. Все тексты на русском языке.",
+  "version": "1.0.0",
+  "language": "ru",
+  "runtime": "lua",
+  "api": 1,
+  "bytes": 97753,
+  "sha256": "750f4ca2c5e0f3ba234400d744729ad0e70da57543fc1e7c1e057174550abc37",
+  "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/casefiles-1.0.0.pga"
+}

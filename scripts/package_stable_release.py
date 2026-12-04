@@ -11,26 +11,39 @@ import shutil
 def main():
     version = os.environ["CROSSPOINT_RELEASE_VERSION"]
     build_dir = Path(os.environ.get("PLATFORMIO_BUILD_DIR", ".pio/build"))
-    source = build_dir / "gh_release"
+    scope = os.environ.get("CROSSPOINT_RELEASE_CLASSIC_ONLY", "0")
+    if scope not in ("0", "1"):
+        raise SystemExit("CROSSPOINT_RELEASE_CLASSIC_ONLY must be 0 or 1")
+    classic_only = scope == "1"
+    source = build_dir / ("x4c_release" if classic_only else "gh_release")
     output = Path(os.environ.get("CROSSPOINT_DIST_DIR", "dist"))
     output.mkdir(parents=True, exist_ok=True)
-    for name in ("firmware.bin", "bootloader.bin", "partitions.bin", "firmware.elf", "firmware.map"):
-        shutil.copyfile(source / name, output / name)
+    if classic_only:
+        allowed = {"firmware-x4-classic.bin", "firmware-x4c.bin", "firmware-manifest.json", "SHA256SUMS"}
+        if any(path.name not in allowed for path in output.iterdir()):
+            raise SystemExit("Classic-only output contains unrelated assets; use a clean dist directory")
+    else:
+        for name in ("firmware.bin", "bootloader.bin", "partitions.bin", "firmware.elf", "firmware.map"):
+            shutil.copyfile(source / name, output / name)
     shutil.copyfile(build_dir / "x4c_release/firmware.bin", output / "firmware-x4-classic.bin")
-    for model in ("x3", "x4"):
-        shutil.copyfile(build_dir / f"{model}_release/firmware.bin", output / f"firmware-{model}.bin")
+    if not classic_only:
+        for model in ("x3", "x4"):
+            shutil.copyfile(build_dir / f"{model}_release/firmware.bin", output / f"firmware-{model}.bin")
     shutil.copyfile(output / "firmware-x4-classic.bin", output / "firmware-x4c.bin")
-    if (output / "firmware-x3.bin").read_bytes() == (output / "firmware-x4.bin").read_bytes():
+    if not classic_only and (output / "firmware-x3.bin").read_bytes() == (output / "firmware-x4.bin").read_bytes():
         raise SystemExit("X3 and X4 must be separately compiled model-specific images")
     version_marker = b"CrossPoint version: " + version.encode() + b"\0"
     applications = []
-    for name, devices in (
+    classic_images = (
+        ("firmware-x4-classic.bin", ["X4 Classic"]),
+        ("firmware-x4c.bin", ["X4 Classic"]),
+    )
+    all_images = (
         ("firmware.bin", ["X3", "X4"]),
         ("firmware-x3.bin", ["X3"]),
         ("firmware-x4.bin", ["X4"]),
-        ("firmware-x4-classic.bin", ["X4 Classic"]),
-        ("firmware-x4c.bin", ["X4 Classic"]),
-    ):
+    ) + classic_images
+    for name, devices in (classic_images if classic_only else all_images):
         firmware = (output / name).read_bytes()
         if version_marker not in firmware:
             raise SystemExit(f"{name} does not contain the exact release version")
@@ -47,7 +60,8 @@ def main():
             "devices": devices,
             "hardware_tested": False,
         })
-    shutil.copyfile(output / "firmware.bin", output / f"firmware-Paperio-Reader-{version}.bin")
+    if not classic_only:
+        shutil.copyfile(output / "firmware.bin", output / f"firmware-Paperio-Reader-{version}.bin")
     manifest = {
         "version": version,
         "source_commit": os.environ["GITHUB_SHA"],

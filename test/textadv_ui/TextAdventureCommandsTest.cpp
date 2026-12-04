@@ -1,3 +1,4 @@
+#include "../../src/activities/games/textadv/ZorkRewards.h"
 #include <cstdlib>
 #include <iostream>
 #include "../../src/activities/games/textadv/TextAdventureCommands.h"
@@ -5,6 +6,14 @@
 #include "../../src/activities/games/textadv/ZorkCommandVocabulary.h"
 
 int main() {
+  using namespace textadv_ui::zorkrewards;
+  for(int i=0;i<7;++i){
+    const int thresholds[]={25,50,100,200,300,330,349};
+    if(rank(thresholds[i])!=i || rank(thresholds[i]+1)!=i+1)return 1;
+  }
+  if(rank(-10)!=0 || !earned(20,20).empty() || !earned(20,10).empty())return 1;
+  if(earned(20,30).find("Новое звание")==std::string::npos)return 1;
+  if(earned(30,35).find("Новое звание")!=std::string::npos)return 1;
   const std::map<std::string,std::string> labels{{"open","открыть"},{"mailbox","почтовый ящик"},{"box","ящик"},{"look","осмотреться"},{"take","взять"},{"lamp","фонарь"}};
   std::string out;
   auto check = [](bool value) { if (!value) { std::cerr << "FAIL\n"; std::exit(1); } };

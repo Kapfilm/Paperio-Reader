@@ -290,13 +290,10 @@ void DropboxBrowserActivity::downloadBook() {
   } else if (!result.ok()) {
     showError(result.error);
   } else {
-    {
-      RenderLock lock(*this);
-      state_ = State::Message;
-      status_ = tr(STR_DROPBOX_SAVED);
-      detail_ = std::move(savedPath);
-    }
-    requestUpdate();
+    // Queue the regular reader transition only after the client has closed and
+    // committed the downloaded file. ActivityManager runs onExit() before the
+    // reader enters, so Wi-Fi/display cleanup is identical to leaving Dropbox.
+    activityManager.goToReader(std::move(savedPath));
   }
 }
 

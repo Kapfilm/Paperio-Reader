@@ -1,0 +1,12 @@
+{
+  "id": "sudoku",
+  "title": "Судоку",
+  "description": "Три уровня, новые уникальные головоломки, заметки, подсказки, отмена ходов и статистика.",
+  "version": "1.0.3",
+  "language": "ru",
+  "runtime": "lua",
+  "api": 1,
+  "bytes": 25403,
+  "sha256": "2258fec61b12c10fc5d94bcbdcaad94e099e833820dfe093e6b903f50a41fa28",
+  "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/sudoku-1.0.3.pga"
+}

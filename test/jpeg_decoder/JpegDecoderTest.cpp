@@ -515,12 +515,14 @@ TEST(CoverCacheVersion, InvalidatesDerivedBmpOnceAndPreservesUserState) {
   for (const char* name : {"cover.bmp", "cover_crop.bmp", "thumb_340x540.bmp", "thumb_custom_2_540.bmp", "cover.img",
                            "progress.bin", "bookmarks.bin", "stats.bin", "book.bin"})
     write(name);
+  write(".cover-render-v2");  // Previously processed books still need the recovery migration.
+  write(".cover-render-v3");  // Intermediate tests could cache failed Classic JPEG covers.
   CoverCacheVersion::ensureCurrent(directory.string());
   for (const char* name : {"cover.bmp", "cover_crop.bmp", "thumb_340x540.bmp", "thumb_custom_2_540.bmp"})
     EXPECT_FALSE(std::filesystem::exists(directory / name));
   for (const char* name : {"cover.img", "progress.bin", "bookmarks.bin", "stats.bin", "book.bin"})
     EXPECT_TRUE(std::filesystem::exists(directory / name));
-  EXPECT_TRUE(std::filesystem::exists(directory / ".cover-render-v2"));
+  EXPECT_TRUE(std::filesystem::exists(directory / ".cover-render-v4"));
   write("cover.bmp");
   write("thumb_340x540.bmp");
   CoverCacheVersion::ensureCurrent(directory.string());
@@ -561,4 +563,15 @@ TEST(ProgressiveJpegDc, IoFailureAfterOutputDoesNotRestartAtRowZero) {
   EXPECT_EQ(ProgressiveJpegDc::decode(file, options, accept, &capture), ProgressiveJpegDc::Result::IoError);
   EXPECT_GT(capture.rows, 0u);
   EXPECT_LT(capture.rows, 64u);
+}
+
+TEST(JpegToBmpConverter, UserSuppliedCoverUsesDeviceDecoderConfiguration) {
+  const char* path=std::getenv("PAPERIO_COVER_JPEG");
+  if(!path || !*path)GTEST_SKIP()<<"Set PAPERIO_COVER_JPEG for the original cover";
+  FsFile file;ASSERT_TRUE(file.openForRead(path));MemoryPrint out;
+  ASSERT_TRUE(JpegToBmpConverter::jpegFileTo1BitBmpStreamWithSize(file,out,340,540));
+  ASSERT_GE(out.buf.size(),62u);
+  EXPECT_EQ(le32(out.buf,18),340);EXPECT_EQ(le32(out.buf,22),-540);
+  const auto pixelOffset=static_cast<uint32_t>(le32(out.buf,10));
+  EXPECT_EQ(out.buf.size(),pixelOffset+static_cast<size_t>((340+31)/32)*4*540);
 }

@@ -1,0 +1,12 @@
+{
+  "id": "lamplighter",
+  "title": "Электросеть",
+  "description": "Соедините источник со всеми лампами. 600 задач на полях 5×5, 7×7 и 9×9, закрепление проводов, подсказки и отмена ходов.",
+  "version": "1.0.1",
+  "language": "ru",
+  "runtime": "lua",
+  "api": 1,
+  "bytes": 63363,
+  "sha256": "66fd768047f456a250c51c6c2329a8a795746f04ed8c0dad2bdb602545b3b393",
+  "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/lamplighter-1.0.1.pga"
+}

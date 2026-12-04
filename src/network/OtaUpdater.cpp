@@ -9,6 +9,8 @@
 #include <cstdio>
 #include <cstring>
 #include <string_view>
+#include <memory>
+#include <new>
 
 // clang-format off
 // HttpDownloader.h pulls Arduino/SdFat, whose macros collide with lwip's
@@ -30,6 +32,9 @@
 namespace {
 constexpr char latestReleaseUrl[] = "https://api.github.com/repos/" CROSSPOINT_GIT_REPOSITORY "/releases/latest";
 constexpr char releaseListUrl[] = "https://api.github.com/repos/" CROSSPOINT_GIT_REPOSITORY "/releases?per_page=1";
+// Classic-only stable releases intentionally do not replace the all-model
+// GitHub "latest" release used by existing X3/X4 readers.
+constexpr char classicReleaseListUrl[] = "https://api.github.com/repos/" CROSSPOINT_GIT_REPOSITORY "/releases?per_page=20";
 constexpr int otaHttpMaxAttempts = 3;
 constexpr unsigned long otaInitialRetryDelayMs = 1000;
 constexpr size_t releaseMetadataMaxBytes = 128 * 1024;
@@ -61,7 +66,10 @@ struct DownloadSha256 {
   }
 };
 
-const char* getReleaseApiUrl() { return SETTINGS.includeBetaUpdates ? releaseListUrl : latestReleaseUrl; }
+const char* getReleaseApiUrl() {
+  if (SETTINGS.includeBetaUpdates) return releaseListUrl;
+  return gpio.deviceIsX4Classic() ? classicReleaseListUrl : latestReleaseUrl;
+}
 
 void delayBeforeRetry(const char* operation, int attempt) {
   const unsigned long delayMs = otaInitialRetryDelayMs << static_cast<unsigned int>(attempt - 1);
@@ -102,7 +110,12 @@ OtaUpdater::OtaUpdaterError OtaUpdater::checkForUpdate() {
   // PR #1810 by znelson and contributors.
   LOG_DBG("OTA", "Checking for %s update at %s", SETTINGS.includeBetaUpdates ? "beta" : "stable", releaseApiUrl);
   for (int attempt = 1; attempt <= otaHttpMaxAttempts; ++attempt) {
-    ReleaseJsonParser releaseParser(asset);
+    // Metadata parsing and TLS run on the same small loop-task stack. Keep
+    // the release candidate buffers on the heap, especially for model lists.
+    std::unique_ptr<ReleaseJsonParser> parser(new(std::nothrow) ReleaseJsonParser(
+        asset, gpio.deviceIsX4Classic() && !SETTINGS.includeBetaUpdates));
+    if(!parser)return OOM_ERROR;
+    auto& releaseParser=*parser;
     size_t bytesSeen = 0;
     const bool ok = HttpDownloader::fetchUrlVerified(
         releaseApiUrl,
@@ -113,7 +126,8 @@ OtaUpdater::OtaUpdaterError OtaUpdater::checkForUpdate() {
           }
           releaseParser.feed(reinterpret_cast<const char*>(data), len);
           // For OTA metadata we only need tag_name and the selected firmware asset.
-          // Stop early once both are found to avoid fragile tail reads.
+          // The parser pins tag and asset together after the eligible release
+          // ends, so a newer release for another model cannot supply its tag.
           if (releaseParser.foundTag() && releaseParser.foundFirmware()) {
             return false;
           }

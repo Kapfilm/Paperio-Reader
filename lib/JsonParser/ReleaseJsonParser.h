@@ -9,7 +9,7 @@
 // initially authored in PR #1810 by znelson and contributors.
 class ReleaseJsonParser {
  public:
-  explicit ReleaseJsonParser(const char* selectedAsset);
+  explicit ReleaseJsonParser(const char* selectedAsset, bool stableOnly = false);
 
   ReleaseJsonParser(const ReleaseJsonParser&) = delete;
   ReleaseJsonParser& operator=(const ReleaseJsonParser&) = delete;
@@ -41,6 +41,8 @@ class ReleaseJsonParser {
     ASSET_URL,
     ASSET_SIZE,
     ASSET_DIGEST,
+    PRERELEASE,
+    DRAFT,
   };
 
   static void sOnKey(void* ctx, const char* key, size_t len);
@@ -54,9 +56,12 @@ class ReleaseJsonParser {
   static void sOnArrayEnd(void* ctx);
 
   void commitAsset();
+  void beginRelease();
+  void commitRelease();
 
   StreamingJsonParser parser;
   const char* const firmwareAsset;
+  const bool stableOnly;
 
   Position position;
   LastKey lastKey;
@@ -69,6 +74,17 @@ class ReleaseJsonParser {
   size_t firmwareSize;
   bool tagFound;
   bool firmwareFound;
+
+  // A release is committed atomically after all fields, including eligibility
+  // flags appearing after assets. Never pair one release's tag with another's BIN.
+  char candidateTag[32];
+  char candidateUrl[512];
+  char candidateDigest[72];
+  size_t candidateSize;
+  bool candidateTagFound;
+  bool candidateFirmwareFound;
+  bool candidatePrerelease;
+  bool candidateDraft;
 
   char currentAssetName[32];
   char currentAssetUrl[512];

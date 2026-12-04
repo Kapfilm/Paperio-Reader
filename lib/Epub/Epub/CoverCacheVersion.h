@@ -7,8 +7,10 @@
 #include <vector>
 
 namespace CoverCacheVersion {
-inline constexpr const char* MARKER = "/.cover-render-v2";
+inline constexpr const char* MARKER = "/.cover-render-v4";
 
+// v4 retries old placeholders/sentinels after cover-reference and Classic
+// JPEG work-pool recovery fixes (including intermediate v3 test caches).
 // Only disposable rendered covers are invalidated. Original image bytes,
 // reading positions, annotations, statistics and book indexes remain intact.
 inline void ensureCurrent(const std::string& cachePath) {

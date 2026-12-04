@@ -1,7 +1,20 @@
 #include "activities/games/store/GameStoreModel.h"
 #include <gtest/gtest.h>
 #include <array>
+#include <tuple>
 using namespace game_store;
+TEST(GameStoreVersion, ComparesNumericComponentsWithoutOverflowOrLexicalOrdering) {
+ for(const auto& row:std::vector<std::tuple<std::string,std::string,int>>{
+     {"1.10.0","1.9.9",1},{"1.0.0","1.0.1",-1},{"1.0","1.0.0",0},
+     {"001.02","1.2",0},{"000","0",0},{"2","1.999999999999999999999999999999",1}}){
+   int result=99;ASSERT_TRUE(compareNumericVersions(std::get<0>(row),std::get<1>(row),result));EXPECT_EQ(result,std::get<2>(row));
+ }
+}
+TEST(GameStoreVersion, DoesNotGuessOrderingForTestOrMalformedVersions) {
+ for(const auto& version:{"","1..2","1.","x","+1","-1","1.0.0-test","1.2+foo",".1"}){
+   int result=99;EXPECT_FALSE(compareNumericVersions(version,"1.0.0",result));
+ }
+}
 namespace {
 Game valid() {
   return {"zork1","Zork I","Описание","1","ru",std::string(64,'a'),std::string(PackagePrefix)+"zork1.pgt",1200};
@@ -61,4 +74,41 @@ TEST(GameStorePolicy, ValidatesBundleLengthsAndEmbeddedStory) {
   b=original;b[12+14]=255;EXPECT_FALSE(validBundleHeader(b.data(),b.size(),1112));
   b=original;b[12+6]=255;EXPECT_FALSE(validBundleHeader(b.data(),b.size(),1112));
   b=original;b[7]=255;EXPECT_FALSE(validBundleHeader(b.data(),b.size(),1112));
+}
+
+TEST(GameStorePolicy, LuaPackagesHaveSeparateNamespaceAndFixedExtension) {
+  auto g=valid();g.id="yoga";g.runtime="lua";g.url=std::string(PackagePrefix)+"yoga.pga";
+  EXPECT_TRUE(validGame(g));EXPECT_EQ(packagePath(g),"/games/apps/yoga.pga");
+  g.url=std::string(PackagePrefix)+"yoga.pgt";EXPECT_FALSE(validGame(g));
+  g.url=std::string(PackagePrefix)+"yoga.pga";g.runtime="native";EXPECT_FALSE(validGame(g));
+  g.runtime="lua";g.bytes=256*1024+1;EXPECT_FALSE(validGame(g));
+}
+TEST(GameStorePolicy, LuaApiAndLengthsAreBounded) {
+  std::array<uint8_t,16> b{'P','G','A','1',1,0,0,0,100,0,0,0,50,0,0,0};
+  EXPECT_TRUE(validLuaBundleHeader(b.data(),b.size(),166));
+  EXPECT_FALSE(validLuaBundleHeader(b.data(),15,166));
+  EXPECT_FALSE(validLuaBundleHeader(b.data(),b.size(),165));
+  b[4]=2;EXPECT_FALSE(validLuaBundleHeader(b.data(),b.size(),166));b[4]=1;
+  b[8]=0;EXPECT_FALSE(validLuaBundleHeader(b.data(),b.size(),66));
+  b[8]=1;b[10]=3;EXPECT_FALSE(validLuaBundleHeader(b.data(),b.size(),196675));
+  b[10]=0;b[12]=0;EXPECT_FALSE(validLuaBundleHeader(b.data(),b.size(),17));
+}
+
+TEST(GameStorePolicy, LuaCacheKeyIsBoundToExactPackageHash) {
+ auto g=valid();g.id="yoga";g.runtime="lua";g.url=std::string(PackagePrefix)+"yoga.pga?sha256="+g.sha256;
+ EXPECT_TRUE(validGame(g));g.url.back()='b';EXPECT_FALSE(validGame(g));
+ g.url=std::string(PackagePrefix)+"yoga.pga?anything=1";EXPECT_FALSE(validGame(g));
+}
+
+TEST(GameStorePolicy, ImmutableLuaVersionPathsAreExactAndCannotEscapePackageDirectory) {
+ auto g=valid();g.id="yoga";g.runtime="lua";g.version="1.0.1";g.url=std::string(PackagePrefix)+"yoga-1.0.1.pga";
+ EXPECT_TRUE(validGame(g));g.version="1.0.2";EXPECT_FALSE(validGame(g));
+ g.version="../1";g.url=std::string(PackagePrefix)+"yoga-../1.pga";EXPECT_FALSE(validGame(g));
+}
+
+TEST(GameStorePolicy, ImmutableStoryVersionPathsAreBoundToExactIdVersionAndExtension) {
+ auto g=valid();g.version="1.0.0";g.url=std::string(PackagePrefix)+g.id+"-1.0.0.pgt";
+ EXPECT_TRUE(validGame(g));g.version="1.0.1";EXPECT_FALSE(validGame(g));
+ g.version="1.0.0";g.url=std::string(PackagePrefix)+g.id+"-1.0.0.pga";EXPECT_FALSE(validGame(g));
+ g.version="../1";g.url=std::string(PackagePrefix)+g.id+"-../1.pgt";EXPECT_FALSE(validGame(g));
 }

@@ -205,25 +205,45 @@ bool Epub::parseContentOpf(BookMetadataCache::BookMetadata& bookMetadata, OpfCac
         coverPageBase = opfParser.guideCoverPageHref.substr(0, lastSlash + 1);
       }
 
-      // Search for image references: xlink:href="..." (SVG) and src="..." (img)
-      std::string imageRef;
-      for (const char* pattern : {"xlink:href=\"", "src=\""}) {
-        auto pos = coverPageHtml.find(pattern);
-        while (pos != std::string::npos) {
-          pos += strlen(pattern);
-          const auto endPos = coverPageHtml.find('"', pos);
-          if (endPos != std::string::npos) {
-            const auto ref = std::string_view{coverPageHtml}.substr(pos, endPos - pos);
-            // Cover BMP generation supports JPG/PNG only; skip GIF so an unsupported wrapper image
-            // does not block a later supported cover reference.
-            if (FsHelpers::hasPngExtension(ref) || FsHelpers::hasJpgExtension(ref)) {
-              imageRef = ref;
-              break;
-            }
+      // Parse attributes rather than matching exact spelling/quotes. EPUB wrappers
+      // commonly use single quotes, whitespace around '=', or SVG 2 href.
+      struct CoverReferences {
+        std::vector<std::string> paths;
+        static void start(void* context, const char* name, const char** attrs) {
+          auto& self = *static_cast<CoverReferences*>(context);
+          const char* local = std::strrchr(name, ':');
+          local = local ? local + 1 : name;
+          if (std::strcmp(local, "img") != 0 && std::strcmp(local, "image") != 0) return;
+          for (int i = 0; attrs[i]; i += 2) {
+            if (std::strcmp(attrs[i], "src") == 0 || std::strcmp(attrs[i], "href") == 0 ||
+                std::strcmp(attrs[i], "xlink:href") == 0) self.paths.emplace_back(attrs[i + 1]);
           }
-          pos = coverPageHtml.find(pattern, pos);
         }
-        if (!imageRef.empty()) break;
+        static void end(void*, const char*) {}
+      } references;
+      SaxParser parser;
+      if (parser.init(&references, CoverReferences::start, CoverReferences::end)) {
+        parser.feed(reinterpret_cast<const uint8_t*>(coverPageHtml.data()), coverPageHtml.size());
+        parser.finalize();
+      }
+      // Keep the old recovery route for malformed publisher HTML which is not
+      // well-formed XML (for example an undeclared &nbsp; before the image).
+      if (references.paths.empty()) {
+        for (const char* pattern : {"xlink:href=\"", "src=\""}) {
+          size_t pos = 0;
+          while ((pos = coverPageHtml.find(pattern, pos)) != std::string::npos) {
+            pos += std::strlen(pattern);
+            const auto end = coverPageHtml.find('"', pos);
+            if (end != std::string::npos) references.paths.emplace_back(coverPageHtml.substr(pos, end - pos));
+          }
+        }
+      }
+      std::string imageRef;
+      for (const auto& ref : references.paths) {
+        if (!FsHelpers::hasPngExtension(ref) && !FsHelpers::hasJpgExtension(ref)) continue;
+        const auto candidate = FsHelpers::normalisePath(FsHelpers::decodeUriEscapes(coverPageBase + ref));
+        size_t imageSize = 0;
+        if (getItemSize(candidate, &imageSize) && imageSize != 0) { imageRef = ref; break; }
       }
 
       if (!imageRef.empty()) {
@@ -251,6 +271,9 @@ bool Epub::parseContentOpf(BookMetadataCache::BookMetadata& bookMetadata, OpfCac
         "cover", "frontcover", "titlepage", "title", "cover-image", "coverimage",
     };
 
+    // An unresolved nonempty href is not a successful match. Leaving it here
+    // made the callback below skip every valid ZIP candidate forever.
+    bookMetadata.coverItemHref.clear();
     const unsigned long coverBatchStart = millis();
     ZipFile zip(filepath);
     primeZip(zip);
@@ -840,6 +863,14 @@ bool Epub::loadForCover() {
 
   // Fast path: a book.bin already exists — it carries coverItemHref, no OPF parse needed.
   if (bookMetadataCache->load()) {
+    const auto& href = bookMetadataCache->coreMetadata.coverItemHref;
+    size_t imageSize = 0;
+    if (coverImageCachedValidOnly() || (!href.empty() && getItemSize(href, &imageSize) && imageSize != 0)) return true;
+    // Older book.bin files may contain an absent/broken cover reference. Repair
+    // only that field; never invalidate spine indexes, reading positions or notes.
+    BookMetadataCache::BookMetadata repaired;
+    if (parseContentOpf(repaired, OpfCacheMode::Disabled))
+      bookMetadataCache->coreMetadata.coverItemHref = std::move(repaired.coverItemHref);
     return true;
   }
 
@@ -1273,7 +1304,7 @@ ThumbResult Epub::generateThumbBmp(int height, bool allowExtract) const {
 
   // No cover item at all is structural — record a sentinel now regardless of allowExtract,
   // since no amount of extraction or retry can conjure a cover that the OPF doesn't declare.
-  if (getCoverItemHref().empty()) {
+  if (getCoverItemHref().empty() && !coverImageCachedValidOnly()) {
     LOG_DBG("EBP", "No cover item for h=%d — writing structural sentinel", height);
     writeThumbSentinel(getThumbBmpPath(height));
     return ThumbResult::StructurallyAbsent;
@@ -1352,7 +1383,7 @@ ThumbResult Epub::generateThumbBmp(int width, int height, bool allowExtract, boo
 
   // No cover item at all is structural — record a sentinel now regardless of allowExtract,
   // since no amount of extraction or retry can conjure a cover that the OPF doesn't declare.
-  if (getCoverItemHref().empty()) {
+  if (getCoverItemHref().empty() && !coverImageCachedValidOnly()) {
     LOG_DBG("EBP", "No cover item for %dx%d — writing structural sentinel", width, height);
     writeThumbSentinel(getThumbBmpPath(width, height));
     return ThumbResult::StructurallyAbsent;

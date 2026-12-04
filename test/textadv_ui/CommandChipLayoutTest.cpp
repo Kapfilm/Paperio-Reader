@@ -1,4 +1,5 @@
 #include "activities/games/textadv/CommandChipLayout.h"
+#include "activities/games/textadv/ZorkCommandActions.h"
 #include <GfxRenderer.h>
 #include "UiFonts.h"
 #include "fontIds.h"
@@ -64,18 +65,25 @@ int main() {
   words.insert(words.end(), shortLabels.begin(), shortLabels.end());
   // 398px is the smallest chip area: Lyra header, enlarged command font,
   // three draft lines, two selected-label lines and all footer hints reserved.
-  const std::vector<std::string>* scenarios[] = {&actions, &directions, &words};
+  std::vector<std::string> actionPages[3];
+  for(int page=0;page<3;++page){
+    actionPages[page]={"Отправить","Клавиатура","Стереть слово","Очистить","Ещё действия 1/3"};
+    for(const auto& item:textadv_ui::zorkcommands::Actions)if(item.page==page)actionPages[page].push_back(item.label);
+  }
+  const std::vector<std::string>* scenarios[] = {&actions,&directions,&words,&actionPages[0],&actionPages[1],&actionPages[2]};
   GfxRenderer renderer;
   int cases = 0;
   for (uint8_t size : {UiTextSize::Normal, UiTextSize::Medium, UiTextSize::Enlarged}) {
     for (bool bold : {false, true}) {
       registerUiFonts(renderer);
       applyUiTextSize(renderer, size, bold);
-      for (const auto* caption : {"Действия", "Слова", "Направления"}) {
+      int totalTabWidth = 0;
+      for (const auto* caption : {"Действия", "Слова", "Направления", "Карта"}) {
         int width = 0, height = 0;
-        renderer.fonts.at(STATUS_LARGE_FONT_ID).getTextDimensions(caption, &width, &height);
-        assert(width <= (448 - 12) / 3 - 12);
+        renderer.fonts.at(UI_HINT_FONT_ID).getTextDimensions(caption, &width, &height);
+        totalTabWidth += width + 16;
       }
+      assert(totalTabWidth + 18 <= 448);
       int footerWidth = 0, footerHeight = 0;
       renderer.fonts.at(UI_HINT_FONT_ID).getTextDimensions(
           "Удерж.: Выбор — отправить, Назад — стереть", &footerWidth, &footerHeight);

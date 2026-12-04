@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "LamplighterActivity.h"
 #include <HalStorage.h>
 #include <I18n.h>
@@ -18,7 +19,7 @@ bool write(const std::vector<uint8_t>&b){
  if(Storage.exists(bak.c_str()))Storage.remove(bak.c_str());return true;
 }
 }
-void LamplighterActivity::onEnter(){Activity::onEnter();renderer.setOrientation(GfxRenderer::Orientation::Portrait);load();requestUpdate();}
+void LamplighterActivity::onEnter(){Activity::onEnter();renderer.setOrientation(GfxRenderer::Orientation::Portrait);load();if(resumeRequested)screen=Screen::Playing;requestUpdate();}
 void LamplighterActivity::onExit(){save();Activity::onExit();}
 void LamplighterActivity::load(){for(const auto&p:{std::string(path),std::string(path)+".bak",std::string(path)+".tmp"}){std::vector<uint8_t>b;if(read(p,b)&&game.decode(b))break;}cursor=game.source();}
 bool LamplighterActivity::save(){if(!Storage.exists("/.crosspoint")&&!Storage.mkdir("/.crosspoint")){saveFailed=true;return false;}saveFailed=!write(game.encode());return !saveFailed;}
@@ -132,3 +133,5 @@ void LamplighterActivity::drawHelp(){
  for(int i=helpOffset;i<int(lines.size())&&i<helpOffset+count;++i){renderer.drawText(UI_10_FONT_ID,16,y,lines[i].c_str());y+=height;}hints(tr(STR_BACK),tr(STR_BACK),tr(STR_DIR_UP),tr(STR_DIR_DOWN));
 }
 void LamplighterActivity::render(RenderLock&&){renderer.setOrientation(GfxRenderer::Orientation::Portrait);renderer.clearScreen();if(screen==Screen::Playing)drawGame();else if(screen==Screen::Help)drawHelp();else drawMenu();renderer.displayBuffer(HalDisplay::FAST_REFRESH);}
+
+#endif

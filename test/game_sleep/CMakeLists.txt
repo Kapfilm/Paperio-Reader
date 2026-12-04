@@ -1,0 +1,5 @@
+add_executable(GameSleepStateTest GameSleepStateTest.cpp ../../src/activities/games/sokoban/SokobanBoard.cpp)
+target_include_directories(GameSleepStateTest PRIVATE ../../src)
+target_compile_features(GameSleepStateTest PRIVATE cxx_std_17)
+target_compile_options(GameSleepStateTest PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+add_test(NAME GameSleepStateTest COMMAND GameSleepStateTest)

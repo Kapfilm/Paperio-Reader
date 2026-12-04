@@ -6,8 +6,8 @@
 
 class PegSolitaireActivity final : public Activity {
  public:
-  PegSolitaireActivity(GfxRenderer& renderer, MappedInputManager& input)
-      : Activity("PegSolitaire", renderer, input) {}
+  PegSolitaireActivity(GfxRenderer& renderer, MappedInputManager& input, bool resume = false)
+      : Activity("PegSolitaire", renderer, input), resumeRequested(resume) {}
   void onEnter() override;
   void onExit() override;
   void loop() override;
@@ -23,6 +23,7 @@ class PegSolitaireActivity final : public Activity {
   int menuIndex = 0;
   int helpLine = 0;
   bool saveFailed = false;
+  bool resumeRequested = false;
   uint8_t best[2] = {33, 15};
   void choose();
   void undo();

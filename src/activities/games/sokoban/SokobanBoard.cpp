@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "SokobanBoard.h"
 
 #include <cstring>
@@ -124,3 +125,5 @@ void SokobanBoard::undo() {
 }
 
 bool SokobanBoard::canUndo() const { return historyCount > 0; }
+
+#endif

@@ -6,8 +6,8 @@
 
 class DelveGameActivity final : public Activity {
  public:
-  DelveGameActivity(GfxRenderer& renderer, MappedInputManager& mappedInput)
-      : Activity("Delve", renderer, mappedInput) {}
+  DelveGameActivity(GfxRenderer& renderer, MappedInputManager& mappedInput, bool resume = false)
+      : Activity("Delve", renderer, mappedInput), resumeRequested(resume) {}
   void onEnter() override;
   void onExit() override;
   void loop() override;
@@ -22,6 +22,7 @@ class DelveGameActivity final : public Activity {
   bool largeView = false, viewSaved = true;
   void loadView();
   void saveView();
+  bool resumeRequested = false;
   bool haveRun = false, savedAvailable = false, newDaily = false, saveOk = true;
   uint32_t sequence = 0, runs = 0, wins = 0, deepest = 0;
   int selected = 0, helpPage = 0, bagIndex = 0;

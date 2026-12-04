@@ -32,6 +32,7 @@ jobs:
           python-version: "3.14"
 
       - name: Check release version
+        id: release
         run: |
           python - <<'PY'
           import configparser
@@ -43,6 +44,10 @@ jobs:
           assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version), "Stable version required"
           assert config["crosspoint"]["version"].strip() == version, "Tag/config mismatch"
           assert not config["crosspoint"].get("build_label", "").strip(), "Test label in stable build"
+          devices = config["crosspoint"].get("release_devices", "all").strip()
+          assert devices in ("all", "x4classic"), "Unknown release device scope"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"classic_only={int(devices == 'x4classic')}\n")
           PY
 
       - name: Install build tools
@@ -72,9 +77,14 @@ jobs:
       - name: Build Paperio Reader
         run: |
           set -o pipefail
-          pio run -e gh_release -e x3_release -e x4_release -e x4c_release 2>&1 | tee firmware-build.log
+          if [[ "${{ steps.release.outputs.classic_only }}" == "1" ]]; then
+            pio run -e x4c_release 2>&1 | tee firmware-build.log
+          else
+            pio run -e gh_release -e x3_release -e x4_release -e x4c_release 2>&1 | tee firmware-build.log
+          fi
 
       - name: Prepare final firmware image
+        if: steps.release.outputs.classic_only != '1'
         run: |
           python scripts/patch_min_chip_rev.py .pio/build/gh_release/firmware.bin
           python scripts/patch_min_chip_rev.py .pio/build/x3_release/firmware.bin
@@ -89,14 +99,21 @@ jobs:
         run: |
           set -o pipefail
           ctest --test-dir build/test --output-on-failure -j 2 2>&1 | tee host-tests.log
-          FIRMWARE_IMAGE_TEST_PATH=.pio/build/gh_release/firmware.bin build/test/firmware_image/FirmwareImageTest 2>&1 | tee -a host-tests.log
-          FIRMWARE_IMAGE_TEST_PATH=.pio/build/x3_release/firmware.bin build/test/firmware_image/FirmwareImageTest 2>&1 | tee -a host-tests.log
-          FIRMWARE_IMAGE_TEST_PATH=.pio/build/x4_release/firmware.bin build/test/firmware_image/FirmwareImageTest 2>&1 | tee -a host-tests.log
+          if [[ "${{ steps.release.outputs.classic_only }}" != "1" ]]; then
+            FIRMWARE_IMAGE_TEST_PATH=.pio/build/gh_release/firmware.bin build/test/firmware_image/FirmwareImageTest 2>&1 | tee -a host-tests.log
+            FIRMWARE_IMAGE_TEST_PATH=.pio/build/x3_release/firmware.bin build/test/firmware_image/FirmwareImageTest 2>&1 | tee -a host-tests.log
+            FIRMWARE_IMAGE_TEST_PATH=.pio/build/x4_release/firmware.bin build/test/firmware_image/FirmwareImageTest 2>&1 | tee -a host-tests.log
+          fi
           FIRMWARE_IMAGE_TEST_PATH=.pio/build/x4c_release/firmware.bin build/test/firmware_image/FirmwareImageClassicTest 2>&1 | tee -a host-tests.log
           bash tools/check_recent_books_ui.sh 2>&1 | tee recent-books-ui.log
 
       - name: Package release
+        env:
+          CROSSPOINT_RELEASE_CLASSIC_ONLY: ${{ steps.release.outputs.classic_only }}
         run: python scripts/package_stable_release.py
+
+      - name: Test release packaging scope
+        run: python -m unittest discover -s test/release_packaging -p '*Test.py'
 
       - name: Save release and verification logs
         uses: actions/upload-artifact@v6
@@ -114,26 +131,39 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          CROSSPOINT_RELEASE_CLASSIC_ONLY: ${{ steps.release.outputs.classic_only }}
         run: |
           if gh release view "$CROSSPOINT_RELEASE_VERSION" --json isDraft --jq '.isDraft' | grep -qx false; then
             echo "Release $CROSSPOINT_RELEASE_VERSION is already published"
             exit 0
           fi
+          title="Paperio Reader $CROSSPOINT_RELEASE_VERSION"
+          notes="docs/releases/$CROSSPOINT_RELEASE_VERSION.md"
+          latest=true
+          if [[ "$CROSSPOINT_RELEASE_CLASSIC_ONLY" == "1" ]]; then
+            title="$title — X4Classic"
+            notes="docs/releases/$CROSSPOINT_RELEASE_VERSION-x4classic.md"
+            # Old X3/X4 firmware queries /releases/latest. Keep their compatible
+            # multi-device release latest instead of exposing missing assets.
+            latest=false
+          fi
           if gh release view "$CROSSPOINT_RELEASE_VERSION" --json isDraft --jq '.isDraft' | grep -qx true; then
             gh release upload "$CROSSPOINT_RELEASE_VERSION" dist/* --clobber
             gh release edit "$CROSSPOINT_RELEASE_VERSION" \
-              --title "Paperio Reader $CROSSPOINT_RELEASE_VERSION" \
-              --notes-file "docs/releases/$CROSSPOINT_RELEASE_VERSION.md"
+              --title "$title" --notes-file "$notes"
           else
             gh release create "$CROSSPOINT_RELEASE_VERSION" dist/* \
               --verify-tag --target "$GITHUB_SHA" --draft \
-              --title "Paperio Reader $CROSSPOINT_RELEASE_VERSION" \
-              --notes-file "docs/releases/$CROSSPOINT_RELEASE_VERSION.md"
+              --title "$title" --notes-file "$notes" --latest="$latest"
           fi
           gh release download "$CROSSPOINT_RELEASE_VERSION" --dir verified-release
           (cd verified-release && sha256sum -c SHA256SUMS)
-          cmp dist/firmware.bin verified-release/firmware.bin
-          cmp dist/firmware-x4c.bin verified-release/firmware-x4c.bin
-          cmp dist/firmware-x3.bin verified-release/firmware-x3.bin
-          cmp dist/firmware-x4.bin verified-release/firmware-x4.bin
-          gh release edit "$CROSSPOINT_RELEASE_VERSION" --draft=false --prerelease=false --latest
+          python - <<'PY'
+          from pathlib import Path
+          expected = {path.name for path in Path("dist").iterdir() if path.is_file()}
+          actual = {path.name for path in Path("verified-release").iterdir() if path.is_file()}
+          assert actual == expected, f"Release asset mismatch: {actual ^ expected}"
+          for name in expected:
+              assert (Path("dist") / name).read_bytes() == (Path("verified-release") / name).read_bytes(), name
+          PY
+          gh release edit "$CROSSPOINT_RELEASE_VERSION" --draft=false --prerelease=false --latest="$latest"

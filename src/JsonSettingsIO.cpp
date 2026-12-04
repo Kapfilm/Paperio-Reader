@@ -104,6 +104,12 @@ bool JsonSettingsIO::saveState(const CrossPointState& s, const char* path) {
     home["carouselBookIndex"] = s.quickSleepHome.carouselBookIndex;
     home["minimalMenuIndex"] = s.quickSleepHome.minimalMenuIndex;
   }
+  if (s.quickSleepGame.valid()) {
+    JsonObject game = doc["quickSleepGame"].to<JsonObject>();
+    game["activity"] = s.quickSleepGame.activity; game["path"] = s.quickSleepGame.path;
+    game["title"] = s.quickSleepGame.title; game["language"] = s.quickSleepGame.language;
+    game["payload"] = s.quickSleepGame.payload; game["option"] = s.quickSleepGame.option;
+  }
   // Information about a pending KOReader sync session
   JsonObject sync = doc["koReaderSyncSession"].to<JsonObject>();
   sync["active"] = s.koReaderSyncSession.active;
@@ -169,6 +175,11 @@ bool JsonSettingsIO::loadState(CrossPointState& s, const char* json) {
   s.showBootScreen = doc["showBootScreen"] | true;
   const JsonObjectConst home = doc["quickSleepHome"].as<JsonObjectConst>();
   s.quickSleepHome = {home["selectorIndex"] | -1, home["carouselBookIndex"] | 0, home["minimalMenuIndex"] | -1};
+  const JsonObjectConst game = doc["quickSleepGame"].as<JsonObjectConst>();
+  s.quickSleepGame = {game["activity"] | std::string(""), game["path"] | std::string(""),
+                     game["title"] | std::string(""), game["language"] | std::string(""),
+                     game["payload"] | std::string(""), game["option"] | 0};
+  if (!s.quickSleepGame.valid()) s.quickSleepGame = {};
   JsonObject sync = doc["koReaderSyncSession"].as<JsonObject>();
   s.koReaderSyncSession.active = sync["active"] | false;
   s.koReaderSyncSession.epubPath = sync["epubPath"] | std::string("");

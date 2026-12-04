@@ -585,6 +585,8 @@ void ContentOpfParser::startElement(void* userData, const char* name, const char
       if (mediaClass == MediaClass::Image) {
         self->coverItemHref = href;
       } else {
+        if (mediaType && std::strcmp(mediaType, "application/xhtml+xml") == 0 && self->guideCoverPageHref.empty())
+          self->guideCoverPageHref = href;
         LOG_DBG("COF", "Ignoring meta cover item '%s' with non-image media type: %s", itemId.c_str(),
                 mediaType != nullptr ? mediaType : "(none)");
       }

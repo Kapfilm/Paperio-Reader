@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "HangmanWordEntryActivity.h"
 
 #include <I18n.h>
@@ -175,3 +176,5 @@ void HangmanWordEntryActivity::renderReady() {
   const auto labels = mappedInput.mapLabels(tr(STR_BACK), tr(STR_HANGMAN_START), "", "");
   GUI.drawButtonHints(renderer, labels.btn1, labels.btn2, labels.btn3, labels.btn4, /*equalWidths=*/true);
 }
+
+#endif

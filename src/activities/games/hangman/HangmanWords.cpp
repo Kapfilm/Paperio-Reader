@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "HangmanWords.h"
 
 #include <I18n.h>
@@ -250,3 +251,5 @@ size_t hangmanUtf8Length(const char* text) {
   }
   return length;
 }
+
+#endif

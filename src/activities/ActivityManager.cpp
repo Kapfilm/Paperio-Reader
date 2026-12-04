@@ -22,6 +22,33 @@
 #include "boot_sleep/SleepActivity.h"
 #include "browser/OpdsBookBrowserActivity.h"
 #include "games/GamesMenuActivity.h"
+#if !FREEINK_DEVICE_X4CLASSIC
+#include "games/sudoku/SudokuGameActivity.h"
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
+#include "games/sokoban/SokobanGameActivity.h"
+#endif
+#include "games/kakuro/KakuroGameActivity.h"
+#if !FREEINK_DEVICE_X4CLASSIC
+#include "games/hangman/HangmanGameActivity.h"
+#endif
+#include "games/fifteen/FifteenGameActivity.h"
+#if !FREEINK_DEVICE_X4CLASSIC
+#include "games/pegsolitaire/PegSolitaireActivity.h"
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
+#include "games/delve/DelveGameActivity.h"
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
+#include "games/lamplighter/LamplighterActivity.h"
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
+#include "games/casefiles/CaseFilesActivity.h"
+#endif
+#if FREEINK_DEVICE_X4CLASSIC
+#include "games/textadv/TextAdventureActivity.h"
+#include "games/apps/LuaGameActivity.h"
+#endif
 #include "home/FileBrowserActivity.h"
 #include "home/GlobalBookmarksActivity.h"
 #include "home/HomeActivity.h"
@@ -554,6 +581,103 @@ HomeSleepState ActivityManager::captureHomeForQuickSleep() const {
 void ActivityManager::resumeHomeFromQuickSleep(const HomeSleepState& state) {
   hasReturnHint = false;
   replaceActivity(std::make_unique<HomeActivity>(renderer, mappedInput, state));
+}
+
+GameSleepState ActivityManager::captureGameForQuickSleep() const {
+  RenderLock lock;
+  if (!currentActivity) return {};
+  GameSleepState state;
+  state.activity = currentActivity->getName();
+#if FREEINK_DEVICE_X4CLASSIC
+  if(state.activity=="LuaGame"){
+    const auto& game=static_cast<const LuaGameActivity&>(*currentActivity);
+    state.path=game.sleepAppPath();state.title=game.sleepAppTitle();state.language=game.sleepAppLanguage();
+  }
+  if(state.activity=="TextAdventure") {
+    const auto& game=static_cast<const TextAdventureActivity&>(*currentActivity);
+    state.path=game.sleepStoryPath();state.title=game.sleepStoryTitle();state.language=game.sleepStoryLanguage();
+  }
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
+  if(state.activity=="Sokoban")state.payload=static_cast<const SokobanGameActivity&>(*currentActivity).quickSleepSnapshot();
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
+  if(state.activity=="Fifteen")state.option=static_cast<const FifteenGameActivity&>(*currentActivity).sleepControlMode();
+#endif
+  return state.valid()?state:GameSleepState{};
+}
+
+bool ActivityManager::resumeGameFromQuickSleep(const GameSleepState& state) {
+  if(!state.valid())return false;
+  hasReturnHint=false;
+#if !FREEINK_DEVICE_X4CLASSIC
+  if(state.activity=="Sudoku")replaceActivity(std::make_unique<SudokuGameActivity>(renderer,mappedInput,SudokuBoard::Difficulty::Easy,true));
+  else if(state.activity=="Sokoban")replaceActivity(std::make_unique<SokobanGameActivity>(renderer,mappedInput,state.payload));
+#else
+  if(state.activity=="Sudoku" || state.activity=="Sokoban" || state.activity=="Hangman"){
+    const std::string id=state.activity=="Sudoku"?"sudoku":state.activity=="Sokoban"?"sokoban":"hangman";
+    const std::string title=state.activity=="Sudoku"?"Судоку":state.activity=="Sokoban"?"Сокобан":"Виселица";
+    const auto path="/games/apps/"+id+".pga";
+    if(Storage.exists(path.c_str()))replaceActivity(std::make_unique<LuaGameActivity>(renderer,mappedInput,path,title,"ru",true,state.activity=="Sokoban"?state.payload:std::string()));
+    else goToGames();
+  }
+#endif
+#if FREEINK_DEVICE_X4CLASSIC
+  else if(state.activity=="Kakuro"){
+    if(Storage.exists("/games/apps/kakuro.pga"))replaceActivity(std::make_unique<LuaGameActivity>(renderer,mappedInput,"/games/apps/kakuro.pga","Какуро","ru",true));
+    else goToGames();
+  }
+#else
+  else if(state.activity=="Kakuro")replaceActivity(std::make_unique<KakuroGameActivity>(renderer,mappedInput,KakuroBoard::Difficulty::Easy,true));
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
+  else if(state.activity=="Hangman")replaceActivity(std::make_unique<HangmanGameActivity>(renderer,mappedInput,true));
+#endif
+#if !FREEINK_DEVICE_X4CLASSIC
+  else if(state.activity=="Fifteen")replaceActivity(std::make_unique<FifteenGameActivity>(renderer,mappedInput,static_cast<FifteenControlMode>(state.option),false));
+#endif
+#if FREEINK_DEVICE_X4CLASSIC
+  else if(state.activity=="Fifteen"){
+    if(Storage.exists("/games/apps/fifteen.pga"))replaceActivity(std::make_unique<LuaGameActivity>(renderer,mappedInput,"/games/apps/fifteen.pga","Пятнашки","ru",true));
+    else goToGames();
+  }
+  else if(state.activity=="PegSolitaire"){
+    if(Storage.exists("/games/apps/yoga.pga"))replaceActivity(std::make_unique<LuaGameActivity>(renderer,mappedInput,"/games/apps/yoga.pga","Йога","ru",true));
+    else goToGames();
+  }
+#else
+  else if(state.activity=="PegSolitaire")replaceActivity(std::make_unique<PegSolitaireActivity>(renderer,mappedInput,true));
+#endif
+#if FREEINK_DEVICE_X4CLASSIC
+  else if(state.activity=="Delve"){
+    if(Storage.exists("/games/apps/delve.pga"))replaceActivity(std::make_unique<LuaGameActivity>(renderer,mappedInput,"/games/apps/delve.pga","Delve","ru",true));
+    else goToGames();
+  }
+#else
+  else if(state.activity=="Delve")replaceActivity(std::make_unique<DelveGameActivity>(renderer,mappedInput,true));
+#endif
+#if FREEINK_DEVICE_X4CLASSIC
+  else if(state.activity=="Lamplighter"){
+    if(Storage.exists("/games/apps/lamplighter.pga"))replaceActivity(std::make_unique<LuaGameActivity>(renderer,mappedInput,"/games/apps/lamplighter.pga","Электросеть","ru",true));
+    else goToGames();
+  }
+#else
+  else if(state.activity=="Lamplighter")replaceActivity(std::make_unique<LamplighterActivity>(renderer,mappedInput,true));
+#endif
+#if FREEINK_DEVICE_X4CLASSIC
+  else if(state.activity=="CaseFiles"){
+    if(Storage.exists("/games/apps/casefiles.pga"))replaceActivity(std::make_unique<LuaGameActivity>(renderer,mappedInput,"/games/apps/casefiles.pga","Дело №","ru",true));
+    else goToGames();
+  }
+#else
+  else if(state.activity=="CaseFiles")replaceActivity(std::make_unique<CaseFilesActivity>(renderer,mappedInput));
+#endif
+#if FREEINK_DEVICE_X4CLASSIC
+  else if(state.activity=="LuaGame")replaceActivity(std::make_unique<LuaGameActivity>(renderer,mappedInput,state.path,state.title,state.language,true));
+  else if(state.activity=="TextAdventure")replaceActivity(std::make_unique<TextAdventureActivity>(renderer,mappedInput,state.path,state.title,state.language));
+#endif
+  else return false;
+  return true;
 }
 
 void ActivityManager::pushActivity(std::unique_ptr<Activity>&& activity) {

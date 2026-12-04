@@ -1,0 +1,12 @@
+{
+  "id": "delve",
+  "title": "Delve: Подземелье",
+  "description": "Десять этажей подземелья: монстры, сокровища, снаряжение и Амулет. Два масштаба, подземелье дня и сохранение похода.",
+  "version": "1.0.1",
+  "language": "ru",
+  "runtime": "lua",
+  "api": 1,
+  "bytes": 55349,
+  "sha256": "6dfc434a7243b009723245116e1271d2eb2adb3a888308ab394603968e6c14f9",
+  "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/delve-1.0.1.pga"
+}

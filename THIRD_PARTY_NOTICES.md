@@ -40,3 +40,18 @@ by Omer Faruk Inel (2026), MIT licensed. Delve's pixel-art sprites are adapted
 from that project's `apps/delve/src/sprites.lua`. The full license and source
 attribution are included in each game's directory. Paperio supplies native
 C++ game logic, physical-button controls, Russian localization and SD saves.
+
+## Lua runtime for downloadable X4 Classic games
+
+`lib/PaperioLua` vendors Lua 5.4.9, copyright (C) 1994–2026 Lua.org, PUC-Rio,
+under the MIT License. The full notice and license are retained in
+`lib/PaperioLua/src/lua.h` and `lib/PaperioLua/README-Lua.html`.
+Paperio provides the restricted game API, memory/instruction limits and SD package loader.
+
+## Zork map resources
+
+The legacy atlas retains attribution to PaulloDEC's Zork I redraw in
+`game-store/apps/zork1-ru/source/Zork1Atlas.h`. The optional five-region
+Russian schematic is drawn separately by Paperio; its provenance is recorded in
+`game-store/apps/zork1-ru/source/ZorkSchematicAtlas.h`. Map geometry is separate
+from the original story data and does not change Zork's routes or rules.

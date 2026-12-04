@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "HangmanStore.h"
 
 #include <HalStorage.h>
@@ -156,3 +157,5 @@ bool HangmanStore::savePreferences(const HangmanPreferences& preferences) {
   file.flush();
   return true;
 }
+
+#endif

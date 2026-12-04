@@ -38,7 +38,8 @@ class Decoder:
    elif alpha==2 and c==6:
     if i+1>=len(z):break
     v=(z[i]<<5)|z[i+1];i+=2
-    if v==13:out.append('\n')
+    if v==9:out.append('\t')
+    elif v==13:out.append('\n')
     elif 32<=v<=126:out.append(chr(v))
     else:raise ValueError('non ASCII')
     alpha=0

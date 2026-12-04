@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "SokobanStore.h"
 
 #include <HalStorage.h>
@@ -26,3 +27,5 @@ bool SokobanStore::loadLevel(int& level) {
   if (file.read(&version, 1) != 1 || version != kSaveVersion) return false;
   return file.read(reinterpret_cast<uint8_t*>(&level), sizeof(level)) == sizeof(level);
 }
+
+#endif

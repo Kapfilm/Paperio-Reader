@@ -1,4 +1,5 @@
 #include "LineReaderActivity.h"
+#include "ReaderIdleRefreshPolicy.h"
 
 #include <HalClock.h>
 #include <HalPowerManager.h>
@@ -193,6 +194,7 @@ void LineReaderActivity::noteStatusBarRendered() const {
 bool LineReaderActivity::shouldSkipPeriodicUpdate() const {
   if (lastStatusBarPage < 0) return false;
   if (currentPage + 1 != lastStatusBarPage) return false;
+  if (ReaderIdleRefreshPolicy::deferStatusUpdate(FREEINK_DEVICE_X4CLASSIC, lastStatusBarPage, currentPage + 1)) return true;
   if (SETTINGS.statusBarBattery) {
     if (static_cast<int>(powerManager.getBatteryPercentage()) != lastStatusBarBattery) return false;
   }

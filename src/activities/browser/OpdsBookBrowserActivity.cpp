@@ -920,8 +920,10 @@ void OpdsBookBrowserActivity::downloadBook(const OpdsEntry& book, const OpdsAcqu
     }
     selectedBookIndex = -1;
     formatSelectionLabels.clear();
-    state = BrowserState::BROWSING;
-    requestUpdate();
+    // Book, optional sidecar cover, and cache invalidation are complete. The
+    // deferred replacement calls onExit() to stop Wi-Fi and restore display
+    // allocations before ReaderActivity opens the downloaded file.
+    activityManager.goToReader(std::move(filename));
   } else if (result == HttpDownloader::ABORTED) {
     selectedBookIndex = -1;
     formatSelectionLabels.clear();

@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "SudokuGameActivity.h"
 
 #include <Arduino.h>
@@ -701,3 +702,5 @@ void SudokuGameActivity::renderWon() {
 
   drawFooter();
 }
+
+#endif

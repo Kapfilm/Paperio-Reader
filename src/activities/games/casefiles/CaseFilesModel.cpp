@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "CaseFilesModel.h"
 #include "CaseFilesData.h"
 #include <algorithm>
@@ -72,3 +73,5 @@ bool Model::decode(const std::vector<uint8_t>&b){
  out.noteSolved();*this=std::move(out);return true;
 }
 }
+
+#endif

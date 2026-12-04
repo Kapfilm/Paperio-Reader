@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "FifteenMenuActivity.h"
 
 #include <I18n.h>
@@ -113,3 +114,5 @@ void FifteenMenuActivity::render(RenderLock&&) {
   GUI.drawButtonHints(renderer, labels.btn1, labels.btn2, labels.btn3, labels.btn4, /*equalWidths=*/true);
   renderer.displayBuffer(HalDisplay::FAST_REFRESH);
 }
+
+#endif

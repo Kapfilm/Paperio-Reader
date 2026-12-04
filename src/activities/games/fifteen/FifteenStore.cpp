@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "FifteenStore.h"
 
 #include <HalStorage.h>
@@ -78,3 +79,5 @@ bool FifteenStore::saveControlMode(const FifteenControlMode mode) {
   file.flush();
   return true;
 }
+
+#endif

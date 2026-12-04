@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "DelveGameActivity.h"
 #include "DelveSprites.h"
 #include <HalClock.h>
@@ -30,7 +31,7 @@ void put(std::vector<uint8_t>&b,uint32_t v){for(int k=0;k<4;++k)b.push_back((v>>
 uint32_t get(const std::vector<uint8_t>&b,size_t p){uint32_t v=0;for(int k=0;k<4;++k)v|=uint32_t(b[p+k])<<(8*k);return v;}
 std::string format(const char* pattern,int a,int b=0,int c=0,int d=0){char s[192];snprintf(s,sizeof(s),pattern,a,b,c,d);return s;}
 }
-void DelveGameActivity::onEnter(){Activity::onEnter();renderer.setOrientation(GfxRenderer::Orientation::Portrait);loadView();load();requestUpdate();}
+void DelveGameActivity::onEnter(){Activity::onEnter();renderer.setOrientation(GfxRenderer::Orientation::Portrait);loadView();load();if(resumeRequested&&savedAvailable)screen=Screen::Playing;requestUpdate();}
 void DelveGameActivity::loadView() {
  Preferences prefs;
  if (prefs.begin("delve-ui", false)) {
@@ -247,3 +248,5 @@ void DelveGameActivity::render(RenderLock&&){renderer.setOrientation(GfxRenderer
  else{auto s=format(tr(STR_DELVE_END_STATS),game.run.depth,game.run.turns,game.run.gold,game.run.kills);drawListScreen(game.run.won?tr(STR_DELVE_WON):tr(STR_DELVE_LOST),{tr(STR_GAME_NEW_SHORT),tr(STR_DELVE_TITLE_MENU)},s.c_str());}
  renderer.displayBuffer(HalDisplay::FAST_REFRESH);
 }
+
+#endif

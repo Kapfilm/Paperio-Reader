@@ -1,3 +1,4 @@
+#if !FREEINK_DEVICE_X4CLASSIC
 #include "CaseFilesActivity.h"
 #include "CaseFilesText.h"
 #include <HalStorage.h>
@@ -256,3 +257,5 @@ void CaseFilesActivity::render(RenderLock&&){
  else hints(tr(STR_BACK),screen==Screen::ConfirmRestart?tr(STR_YES):tr(STR_SELECT),tr(STR_DIR_UP),tr(STR_DIR_DOWN));
  renderer.displayBuffer(HalDisplay::FAST_REFRESH);
 }
+
+#endif

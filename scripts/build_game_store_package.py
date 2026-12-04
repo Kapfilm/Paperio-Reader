@@ -61,16 +61,24 @@ def main():
     p.add_argument("--version", default="0.1.0-test")
     p.add_argument("--title", default="Зорк I: Великая подземная империя")
     p.add_argument("--description", default="Исследуйте подземный мир, находите сокровища и решайте загадки.")
+    p.add_argument("--app-data", type=Path, help="External map, vocabulary and application metadata JSON")
+    p.add_argument("--immutable", action="store_true", help="Versioned package filename")
     p.add_argument("--draft", action="store_true", help="Build local incomplete preview; do not publish")
     args = p.parse_args()
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", args.id) or len(args.id) > 40:
         p.error("Invalid package id")
-    package = build(args.story.read_bytes(), json.loads(args.locale.read_text()), require_complete=not args.draft)
+    locale = json.loads(args.locale.read_text())
+    if args.app_data:
+        locale["app_data"] = json.loads(args.app_data.read_text())
+    if args.immutable and not re.fullmatch(r"[0-9A-Za-z][0-9A-Za-z.-]{0,31}", args.version):
+        p.error("Invalid version for immutable filename")
+    package = build(args.story.read_bytes(), locale, require_complete=not args.draft)
+    filename = f"{args.id}-{args.version}.pgt" if args.immutable else f"{args.id}.pgt"
     args.output.mkdir(parents=True, exist_ok=True)
-    (args.output / f"{args.id}.pgt").write_bytes(package)
+    (args.output / filename).write_bytes(package)
     entry = dict(id=args.id, title=args.title, description=args.description, version=args.version,
                  language="ru", bytes=len(package), sha256=hashlib.sha256(package).hexdigest(),
-                 url=PREFIX + args.id + ".pgt")
+                 url=PREFIX + filename)
     # Drafts cannot accidentally replace the live catalog.
     name = "catalog.draft.json" if args.draft else "catalog.json"
     (args.output / name).write_text(json.dumps(dict(schema=1, games=[entry]), ensure_ascii=False, indent=2) + "\n")
