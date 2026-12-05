@@ -12,7 +12,7 @@ inline constexpr Noun Nouns[] = {
   {10, "exquisite figurine"}, // JADE
   {12, "flaming torch"}, // TORCH
   {14, "hot food"}, // LUNCH
-  {17, "match match"}, // MATCH
+  {17, "match"}, // MATCH: the matchbook also supplies individual matches.
   {20, "me"}, // ME
   {23, "poseidon trident"}, // TRIDENT
   {24, "antique parchment"}, // MAP
