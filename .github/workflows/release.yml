@@ -92,8 +92,10 @@ jobs:
 
       - name: Build host tests
         run: |
-          cmake -S test -B build/test -G Ninja -DCMAKE_BUILD_TYPE=Release
-          cmake --build build/test -j 2
+          # Host tests keep assertions enabled and avoid GCC 13's optimized
+          # std::vector false positives; firmware still uses x4c_release.
+          cmake -S test -B build/test -G Ninja -DCMAKE_BUILD_TYPE=Debug
+          cmake --build build/test -j 2 -- -k 0
 
       - name: Test code and final BIN integrity
         run: |
