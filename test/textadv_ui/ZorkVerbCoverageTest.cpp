@@ -76,6 +76,37 @@ TEST(ZorkVerbCoverage, ExtinguishCardPutsOutCandlesInTheOriginalStory){
  const auto reply=game.command(parsed);
  EXPECT_FALSE(game.vm.objectFlag(candles,textadv_ui::zorkscope::On))<<parsed<<"\n"<<reply;
 }
+TEST(ZorkVerbCoverage, MatchWordRemainsAvailableAndLightsBothCandles){
+ resources();Game game;constexpr unsigned matches=17,candles=26;
+ std::ifstream file(ZORK_APP_LOCALE_PATH);JsonDocument locale;ASSERT_FALSE(deserializeJson(locale,file));
+ std::map<uint32_t,std::string> translations;
+ for(JsonPairConst row:locale["strings"].as<JsonObjectConst>())
+  translations.emplace(std::stoul(row.key().c_str()),row.value().as<std::string>());
+ game.vm.setTranslations(std::move(translations));
+ const auto matchWord=[&](){
+  const auto scope=textadv_ui::zorkscope::currentScope(game.vm);
+  for(const auto& word:scope.words)if(word.id==matches)return word;
+  ADD_FAILURE()<<"Matches missing from current room/inventory words";
+  return textadv_ui::zorkscope::Word{};
+ };
+ game.room(game.vm.objectParent(matches));
+ auto word=matchWord();ASSERT_EQ(word.word,"match");EXPECT_NE(word.label.find("Спички"),std::string::npos);
+ game.command("take "+word.word);ASSERT_EQ(game.vm.objectParent(matches),44);
+ game.room(game.vm.objectParent(candles));game.command("extinguish candles");
+ ASSERT_FALSE(game.vm.objectFlag(candles,textadv_ui::zorkscope::On));
+ word=matchWord();ASSERT_TRUE(word.carried);
+ std::map<std::string,std::string> labels;textadv_ui::zorkcommands::labels(labels);labels[word.word]=word.label;
+ std::string command="light";textadv_ui::zorkcommands::appendObject(command,word.word);
+ std::string parsed;ASSERT_TRUE(textadv_ui::toStoryCommand(textadv_ui::displayCommand(command,labels),labels,parsed));
+ ASSERT_EQ(parsed,"light match");const auto reply=game.command(parsed);
+ ASSERT_TRUE(game.vm.objectFlag(matches,textadv_ui::zorkscope::On))<<reply;
+ EXPECT_TRUE(matchWord().carried);
+ command="light";textadv_ui::zorkcommands::appendObject(command,"candles");textadv_ui::zorkcommands::appendObject(command,word.word);
+ ASSERT_EQ(command,"light candles with match");
+ const auto candleReply=game.command(command);
+ EXPECT_TRUE(game.vm.objectFlag(candles,textadv_ui::zorkscope::On))<<candleReply;
+ EXPECT_TRUE(matchWord().carried);
+}
 TEST(ZorkVerbCoverage, NewObjectCardsUseGrammarAcceptedByTheActualStory){
  resources();
  for(const auto* action:{"count","smell","find","follow","climb","pull","knock on","brush","jump over","swim in"}){
