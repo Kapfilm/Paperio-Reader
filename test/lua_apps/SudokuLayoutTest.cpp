@@ -68,7 +68,8 @@ std::vector<Scene> scenes(GfxRenderer& renderer){
   const auto event=[&](const char* key){EXPECT_TRUE(vm.event(key,error))<<error;};
   for(int selected=0;selected<7;++selected){capture("empty-menu-"+std::to_string(selected));event("down");}
   event("layout-playing");capture("generating");
-  for(int tick=0;tick<20000&&vm.wantsTick();++tick)event("tick");EXPECT_FALSE(vm.wantsTick());
+  for(int tick=0;tick<20000&&vm.wantsTick();++tick)event("tick");
+  EXPECT_FALSE(vm.wantsTick());
   capture("playing");event("layout-filled");capture("filled");event("layout-notes");capture("notes");event("layout-all-notes");capture("all-notes");event("layout-palette");capture("palette");
   event("back");event("back");for(int selected=0;selected<8;++selected){capture("game-menu-"+std::to_string(selected));event("down");}
   event("layout-restart");capture("restart");event("layout-new");capture("new");

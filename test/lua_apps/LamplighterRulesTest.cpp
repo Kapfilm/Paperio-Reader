@@ -46,7 +46,8 @@ struct App {
 };
 std::string status(const lamplighter::Model& m){
  std::string s=std::to_string(m.solved())+","+std::to_string(m.lampCount(false))+","+std::to_string(m.lampCount(true))+","+std::to_string(m.completedCount(0))+","+std::to_string(m.completedCount(1))+","+std::to_string(m.completedCount(2))+"|";
- for(bool on:m.lit())s+=on?'1':'0';return s;
+ for(bool on:m.lit())s+=on?'1':'0';
+ return s;
 }
 void reseal(std::string& s){uint32_t h=2166136261u;for(size_t i=0;i<s.size()-4;++i)h=(h^uint8_t(s[i]))*16777619u;for(int i=0;i<4;++i)s[s.size()-4+i]=char(h>>(8*i));}
 }
@@ -87,7 +88,12 @@ TEST(LamplighterExternalRules, Full500UndoHistoryLimitsLocksCompletionAndRestart
  ASSERT_EQ(native.history.size(),500u);EXPECT_EQ(a.state(),bytes(native.encode()));EXPECT_EQ(a.state().size(),1270u);
  const auto saved=a.state();Vm restored;std::string error,again;ASSERT_TRUE(restored.load(source()+adapter,error));ASSERT_TRUE(restored.init(saved,true,error))<<error;ASSERT_TRUE(restored.serialize(again,error));EXPECT_EQ(again,saved);
  for(int turn=0;turn<511;++turn){native.undo();a.event("undo");}EXPECT_EQ(a.state(),bytes(native.encode()));
- for(int i=0;i<native.cells();++i)native.tiles[i]=native.solution(i);native.recordWin();a.event("solve");ASSERT_TRUE(native.solved());EXPECT_TRUE(native.wasCompleted(2,199));EXPECT_EQ(a.state(),bytes(native.encode()));
+ for(int i=0;i<native.cells();++i)native.tiles[i]=native.solution(i);
+ native.recordWin();
+ a.event("solve");
+ ASSERT_TRUE(native.solved());
+ EXPECT_TRUE(native.wasCompleted(2,199));
+ EXPECT_EQ(a.state(),bytes(native.encode()));
  native.rotate(cell);a.event("rotate:"+std::to_string(cell));native.undo();a.event("undo");native.toggleLock(cell);a.event("lock:"+std::to_string(cell));native.hint();a.event("hint");EXPECT_EQ(a.state(),bytes(native.encode()));
  native.restart();a.event("restart");EXPECT_TRUE(native.wasCompleted(2,199));EXPECT_EQ(a.state(),bytes(native.encode()));
 }

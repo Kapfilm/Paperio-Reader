@@ -2,6 +2,7 @@
 #include "activities/games/textadv/engine/ZMachine.h"
 #include <gtest/gtest.h>
 #include <algorithm>
+#include <cstring>
 #include <fstream>
 #include <iterator>
 #include <map>

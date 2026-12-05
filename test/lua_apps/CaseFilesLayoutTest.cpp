@@ -112,7 +112,8 @@ void checkFrame(const App& app){
 std::string nativeText(casefiles::Model& model){
  const auto& p=model.puzzle;std::string result=std::string(casefiles::themeTitle(p))+"\n"+casefiles::themeStory(p)+"\n";
  for(int group=0;group<p.k;++group){result+=std::string(casefiles::category(p,group))+"\n";for(int i=0;i<p.n;++i)result+=std::string(casefiles::item(p,group,i))+"\n";}
- for(const auto& clue:p.clues)result+=casefiles::clueText(p,clue)+"\n";return result;
+ for(const auto& clue:p.clues)result+=casefiles::clueText(p,clue)+"\n";
+ return result;
 }
 }
 

@@ -28,7 +28,8 @@ class HalFile {
  void open(std::string path,bool write){path_=std::move(path);offset_=index_=0;open_=true;dir_=false;children_.clear();if(write)store_test::files[path_].clear();}
  void openDirectory(std::string path){open(std::move(path),false);dir_=true;std::set<std::string> children;
   const auto collect=[&](const std::string& name){if(name.rfind(path_+"/",0)!=0)return;const auto end=name.find('/',path_.size()+1);children.insert(name.substr(0,end));};
-  for(const auto& f:store_test::files)collect(f.first);for(const auto& d:store_test::directories)collect(d);
+  for (const auto& f : store_test::files) collect(f.first);
+  for (const auto& d : store_test::directories) collect(d);
   children_.assign(children.begin(),children.end());
  }
  bool isDirectory()const{return dir_;}

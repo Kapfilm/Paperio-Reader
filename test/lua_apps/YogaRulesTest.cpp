@@ -85,7 +85,7 @@ TEST(YogaExternalApplication, DirectionalNavigationMatchesNative) {
     ASSERT_TRUE(vm.load(yogaSource(),error))<<error;ASSERT_TRUE(vm.init("",false,error))<<error;
     ASSERT_TRUE(vm.event("test-reset:"+std::to_string(kind),error))<<error;
     PegSolitaireModel model(static_cast<PegSolitaireModel::Board>(kind));int cursor=model.initialHole();
-    for(int pass=0;pass<12;++pass)for(const auto d:std::vector<std::pair<int,int>>{{-1,0},{0,-1},{1,0},{0,1}}){
+    for(int pass=0;pass<12;++pass)for(const auto& d:std::vector<std::pair<int,int>>{{-1,0},{0,-1},{1,0},{0,1}}){
       cursor=model.navigate(cursor,d.first,d.second);
       ASSERT_TRUE(vm.event("test-nav:"+std::to_string(d.first)+","+std::to_string(d.second),error))<<error;
       EXPECT_EQ(saved["test-cursor"],std::to_string(cursor));

@@ -36,7 +36,8 @@ uint32_t little32(const std::string&s,size_t at){return uint8_t(s[at])+(uint32_t
 TEST(HangmanExternal, EveryNativeWordAndHintIsPreserved){
  std::ifstream f(HANGMAN_NATIVE_WORDS_PATH);std::string native{std::istreambuf_iterator<char>(f),{}};
  std::regex pair("\\{\\\"([^\\\"]+)\\\",\\s*\\\"([^\\\"]+)\\\"\\}");std::map<std::string,std::string> expected;
- for(std::sregex_iterator i(native.begin(),native.end(),pair),end;i!=end;++i)expected[(*i)[1]]=(*i)[2];ASSERT_EQ(expected.size(),84u);
+ for(std::sregex_iterator i(native.begin(),native.end(),pair),end;i!=end;++i)expected[(*i)[1]]=(*i)[2];
+ ASSERT_EQ(expected.size(),84u);
  Game g;g.load();g.event("test:all");std::string all=g.state();for(const auto& p:expected)EXPECT_NE(all.find(p.first+"\t"+p.second),std::string::npos)<<p.first;
 }
 TEST(HangmanExternal, EveryWordCanBeWonAndLostWithNativeLimitsAndStatsExactlyOnce){
@@ -66,7 +67,9 @@ TEST(HangmanExternal, CorruptSessionFallsBackAndNavigationAvoidsLegacyWritesAndS
 TEST(HangmanExternal, TwoPlayerEntryUsesRealButtonsAndHidesWordUntilPassedToPlayer){
  Game g;g.load();g.event("down");g.event("confirm");ASSERT_EQ(uint8_t(g.state()[4]),5);
  g.event("confirm");g.event("right");g.event("confirm");g.event("right");g.event("confirm");
- for(int i=0;i<25;++i)g.event("right");g.event("confirm");ASSERT_EQ(uint8_t(g.state()[4]),6);
+ for(int i=0;i<25;++i)g.event("right");
+ g.event("confirm");
+ ASSERT_EQ(uint8_t(g.state()[4]),6);
  ASSERT_TRUE(g.vm.render(480,800,g.error));for(const auto& command:g.vm.frame())EXPECT_EQ(command.text.find("ABC"),std::string::npos);
  auto ready=g.state();g.load(ready,true);ASSERT_EQ(uint8_t(g.state()[4]),6);g.event("confirm");EXPECT_EQ(uint8_t(g.state()[4]),1);
  auto custom=g.state();EXPECT_NE(custom.find("ABC"),std::string::npos);g.event("test:win");EXPECT_EQ(little32(g.state(),20),0u);

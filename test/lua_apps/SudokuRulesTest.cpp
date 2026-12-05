@@ -38,7 +38,12 @@ std::array<int,81> cells(const std::string& b,int offset){std::array<int,81>a{};
 int solutions(std::array<int,81>& b,int limit=2){
  int best=-1,mask=0,count=10;
  for(int i=0;i<81;++i)if(!b[i]){int used=0,r=i/9,c=i%9;for(int n=0;n<9;++n){used|=1<<b[r*9+n];used|=1<<b[n*9+c];used|=1<<b[(r/3*3+n/3)*9+c/3*3+n%3];}int bits=1022&~used,n=0;for(int j=1;j<10;++j)n+=(bits>>j)&1;if(!n)return 0;if(n<count){best=i;mask=bits;count=n;}if(n==1)break;}
- if(best<0)return 1;int total=0;for(int n=1;n<=9&&total<limit;++n)if(mask&(1<<n)){b[best]=n;total+=solutions(b,limit-total);b[best]=0;}return total;
+ if(best<0)return 1;
+ int total=0;
+ for(int n=1;n<=9&&total<limit;++n)if(mask&(1<<n)){b[best]=n;
+ total+=solutions(b,limit-total);
+ b[best]=0;
+ }return total;
 }
 std::string legacy(){
  const std::string puzzle="530070000600195000098000060800060003400803001700020006060000280000419005000080079";

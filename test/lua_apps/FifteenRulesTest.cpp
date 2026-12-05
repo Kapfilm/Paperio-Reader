@@ -16,7 +16,8 @@ std::array<uint8_t,16> almostSolved(){return {1,2,3,4,5,6,7,8,9,10,11,12,13,14,0
 uint32_t movesOf(const std::string& s){return uint8_t(s[8])+(uint32_t(uint8_t(s[9]))<<8)+(uint32_t(uint8_t(s[10]))<<16)+(uint32_t(uint8_t(s[11]))<<24);}
 void checkBoard(paperio_apps::LuaGameRuntime& vm,const std::array<uint8_t,16>& board,uint32_t moves){
  std::string state,error;ASSERT_TRUE(vm.serialize(state,error))<<error;ASSERT_GE(state.size(),30u);EXPECT_EQ(state.substr(0,4),std::string("FIF\1",4));
- for(size_t i=0;i<board.size();++i)EXPECT_EQ(uint8_t(state[12+i]),board[i]);EXPECT_EQ(movesOf(state),moves);
+ for(size_t i=0;i<board.size();++i)EXPECT_EQ(uint8_t(state[12+i]),board[i]);
+ EXPECT_EQ(movesOf(state),moves);
 }
 }
 TEST(FifteenExternalApplication, BothControlModesMatchNativeMovesIncludingBlockedEdgesAndRestore){

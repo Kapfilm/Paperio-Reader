@@ -47,10 +47,12 @@ class PegSolitaireModel {
     return over >= 0 && occupied(from) && occupied(over) && !occupied(to);
   }
   bool canJump(int from) const {
-    for (int to = 0; to < size_; ++to) if (legal(from, to)) return true; return false;
+    for (int to = 0; to < size_; ++to) if (legal(from, to)) return true;
+    return false;
   }
   bool anyMove() const {
-    for (int from = 0; from < size_; ++from) if (canJump(from)) return true; return false;
+    for (int from = 0; from < size_; ++from) if (canJump(from)) return true;
+    return false;
   }
   bool jump(int from, int to) {
     if (!legal(from, to)) return false;

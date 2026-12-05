@@ -99,7 +99,7 @@ TEST(HangmanLayout, LettersFitInsideTheirOwnWordSlotsAndKeyboardCells){
    if(c.kind!=paperio_apps::DrawCommand::Kind::Text)continue;
    const auto& font=renderer.fonts.at(fontId(c.font));int width=0,height=0;font.getTextDimensions(c.text.c_str(),&width,&height);
    SCOPED_TRACE(scene.name+" "+c.text+" size="+std::to_string(size));
-   if(c.y==365)EXPECT_LE(width,28);
+   if(c.y==365) { EXPECT_LE(width,28); }
    if(c.y>=513 && (c.y-513)%46==0){const int column=(c.x-16)/64;EXPECT_LE(c.x+width,16+(column+1)*64-2);}
   }
  }

@@ -12,7 +12,10 @@ uint32_t get(const std::vector<uint8_t>&b,size_t p){return uint32_t(b[p])|(uint3
 bool tick(uint8_t m){return m==Model::Tick||m==Model::Hint;}
 }
 bool Puzzle::parse(const char* line){
- if(!line)return false;Puzzle p;size_t len=strlen(line);if(len<10||len>512)return false;
+ if(!line)return false;
+ Puzzle p;
+ size_t len=strlen(line);
+ if(len<10||len>512)return false;
  auto colon=strchr(line,':');if(!colon)return false;size_t end=colon-line,pos=3;
  int th=digit(line[0]),kk=digit(line[1]),nn=digit(line[2]);if(th<0||th>=6||kk<3||kk>4||nn<4||nn>5)return false;
  p.theme=th;p.k=kk;p.n=nn;
@@ -20,7 +23,8 @@ bool Puzzle::parse(const char* line){
   uint8_t used=0;for(int s=0;s<nn;++s){if(pos>=end)return false;int item=digit(line[pos++]);if(item<0||item>=6||(used&(1<<item)))return false;used|=1<<item;p.groups[g].items[s]=item;}
   used=0;for(int person=0;person<nn;++person){int slot=person;if(g){if(pos>=end)return false;slot=digit(line[pos++]);}if(slot<0||slot>=nn||(used&(1<<slot)))return false;used|=1<<slot;p.groups[g].slot[person]=slot;p.groups[g].owner[slot]=person;}
  }
- if(pos!=end)return false;pos=end+1;
+ if(pos!=end)return false;
+ pos=end+1;
  while(pos<len&&line[pos]!='.'){
   Clue c;c.type=line[pos++];c.count=c.type=='e'?3:c.type=='o'?4:2;
   if(c.type!='='&&c.type!='!'&&c.type!='e'&&c.type!='o'&&c.type!='<'&&c.type!='+')return false;
@@ -31,11 +35,14 @@ bool Puzzle::parse(const char* line){
   if(pos<len&&line[pos]==',')++pos;else if(pos<len&&line[pos]!='.')return false;
  }
  while(pos<len)if(line[pos++]!='.')return false;
- if(p.clues.empty())return false;*this=std::move(p);return true;
+ if(p.clues.empty())return false;
+ *this=std::move(p);
+ return true;
 }
 bool Puzzle::clueTrue(const Clue&c)const{
  int a=who(c.entities[0]),b=who(c.entities[1]);
- if(c.type=='=')return a==b;if(c.type=='!')return a!=b;
+ if(c.type=='=')return a==b;
+ if(c.type=='!')return a!=b;
  if(c.type=='e')return (a==b)!=(a==who(c.entities[2]));
  if(c.type=='o'){int x=who(c.entities[2]),y=who(c.entities[3]);return a!=b&&((a==x&&b==y)||(a==y&&b==x));}
  int va=groups[c.group].items[groups[c.group].slot[a]],vb=groups[c.group].items[groups[c.group].slot[b]];
@@ -50,7 +57,13 @@ bool Model::undo(){if(history.empty()||solved())return false;auto c=history.back
 int Model::wrongCount()const{int out=0;for(int pi=0;pi<pairCount;++pi)for(int c=0;c<puzzle.n*puzzle.n;++c)if(marks[pi][c]&&tick(marks[pi][c])!=belongs(pi,c/puzzle.n,c%puzzle.n))++out;return out;}
 bool Model::solved()const{if(!puzzle.n)return false;for(int pi=0;pi<pairCount;++pi)if(pairs[pi].a==0){int n=0;for(int c=0;c<puzzle.n*puzzle.n;++c)if(tick(marks[pi][c])){if(!belongs(pi,c/puzzle.n,c%puzzle.n))return false;++n;}if(n!=puzzle.n)return false;}return true;}
 bool Model::hint(){if(solved())return false;for(int pass=0;pass<2;++pass)for(int pi=0;pi<pairCount;++pi)if((pi==table)==(pass==0))for(int c=0;c<puzzle.n*puzzle.n;++c)if(marks[pi][c]&&tick(marks[pi][c])!=belongs(pi,c/puzzle.n,c%puzzle.n)){setMark(pi,c,Blank);table=pi;cursor=c;return true;}
- for(int pass=0;pass<2;++pass)for(int pi=0;pi<pairCount;++pi)if((pi==table)==(pass==0)&&(pi==table||pairs[pi].a==0))for(int c=0;c<puzzle.n*puzzle.n;++c)if(belongs(pi,c/puzzle.n,c%puzzle.n)&&!tick(marks[pi][c])){setMark(pi,c,Hint);table=pi;cursor=c;noteSolved();return true;}return false;}
+ for(int pass=0;pass<2;++pass)for(int pi=0;pi<pairCount;++pi)if((pi==table)==(pass==0)&&(pi==table||pairs[pi].a==0))for(int c=0;c<puzzle.n*puzzle.n;++c)if(belongs(pi,c/puzzle.n,c%puzzle.n)&&!tick(marks[pi][c])){setMark(pi,c,Hint);
+ table=pi;
+ cursor=c;
+ noteSolved();
+ return true;
+ }return false;
+ }
 bool Model::ruledOut(int pi,int a,int b)const{for(int j=0;j<puzzle.n;++j)if((j!=b&&tick(marks[pi][a*puzzle.n+j]))||(j!=a&&tick(marks[pi][j*puzzle.n+b])))return true;return false;}
 bool Model::conflict(int pi,int a,int b)const{if(!tick(marks[pi][a*puzzle.n+b]))return false;return ruledOut(pi,a,b);}
 void Model::noteSolved(){if(solved())completed[(level*200+index)/8]|=1<<((level*200+index)%8);}
@@ -59,7 +72,13 @@ int Model::completedCount(int l)const{int n=0;for(int i=0;i<200;++i)n+=isComplet
 std::vector<uint8_t> Model::encode()const{
  std::vector<uint8_t>b={'C','A','S',1,uint8_t(level),uint8_t(index),uint8_t(table),uint8_t(cursor)};
  b.insert(b.end(),positions.begin(),positions.end());b.insert(b.end(),completed.begin(),completed.end());b.insert(b.end(),struck.begin(),struck.end());
- for(const auto&m:marks)b.insert(b.end(),m.begin(),m.end());put(b,history.size());for(auto c:history){b.push_back(c.table);b.push_back(c.cell);b.push_back(c.before);}put(b,sum(b,b.size()));return b;
+ for(const auto&m:marks)b.insert(b.end(),m.begin(),m.end());
+ put(b,history.size());
+ for(auto c:history){b.push_back(c.table);
+ b.push_back(c.cell);
+ b.push_back(c.before);
+ }put(b,sum(b,b.size()));
+ return b;
 }
 bool Model::decode(const std::vector<uint8_t>&b){
  constexpr size_t base=8+3+75+12+150+4;

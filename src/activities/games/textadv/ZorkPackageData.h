@@ -51,7 +51,9 @@ inline bool load(JsonVariantConst root,std::string& error){
   next->strings.push_back(text);return next->strings.back().c_str();
  };
  const auto number=[](JsonVariantConst value,int low,int high,int& result){
-  if(!value.is<int>())return false;result=value.as<int>();return result>=low && result<=high;
+  if(!value.is<int>())return false;
+  result=value.as<int>();
+  return result>=low && result<=high;
  };
  const auto bounds=[&](JsonVariantConst value,Bounds& out){
   if(!value.is<JsonArrayConst>() || value.size()!=4)return false;
@@ -59,8 +61,10 @@ inline bool load(JsonVariantConst root,std::string& error){
    number(value[2],-10000,10000,out.right) && number(value[3],-10000,10000,out.bottom) && out.left<out.right && out.top<out.bottom;
  };
  int n=0;
- if(!number(root["story"]["release"],1,65535,n))return fail();next->release=n;
- if(!number(root["story"]["checksum"],1,65535,n))return fail();next->checksum=n;
+ if(!number(root["story"]["release"],1,65535,n))return fail();
+ next->release=n;
+ if(!number(root["story"]["checksum"],1,65535,n))return fail();
+ next->checksum=n;
  next->serial=str(root["story"]["serial"],6);next->sha256=str(root["story"]["sha256"],64);
  if(!next->serial || std::string(next->serial).size()!=6 || !next->sha256 || std::string(next->sha256).size()!=64)return fail();
  const auto atlas=root["atlas"];
@@ -74,7 +78,8 @@ inline bool load(JsonVariantConst root,std::string& error){
  std::set<unsigned> ids;
  for(auto row:atlas["places"].as<JsonArrayConst>()){
   Place p{};if(!row.is<JsonArrayConst>() || row.size()!=5 || !number(row[0],1,65535,n) || !ids.insert(n).second)return fail();p.id=n;
-  if(!number(row[1],-10000,10000,p.x) || !number(row[2],-10000,10000,p.y) || !number(row[3],0,3,n))return fail();p.area=n;
+  if(!number(row[1],-10000,10000,p.x) || !number(row[2],-10000,10000,p.y) || !number(row[3],0,3,n))return fail();
+  p.area=n;
   p.label=str(row[4],160);if(!p.label)return fail();next->places.push_back(p);
  }
  next->placeCount=next->places.size();
@@ -95,8 +100,10 @@ inline bool load(JsonVariantConst root,std::string& error){
   std::vector<Place> places;
   for(auto row:schematic["places"].as<JsonArrayConst>()){
    Place p{};
-   if(!row.is<JsonArrayConst>() || row.size()!=5 || !number(row[0],1,65535,n) || !schematicIds.insert(n).second)return fail();p.id=n;
-   if(!number(row[1],-10000,10000,p.x) || !number(row[2],-10000,10000,p.y) || !number(row[3],0,4,n))return fail();p.area=n;
+   if(!row.is<JsonArrayConst>() || row.size()!=5 || !number(row[0],1,65535,n) || !schematicIds.insert(n).second)return fail();
+   p.id=n;
+   if(!number(row[1],-10000,10000,p.x) || !number(row[2],-10000,10000,p.y) || !number(row[3],0,4,n))return fail();
+   p.area=n;
    if(!positions.insert({p.area,{p.x,p.y}}).second)return fail();
    const auto b=next->areaBounds[p.area];
    if(p.x-next->nodeWidth/2<b.left || p.x+next->nodeWidth/2>b.right ||
@@ -118,7 +125,8 @@ inline bool load(JsonVariantConst root,std::string& error){
   if(!row.is<JsonArrayConst>() || row.size()!=3 || !number(row[2],0,7,n))return fail();
   const auto word=str(row[0],64),label=str(row[1],160);if(!word || !label || !words.insert(word).second)return fail();next->actions.push_back({word,label,n});
  }
- if(!root["links"].is<JsonArrayConst>() || root["links"].size()<1 || root["links"].size()>32)return fail();words.clear();
+ if(!root["links"].is<JsonArrayConst>() || root["links"].size()<1 || root["links"].size()>32)return fail();
+ words.clear();
  for(auto row:root["links"].as<JsonArrayConst>()){
   const auto word=str(row[0],32),label=str(row[1],80);if(!row.is<JsonArrayConst>() || row.size()!=2 || !word || !label || !words.insert(word).second)return fail();next->links.push_back({word,label});
  }

@@ -48,7 +48,8 @@ std::vector<Scene> scenes(GfxRenderer& renderer){
   const auto event=[&](const char* key){EXPECT_TRUE(vm.event(key,error))<<error;};
   for(int selected=0;selected<6;++selected){capture("menu-"+std::to_string(selected));event("down");}
   event("confirm");capture("english-playing");
-  for(const char* key:{"up","up","confirm"})event(key);capture("english-picked");
+  for(const char* key:{"up","up","confirm"})event(key);
+  capture("english-picked");
   event("back");event("back"); // unpick, menu
   event("down");event("down");event("confirm");capture("restart");event("back");
   event("down");event("confirm");capture("triangle-menu"); // menu fourth: switch board

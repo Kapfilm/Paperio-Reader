@@ -133,7 +133,8 @@ bool recoverPackage(const Game& game) {
     return true;
   }
   if(haveBackup && matches(path,backup)){
-    if(Storage.exists(meta.c_str()))Storage.remove(meta.c_str());return Storage.rename((meta+".bak").c_str(),meta.c_str());
+    if (Storage.exists(meta.c_str())) Storage.remove(meta.c_str());
+    return Storage.rename((meta+".bak").c_str(),meta.c_str());
   }
   // Legacy PGT installations had no receipt. Their catalog still verifies them.
   return !haveCurrent && !haveBackup ? recover(path) : false;
@@ -148,7 +149,8 @@ bool commitPackage(const Game& game,const std::string& temp) {
   for(const auto& f:{path+".bak",meta+".bak"})if(Storage.exists(f.c_str()) && !Storage.remove(f.c_str()))return false;
   if(had && !Storage.rename(path.c_str(),(path+".bak").c_str()))return false;
   if(hadMeta && !Storage.rename(meta.c_str(),(meta+".bak").c_str())){
-    if(had)Storage.rename((path+".bak").c_str(),path.c_str());return false;
+    if (had) Storage.rename((path+".bak").c_str(),path.c_str());
+    return false;
   }
   if(!Storage.rename(temp.c_str(),path.c_str()) || !Storage.rename(metaTemp.c_str(),meta.c_str())){
     if(Storage.exists(path.c_str()))Storage.remove(path.c_str());

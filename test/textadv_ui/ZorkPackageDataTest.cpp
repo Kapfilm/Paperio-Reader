@@ -39,7 +39,8 @@ TEST(ZorkPackageData, SnapshotOwnsStringsAfterJsonDestructionAndNestedLoad){
  std::string error;auto doc=document();ASSERT_TRUE(textadv_ui::zorkpackage::load(doc.as<JsonVariantConst>(),error));
  auto previous=textadv_ui::zorkpackage::snapshot();doc.clear();EXPECT_STREQ(textadv_ui::zork1atlas::find(64)->label,"Западнее дома");
  auto next=document();next["atlas"]["places"][0][4]="Другая комната";
- for(auto row:next["atlas"]["schematic"]["places"].as<JsonArray>())if(row[0].as<int>()==64)row[4]="Другая комната";
+ auto places=next["atlas"]["schematic"]["places"].as<JsonArray>();
+ for(auto row:places)if(row[0].as<int>()==64)row[4]="Другая комната";
  ASSERT_TRUE(textadv_ui::zorkpackage::load(next.as<JsonVariantConst>(),error));EXPECT_STREQ(textadv_ui::zork1atlas::find(64)->label,"Другая комната");
  textadv_ui::zorkpackage::bind(previous);EXPECT_STREQ(textadv_ui::zork1atlas::find(64)->label,"Западнее дома");
 }
