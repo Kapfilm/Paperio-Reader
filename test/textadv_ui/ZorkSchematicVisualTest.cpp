@@ -31,7 +31,7 @@ int main(){
     HostRenderer renderer({20,120,440,450});renderer.schematicMode=true;
     const auto stats=drawPlot(renderer,single,0,true,renderer.canvas);assert(stats.rooms==1);
     assert(stats.labels==1);
-    renderer.save("/private/tmp/paperio-schematic-single-"+std::to_string(id)+".pgm");
+    renderer.save("/tmp/paperio-schematic-single-"+std::to_string(id)+".pgm");
   }
   // Compass north and a ladder up have distinct departure lanes even when
   // both are known from the same room. The destination position cannot tilt N.
@@ -54,7 +54,7 @@ int main(){
   for(uint16_t id:{uint16_t(64),uint16_t(75),uint16_t(54),uint16_t(178),uint16_t(173)}){
     map.current=id;HostRenderer renderer({20,120,440,450});renderer.schematicMode=true;
     drawPlot(renderer,map,map.index(id),true,renderer.canvas);
-    renderer.save("/private/tmp/paperio-schematic-focus-"+std::to_string(id)+".pgm");
+    renderer.save("/tmp/paperio-schematic-focus-"+std::to_string(id)+".pgm");
   }
   std::set<unsigned> rendered;
   for(const auto& p:zork1atlas::Places)if(rendered.insert(p.area).second){
@@ -62,7 +62,7 @@ int main(){
     for(bool zoomed:{false,true}){
       HostRenderer renderer({20,120,440,450});renderer.schematicMode=true;
       drawPlot(renderer,map,selected,zoomed,renderer.canvas);
-      renderer.save("/private/tmp/paperio-schematic-area-"+std::to_string(p.area)+(zoomed?"-closeup.pgm":"-overview.pgm"));
+      renderer.save("/tmp/paperio-schematic-area-"+std::to_string(p.area)+(zoomed?"-closeup.pgm":"-overview.pgm"));
     }
   }
   const auto elapsed=std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now()-started).count();

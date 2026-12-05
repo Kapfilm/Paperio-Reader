@@ -448,7 +448,7 @@ int main() {
     bool found=false;
     for(const auto& stroke:renderer.strokes)if(stroke.width==3 && stroke.a.x==start.x && stroke.a.y==start.y && stroke.b.x==port.x && stroke.b.y==port.y)found=true;
     assert(found);assert(renderer.pixels[port.y*HostRenderer::Width+port.x]==0);
-    if(direction==0)renderer.save("/private/tmp/paperio-atlas-maze-direction-closeup.pgm");
+    if(direction==0)renderer.save("/tmp/paperio-atlas-maze-direction-closeup.pgm");
   }
   {
     ExplorationMap journal;journal.observe(33,"Подвал");journal.observe(75,"Гостиная");journal.current=33;journal.exits={{33,75,8}};
@@ -463,7 +463,7 @@ int main() {
         if(stroke.width==(segmentIndex==0?3:2) && stroke.a.x==segment.a.x && stroke.a.y==segment.a.y && stroke.b.x==segment.b.x && stroke.b.y==segment.b.y)found=true;
       assert(found);++segmentIndex;
     }
-    renderer.save("/private/tmp/paperio-atlas-cellar-ladder-closeup.pgm");
+    renderer.save("/tmp/paperio-atlas-cellar-ladder-closeup.pgm");
   }
   const auto map=fullMap();int cases=0;
   HostRenderer metrics({0,0,480,800});
@@ -488,15 +488,15 @@ int main() {
   ExplorationMap initial;initial.observe(64,"К западу от дома");
   HostRenderer first({20,120,440,450});auto stats=drawPlot(first,initial,0,false,first.canvas);assert(stats.rooms==1 && first.blackCards.size()==1);
   for(const auto& caption:first.captions)assert(caption=="ДОМ" || caption=="БЕЛЫЙ ДОМ" || caption=="Западнее" || caption=="дома");
-  first.save("/private/tmp/paperio-atlas-initial-overview.pgm");
+  first.save("/tmp/paperio-atlas-initial-overview.pgm");
   for(bool zoomed:{false,true}) {
     HostRenderer renderer({20,120,440,450});drawPlot(renderer,map,map.index(64),zoomed,renderer.canvas);
-    renderer.save(zoomed?"/private/tmp/paperio-atlas-surface-closeup.pgm":"/private/tmp/paperio-atlas-surface-overview.pgm");
+    renderer.save(zoomed?"/tmp/paperio-atlas-surface-closeup.pgm":"/tmp/paperio-atlas-surface-overview.pgm");
   }
   for(uint16_t id:{uint16_t(54),uint16_t(33)})for(bool zoomed:{false,true}){
     auto explored=map;explored.current=id;
     HostRenderer renderer({20,120,440,450});drawPlot(renderer,explored,explored.index(id),zoomed,renderer.canvas);
-    renderer.save(std::string("/private/tmp/paperio-atlas-")+(id==54?"maze":"cellar")+(zoomed?"-closeup.pgm":"-overview.pgm"));
+    renderer.save(std::string("/tmp/paperio-atlas-")+(id==54?"maze":"cellar")+(zoomed?"-closeup.pgm":"-overview.pgm"));
   }
   // An old save first opened indoors has no record of the starting exterior.
   // The house must still orient the player without revealing other rooms.
@@ -511,7 +511,7 @@ int main() {
       const auto* place=zork1atlas::find(map.rooms[i].id);
       if(!place || place->area!=area)continue;
       HostRenderer renderer({20,120,440,300});drawPlot(renderer,map,int(i),false,renderer.canvas);
-      renderer.save(("/private/tmp/paperio-atlas-area-"+std::to_string(area)+".pgm").c_str());break;
+      renderer.save(("/tmp/paperio-atlas-area-"+std::to_string(area)+".pgm").c_str());break;
     }
   }
   std::cout<<"PASS: "<<cases<<" production scenes, actual Noto 8pt bitmap, plot bounds, label bounds and overlap checks\n";

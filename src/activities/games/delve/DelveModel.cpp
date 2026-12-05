@@ -86,7 +86,12 @@ void Game::enterLevel(int depth){
  auto put=[&](ItemKind k,int t=0,int amount=0){int x=0,y=0;if(spot(x,y,false))run.items.push_back({k,static_cast<uint8_t>(t),0,static_cast<uint8_t>(x),static_cast<uint8_t>(y),static_cast<uint16_t>(amount)});};
  put(ItemKind::Potion,random(0,4));if(chance(50))put(ItemKind::Potion,random(0,4));if(depth>=2||chance(50))put(ItemKind::Scroll,random(0,5));
  put(ItemKind::Gold,0,random(3,8)*depth);put(ItemKind::Gold,0,random(3,8)*depth);put(ItemKind::Torch);if(chance(30))put(ItemKind::Torch);
- if(chance(45))put(chance(50)?ItemKind::Weapon:ItemKind::Armour,std::clamp(depth/2+random(-1,1),0,4));
+ if(chance(45)){
+  // Sequence RNG draws explicitly so GCC and Clang match the Lua model.
+  const auto kind=chance(50)?ItemKind::Weapon:ItemKind::Armour;
+  const auto type=std::clamp(depth/2+random(-1,1),0,4);
+  put(kind,type);
+ }
  run.rng=combat;updateSight();
 }
 bool Game::clearLine(int tx,int ty)const{
