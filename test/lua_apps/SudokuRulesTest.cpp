@@ -43,7 +43,8 @@ int solutions(std::array<int,81>& b,int limit=2){
  for(int n=1;n<=9&&total<limit;++n)if(mask&(1<<n)){b[best]=n;
  total+=solutions(b,limit-total);
  b[best]=0;
- }return total;
+ }
+ return total;
 }
 std::string legacy(){
  const std::string puzzle="530070000600195000098000060800060003400803001700020006060000280000419005000080079";

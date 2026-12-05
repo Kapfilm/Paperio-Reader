@@ -62,7 +62,8 @@ bool Model::hint(){if(solved())return false;for(int pass=0;pass<2;++pass)for(int
  cursor=c;
  noteSolved();
  return true;
- }return false;
+ }
+ return false;
  }
 bool Model::ruledOut(int pi,int a,int b)const{for(int j=0;j<puzzle.n;++j)if((j!=b&&tick(marks[pi][a*puzzle.n+j]))||(j!=a&&tick(marks[pi][j*puzzle.n+b])))return true;return false;}
 bool Model::conflict(int pi,int a,int b)const{if(!tick(marks[pi][a*puzzle.n+b]))return false;return ruledOut(pi,a,b);}
@@ -77,7 +78,8 @@ std::vector<uint8_t> Model::encode()const{
  for(auto c:history){b.push_back(c.table);
  b.push_back(c.cell);
  b.push_back(c.before);
- }put(b,sum(b,b.size()));
+ }
+ put(b,sum(b,b.size()));
  return b;
 }
 bool Model::decode(const std::vector<uint8_t>&b){
