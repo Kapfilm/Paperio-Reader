@@ -13,7 +13,7 @@ JsonDocument document(){
 TEST(ZorkPackageData, LoadsEntireAtlasVocabularyGrammarScopeAndRewards){
  auto doc=document();std::string error;ASSERT_TRUE(textadv_ui::zorkpackage::load(doc.as<JsonVariantConst>(),error))<<error;
  const auto& data=textadv_ui::zorkpackage::data();EXPECT_TRUE(textadv_ui::zorkpackage::loaded());
- EXPECT_EQ(data.places.size(),110u);EXPECT_GT(data.nouns.size(),100u);EXPECT_EQ(data.actions.size(),76u);EXPECT_EQ(data.links.size(),12u);
+ EXPECT_EQ(data.places.size(),110u);EXPECT_GT(data.nouns.size(),100u);EXPECT_EQ(data.actions.size(),77u);EXPECT_EQ(data.links.size(),12u);
  EXPECT_EQ(data.routes.size(),4u);EXPECT_EQ(data.scope.player,44u);EXPECT_EQ(data.scope.maxObject,250u);
  EXPECT_EQ(data.rewards.maxScore,350);EXPECT_EQ(data.rewards.ranks.size(),8u);
  EXPECT_EQ(data.rewards.ranks.back().minimum,350);EXPECT_STREQ(data.rewards.ranks.back().title,"Мастер приключений");

@@ -58,6 +58,24 @@ TEST(ZorkVerbCoverage, AllActionLexemesExistAndTranslatedCardsRoundTrip){
   EXPECT_GE(action.page,0);EXPECT_LE(action.page,2);std::string parsed;ASSERT_TRUE(textadv_ui::toStoryCommand(textadv_ui::displayCommand(action.word,labels),labels,parsed));if(std::string(action.word)=="plug")EXPECT_TRUE(parsed=="plug" || parsed=="patch");else EXPECT_EQ(parsed,action.word);
  }
 }
+TEST(ZorkVerbCoverage, ExtinguishCardPutsOutCandlesInTheOriginalStory){
+ resources();
+ const auto& actions=textadv_ui::zorkcommands::Actions;
+ const auto action=std::find_if(actions.begin(),actions.end(),[](const auto& item){return std::string(item.word)=="extinguish";});
+ ASSERT_NE(action,actions.end());EXPECT_STREQ(action->label,"Потушить");EXPECT_EQ(action->page,1);
+ Game game;constexpr unsigned candles=26;
+ ASSERT_TRUE(game.vm.objectFlag(candles,textadv_ui::zorkscope::On));
+ game.room(game.vm.objectParent(candles));
+ const auto scope=textadv_ui::zorkscope::currentScope(game.vm);
+ const auto object=std::find_if(scope.words.begin(),scope.words.end(),[](const auto& word){return word.id==candles;});
+ ASSERT_NE(object,scope.words.end());
+ std::string command=action->word;textadv_ui::zorkcommands::appendObject(command,object->word);
+ std::map<std::string,std::string> labels;textadv_ui::zorkcommands::labels(labels);labels[object->word]="Свечи";
+ std::string parsed;ASSERT_TRUE(textadv_ui::toStoryCommand(textadv_ui::displayCommand(command,labels),labels,parsed));
+ EXPECT_EQ(parsed,command);
+ const auto reply=game.command(parsed);
+ EXPECT_FALSE(game.vm.objectFlag(candles,textadv_ui::zorkscope::On))<<parsed<<"\n"<<reply;
+}
 TEST(ZorkVerbCoverage, NewObjectCardsUseGrammarAcceptedByTheActualStory){
  resources();
  for(const auto* action:{"count","smell","find","follow","climb","pull","knock on","brush","jump over","swim in"}){
