@@ -43,6 +43,7 @@ inline constexpr Action Actions[]={
   {"lower","Опустить",1},
   {"dig","Копать",1},
   {"light","Зажечь",1},
+  {"extinguish","Потушить",1},
   {"ring","Позвонить",1},
   {"wave","Взмахнуть",1},
   {"wind","Завести",1},

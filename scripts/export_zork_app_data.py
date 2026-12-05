@@ -40,7 +40,7 @@ def build():
       'rewards':{'maxScore':350,'ranks':list(map(list,zip((0,26,51,101,201,301,331,350),names)))},'routes':routes,
       'attribution':'Room coordinates follow PaulloDEC Zork I vector redraw, June 2026; https://www.reddit.com/r/zork/comments/1liy1kg/ . Russian labels and bindings by Paperio.'
     }
-    assert len(places)==110 and len(nouns)>100 and len(actions)==76 and len(links)==12 and len(routes)==4 and len(names)==8
+    assert len(places)==110 and len(nouns)>100 and len(actions)==77 and len(links)==12 and len(routes)==4 and len(names)==8
     return result
 
 if __name__ == '__main__':
