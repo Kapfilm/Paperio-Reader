@@ -145,3 +145,51 @@ TEST(ZorkVerbCoverage, ReadDamGuidebookUsesTheCompleteRussianDocument){
  EXPECT_EQ(reply.find("FCD#3 was constructed"),std::string::npos)<<reply;
  EXPECT_EQ(reply.find("You start your tour"),std::string::npos)<<reply;
 }
+
+TEST(ZorkVerbCoverage, HadesCandlesRequireAFreshlyLitMatchWithoutAnInterveningTurn){
+ resources();Game game;constexpr unsigned matches=17,candles=26;
+ game.room(game.vm.objectParent(matches));game.command("take match");
+ game.room(game.vm.objectParent(candles));game.command("take candles");game.command("extinguish candles");
+ game.room(38);
+ const auto unlit=game.command("light candles with match");
+ EXPECT_NE(unlit.find("With a matchbook"),std::string::npos)<<unlit;
+ EXPECT_FALSE(game.vm.objectFlag(candles,textadv_ui::zorkscope::On));
+ game.command("light match");ASSERT_TRUE(game.vm.objectFlag(matches,textadv_ui::zorkscope::On));
+ const auto wait=game.command("wait");EXPECT_FALSE(game.vm.objectFlag(matches,textadv_ui::zorkscope::On))<<wait;
+ const auto expired=game.command("light candles with match");
+ EXPECT_NE(expired.find("With a matchbook"),std::string::npos)<<expired;
+ EXPECT_FALSE(game.vm.objectFlag(candles,textadv_ui::zorkscope::On));
+ game.command("light match");ASSERT_TRUE(game.vm.objectFlag(matches,textadv_ui::zorkscope::On));
+ const auto lit=game.command("light candles with match");
+ EXPECT_TRUE(game.vm.objectFlag(candles,textadv_ui::zorkscope::On))<<lit;
+}
+
+TEST(ZorkVerbCoverage, ReadCardCompletesTheHadesRitualAfterPickingUpDroppedCandles){
+ resources();Game game;
+ std::string book;
+ for(unsigned id:{17u,26u,83u,196u}){
+  unsigned room=game.vm.objectParent(id);
+  while(game.vm.objectParent(room)!=39 && room)room=game.vm.objectParent(room);
+  ASSERT_NE(room,0u);game.room(room);
+  const auto scope=textadv_ui::zorkscope::currentScope(game.vm);
+  const auto object=std::find_if(scope.words.begin(),scope.words.end(),[&](const auto& word){return word.id==id;});
+  ASSERT_NE(object,scope.words.end())<<id;
+  const auto reply=game.command("take "+object->word);
+  ASSERT_EQ(game.vm.objectParent(id),44)<<reply;
+  if(id==196)book=object->word;
+ }
+ game.room(38);game.command("ring small bell");
+ ASSERT_EQ(game.vm.objectParent(26),38); // Ringing drops and extinguishes the candles.
+ ASSERT_FALSE(game.vm.objectFlag(26,textadv_ui::zorkscope::On));
+ game.command("take candles");ASSERT_EQ(game.vm.objectParent(26),44);
+ game.command("light match");ASSERT_TRUE(game.vm.objectFlag(17,textadv_ui::zorkscope::On));
+ game.command("light burning candles with match");ASSERT_TRUE(game.vm.objectFlag(26,textadv_ui::zorkscope::On));
+ std::map<std::string,std::string> labels;textadv_ui::zorkcommands::labels(labels);labels[book]="Чёрная книга";
+ ASSERT_EQ(labels["read"],"Читать");
+ std::string command="read";textadv_ui::zorkcommands::appendObject(command,book);
+ const auto displayed=textadv_ui::displayCommand(command,labels);EXPECT_EQ(displayed,"Читать Чёрная книга");
+ std::string parsed;ASSERT_TRUE(textadv_ui::toStoryCommand(displayed,labels,parsed));ASSERT_EQ(parsed,command);
+ const auto reply=game.command(parsed);
+ EXPECT_NE(reply.find("Begone, fiends!"),std::string::npos)<<reply;
+ EXPECT_NE(reply.find("flee through the walls"),std::string::npos)<<reply;
+}
