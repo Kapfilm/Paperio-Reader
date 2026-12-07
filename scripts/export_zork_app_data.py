@@ -15,6 +15,31 @@ def section(name, start, end):
     text = (SOURCE / name).read_text()
     return text.split(start, 1)[1].split(end, 1)[0]
 
+def schematic_atlas(legacy_places):
+    """Optional boxed atlas; old firmware continues to use the legacy fields."""
+    text = (SOURCE / 'ZorkSchematicAtlas.h').read_text()
+    places = [[int(i), int(x), int(y), int(a), label] for i,x,y,a,label in re.findall(
+        r'\{(\d+),\s*(-?\d+),\s*(-?\d+),\s*(\d+),\s*"([^"]+)"\}', text)]
+    areas = [[name, list(map(int, bounds))] for name, *bounds in re.findall(
+        r'\{"([^"]+)",\s*\{(-?\d+),\s*(-?\d+),\s*(-?\d+),\s*(-?\d+)\}\}',
+        section('ZorkSchematicAtlas.h', 'Areas[] = {', '};'))]
+    node_width = int(re.search(r'NodeWidth\s*=\s*(\d+)', text)[1])
+    node_height = int(re.search(r'NodeHeight\s*=\s*(\d+)', text)[1])
+    assert len(areas) == 5 and len(places) == 110
+    assert {p[0]:p[4] for p in places} == {p[0]:p[4] for p in legacy_places}
+    assert len({p[0] for p in places}) == 110
+    for room, x, y, area, _ in places:
+        assert 0 <= area < len(areas), (room, area)
+        left, top, right, bottom = areas[area][1]
+        assert left <= x-node_width/2 and x+node_width/2 <= right, room
+        assert top <= y-node_height/2 and y+node_height/2 <= bottom, room
+    for index, a in enumerate(places):
+        for b in places[index+1:]:
+            assert a[3] != b[3] or abs(a[1]-b[1]) >= node_width or abs(a[2]-b[2]) >= node_height, (a[0],b[0])
+    return {'schema':1, 'places':places, 'areas':areas, 'areaOrder':[0,1,2,4,3],
+            'nodeWidth':node_width, 'nodeHeight':node_height,
+            'attribution':'Independent Russian schematic by Paperio, inspired by the user-supplied overview credited By: Chad. Room bindings remain release 119 (880429).'}
+
 def build():
     atlas = (SOURCE / 'Zork1Atlas.h').read_text()
     places = [[int(i), int(x), int(y), int(a), label] for i,x,y,a,label in re.findall(r'\{(\d+),\s*(-?\d+),\s*(-?\d+),\s*(\d+),\s*"([^"]+)"\}', atlas)]
@@ -40,7 +65,8 @@ def build():
       'rewards':{'maxScore':350,'ranks':list(map(list,zip((0,26,51,101,201,301,331,350),names)))},'routes':routes,
       'attribution':'Room coordinates follow PaulloDEC Zork I vector redraw, June 2026; https://www.reddit.com/r/zork/comments/1liy1kg/ . Russian labels and bindings by Paperio.'
     }
-    assert len(places)==110 and len(nouns)>100 and len(actions)==77 and len(links)==12 and len(routes)==4 and len(names)==8
+    result['atlas']['schematic'] = schematic_atlas(places)
+    assert len(places)==110 and len(nouns)>100 and len(actions)==78 and len(links)==12 and len(routes)==4 and len(names)==8
     return result
 
 if __name__ == '__main__':
