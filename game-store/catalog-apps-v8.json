@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "games": [
+    {
+      "id": "zork1-ru",
+      "title": "Зорк I: Великая подземная империя",
+      "description": "Исследуйте подземный мир, находите сокровища и решайте загадки.",
+      "version": "1.1.4",
+      "language": "ru",
+      "bytes": 302355,
+      "sha256": "2f02936048fa51a3a2c8acaad7783b7d957a3252a68c77f8ee3b881d7025ce60",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/zork1-ru-1.1.4.pgt"
+    },
+    {
+      "id": "zork2-ru",
+      "title": "Зорк II: Волшебник Фробозза",
+      "description": "Волшебник, робот, дракон и новые загадки. Русский текст и команды, офлайн-игра и отдельные сохранения.",
+      "version": "1.0.0",
+      "language": "ru",
+      "bytes": 347411,
+      "sha256": "a02e4be7d982a26d05d06fe53790f7bc3f338bcf8a2f86d0b8c0f6b5b3475768",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/zork2-ru-1.0.0.pgt"
+    },
+    {
+      "id": "yoga",
+      "title": "Йога",
+      "description": "Уберите фишки прыжками, оставив одну. Английское и треугольное поля, отмена ходов и отдельные сохранения.",
+      "version": "1.0.2",
+      "language": "ru",
+      "runtime": "lua",
+      "api": 1,
+      "bytes": 15064,
+      "sha256": "9e8dcc605e6f545a0b1cc8ddbcf02c5b1f7b23600c3ca15f56c3a5c6defa4569",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/yoga-1.0.2.pga"
+    },
+    {
+      "id": "fifteen",
+      "title": "Пятнашки",
+      "description": "Расставьте фишки от 1 до 15. Два режима управления, отмена ходов и сохранение партии на SD-карте.",
+      "version": "1.0.1",
+      "language": "ru",
+      "runtime": "lua",
+      "api": 1,
+      "bytes": 12785,
+      "sha256": "45d2f645e96c6aee6f1170a41f6e3dc128eecbefea5077c4410ee9ff3fd6b327",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/fifteen-1.0.1.pga"
+    },
+    {
+      "id": "kakuro",
+      "title": "Какуро",
+      "description": "Суммы без повторов: 600 головоломок трёх уровней. Подсказки, комбинации, отмена ходов и сохранения на SD-карте.",
+      "version": "1.0.1",
+      "language": "ru",
+      "runtime": "lua",
+      "api": 1,
+      "bytes": 53079,
+      "sha256": "021f0c2710a690c2513e989ee3e57240c41afa910a543a5af9e0fc96046259a9",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/kakuro-1.0.1.pga"
+    },
+    {
+      "id": "sudoku",
+      "title": "Судоку",
+      "description": "Три уровня, новые уникальные головоломки, заметки, подсказки, отмена ходов и статистика.",
+      "version": "1.0.3",
+      "language": "ru",
+      "runtime": "lua",
+      "api": 1,
+      "bytes": 25403,
+      "sha256": "2258fec61b12c10fc5d94bcbdcaad94e099e833820dfe093e6b903f50a41fa28",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/sudoku-1.0.3.pga"
+    },
+    {
+      "id": "sokoban",
+      "title": "Сокобан",
+      "description": "Расставьте ящики по местам. Все 155 уровней, отмена ходов и сохранение текущего поля на SD-карте.",
+      "version": "1.0.0",
+      "language": "ru",
+      "runtime": "lua",
+      "api": 1,
+      "bytes": 28122,
+      "sha256": "45f4276e6c27cbc8f3f17acc4e47d9e7d1b7847e065b1de578daba1cfd2af313",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/sokoban-1.0.0.pga"
+    },
+    {
+      "id": "hangman",
+      "title": "Виселица",
+      "description": "Угадайте слово по буквам. Русский и английский языки, три темы, два уровня сложности и игра для двоих.",
+      "version": "1.0.1",
+      "language": "ru",
+      "runtime": "lua",
+      "api": 1,
+      "bytes": 23244,
+      "sha256": "be318d28a9a4c087b4b7c14de4927067f45b7417f8748b1904f248ab3ef1b72a",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/hangman-1.0.1.pga"
+    },
+    {
+      "id": "delve",
+      "title": "Delve: Подземелье",
+      "description": "Десять этажей подземелья: монстры, сокровища, снаряжение и Амулет. Два масштаба, подземелье дня и сохранение похода.",
+      "version": "1.0.1",
+      "language": "ru",
+      "runtime": "lua",
+      "api": 1,
+      "bytes": 55349,
+      "sha256": "6dfc434a7243b009723245116e1271d2eb2adb3a888308ab394603968e6c14f9",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/delve-1.0.1.pga"
+    },
+    {
+      "id": "casefiles",
+      "title": "Дело №",
+      "description": "600 логических расследований: улики, таблицы соответствий, подсказки и сохранение прогресса. Все тексты на русском языке.",
+      "version": "1.0.0",
+      "language": "ru",
+      "runtime": "lua",
+      "api": 1,
+      "bytes": 97753,
+      "sha256": "750f4ca2c5e0f3ba234400d744729ad0e70da57543fc1e7c1e057174550abc37",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/casefiles-1.0.0.pga"
+    },
+    {
+      "id": "lamplighter",
+      "title": "Электросеть",
+      "description": "Соедините источник со всеми лампами. 600 задач на полях 5×5, 7×7 и 9×9, закрепление проводов, подсказки и отмена ходов.",
+      "version": "1.0.1",
+      "language": "ru",
+      "runtime": "lua",
+      "api": 1,
+      "bytes": 63363,
+      "sha256": "66fd768047f456a250c51c6c2329a8a795746f04ed8c0dad2bdb602545b3b393",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/lamplighter-1.0.1.pga"
+    }
+  ]
+}

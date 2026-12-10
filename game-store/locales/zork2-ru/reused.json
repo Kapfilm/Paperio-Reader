@@ -1,0 +1,2491 @@
+[
+  {
+    "id": "zork2:64",
+    "en": "the ",
+    "ru": "",
+    "elide": true
+  },
+  {
+    "id": "zork2:68",
+    "en": "The ",
+    "ru": "",
+    "elide": true
+  },
+  {
+    "id": "zork2:76",
+    "en": "and ",
+    "ru": "и "
+  },
+  {
+    "id": "zork2:88",
+    "en": "is ",
+    "ru": " — "
+  },
+  {
+    "id": "zork2:92",
+    "en": "you ",
+    "ru": "вы "
+  },
+  {
+    "id": "zork2:96",
+    "en": "of ",
+    "ru": " из "
+  },
+  {
+    "id": "zork2:106",
+    "en": "with ",
+    "ru": " при помощи "
+  },
+  {
+    "id": "zork2:110",
+    "en": "are ",
+    "ru": "находятся"
+  },
+  {
+    "id": "zork2:126",
+    "en": "room ",
+    "ru": "комнату"
+  },
+  {
+    "id": "zork2:130",
+    "en": "Wizard ",
+    "ru": "Волшебник "
+  },
+  {
+    "id": "zork2:136",
+    "en": "in ",
+    "ru": "в "
+  },
+  {
+    "id": "zork2:160",
+    "en": "s ",
+    "ru": "ы"
+  },
+  {
+    "id": "zork2:166",
+    "en": "here",
+    "ru": " — здесь"
+  },
+  {
+    "id": "zork2:190",
+    "en": "through ",
+    "ru": "через "
+  },
+  {
+    "id": "zork2:248",
+    "en": "A ",
+    "ru": "",
+    "elide": true
+  },
+  {
+    "id": "zork2:390",
+    "en": "or ",
+    "ru": " или "
+  },
+  {
+    "id": "zork2:2208",
+    "en": "a  ",
+    "ru": "",
+    "elide": true
+  },
+  {
+    "id": "zork2:3085",
+    "en": "water",
+    "ru": "вода"
+  },
+  {
+    "id": "zork2:3113",
+    "en": "stone door",
+    "ru": "каменная дверь"
+  },
+  {
+    "id": "zork2:3224",
+    "en": "pair of hands",
+    "ru": "пара рук"
+  },
+  {
+    "id": "zork2:3509",
+    "en": "matchbook",
+    "ru": "Спички (спичечный коробок)"
+  },
+  {
+    "id": "zork2:3914",
+    "en": "cretin",
+    "ru": "болван"
+  },
+  {
+    "id": "zork2:4148",
+    "en": "leak",
+    "ru": "течь"
+  },
+  {
+    "id": "zork2:4588",
+    "en": "random object",
+    "ru": "случайный предмет"
+  },
+  {
+    "id": "zork2:4592",
+    "en": " object",
+    "ru": "предмет"
+  },
+  {
+    "id": "zork2:4700",
+    "en": "passage",
+    "ru": "проход"
+  },
+  {
+    "id": "zork2:5083",
+    "en": "  Machine Room",
+    "ru": "Машинная комната"
+  },
+  {
+    "id": "zork2:5466",
+    "en": "stream",
+    "ru": "ручей"
+  },
+  {
+    "id": "zork2:5660",
+    "en": "zorkmid",
+    "ru": "зоркмид"
+  },
+  {
+    "id": "zork2:5860",
+    "en": "sailor",
+    "ru": "моряк"
+  },
+  {
+    "id": "zork2:6584",
+    "en": "blessings",
+    "ru": "благословения"
+  },
+  {
+    "id": "zork2:6620",
+    "en": "table",
+    "ru": "стол"
+  },
+  {
+    "id": "zork2:6826",
+    "en": "blast of air",
+    "ru": "порыв воздуха"
+  },
+  {
+    "id": "zork2:6939",
+    "en": "basket",
+    "ru": "корзина"
+  },
+  {
+    "id": "zork2:7052",
+    "en": "lurking grue",
+    "ru": "притаившийся гру"
+  },
+  {
+    "id": "zork2:7197",
+    "en": "stairs",
+    "ru": "лестница"
+  },
+  {
+    "id": "zork2:7334",
+    "en": "quantity of water",
+    "ru": "немного воды"
+  },
+  {
+    "id": "zork2:7431",
+    "en": "ground",
+    "ru": "земля"
+  },
+  {
+    "id": "zork2:7519",
+    "en": "such thing",
+    "ru": "такой предмет"
+  },
+  {
+    "id": "zork2:7588",
+    "en": "number",
+    "ru": "число"
+  },
+  {
+    "id": "zork2:8512",
+    "en": "up ",
+    "ru": "вверх"
+  },
+  {
+    "id": "zork2:8932",
+    "en": "pseudo",
+    "ru": "условный предмет"
+  },
+  {
+    "id": "zork2:16180",
+    "en": "down",
+    "ru": "вниз"
+  },
+  {
+    "id": "zork2:16526",
+    "en": "do ",
+    "ru": " — "
+  },
+  {
+    "id": "zork2:17503",
+    "en": "match",
+    "ru": " шт. спичек"
+  },
+  {
+    "id": "zork2:18833",
+    "en": "spill",
+    "ru": " высыпается "
+  },
+  {
+    "id": "zork2:19176",
+    "en": "tell",
+    "ru": "сказать"
+  },
+  {
+    "id": "zork2:20196",
+    "en": "here.",
+    "ru": " — здесь."
+  },
+  {
+    "id": "zork2:20814",
+    "en": "Those things aren't here!",
+    "ru": "Этих предметов здесь нет!"
+  },
+  {
+    "id": "zork2:20828",
+    "en": " here!",
+    "ru": "!"
+  },
+  {
+    "id": "zork2:20859",
+    "en": "You can't see any ",
+    "ru": "Здесь не видно: "
+  },
+  {
+    "id": "zork2:20884",
+    "en": " seems confused. \"I don't see any ",
+    "ru": " недоумевает: «Здесь нет ничего такого: "
+  },
+  {
+    "id": "zork2:20909",
+    "en": " here!\"",
+    "ru": "!»"
+  },
+  {
+    "id": "zork2:20984",
+    "en": "You should say whether you want to go up or down.",
+    "ru": "Уточните, хотите вы подняться или спуститься."
+  },
+  {
+    "id": "zork2:21026",
+    "en": "You can't talk to the sailor that way.",
+    "ru": "Так с моряком не поговорить."
+  },
+  {
+    "id": "zork2:21049",
+    "en": "There is no sailor to be seen.",
+    "ru": "Моряка нигде не видно."
+  },
+  {
+    "id": "zork2:21079",
+    "en": "You seem to be repeating yourself.",
+    "ru": "Вы, кажется, повторяетесь."
+  },
+  {
+    "id": "zork2:21109",
+    "en": "I think that phrase is getting a bit worn out.",
+    "ru": "Эта фраза уже порядком затёрлась."
+  },
+  {
+    "id": "zork2:21138",
+    "en": "Nothing happens here.",
+    "ru": "Здесь ничего не происходит."
+  },
+  {
+    "id": "zork2:21180",
+    "en": "The ground is too hard for digging here.",
+    "ru": "Здесь слишком твёрдая земля, чтобы копать."
+  },
+  {
+    "id": "zork2:21211",
+    "en": "The grue is a sinister, lurking presence in the dark places of the earth. Its favorite diet is adventurers, but its insatiable appetite is tempered by its fear of light. No grue has ever been seen by the light of day, and few have survived its fearsome jaws to tell the tale.",
+    "ru": "Гру — зловещее существо, скрывающееся в тёмных уголках земли. Его любимая пища — искатели приключений, но ненасытный аппетит сдерживает страх света. Никто не видел гру при дневном свете, а из тех, кто встретился с его страшными челюстями, мало кто выжил, чтобы рассказать об этом."
+  },
+  {
+    "id": "zork2:21379",
+    "en": "There is no grue here, but I'm sure there is at least one lurking in the darkness nearby. I wouldn't let my light go out if I were you!",
+    "ru": "Здесь гру нет, но наверняка хотя бы один притаился в темноте поблизости. На вашем месте я бы не давал свету погаснуть!"
+  },
+  {
+    "id": "zork2:21462",
+    "en": "It makes no sound but is always lurking in the darkness nearby.",
+    "ru": "Он не издаёт ни звука, но всегда таится где-то рядом в темноте."
+  },
+  {
+    "id": "zork2:21512",
+    "en": "Talking to yourself is said to be a sign of impending mental collapse.",
+    "ru": "Говорят, разговоры с собой — признак надвигающегося помешательства."
+  },
+  {
+    "id": "zork2:21579",
+    "en": "Only you can do that.",
+    "ru": "Только вы можете это сделать."
+  },
+  {
+    "id": "zork2:21596",
+    "en": "You'll have to do that on your own.",
+    "ru": "С этим вам придётся справиться самостоятельно."
+  },
+  {
+    "id": "zork2:21619",
+    "en": "Auto-cannibalism is not the answer.",
+    "ru": "Поедание самого себя — не выход."
+  },
+  {
+    "id": "zork2:21663",
+    "en": "Suicide is not the answer.",
+    "ru": "Самоубийство — не выход."
+  },
+  {
+    "id": "zork2:21688",
+    "en": "Why don't you just walk like normal people?",
+    "ru": "Почему бы вам просто не идти, как обычные люди?"
+  },
+  {
+    "id": "zork2:21717",
+    "en": "How romantic!",
+    "ru": "Как романтично!"
+  },
+  {
+    "id": "zork2:21740",
+    "en": "That's difficult unless your eyes are prehensile.",
+    "ru": "Это трудно, если ваши глаза не умеют хватать предметы."
+  },
+  {
+    "id": "zork2:21780",
+    "en": "You must specify a direction to go.",
+    "ru": "Нужно указать направление."
+  },
+  {
+    "id": "zork2:21807",
+    "en": "I can't help you there....",
+    "ru": "Тут я вам не помощник..."
+  },
+  {
+    "id": "zork2:21828",
+    "en": "Not a chance.",
+    "ru": "Ни за что."
+  },
+  {
+    "id": "zork2:21844",
+    "en": "The zorkmid is the unit of currency of the Great Underground Empire.",
+    "ru": "Зоркмид — денежная единица Великой Подземной Империи."
+  },
+  {
+    "id": "zork2:21891",
+    "en": "The best way to find zorkmids is to go out and look for them.",
+    "ru": "Лучший способ найти зоркмиды — отправиться на их поиски."
+  },
+  {
+    "id": "zork2:22357",
+    "en": "It's too dark to see.",
+    "ru": "Здесь слишком темно, чтобы что-либо разглядеть."
+  },
+  {
+    "id": "zork2:22378",
+    "en": "It's not clear what you're referring to.",
+    "ru": "Непонятно, что вы имеете в виду."
+  },
+  {
+    "id": "zork2:22447",
+    "en": "other ",
+    "ru": "другой "
+  },
+  {
+    "id": "zork2:22464",
+    "en": " that you mentioned ",
+    "ru": " из упомянутых вами "
+  },
+  {
+    "id": "zork2:22488",
+    "en": "n't here.",
+    "ru": " не здесь."
+  },
+  {
+    "id": "zork2:22503",
+    "en": "There's nothing here you can take.",
+    "ru": "Здесь нечего взять."
+  },
+  {
+    "id": "zork2:22822",
+    "en": "I don't see what you are referring to.",
+    "ru": "Не вижу, о чём вы говорите."
+  },
+  {
+    "id": "zork2:23247",
+    "en": "I beg your pardon?",
+    "ru": "Простите, что?"
+  },
+  {
+    "id": "zork2:23299",
+    "en": "I can't help your clumsiness.",
+    "ru": "Я не могу исправить вашу неуклюжесть."
+  },
+  {
+    "id": "zork2:23344",
+    "en": "Sorry, you can't correct mistakes in quoted text.",
+    "ru": "Извините, исправить ошибку внутри цитаты нельзя."
+  },
+  {
+    "id": "zork2:23381",
+    "en": "Warning: only the first word after OOPS is used.",
+    "ru": "Внимание: после команды исправления используется только первое слово."
+  },
+  {
+    "id": "zork2:23513",
+    "en": "There was no word to replace!",
+    "ru": "Нет слова, которое можно заменить!"
+  },
+  {
+    "id": "zork2:23568",
+    "en": "Beg pardon?",
+    "ru": "Простите?"
+  },
+  {
+    "id": "zork2:23584",
+    "en": "It's difficult to repeat fragments.",
+    "ru": "Трудно повторить незавершённую фразу."
+  },
+  {
+    "id": "zork2:23614",
+    "en": "That would just repeat a mistake.",
+    "ru": "Так вы лишь повторите ошибку."
+  },
+  {
+    "id": "zork2:23698",
+    "en": "I couldn't understand that sentence.",
+    "ru": "Не удалось понять эту фразу."
+  },
+  {
+    "id": "zork2:24324",
+    "en": "There were too many nouns in that sentence.",
+    "ru": "В этой фразе слишком много предметов."
+  },
+  {
+    "id": "zork2:24441",
+    "en": "Please consult your manual for the correct way to talk to other people or creatures.",
+    "ru": "Правила обращения к другим людям и существам можно найти в руководстве к игре."
+  },
+  {
+    "id": "zork2:26113",
+    "en": "Nothing happens.",
+    "ru": "Ничего не происходит."
+  },
+  {
+    "id": "zork2:26124",
+    "en": "I don't know the word \"",
+    "ru": "Мне неизвестно слово «"
+  },
+  {
+    "id": "zork2:26201",
+    "en": "You used the word \"",
+    "ru": "Слово «"
+  },
+  {
+    "id": "zork2:26241",
+    "en": "\" in a way that I don't understand.",
+    "ru": "» использовано в непонятном для меня смысле."
+  },
+  {
+    "id": "zork2:26301",
+    "en": "There was no verb in that sentence!",
+    "ru": "В этой фразе нет действия!"
+  },
+  {
+    "id": "zork2:26437",
+    "en": "That sentence isn't one I recognize.",
+    "ru": "Такая фраза мне непонятна."
+  },
+  {
+    "id": "zork2:26563",
+    "en": "That question can't be answered.",
+    "ru": "На этот вопрос нельзя ответить."
+  },
+  {
+    "id": "zork2:26601",
+    "en": "What do you want to ",
+    "ru": "Что вы хотите сделать: "
+  },
+  {
+    "id": "zork2:26708",
+    "en": "\"I don't understand! What are you referring to?\"",
+    "ru": "«Не понимаю! Что вы имеете в виду?»"
+  },
+  {
+    "id": "zork2:27410",
+    "en": "your hands",
+    "ru": "ваши руки"
+  },
+  {
+    "id": "zork2:28053",
+    "en": "There seems to be a noun missing in that sentence!",
+    "ru": "Кажется, в этой фразе не хватает предмета!"
+  },
+  {
+    "id": "zork2:28173",
+    "en": "(How about the ",
+    "ru": "(Может быть, предмет "
+  },
+  {
+    "id": "zork2:28395",
+    "en": "It's too dark to see!",
+    "ru": "Слишком темно, ничего не видно!"
+  },
+  {
+    "id": "zork2:28453",
+    "en": "Which ",
+    "ru": "Какой именно предмет "
+  },
+  {
+    "id": "zork2:28515",
+    "en": " do you mean, ",
+    "ru": " вы имеете в виду: "
+  },
+  {
+    "id": "zork2:29040",
+    "en": "I don't see what you're referring to.",
+    "ru": "Я не вижу, что вы имеете в виду."
+  },
+  {
+    "id": "zork2:29148",
+    "en": "You don't have that!",
+    "ru": "У вас этого нет!"
+  },
+  {
+    "id": "zork2:29159",
+    "en": "You don't have the ",
+    "ru": "У вас нет предмета: "
+  },
+  {
+    "id": "zork2:29182",
+    "en": "(Taken)",
+    "ru": "(Взято)"
+  },
+  {
+    "id": "zork2:29246",
+    "en": "You can't use multiple ",
+    "ru": "Здесь нельзя указать несколько "
+  },
+  {
+    "id": "zork2:29266",
+    "en": "direct objects with \"",
+    "ru": "прямых дополнений с действием «"
+  },
+  {
+    "id": "zork2:29696",
+    "en": "Maximum verbosity.",
+    "ru": "Самые подробные описания."
+  },
+  {
+    "id": "zork2:29718",
+    "en": "Brief descriptions.",
+    "ru": "Краткие описания."
+  },
+  {
+    "id": "zork2:29737",
+    "en": "Superbrief descriptions.",
+    "ru": "Предельно краткие описания."
+  },
+  {
+    "id": "zork2:29769",
+    "en": "You are empty-handed.",
+    "ru": "У вас ничего нет."
+  },
+  {
+    "id": "zork2:29794",
+    "en": "Would you like to restart the game from the beginning, restore a saved game position, or end this session of the game?\n(Type RESTART, RESTORE, or QUIT):\n>",
+    "ru": "Начать игру заново, загрузить сохранённое прохождение или закончить игру?\n (Введите ЗАНОВО, ЗАГРУЗИТЬ или ВЫХОД):\n >"
+  },
+  {
+    "id": "zork2:29920",
+    "en": "Failed.",
+    "ru": "Не удалось."
+  },
+  {
+    "id": "zork2:29939",
+    "en": "Ok.",
+    "ru": "Хорошо."
+  },
+  {
+    "id": "zork2:29981",
+    "en": "Do you wish to leave the game? (Y is affirmative): ",
+    "ru": "Вы хотите закончить игру? (Д или Y — да): "
+  },
+  {
+    "id": "zork2:30038",
+    "en": "Do you wish to restart? (Y is affirmative): ",
+    "ru": "Вы хотите начать заново? (Д или Y — да): "
+  },
+  {
+    "id": "zork2:30079",
+    "en": "Restarting.",
+    "ru": "Начинаем заново."
+  },
+  {
+    "id": "zork2:30151",
+    "en": "Here begins a transcript of interaction with",
+    "ru": "Начало записи прохождения игры"
+  },
+  {
+    "id": "zork2:30190",
+    "en": "Here ends a transcript of interaction with",
+    "ru": "Конец записи прохождения игры"
+  },
+  {
+    "id": "zork2:30244",
+    "en": "ZORK II: The Wizard of Frobozz\nInfocom interactive fiction - a fantasy story\nCopyright (c) 1981, 1982, 1983, 1986",
+    "ru": "ЗОРК II: Волшебник Фробозза\n Интерактивная история Infocom — приключение в мире фэнтези\n Авторское право (c) 1981, 1982, 1983, 1986"
+  },
+  {
+    "id": "zork2:30335",
+    "en": " Infocom, Inc. All rights reserved.",
+    "ru": " Infocom, Inc. Все права защищены."
+  },
+  {
+    "id": "zork2:30363",
+    "en": "ZORK is a registered trademark of Infocom, Inc.\nRelease ",
+    "ru": "ЗОРК — зарегистрированный товарный знак Infocom, Inc.\n Выпуск "
+  },
+  {
+    "id": "zork2:30419",
+    "en": " / Serial number ",
+    "ru": " / Серийный номер "
+  },
+  {
+    "id": "zork2:30454",
+    "en": "Verifying disk...",
+    "ru": "Проверка диска..."
+  },
+  {
+    "id": "zork2:30472",
+    "en": "The disk is correct.",
+    "ru": "Диск исправен."
+  },
+  {
+    "id": "zork2:30486",
+    "en": "** Disk Failure **",
+    "ru": "** Ошибка диска **"
+  },
+  {
+    "id": "zork2:30520",
+    "en": "Illegal call to #RND.",
+    "ru": "Недопустимый вызов функции СЛУЧАЙНОЕ."
+  },
+  {
+    "id": "zork2:30562",
+    "en": "A hollow voice says \"Fool.\"",
+    "ru": "Глухой голос произносит: «Глупец»."
+  },
+  {
+    "id": "zork2:30598",
+    "en": "He's wide awake, or haven't you noticed...",
+    "ru": "Он и так не спит. Разве вы не заметили?.."
+  },
+  {
+    "id": "zork2:30636",
+    "en": " isn't sleeping.",
+    "ru": " — сейчас не спит."
+  },
+  {
+    "id": "zork2:30650",
+    "en": "Nobody seems to be awaiting your answer.",
+    "ru": "Похоже, никто не ждёт вашего ответа."
+  },
+  {
+    "id": "zork2:30686",
+    "en": "I've known strange people, but fighting a ",
+    "ru": "Странных людей я повидал немало, но драться с таким противником: "
+  },
+  {
+    "id": "zork2:30727",
+    "en": "Trying to attack a ",
+    "ru": "Нападать без оружия на противника: "
+  },
+  {
+    "id": "zork2:30744",
+    "en": " with your bare hands is suicidal.",
+    "ru": " — верное самоубийство."
+  },
+  {
+    "id": "zork2:30767",
+    "en": "You aren't even holding the ",
+    "ru": "У вас в руках даже нет этого предмета: "
+  },
+  {
+    "id": "zork2:30795",
+    "en": "Trying to attack the ",
+    "ru": "Атаковать противника: "
+  },
+  {
+    "id": "zork2:30812",
+    "en": " with a ",
+    "ru": " при помощи предмета: "
+  },
+  {
+    "id": "zork2:30819",
+    "en": " is suicidal.",
+    "ru": " — верное самоубийство."
+  },
+  {
+    "id": "zork2:30830",
+    "en": "You can't.",
+    "ru": "Не получится."
+  },
+  {
+    "id": "zork2:30840",
+    "en": "Sorry, my memory is poor. Please give a direction.",
+    "ru": "Простите, у меня плохая память. Укажите направление."
+  },
+  {
+    "id": "zork2:30878",
+    "en": "You can't blast anything by using words.",
+    "ru": "Одними словами ничего не взорвёшь."
+  },
+  {
+    "id": "zork2:30930",
+    "en": " must be on the ground to be boarded.",
+    "ru": " — сначала нужно положить на землю, чтобы сесть внутрь."
+  },
+  {
+    "id": "zork2:30960",
+    "en": "You are already in the ",
+    "ru": "Вы уже внутри: "
+  },
+  {
+    "id": "zork2:30991",
+    "en": "You have a theory on how to board a ",
+    "ru": "И как, по-вашему, можно сесть в этот предмет: "
+  },
+  {
+    "id": "zork2:31014",
+    "en": ", perhaps?",
+    "ru": ", интересно?"
+  },
+  {
+    "id": "zork2:31030",
+    "en": "You are now in the ",
+    "ru": "Теперь вы внутри: "
+  },
+  {
+    "id": "zork2:31070",
+    "en": "If you wish, but heaven only knows why.",
+    "ru": "Как хотите, хотя одному небу известно зачем."
+  },
+  {
+    "id": "zork2:31098",
+    "en": "Bug? Not in a flawless program like this! (Cough, cough).",
+    "ru": "Ошибка? В такой безупречной программе?! Кхм-кхм."
+  },
+  {
+    "id": "zork2:31142",
+    "en": "You didn't say with what!",
+    "ru": "Вы не сказали, чем!"
+  },
+  {
+    "id": "zork2:31177",
+    "en": "With a ",
+    "ru": "С помощью предмета: "
+  },
+  {
+    "id": "zork2:31232",
+    "en": " catches fire. Unfortunately, you were ",
+    "ru": " — загорается. К несчастью, в тот момент вы "
+  },
+  {
+    "id": "zork2:31269",
+    "en": "holding",
+    "ru": "держали"
+  },
+  {
+    "id": "zork2:31295",
+    "en": " catches fire and is consumed.",
+    "ru": " — загорается и сгорает дотла."
+  },
+  {
+    "id": "zork2:31316",
+    "en": "You can't burn a ",
+    "ru": "Не получится сжечь этот предмет: "
+  },
+  {
+    "id": "zork2:31332",
+    "en": "Preposterous!",
+    "ru": "Нелепость!"
+  },
+  {
+    "id": "zork2:31376",
+    "en": "You can't climb onto the ",
+    "ru": "Вы не можете забраться на этот предмет: "
+  },
+  {
+    "id": "zork2:31472",
+    "en": "n't lead ",
+    "ru": "не служит путём "
+  },
+  {
+    "id": "zork2:31496",
+    "en": "ward.",
+    "ru": "."
+  },
+  {
+    "id": "zork2:31530",
+    "en": "Climbing the walls is to no avail.",
+    "ru": "Лазать по стенам бесполезно."
+  },
+  {
+    "id": "zork2:31559",
+    "en": "There are no climbable trees here.",
+    "ru": "Здесь нет деревьев, на которые можно забраться."
+  },
+  {
+    "id": "zork2:31584",
+    "en": "You can't go that way.",
+    "ru": "Туда не пройти."
+  },
+  {
+    "id": "zork2:31595",
+    "en": "You can't do that!",
+    "ru": "Вы не можете этого сделать!"
+  },
+  {
+    "id": "zork2:31614",
+    "en": "You must tell me how to do that to a ",
+    "ru": "Объясните, как именно вы хотите воздействовать на предмет: "
+  },
+  {
+    "id": "zork2:31659",
+    "en": "Closed.",
+    "ru": "Закрыто."
+  },
+  {
+    "id": "zork2:31679",
+    "en": "It is now pitch black.",
+    "ru": "Наступила кромешная тьма."
+  },
+  {
+    "id": "zork2:31694",
+    "en": "It is already closed.",
+    "ru": "Уже закрыто."
+  },
+  {
+    "id": "zork2:31698",
+    "en": "closed.",
+    "ru": "закрыта."
+  },
+  {
+    "id": "zork2:31721",
+    "en": " is now closed.",
+    "ru": " — теперь закрыто."
+  },
+  {
+    "id": "zork2:31743",
+    "en": "You cannot close that.",
+    "ru": "Закрыть это нельзя."
+  },
+  {
+    "id": "zork2:31765",
+    "en": " pays no attention.",
+    "ru": " — не обращает внимания."
+  },
+  {
+    "id": "zork2:31780",
+    "en": "You cannot talk to that!",
+    "ru": "С этим не поговоришь!"
+  },
+  {
+    "id": "zork2:31796",
+    "en": "Well, for one, you are playing Zork...",
+    "ru": "Ну, начнём с того, что вы играете в Зорк..."
+  },
+  {
+    "id": "zork2:31823",
+    "en": "You have lost your mind.",
+    "ru": "Вы потеряли рассудок."
+  },
+  {
+    "id": "zork2:31838",
+    "en": "You can't cross that!",
+    "ru": "Через это не перебраться!"
+  },
+  {
+    "id": "zork2:31857",
+    "en": "Insults of this nature won't help you.",
+    "ru": "Подобные оскорбления вам не помогут."
+  },
+  {
+    "id": "zork2:31884",
+    "en": "What a loony!",
+    "ru": "Ну и чудак!"
+  },
+  {
+    "id": "zork2:31895",
+    "en": "Such language in a high-class establishment like this!",
+    "ru": "И такие выражения в столь приличном заведении!"
+  },
+  {
+    "id": "zork2:31961",
+    "en": "Not a bright idea, especially since you're in it.",
+    "ru": "Не лучшая мысль, особенно пока вы внутри."
+  },
+  {
+    "id": "zork2:32002",
+    "en": "Your skillful ",
+    "ru": "Ваше искусное владение предметом: "
+  },
+  {
+    "id": "zork2:32013",
+    "en": "smanship slices the ",
+    "ru": "позволяет изрубить предмет: "
+  },
+  {
+    "id": "zork2:32028",
+    "en": " into innumerable slivers which blow away.",
+    "ru": " в мельчайшие щепки, которые уносит ветер."
+  },
+  {
+    "id": "zork2:32057",
+    "en": "The \"cutting edge\" of a ",
+    "ru": "Режущая кромка предмета: "
+  },
+  {
+    "id": "zork2:32076",
+    "en": " is hardly adequate.",
+    "ru": " едва ли годится для этого."
+  },
+  {
+    "id": "zork2:32091",
+    "en": "Strange concept, cutting the ",
+    "ru": "Странная идея — резать этот предмет: "
+  },
+  {
+    "id": "zork2:32122",
+    "en": "Come on, now!",
+    "ru": "Ну что вы!"
+  },
+  {
+    "id": "zork2:32144",
+    "en": "Digging with the ",
+    "ru": "Копать при помощи предмета: "
+  },
+  {
+    "id": "zork2:32157",
+    "en": " is slow and tedious.",
+    "ru": " — долго и утомительно."
+  },
+  {
+    "id": "zork2:32172",
+    "en": "Digging with a ",
+    "ru": "Копать при помощи предмета: "
+  },
+  {
+    "id": "zork2:32185",
+    "en": " is silly.",
+    "ru": " — глупо."
+  },
+  {
+    "id": "zork2:32225",
+    "en": "You're not in that!",
+    "ru": "Вы не внутри!"
+  },
+  {
+    "id": "zork2:32245",
+    "en": "You are on your own feet again.",
+    "ru": "Вы снова стоите на ногах."
+  },
+  {
+    "id": "zork2:32267",
+    "en": "You realize that getting out here would be fatal.",
+    "ru": "Вы понимаете, что высадка здесь будет смертельной."
+  },
+  {
+    "id": "zork2:32346",
+    "en": " seems stronger now.",
+    "ru": " — теперь, похоже, сил прибавилось."
+  },
+  {
+    "id": "zork2:32370",
+    "en": " no longer appears clumsy.",
+    "ru": " — больше не выглядит неуклюже."
+  },
+  {
+    "id": "zork2:32396",
+    "en": " no longer appears afraid.",
+    "ru": " — больше не выглядит испуганно."
+  },
+  {
+    "id": "zork2:32422",
+    "en": " moves again.",
+    "ru": " — снова движется."
+  },
+  {
+    "id": "zork2:32444",
+    "en": " stops swaying.",
+    "ru": " — больше не шатается."
+  },
+  {
+    "id": "zork2:32468",
+    "en": " appears more peaceful.",
+    "ru": " — выглядит спокойнее."
+  },
+  {
+    "id": "zork2:32492",
+    "en": " sinks to the ground.",
+    "ru": " — опускается на землю."
+  },
+  {
+    "id": "zork2:32513",
+    "en": "The sweet smell has dispersed.",
+    "ru": "Сладкий запах рассеялся."
+  },
+  {
+    "id": "zork2:32542",
+    "en": "How peculiar!",
+    "ru": "Как странно!"
+  },
+  {
+    "id": "zork2:32578",
+    "en": "Dropped.",
+    "ru": "Брошено."
+  },
+  {
+    "id": "zork2:32625",
+    "en": "You're not holding that.",
+    "ru": "У вас этого нет."
+  },
+  {
+    "id": "zork2:32650",
+    "en": "How can you drink that?",
+    "ru": "Как вы собираетесь это пить?"
+  },
+  {
+    "id": "zork2:32668",
+    "en": "Thank you very much. It really hit the spot.",
+    "ru": "Большое спасибо. Как раз то, что нужно."
+  },
+  {
+    "id": "zork2:32750",
+    "en": "There isn't any water here.",
+    "ru": "Здесь нет воды."
+  },
+  {
+    "id": "zork2:32776",
+    "en": "You have to be holding the ",
+    "ru": "Нужно взять в руки предмет: "
+  },
+  {
+    "id": "zork2:32791",
+    "en": " first.",
+    "ru": " — сначала."
+  },
+  {
+    "id": "zork2:32802",
+    "en": "You'll have to open the ",
+    "ru": "Нужно открыть предмет: "
+  },
+  {
+    "id": "zork2:32838",
+    "en": "I don't think that the ",
+    "ru": "Сомневаюсь, что вам понравится предмет: "
+  },
+  {
+    "id": "zork2:32851",
+    "en": " would agree with you.",
+    "ru": " в качестве угощения."
+  },
+  {
+    "id": "zork2:32886",
+    "en": "Thank you very much. I was rather thirsty (from all this talking, probably).",
+    "ru": "Большое спасибо. Я изрядно захотел пить — наверное, от всей этой болтовни."
+  },
+  {
+    "id": "zork2:32942",
+    "en": "echo echo ...",
+    "ru": "эхо эхо ..."
+  },
+  {
+    "id": "zork2:32969",
+    "en": "You must be more specific.",
+    "ru": "Выразитесь точнее."
+  },
+  {
+    "id": "zork2:33021",
+    "en": "The wand stops glowing, but there is no other obvious effect.",
+    "ru": "Палочка перестаёт светиться, но других заметных изменений нет."
+  },
+  {
+    "id": "zork2:33056",
+    "en": "That might have done something, but it's hard to tell with a ",
+    "ru": "Возможно, что-то и произошло, но с таким предметом трудно судить: "
+  },
+  {
+    "id": "zork2:33104",
+    "en": "A strong odor of chocolate permeates the room.",
+    "ru": "Комнату наполняет сильный запах шоколада."
+  },
+  {
+    "id": "zork2:33153",
+    "en": " begins to glow.",
+    "ru": " — начинает светиться."
+  },
+  {
+    "id": "zork2:33188",
+    "en": "Filched!",
+    "ru": "Стащено!"
+  },
+  {
+    "id": "zork2:33197",
+    "en": "You can't filch the ",
+    "ru": "Не получится стащить предмет: "
+  },
+  {
+    "id": "zork2:33237",
+    "en": " floats serenely in midair.",
+    "ru": " — безмятежно парит в воздухе."
+  },
+  {
+    "id": "zork2:33280",
+    "en": " goes up in a puff of smoke.",
+    "ru": " — исчезает в клубах дыма."
+  },
+  {
+    "id": "zork2:33302",
+    "en": "The wand stops glowing, but there is no other apparent effect.",
+    "ru": "Палочка перестаёт светиться, но других видимых изменений нет."
+  },
+  {
+    "id": "zork2:33381",
+    "en": "You are left in the dark...",
+    "ru": "Вы остаётесь в темноте..."
+  },
+  {
+    "id": "zork2:33437",
+    "en": "There's nothing special about the ",
+    "ru": "Ничего особенного в этом предмете нет: "
+  },
+  {
+    "id": "zork2:33508",
+    "en": "What a bizarre concept!",
+    "ru": "Какая причудливая идея!"
+  },
+  {
+    "id": "zork2:33582",
+    "en": "There is nothing to fill it with.",
+    "ru": "Наполнить нечем."
+  },
+  {
+    "id": "zork2:33654",
+    "en": "There's nothing to fill it with.",
+    "ru": "Наполнить нечем."
+  },
+  {
+    "id": "zork2:33673",
+    "en": "You may know how to do that, but I don't.",
+    "ru": "Может, вы и знаете, как это сделать, но я — нет."
+  },
+  {
+    "id": "zork2:33711",
+    "en": "Within six feet of your head, assuming you haven't left that somewhere.",
+    "ru": "Не дальше пары метров от вашей головы — если только вы не забыли её где-нибудь."
+  },
+  {
+    "id": "zork2:33758",
+    "en": "You're around here somewhere...",
+    "ru": "Вы где-то здесь..."
+  },
+  {
+    "id": "zork2:33781",
+    "en": "You find it.",
+    "ru": "Вот и нашлось."
+  },
+  {
+    "id": "zork2:33794",
+    "en": "You have it.",
+    "ru": "Это у вас."
+  },
+  {
+    "id": "zork2:33819",
+    "en": "It's right here.",
+    "ru": "Это прямо здесь."
+  },
+  {
+    "id": "zork2:33841",
+    "en": " has it.",
+    "ru": " — держит это у себя."
+  },
+  {
+    "id": "zork2:33852",
+    "en": "It's on the ",
+    "ru": "Это лежит на предмете: "
+  },
+  {
+    "id": "zork2:33870",
+    "en": "It's in the ",
+    "ru": "Это находится внутри: "
+  },
+  {
+    "id": "zork2:33884",
+    "en": "Beats me.",
+    "ru": "Понятия не имею."
+  },
+  {
+    "id": "zork2:33894",
+    "en": "You're nuts!",
+    "ru": "Вы ненормальный!"
+  },
+  {
+    "id": "zork2:33906",
+    "en": "The FROBOZZ Corporation created, owns, and operates this dungeon.",
+    "ru": "Корпорация ФРОБОЗЗ создала это подземелье, владеет им и управляет."
+  },
+  {
+    "id": "zork2:33944",
+    "en": "dungeon.",
+    "ru": "подземелье."
+  },
+  {
+    "id": "zork2:33961",
+    "en": "That's easy for you to say since you don't even have the ",
+    "ru": "Легко вам говорить, ведь у вас даже нет предмета: "
+  },
+  {
+    "id": "zork2:34002",
+    "en": "You can't give a ",
+    "ru": "Не получится отдать предмет: "
+  },
+  {
+    "id": "zork2:34013",
+    "en": " to a ",
+    "ru": " такому получателю: "
+  },
+  {
+    "id": "zork2:34028",
+    "en": " refuses it politely.",
+    "ru": " — вежливо отказывается."
+  },
+  {
+    "id": "zork2:34044",
+    "en": "Bizarre!",
+    "ru": "Причудливо!"
+  },
+  {
+    "id": "zork2:34067",
+    "en": " bows his head to you in greeting.",
+    "ru": " — приветствует вас поклоном."
+  },
+  {
+    "id": "zork2:34088",
+    "en": "It's a well known fact that only schizophrenics say \"Hello\" to a ",
+    "ru": "Всем известно: только безумцы здороваются с таким предметом: "
+  },
+  {
+    "id": "zork2:34177",
+    "en": "The wand glows very brightly for a moment.",
+    "ru": "На мгновение палочка вспыхивает очень ярко."
+  },
+  {
+    "id": "zork2:34237",
+    "en": "The incantation echoes back faintly, but nothing else happens.",
+    "ru": "Заклинание едва слышно отзывается эхом, но больше ничего не происходит."
+  },
+  {
+    "id": "zork2:34284",
+    "en": "How can you inflate that?",
+    "ru": "Как вы собираетесь это надуть?"
+  },
+  {
+    "id": "zork2:34310",
+    "en": "I'd sooner kiss a pig.",
+    "ru": "Я бы скорее поцеловал свинью."
+  },
+  {
+    "id": "zork2:34334",
+    "en": "Nobody's home.",
+    "ru": "Никого нет дома."
+  },
+  {
+    "id": "zork2:34347",
+    "en": "Why knock on a ",
+    "ru": "Зачем стучать в этот предмет: "
+  },
+  {
+    "id": "zork2:34373",
+    "en": "It is already off.",
+    "ru": "Уже выключено."
+  },
+  {
+    "id": "zork2:34399",
+    "en": " is now off.",
+    "ru": " — теперь выключено."
+  },
+  {
+    "id": "zork2:34429",
+    "en": "You can't turn that off.",
+    "ru": "Это нельзя выключить."
+  },
+  {
+    "id": "zork2:34452",
+    "en": "It is already on.",
+    "ru": "Уже включено."
+  },
+  {
+    "id": "zork2:34469",
+    "en": " is now on.",
+    "ru": " — теперь включено."
+  },
+  {
+    "id": "zork2:34499",
+    "en": "If you wish to burn the ",
+    "ru": "Если хотите поджечь предмет: "
+  },
+  {
+    "id": "zork2:34516",
+    "en": ", you should say so.",
+    "ru": ", так и скажите."
+  },
+  {
+    "id": "zork2:34531",
+    "en": "You can't turn that on.",
+    "ru": "Это нельзя включить."
+  },
+  {
+    "id": "zork2:34548",
+    "en": "You can't launch that by saying \"launch\"!",
+    "ru": "Одним словом «спустить» это на воду не спустишь!"
+  },
+  {
+    "id": "zork2:34573",
+    "en": "That's pretty weird.",
+    "ru": "Довольно странно."
+  },
+  {
+    "id": "zork2:34592",
+    "en": "Getting tired?",
+    "ru": "Устали?"
+  },
+  {
+    "id": "zork2:34626",
+    "en": " is too big to jump over.",
+    "ru": " — слишком велико, чтобы перепрыгнуть."
+  },
+  {
+    "id": "zork2:34649",
+    "en": "That would be a good trick.",
+    "ru": "Вот это был бы трюк."
+  },
+  {
+    "id": "zork2:34695",
+    "en": "This was not a very safe place to try jumping.",
+    "ru": "Для прыжков вы выбрали не самое безопасное место."
+  },
+  {
+    "id": "zork2:34771",
+    "en": " makes no sound.",
+    "ru": " — не издаёт ни звука."
+  },
+  {
+    "id": "zork2:34786",
+    "en": "It doesn't seem to work.",
+    "ru": "Кажется, это не работает."
+  },
+  {
+    "id": "zork2:34818",
+    "en": "There is nothing behind the ",
+    "ru": "За этим предметом ничего нет: "
+  },
+  {
+    "id": "zork2:34849",
+    "en": " is open, but I can't tell what's beyond it.",
+    "ru": " — открыто, но что за ним, не видно."
+  },
+  {
+    "id": "zork2:34884",
+    "en": " is closed.",
+    "ru": " — закрыто."
+  },
+  {
+    "id": "zork2:34904",
+    "en": "There is nothing special to be seen.",
+    "ru": "Ничего особенного не видно."
+  },
+  {
+    "id": "zork2:34956",
+    "en": " is empty.",
+    "ru": " — внутри пусто."
+  },
+  {
+    "id": "zork2:34979",
+    "en": "You can't look inside a ",
+    "ru": "Нельзя заглянуть внутрь такого предмета: "
+  },
+  {
+    "id": "zork2:35010",
+    "en": "Look on a ",
+    "ru": "Посмотреть поверх предмета: "
+  },
+  {
+    "id": "zork2:35028",
+    "en": "There is nothing but dust there.",
+    "ru": "Там нет ничего, кроме пыли."
+  },
+  {
+    "id": "zork2:35052",
+    "en": "You can't do that.",
+    "ru": "Вы не можете этого сделать."
+  },
+  {
+    "id": "zork2:35062",
+    "en": "It's not clear that a ",
+    "ru": "Неясно, можно ли расплавить предмет: "
+  },
+  {
+    "id": "zork2:35079",
+    "en": " can be melted.",
+    "ru": " подобным образом."
+  },
+  {
+    "id": "zork2:35101",
+    "en": "You aren't an accomplished enough juggler.",
+    "ru": "Вы недостаточно искусный жонглёр."
+  },
+  {
+    "id": "zork2:35136",
+    "en": "Moving the ",
+    "ru": "Перемещение предмета: "
+  },
+  {
+    "id": "zork2:35147",
+    "en": " reveals nothing.",
+    "ru": " ничего не открывает."
+  },
+  {
+    "id": "zork2:35160",
+    "en": "You can't move the ",
+    "ru": "Не получится сдвинуть этот предмет: "
+  },
+  {
+    "id": "zork2:35176",
+    "en": "You'll have to speak up if you expect me to hear you!",
+    "ru": "Говорите громче, если хотите, чтобы я вас услышал!"
+  },
+  {
+    "id": "zork2:35227",
+    "en": "Trying to destroy the ",
+    "ru": "Пытаться уничтожить предмет: "
+  },
+  {
+    "id": "zork2:35250",
+    "en": "your bare hands",
+    "ru": "голых рук"
+  },
+  {
+    "id": "zork2:35267",
+    "en": " is futile.",
+    "ru": " — бесполезно."
+  },
+  {
+    "id": "zork2:35290",
+    "en": "Nice try.",
+    "ru": "Хорошая попытка."
+  },
+  {
+    "id": "zork2:35308",
+    "en": "Wasn't he a sailor?",
+    "ru": "Разве он не был моряком?"
+  },
+  {
+    "id": "zork2:35326",
+    "en": "You probably put spinach in your gas tank, too.",
+    "ru": "Вы, наверное, и в бензобак шпинат кладёте."
+  },
+  {
+    "id": "zork2:35373",
+    "en": "It is already open.",
+    "ru": "Уже открыто."
+  },
+  {
+    "id": "zork2:35377",
+    "en": "open.",
+    "ru": "открыто."
+  },
+  {
+    "id": "zork2:35396",
+    "en": "Opened.",
+    "ru": "Открыто."
+  },
+  {
+    "id": "zork2:35427",
+    "en": " opens.",
+    "ru": " — открывается."
+  },
+  {
+    "id": "zork2:35439",
+    "en": "Opening the ",
+    "ru": "Открываете предмет: "
+  },
+  {
+    "id": "zork2:35450",
+    "en": " reveals ",
+    "ru": " и обнаруживаете "
+  },
+  {
+    "id": "zork2:35553",
+    "en": "Huh?",
+    "ru": "Что?"
+  },
+  {
+    "id": "zork2:35560",
+    "en": "You can't pick that.",
+    "ru": "Это нельзя взломать."
+  },
+  {
+    "id": "zork2:35577",
+    "en": "You become so engrossed in the role of the ",
+    "ru": "Вы так увлекаетесь ролью персонажа: "
+  },
+  {
+    "id": "zork2:35604",
+    "en": " that you kill yourself, just as he might have done!",
+    "ru": ", что убиваете себя — как, вероятно, сделал бы и он!"
+  },
+  {
+    "id": "zork2:35644",
+    "en": "That's silly!",
+    "ru": "Это глупо!"
+  },
+  {
+    "id": "zork2:35658",
+    "en": "This has no effect.",
+    "ru": "Никакого эффекта."
+  },
+  {
+    "id": "zork2:35694",
+    "en": " is extinguished.",
+    "ru": " — пламя погасло."
+  },
+  {
+    "id": "zork2:35722",
+    "en": "The water spills over the ",
+    "ru": "Вода проливается на предмет: "
+  },
+  {
+    "id": "zork2:35741",
+    "en": ", to the floor, and evaporates.",
+    "ru": ", стекает на пол и испаряется."
+  },
+  {
+    "id": "zork2:35768",
+    "en": "You can't pour that.",
+    "ru": "Это нельзя вылить."
+  },
+  {
+    "id": "zork2:35788",
+    "en": "If you pray enough, your prayers may be answered.",
+    "ru": "Если усердно молиться, ваши молитвы могут быть услышаны."
+  },
+  {
+    "id": "zork2:35836",
+    "en": "It's really not clear how.",
+    "ru": "Совершенно неясно, как."
+  },
+  {
+    "id": "zork2:35866",
+    "en": "You can't push things to that.",
+    "ru": "Нельзя толкать вещи в эту сторону."
+  },
+  {
+    "id": "zork2:35876",
+    "en": " to that.",
+    "ru": " к этому."
+  },
+  {
+    "id": "zork2:35939",
+    "en": " isn't open.",
+    "ru": " — не открыто."
+  },
+  {
+    "id": "zork2:35962",
+    "en": "How can you do that?",
+    "ru": "Как вы собираетесь это сделать?"
+  },
+  {
+    "id": "zork2:35984",
+    "en": " is already in the ",
+    "ru": " — уже находится внутри: "
+  },
+  {
+    "id": "zork2:36028",
+    "en": "There's no room.",
+    "ru": "Нет места."
+  },
+  {
+    "id": "zork2:36093",
+    "en": "Done.",
+    "ru": "Готово."
+  },
+  {
+    "id": "zork2:36102",
+    "en": "That hiding place is too obvious.",
+    "ru": "Это слишком очевидный тайник."
+  },
+  {
+    "id": "zork2:36148",
+    "en": "There's no good surface on the ",
+    "ru": "Нет подходящей поверхности у предмета: "
+  },
+  {
+    "id": "zork2:36194",
+    "en": "What a (ahem!) strange idea.",
+    "ru": "Какая, кхм, странная мысль."
+  },
+  {
+    "id": "zork2:36221",
+    "en": "It is impossible to read in the dark.",
+    "ru": "В темноте читать невозможно."
+  },
+  {
+    "id": "zork2:36251",
+    "en": "How does one look through a ",
+    "ru": "Как можно смотреть сквозь такой предмет: "
+  },
+  {
+    "id": "zork2:36278",
+    "en": "How does one read a ",
+    "ru": "Как можно читать такой предмет: "
+  },
+  {
+    "id": "zork2:36318",
+    "en": "It could very well be too late!",
+    "ru": "Вполне возможно, уже слишком поздно!"
+  },
+  {
+    "id": "zork2:36338",
+    "en": "It is hardly likely that the ",
+    "ru": "Едва ли это интересно существу: "
+  },
+  {
+    "id": "zork2:36357",
+    "en": " is interested.",
+    "ru": " хоть сколько-нибудь."
+  },
+  {
+    "id": "zork2:36378",
+    "en": "How, exactly, can you ring that?",
+    "ru": "И как именно вы собираетесь в это звонить?"
+  },
+  {
+    "id": "zork2:36435",
+    "en": "You must address the ",
+    "ru": "Нужно обратиться к собеседнику: "
+  },
+  {
+    "id": "zork2:36450",
+    "en": " directly.",
+    "ru": " напрямую."
+  },
+  {
+    "id": "zork2:36488",
+    "en": "Talking to yourself is a sign of impending mental collapse.",
+    "ru": "Разговоры с собой — признак надвигающегося помешательства."
+  },
+  {
+    "id": "zork2:36530",
+    "en": "You find nothing unusual.",
+    "ru": "Ничего необычного не обнаружено."
+  },
+  {
+    "id": "zork2:36548",
+    "en": "Why would you send for the ",
+    "ru": "Зачем вам вызывать этот предмет: "
+  },
+  {
+    "id": "zork2:36566",
+    "en": "That doesn't make sends.",
+    "ru": "Такая посылка лишена смысла."
+  },
+  {
+    "id": "zork2:36592",
+    "en": "Foo!",
+    "ru": "Фу!"
+  },
+  {
+    "id": "zork2:36602",
+    "en": "This seems to have no effect.",
+    "ru": "Похоже, никакого эффекта."
+  },
+  {
+    "id": "zork2:36621",
+    "en": "You can't take it; thus, you can't shake it!",
+    "ru": "Это нельзя взять, а значит, и потрясти не получится!"
+  },
+  {
+    "id": "zork2:36665",
+    "en": "The contents of the ",
+    "ru": "Содержимое предмета: "
+  },
+  {
+    "id": "zork2:36689",
+    "en": "out and disappears",
+    "ru": "наружу и исчезает"
+  },
+  {
+    "id": "zork2:36697",
+    "en": "to the ground",
+    "ru": "на землю"
+  },
+  {
+    "id": "zork2:36709",
+    "en": "Shaken.",
+    "ru": "Встряхнуто."
+  },
+  {
+    "id": "zork2:36720",
+    "en": "It sounds like there is something inside the ",
+    "ru": "Похоже, что-то есть внутри предмета: "
+  },
+  {
+    "id": "zork2:36749",
+    "en": " sounds empty.",
+    "ru": " — судя по звуку, пусто."
+  },
+  {
+    "id": "zork2:36820",
+    "en": "It smells like a ",
+    "ru": "Пахнет как предмет: "
+  },
+  {
+    "id": "zork2:36838",
+    "en": "You can't spin that!",
+    "ru": "Это нельзя раскрутить!"
+  },
+  {
+    "id": "zork2:36865",
+    "en": " does not understand this.",
+    "ru": " — не понимает этого."
+  },
+  {
+    "id": "zork2:36885",
+    "en": "How singularly useless.",
+    "ru": "Как исключительно бесполезно."
+  },
+  {
+    "id": "zork2:36938",
+    "en": "No doubt you propose to stab the ",
+    "ru": "Вы, конечно, собираетесь заколоть противника: "
+  },
+  {
+    "id": "zork2:36961",
+    "en": " with your pinky?",
+    "ru": " мизинцем?"
+  },
+  {
+    "id": "zork2:36990",
+    "en": "You are already standing, I think.",
+    "ru": "По-моему, вы уже стоите."
+  },
+  {
+    "id": "zork2:37010",
+    "en": "You will be lost without me!",
+    "ru": "Без меня вы пропадёте!"
+  },
+  {
+    "id": "zork2:37033",
+    "en": "Since you aren't versed in hand-to-hand combat, you'd better attack the ",
+    "ru": "Раз уж вы не мастер рукопашного боя, лучше атаковать противника: "
+  },
+  {
+    "id": "zork2:37084",
+    "en": " with a weapon.",
+    "ru": " с оружием в руках."
+  },
+  {
+    "id": "zork2:37114",
+    "en": "Swimming isn't usually allowed in the ",
+    "ru": "Плавать обычно запрещено в "
+  },
+  {
+    "id": "zork2:37172",
+    "en": "Go jump in a lake!",
+    "ru": "Да прыгните вы в озеро!"
+  },
+  {
+    "id": "zork2:37191",
+    "en": "Whoosh!",
+    "ru": "Вжух!"
+  },
+  {
+    "id": "zork2:37216",
+    "en": "You are already wearing it.",
+    "ru": "Это уже на вас."
+  },
+  {
+    "id": "zork2:37229",
+    "en": "You already have that!",
+    "ru": "Это уже у вас!"
+  },
+  {
+    "id": "zork2:37252",
+    "en": "You can't reach something that's inside a closed container.",
+    "ru": "Не получится достать то, что находится в закрытом вместилище."
+  },
+  {
+    "id": "zork2:37314",
+    "en": " isn't in the ",
+    "ru": " — не находится внутри: "
+  },
+  {
+    "id": "zork2:37339",
+    "en": "You're inside of it!",
+    "ru": "Вы внутри!"
+  },
+  {
+    "id": "zork2:37371",
+    "en": "You are now wearing the ",
+    "ru": "Теперь на вас: "
+  },
+  {
+    "id": "zork2:37389",
+    "en": "Taken.",
+    "ru": "Взято."
+  },
+  {
+    "id": "zork2:37419",
+    "en": " pauses for a moment, perhaps thinking that you should reread the manual.",
+    "ru": " — замирает на мгновение, вероятно, подумав, что вам стоило бы перечитать руководство."
+  },
+  {
+    "id": "zork2:37464",
+    "en": "You can't talk to the ",
+    "ru": "Нельзя поговорить с таким предметом: "
+  },
+  {
+    "id": "zork2:37622",
+    "en": "You can't go more than part way through the curtain.",
+    "ru": "Сквозь занавес удаётся пройти лишь частично."
+  },
+  {
+    "id": "zork2:37649",
+    "en": "You hit your head against the ",
+    "ru": "При этой попытке вы ударяетесь головой о предмет: "
+  },
+  {
+    "id": "zork2:37668",
+    "en": " as you attempt this feat.",
+    "ru": " со всего размаху."
+  },
+  {
+    "id": "zork2:37687",
+    "en": "That would involve quite a contortion!",
+    "ru": "Для этого пришлось бы изрядно извернуться!"
+  },
+  {
+    "id": "zork2:37737",
+    "en": "A terrific throw! The ",
+    "ru": "Отличный бросок! Предмет: "
+  },
+  {
+    "id": "zork2:37777",
+    "en": " ducks as the ",
+    "ru": " — пригибается, пока предмет: "
+  },
+  {
+    "id": "zork2:37788",
+    "en": " flies by and crashes to the ground.",
+    "ru": " пролетает мимо и с грохотом падает на землю."
+  },
+  {
+    "id": "zork2:37811",
+    "en": "Thrown.",
+    "ru": "Брошено."
+  },
+  {
+    "id": "zork2:37824",
+    "en": "You can't throw anything off of that!",
+    "ru": "С этого ничего не сбросить!"
+  },
+  {
+    "id": "zork2:37850",
+    "en": "You can't tie anything to yourself.",
+    "ru": "Нельзя ничего привязать к себе."
+  },
+  {
+    "id": "zork2:37871",
+    "en": "You can't tie the ",
+    "ru": "Не получится привязать предмет: "
+  },
+  {
+    "id": "zork2:37890",
+    "en": "You could certainly never tie it with that!",
+    "ru": "Этим точно ничего не привязать!"
+  },
+  {
+    "id": "zork2:37948",
+    "en": "Your bare hands don't appear to be enough.",
+    "ru": "Голых рук, похоже, недостаточно."
+  },
+  {
+    "id": "zork2:37975",
+    "en": "You can't turn that!",
+    "ru": "Это нельзя повернуть!"
+  },
+  {
+    "id": "zork2:38008",
+    "en": "This cannot be tied, so it cannot be untied!",
+    "ru": "Если это нельзя привязать, то и отвязать не получится!"
+  },
+  {
+    "id": "zork2:38032",
+    "en": "Time passes...",
+    "ru": "Время идёт..."
+  },
+  {
+    "id": "zork2:38295",
+    "en": "There are odd noises in the darkness, and there is no exit in that direction.",
+    "ru": "Из темноты доносятся странные звуки, и в том направлении выхода нет."
+  },
+  {
+    "id": "zork2:38368",
+    "en": "Use compass directions for movement.",
+    "ru": "Для перемещения используйте стороны света."
+  },
+  {
+    "id": "zork2:38411",
+    "en": "It's here!",
+    "ru": "Это здесь!"
+  },
+  {
+    "id": "zork2:38420",
+    "en": "You should supply a direction!",
+    "ru": "Нужно указать направление!"
+  },
+  {
+    "id": "zork2:38456",
+    "en": "You can't wear the ",
+    "ru": "Нельзя надеть такой предмет: "
+  },
+  {
+    "id": "zork2:38480",
+    "en": "Naturally!",
+    "ru": "Разумеется!"
+  },
+  {
+    "id": "zork2:38490",
+    "en": "You cannot wind up a ",
+    "ru": "Нельзя завести такой предмет: "
+  },
+  {
+    "id": "zork2:38518",
+    "en": "Aaaarrrrgggghhhh!",
+    "ru": "А-а-а-а-ар-р-р-гх!"
+  },
+  {
+    "id": "zork2:38534",
+    "en": "At your service!",
+    "ru": "К вашим услугам!"
+  },
+  {
+    "id": "zork2:38590",
+    "en": "It is pitch black.",
+    "ru": "Кромешная тьма."
+  },
+  {
+    "id": "zork2:38606",
+    "en": " You are likely to be eaten by a grue.",
+    "ru": " Вас, скорее всего, съест гру."
+  },
+  {
+    "id": "zork2:38664",
+    "en": ", in the ",
+    "ru": ", внутри: "
+  },
+  {
+    "id": "zork2:38778",
+    "en": "Only bats can see in the dark. And you're not one.",
+    "ru": "Только летучие мыши видят в темноте. А вы не из них."
+  },
+  {
+    "id": "zork2:38869",
+    "en": "There is a ",
+    "ru": "Предмет: "
+  },
+  {
+    "id": "zork2:38883",
+    "en": " (providing light)",
+    "ru": " (даёт свет)"
+  },
+  {
+    "id": "zork2:38945",
+    "en": " (being worn)",
+    "ru": " (надето)"
+  },
+  {
+    "id": "zork2:38966",
+    "en": " (floating in midair)",
+    "ru": " (парит в воздухе)"
+  },
+  {
+    "id": "zork2:38996",
+    "en": " (outside the ",
+    "ru": " (снаружи: "
+  },
+  {
+    "id": "zork2:39478",
+    "en": "You are carrying:",
+    "ru": "Вы несёте:"
+  },
+  {
+    "id": "zork2:39507",
+    "en": "Sitting on the ",
+    "ru": "На предмете: "
+  },
+  {
+    "id": "zork2:39520",
+    "en": " is: ",
+    "ru": " находится: "
+  },
+  {
+    "id": "zork2:39534",
+    "en": " is holding: ",
+    "ru": " — держит: "
+  },
+  {
+    "id": "zork2:39550",
+    "en": " contains:",
+    "ru": " — содержит:"
+  },
+  {
+    "id": "zork2:39696",
+    "en": "You can't reach that. It's floating above your head.",
+    "ru": "Не достать: это парит у вас над головой."
+  },
+  {
+    "id": "zork2:39727",
+    "en": "It seems rooted to the spot.",
+    "ru": "Похоже, это намертво прикреплено."
+  },
+  {
+    "id": "zork2:39789",
+    "en": "Your load is too heavy",
+    "ru": "Ваша ноша слишком тяжела"
+  },
+  {
+    "id": "zork2:39806",
+    "en": ", especially in light of your condition.",
+    "ru": ", особенно с учётом вашего состояния."
+  },
+  {
+    "id": "zork2:39864",
+    "en": "You're holding too many things already!",
+    "ru": "Вы и так несёте слишком много вещей!"
+  },
+  {
+    "id": "zork2:39918",
+    "en": "When you touch the ",
+    "ru": "Стоит вам коснуться предмета: "
+  },
+  {
+    "id": "zork2:39933",
+    "en": " it immediately disappears!",
+    "ru": " — как он тут же исчезает!"
+  },
+  {
+    "id": "zork2:39969",
+    "en": "You're not carrying the ",
+    "ru": "У вас нет предмета: "
+  },
+  {
+    "id": "zork2:40118",
+    "en": " isn't here!",
+    "ru": " — здесь отсутствует!"
+  },
+  {
+    "id": "zork2:40149",
+    "en": "You can't go there in a ",
+    "ru": "Туда нельзя попасть, находясь внутри: "
+  },
+  {
+    "id": "zork2:40168",
+    "en": "You can't go there without a vehicle.",
+    "ru": "Без транспорта туда не попасть."
+  },
+  {
+    "id": "zork2:40322",
+    "en": "The balloon lands.",
+    "ru": "Воздушный шар приземляется."
+  },
+  {
+    "id": "zork2:40344",
+    "en": " comes to a stop.",
+    "ru": " — останавливается."
+  },
+  {
+    "id": "zork2:40400",
+    "en": "There are sinister gurgling noises in the darkness all around you!",
+    "ru": "Вокруг вас из темноты доносится зловещее бульканье!"
+  },
+  {
+    "id": "zork2:40449",
+    "en": "Oh, no! A lurking grue slithered into the ",
+    "ru": "О нет! Притаившийся гру проскользнул в "
+  },
+  {
+    "id": "zork2:40509",
+    "en": "You have moved into a dark place.",
+    "ru": "Вы оказались в тёмном месте."
+  },
+  {
+    "id": "zork2:40564",
+    "en": " leaves the room.",
+    "ru": " — покидает комнату."
+  },
+  {
+    "id": "zork2:40916",
+    "en": "Your sword has begun to glow very brightly.",
+    "ru": "Ваш меч начал ярко сиять."
+  },
+  {
+    "id": "zork2:40949",
+    "en": "Your sword is glowing with a faint blue glow.",
+    "ru": "Ваш меч слабо светится голубым."
+  },
+  {
+    "id": "zork2:40983",
+    "en": "Your sword is no longer glowing.",
+    "ru": "Ваш меч больше не светится."
+  },
+  {
+    "id": "zork2:46940",
+    "en": "The water leaks out of the ",
+    "ru": "Вода вытекает. Вместилище: "
+  },
+  {
+    "id": "zork2:46957",
+    "en": " and evaporates immediately.",
+    "ru": " — и тут же испаряется."
+  },
+  {
+    "id": "zork2:47070",
+    "en": "The water slips through your fingers.",
+    "ru": "Вода утекает сквозь пальцы."
+  },
+  {
+    "id": "zork2:47146",
+    "en": "The water spills to the floor and evaporates.",
+    "ru": "Вода проливается на пол и испаряется."
+  },
+  {
+    "id": "zork2:47201",
+    "en": "es.",
+    "ru": "."
+  },
+  {
+    "id": "zork2:47214",
+    "en": "There is now a puddle in the bottom of the ",
+    "ru": "На дне появилась лужица. Предмет: "
+  },
+  {
+    "id": "zork2:49624",
+    "en": "Click.",
+    "ru": "Щёлк."
+  },
+  {
+    "id": "zork2:55518",
+    "en": "One of the matches starts to burn.",
+    "ru": "Вы зажигаете одну спичку."
+  },
+  {
+    "id": "zork2:55549",
+    "en": "The match is out.",
+    "ru": "Спичка погасла."
+  },
+  {
+    "id": "zork2:55580",
+    "en": "You have ",
+    "ru": "У вас "
+  },
+  {
+    "id": "zork2:55658",
+    "en": "The match has gone out.",
+    "ru": "Спичка погасла."
+  },
+  {
+    "id": "zork2:55690",
+    "en": "The lamp has smashed into the floor, and the light has gone out.",
+    "ru": "Фонарь разбивается о пол, и свет гаснет."
+  },
+  {
+    "id": "zork2:55750",
+    "en": "A burned-out lamp won't light.",
+    "ru": "Выгоревший фонарь не зажечь."
+  },
+  {
+    "id": "zork2:55794",
+    "en": "The lamp has already burned out.",
+    "ru": "Фонарь уже выгорел."
+  },
+  {
+    "id": "zork2:55959",
+    "en": "You'd better have more light than from the ",
+    "ru": "Вам понадобится источник света получше, чем предмет: "
+  },
+  {
+    "id": "zork2:73722",
+    "en": "You can't swim in the stream.",
+    "ru": "В этом ручье плавать нельзя."
+  },
+  {
+    "id": "zork2:73867",
+    "en": " drops out of sight into the chasm.",
+    "ru": " падает в пропасть и исчезает из виду."
+  },
+  {
+    "id": "zork2:74143",
+    "en": "You are dead.",
+    "ru": "Вы мертвы."
+  },
+  {
+    "id": "zork2:74245",
+    "en": "You are in perfect health.",
+    "ru": "Вы совершенно здоровы."
+  },
+  {
+    "id": "zork2:74266",
+    "en": "You have been killed ",
+    "ru": "Вас уже убивали "
+  },
+  {
+    "id": "zork2:74372",
+    "en": " move.",
+    "ru": " ход."
+  },
+  {
+    "id": "zork2:74382",
+    "en": " moves.",
+    "ru": " ходов."
+  },
+  {
+    "id": "zork2:74415",
+    "en": "Master Adventurer",
+    "ru": "Мастер приключений"
+  },
+  {
+    "id": "zork2:74478",
+    "en": "Master",
+    "ru": "Мастер"
+  },
+  {
+    "id": "zork2:74492",
+    "en": "Adventurer",
+    "ru": "Искатель приключений"
+  },
+  {
+    "id": "zork2:74508",
+    "en": "Junior Adventurer",
+    "ru": "Младший искатель приключений"
+  },
+  {
+    "id": "zork2:74530",
+    "en": "Novice Adventurer",
+    "ru": "Неопытный искатель приключений"
+  },
+  {
+    "id": "zork2:74552",
+    "en": "Amateur Adventurer",
+    "ru": "Любитель приключений"
+  },
+  {
+    "id": "zork2:74570",
+    "en": "Beginner",
+    "ru": "Новичок"
+  },
+  {
+    "id": "zork2:74657",
+    "en": " \n    ****  You have died  **** \n\n",
+    "ru": " \n    ****  Вы погибли  **** \n \n"
+  },
+  {
+    "id": "zork2:74712",
+    "en": "Now, let's take a look here... Well, you probably deserve another chance. I can't quite fix you up completely, but you can't have everything.",
+    "ru": "Ну-ка, посмотрим... Что ж, пожалуй, вы заслуживаете ещё одного шанса. Полностью восстановить вас я не смогу, но нельзя же получить всё сразу."
+  },
+  {
+    "id": "zork2:86844",
+    "en": "If you insist.... Poof, you're dead!",
+    "ru": "Раз уж вы настаиваете… Пуф! Вы мертвы."
+  },
+  {
+    "id": "zork2:86872",
+    "en": " it at the time.",
+    "ru": " этот предмет."
+  },
+  {
+    "id": "zork2:86882",
+    "en": "Kicking the ",
+    "ru": "Пинать этот предмет: "
+  },
+  {
+    "id": "zork2:86890",
+    "en": "You should have looked before you leaped.",
+    "ru": "Стоило посмотреть, прежде чем прыгать."
+  },
+  {
+    "id": "zork2:86914",
+    "en": "In the movies, your life would be passing before your eyes.",
+    "ru": "В кино перед вашими глазами сейчас пронеслась бы вся жизнь."
+  },
+  {
+    "id": "zork2:86946",
+    "en": "Geronimo...",
+    "ru": "Геронимо..."
+  },
+  {
+    "id": "zork2:86956",
+    "en": "Playing in this way with the ",
+    "ru": "Такие игры с предметом: "
+  },
+  {
+    "id": "zork2:86970",
+    "en": "Pushing the ",
+    "ru": "Толкать этот предмет: "
+  },
+  {
+    "id": "zork2:86978",
+    "en": "Fiddling with the ",
+    "ru": "Возиться с предметом: "
+  },
+  {
+    "id": "zork2:86988",
+    "en": "Very good. Now you can go to the second grade.",
+    "ru": "Отлично. Теперь можно переходить во второй класс."
+  },
+  {
+    "id": "zork2:87016",
+    "en": "Are you enjoying yourself?",
+    "ru": "Вам весело?"
+  },
+  {
+    "id": "zork2:87034",
+    "en": "Wheeeeeeeeee!!!!!",
+    "ru": "Уи-и-и-и-и!!!!!"
+  },
+  {
+    "id": "zork2:87050",
+    "en": "Do you expect me to applaud?",
+    "ru": "Вы ждёте аплодисментов?"
+  },
+  {
+    "id": "zork2:87068",
+    "en": " hits you squarely in the head. Normally, this wouldn't do much damage, but by incredible mischance, you fall over backwards trying to duck, and break your neck, justice being swift and merciful in the Great Underground Empire.",
+    "ru": " попадает вам точно в голову. Обычно это не причинило бы особого вреда, но по невероятному невезению вы падаете навзничь, пытаясь уклониться, и ломаете шею. Правосудие в Великой Подземной Империи скоро и милосердно."
+  },
+  {
+    "id": "zork2:87208",
+    "en": "Oh, no! You have walked into the slavering fangs of a lurking grue!",
+    "ru": "О нет! Вы угодили прямо в слюнявую пасть притаившегося гру!"
+  },
+  {
+    "id": "zork2:87248",
+    "en": "Waving the ",
+    "ru": "Махать предметом: "
+  },
+  {
+    "id": "zork2:87280",
+    "en": " doesn't seem to work.",
+    "ru": " — похоже, не работает."
+  },
+  {
+    "id": "zork2:87292",
+    "en": " isn't notably helpful.",
+    "ru": " — особой пользы нет."
+  },
+  {
+    "id": "zork2:87310",
+    "en": " has no effect.",
+    "ru": " — никакого эффекта."
+  },
+  {
+    "id": "zork2:87320",
+    "en": " and devoured you!",
+    "ru": " и сожрал вас!"
+  },
+  {
+    "id": "zork2:87332",
+    "en": "You can't swim in the dungeon.",
+    "ru": "В подземелье нельзя плавать."
+  },
+  {
+    "id": "zork2:87348",
+    "en": "Hello.",
+    "ru": "Здравствуйте."
+  },
+  {
+    "id": "zork2:87354",
+    "en": "Good day.",
+    "ru": "Добрый день."
+  },
+  {
+    "id": "zork2:87362",
+    "en": "Nice weather we've been having lately.",
+    "ru": "В последнее время стоит хорошая погода."
+  },
+  {
+    "id": "zork2:87388",
+    "en": "Goodbye.",
+    "ru": "До свидания."
+  },
+  {
+    "id": "zork2:87396",
+    "en": "A valiant attempt.",
+    "ru": "Отважная попытка."
+  },
+  {
+    "id": "zork2:87410",
+    "en": "You can't be serious.",
+    "ru": "Вы ведь не всерьёз."
+  },
+  {
+    "id": "zork2:87420",
+    "en": "An interesting idea...",
+    "ru": "Интересная мысль..."
+  },
+  {
+    "id": "zork2:87438",
+    "en": "What a concept!",
+    "ru": "Вот это идея!"
+  },
+  {
+    "id": "zork2:87450",
+    "en": "Look around.",
+    "ru": "Осмотритесь."
+  },
+  {
+    "id": "zork2:87460",
+    "en": "Too late for that.",
+    "ru": "Для этого уже поздно."
+  },
+  {
+    "id": "zork2:87472",
+    "en": "Have your eyes checked.",
+    "ru": "Проверьте зрение."
+  },
+  {
+    "id": "zork2:89336",
+    "en": "The lamp appears a bit dimmer.",
+    "ru": "Кажется, фонарь стал светить чуть тусклее."
+  },
+  {
+    "id": "zork2:89352",
+    "en": "The lamp is definitely dimmer now.",
+    "ru": "Теперь фонарь определённо светит тусклее."
+  },
+  {
+    "id": "zork2:89374",
+    "en": "The lamp is nearly out.",
+    "ru": "Фонарь вот-вот погаснет."
+  }
+]
