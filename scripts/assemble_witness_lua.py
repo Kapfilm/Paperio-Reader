@@ -6,7 +6,7 @@ import json
 root = Path(__file__).resolve().parents[1] / 'game-store'
 app = root / 'apps/witness'
 if __name__ == '__main__':
-    source = b'\n'.join((app / name).read_bytes() for name in ('bank.lua', 'interface.lua'))
+    source = b'\n'.join((app / name).read_bytes() for name in ('bank.lua', 'interface.lua', 'migration.lua'))
     (app / 'main.lua').write_bytes(source)
     package, entry = build_package(app)
     (root / 'packages' / entry['url'].split('/')[-1]).write_bytes(package)
