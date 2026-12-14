@@ -1,0 +1,12 @@
+{
+  "id": "witness",
+  "title": "Последний свидетель",
+  "description": "Найдите единственного свидетеля по плану здания и показаниям. 600 логических задач, шесть мест действия и три уровня сложности.",
+  "version": "1.0.0",
+  "language": "ru",
+  "runtime": "lua",
+  "api": 1,
+  "bytes": 85262,
+  "sha256": "897ac0c63d4ae9726228e4f8511260979a12ae4fb28b65185cb27338d56ca52d",
+  "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/witness-1.0.0.pga"
+}
