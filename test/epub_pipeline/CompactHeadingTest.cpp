@@ -1,6 +1,9 @@
 #include <gtest/gtest.h>
 
 #include <map>
+#include <fstream>
+#include <filesystem>
+#include <unistd.h>
 #include <memory>
 #include <string>
 
@@ -19,9 +22,23 @@ struct HeadingWord {
 // Read the actual layout product, including the per-word size channel. A compact
 // BlockStyle alone is insufficient if publisher spans enlarge every heading word.
 std::map<std::string, HeadingWord> parseHeadingWords(const std::string& body, bool embeddedStyle = true,
-                                                     const FontSizeLadder& ladder = {}) {
+                                                     const FontSizeLadder& ladder = {}, const std::string& stylesheet = {}) {
   GfxRenderer renderer;
   CssParser css("");
+  if (!stylesheet.empty()) {
+    char path[] = "/tmp/paperio-heading-css-XXXXXX";
+    const int fd = mkstemp(path);
+    EXPECT_GE(fd, 0);
+    if (fd >= 0) {
+      close(fd);
+      { std::ofstream file(path); file << stylesheet; }
+      FsFile source;
+      EXPECT_TRUE(Storage.openFileForRead("TEST", path, source));
+      EXPECT_TRUE(css.loadFromStream(source));
+      source.close();
+      std::filesystem::remove(path);
+    }
+  }
   std::map<std::string, HeadingWord> words;
   const std::string html = "<html><body>" + body + "</body></html>";
   ChapterHtmlSlimParser parser(
@@ -116,6 +133,82 @@ TEST(CompactHeadingTest, RealFontLadderAndAuxiliaryBudgetPreserveEffectiveHeadin
   EXPECT_FLOAT_EQ(words.at("SECOND").block.fontSizeMultiplier, 1.08f);
   EXPECT_EQ(words.at("THIRD").block.headingFontId, 0);
   EXPECT_FLOAT_EQ(words.at("THIRD").block.fontSizeMultiplier, 1.0f);
+}
+
+TEST(CompactHeadingTest, LineBreakWithinHeadingRetainsCompactSizeOnBothLines) {
+  const auto words = parseHeadingWords("<h1>FIRST<br/>SECOND</h1><p>BODY</p>");
+  EXPECT_FLOAT_EQ(words.at("FIRST").block.fontSizeMultiplier, 1.15f);
+  EXPECT_FLOAT_EQ(words.at("SECOND").block.fontSizeMultiplier, 1.15f);
+  EXPECT_FLOAT_EQ(words.at("BODY").block.fontSizeMultiplier, 1.0f);
+}
+
+TEST(CompactHeadingTest, HotelPublisherTitleContainersStayCompactAcrossChildParagraphs) {
+  const std::string css = ".title {font-size:2.2em;font-weight:bold;text-align:center;}"
+                          ".title1 {font-size:1.8em;font-weight:bold;text-align:center;}"
+                          ".p {text-indent:0;text-align:inherit;}";
+  for (const bool embedded : {false, true}) {
+    const auto words = parseHeadingWords(
+        "<div class=\"title\"><p class=\"p\">AUTHOR</p><p class=\"p\">HOTEL</p></div>"
+        "<div class=\"title1\"><p class=\"p\"><span style=\"font-size:3em\">MONDAY</span></p>"
+        "<p class=\"p\">EVENING</p></div><p>BODY</p>", embedded, {}, css);
+    for (const char* text : {"AUTHOR", "HOTEL", "MONDAY", "EVENING", "BODY"}) ASSERT_EQ(words.count(text), 1u);
+    for (const char* text : {"AUTHOR", "HOTEL"}) EXPECT_FLOAT_EQ(words.at(text).block.fontSizeMultiplier, 1.15f);
+    for (const char* text : {"MONDAY", "EVENING"}) EXPECT_FLOAT_EQ(words.at(text).block.fontSizeMultiplier, 1.08f);
+    for (const char* text : {"AUTHOR", "HOTEL", "MONDAY", "EVENING"}) {
+      EXPECT_EQ(words.at(text).sizePct, 100);
+      EXPECT_NE(static_cast<uint8_t>(words.at(text).style) & EpdFontFamily::BOLD, 0);
+    }
+    EXPECT_FLOAT_EQ(words.at("BODY").block.fontSizeMultiplier, 1.0f);
+    EXPECT_EQ(static_cast<uint8_t>(words.at("BODY").style) & EpdFontFamily::BOLD, 0);
+  }
+}
+
+TEST(CompactHeadingTest, ExplicitHeadingRolesAndClassesDoNotShrinkOrdinaryLargeProse) {
+  const auto words = parseHeadingWords(
+      "<p class=\"chapter-title\" style=\"font-size:3em\">CHAPTER</p>"
+      "<div role=\"heading\" aria-level=\"2\" style=\"font-size:3em\"><p>ROLE</p></div>"
+      "<p class=\"title10\" style=\"font-size:2em\">PROSE</p>"
+      "<p>PLAIN</p>");
+  EXPECT_FLOAT_EQ(words.at("CHAPTER").block.fontSizeMultiplier, 1.15f);
+  EXPECT_FLOAT_EQ(words.at("ROLE").block.fontSizeMultiplier, 1.08f);
+  EXPECT_FLOAT_EQ(words.at("PROSE").block.fontSizeMultiplier, 2.0f);
+  EXPECT_FLOAT_EQ(words.at("PLAIN").block.fontSizeMultiplier, 1.0f);
+}
+
+TEST(CompactHeadingTest, EmptyHeadingTailCannotEnlargeFollowingBodyParagraph) {
+  for (const std::string& heading : {
+           "<h1>HEAD<br/></h1>", "<h1></h1>",
+           "<div class=\"title\"><p>HEAD</p><p></p></div>",
+           "<div class=\"title1\"><p>HEAD<br/></p></div>"}) {
+    SCOPED_TRACE(heading);
+    for (const bool embedded : {false, true}) {
+      FontSizeLadder ladder;
+      ladder.addRung(1, 100); ladder.addRung(2, 115);
+      const auto words = parseHeadingWords(heading + "<p>FIRST</p><p>SECOND</p>", embedded, ladder);
+      for (const char* text : {"FIRST", "SECOND"}) {
+        ASSERT_EQ(words.count(text), 1u);
+        EXPECT_FLOAT_EQ(words.at(text).block.fontSizeMultiplier, 1.0f);
+        EXPECT_EQ(words.at(text).block.headingFontId, 0);
+        EXPECT_EQ(words.at(text).sizePct, 100);
+        EXPECT_EQ(static_cast<uint8_t>(words.at(text).style) & EpdFontFamily::BOLD, 0);
+      }
+    }
+  }
+}
+
+TEST(CompactHeadingTest, BlagoeSlovoHeadingBreaksAndEmptyAnchorDoNotChangeBodySize) {
+  const auto words = parseHeadingWords(
+      "<h1 id=\"calibre_toc_21\" class=\"calibre6\"><a id=\"TOC_id33\" class=\"calibre10\"></a>"
+      "<strong class=\"calibre7\">HEADER</strong><br class=\"calibre8\"/>"
+      "<br class=\"calibre8\"/></h1>"
+      "<div id=\"TOC_id34\" class=\"calibre13\"></div>"
+      "<p class=\"paragraph\">FIRST</p><p class=\"paragraph\">SECOND</p>");
+  for (const char* text : {"FIRST", "SECOND"}) {
+    ASSERT_EQ(words.count(text), 1u);
+    EXPECT_FLOAT_EQ(words.at(text).block.fontSizeMultiplier, 1.0f);
+    EXPECT_EQ(words.at(text).block.headingFontId, 0);
+    EXPECT_EQ(words.at(text).sizePct, 100);
+  }
 }
 
 }  // namespace

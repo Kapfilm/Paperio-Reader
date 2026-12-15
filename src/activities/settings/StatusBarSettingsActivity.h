@@ -4,6 +4,7 @@
 #include <freertos/task.h>
 
 #include "activities/Activity.h"
+#include "BookStatusBarSettings.h"
 #include "util/ButtonNavigator.h"
 
 // Reader status bar configuration activity
@@ -22,6 +23,8 @@ class StatusBarSettingsActivity final : public Activity {
   const bool overlayPanel;
 
   int selectedIndex = 0;
+  BookStatusBarSettings values;
+  bool perBook = false;
 
   void handleSelection();
 };

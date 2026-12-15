@@ -10,15 +10,17 @@
 #include "components/UITheme.h"
 #include "UiFonts.h"
 #include "fontIds.h"
-#include "images/GameMenuIcons.h"
+#include "images/GameMenuIconLookup.h"
 #include <algorithm>
 #include <cstdio>
 
 namespace {
-bool hasGameIcon(const game_store::Game& game) {return game.id=="lamplighter" || game.id=="casefiles" || game.id=="delve" || game.id=="sudoku" || game.id=="sokoban" || game.id=="hangman" || game.id=="zork1-ru" || game.id=="zork1" || game.id=="yoga" || game.id=="fifteen" || game.id=="kakuro";}
+bool hasGameIcon(const game_store::Game& game) {return gameMenuIconForId(game.id)>=0;}
 void drawGameIcon(GfxRenderer& renderer,const game_store::Game& game,int x,int y,bool focused) {
+  const int icon=gameMenuIconForId(game.id);
+  if(icon<0)return;
   for(int iy=0;iy<GAME_ICON_SIZE;++iy)for(int ix=0;ix<GAME_ICON_SIZE;++ix){
-    const auto bits=GAME_MENU_ICONS[game.id=="lamplighter"?7:game.id=="casefiles"?8:game.id=="delve"?6:game.id=="sudoku"?0:game.id=="sokoban"?1:game.id=="hangman"?3:game.id=="yoga"?5:game.id=="fifteen"?4:game.id=="kakuro"?2:GAME_ICON_ZORK][iy*(GAME_ICON_SIZE/8)+ix/8];
+    const auto bits=GAME_MENU_ICONS[icon][iy*(GAME_ICON_SIZE/8)+ix/8];
     const bool ink=(bits&(0x80>>(ix%8)))==0;
     renderer.drawPixel(x+ix,y+iy,focused?!ink:ink);
   }

@@ -9,6 +9,8 @@
 #include <string>
 
 #include "CrossPointSettings.h"
+#include "ReaderStatusBarSettings.h"
+#include "RecentBooksStore.h"
 #include "MappedInputManager.h"
 #include "components/UITheme.h"
 #include "fontIds.h"
@@ -28,52 +30,52 @@ const StrId fontSizeNames[] = {StrId::STR_NORMAL, StrId::STR_LARGE};
 // the clock feature is off, so the visible list compacts without any index remapping.
 struct StatusBarItem {
   StrId label;
-  uint8_t CrossPointSettings::* field;
+  uint8_t BookStatusBarSettings::* field;
   uint8_t valueCount;
   uint8_t defaultValue;     // value to reset to if the stored one is out of range
   const StrId* valueNames;  // nullptr → boolean Show/Hide toggle
   bool requiresClock;
-  uint8_t CrossPointSettings::* positionField = nullptr;
+  uint8_t BookStatusBarSettings::* positionField = nullptr;
 };
 
 template <size_t N>
-constexpr StatusBarItem enumItem(StrId label, uint8_t CrossPointSettings::* field, const StrId (&names)[N],
+constexpr StatusBarItem enumItem(StrId label, uint8_t BookStatusBarSettings::* field, const StrId (&names)[N],
                                  uint8_t defaultValue) {
   return {label, field, static_cast<uint8_t>(N), defaultValue, names, false};
 }
 bool isCenteredItem(const StatusBarItem& item) {
-  return item.field == &CrossPointSettings::statusBarTitle ||
-         item.field == &CrossPointSettings::statusBarBookTitle ||
-         item.field == &CrossPointSettings::statusBarSectionTitle;
+  return item.field == &BookStatusBarSettings::statusBarTitle ||
+         item.field == &BookStatusBarSettings::statusBarBookTitle ||
+         item.field == &BookStatusBarSettings::statusBarSectionTitle;
 }
 
-constexpr StatusBarItem locationItem(StrId label, uint8_t CrossPointSettings::* field,
-                                      uint8_t CrossPointSettings::* positionField, bool requiresClock = false) {
-  const bool centered = field == &CrossPointSettings::statusBarTitle ||
-                        field == &CrossPointSettings::statusBarBookTitle ||
-                        field == &CrossPointSettings::statusBarSectionTitle;
+constexpr StatusBarItem locationItem(StrId label, uint8_t BookStatusBarSettings::* field,
+                                      uint8_t BookStatusBarSettings::* positionField, bool requiresClock = false) {
+  const bool centered = field == &BookStatusBarSettings::statusBarTitle ||
+                        field == &BookStatusBarSettings::statusBarBookTitle ||
+                        field == &BookStatusBarSettings::statusBarSectionTitle;
   return {label, field, static_cast<uint8_t>(centered ? 3 : 5), 0, centered ? itemPositionNames : nullptr,
           requiresClock, positionField};
 }
 
-uint8_t currentItemValue(const StatusBarItem& item) {
-  if (!item.positionField) return SETTINGS.*item.field;
-  const bool title = item.field == &CrossPointSettings::statusBarTitle;
-  const bool hidden = title ? SETTINGS.*item.field == CrossPointSettings::HIDE_TITLE : SETTINGS.*item.field == 0;
+uint8_t currentItemValue(const StatusBarItem& item, const BookStatusBarSettings& values) {
+  if (!item.positionField) return values.*item.field;
+  const bool title = item.field == &BookStatusBarSettings::statusBarTitle;
+  const bool hidden = title ? values.*item.field == CrossPointSettings::HIDE_TITLE : values.*item.field == 0;
   const bool centered = isCenteredItem(item);
   if (hidden) return centered ? 2 : 4;
-  const uint8_t position = SETTINGS.*item.positionField;
+  const uint8_t position = values.*item.positionField;
   const bool top = position == 1 || position == 3 || position == 4 ||
-      (position == 0 && SETTINGS.statusBarItemsPosition == CrossPointSettings::STATUS_BAR_ITEMS_TOP);
+      (position == 0 && values.statusBarItemsPosition == CrossPointSettings::STATUS_BAR_ITEMS_TOP);
   if (centered) return top ? 0 : 1;
-  const bool legacyLeft = item.field == &CrossPointSettings::statusBarBattery ||
-                          item.field == &CrossPointSettings::statusBarClock;
+  const bool legacyLeft = item.field == &BookStatusBarSettings::statusBarBattery ||
+                          item.field == &BookStatusBarSettings::statusBarClock;
   const bool left = position == 3 || position == 5 || (position < 3 && legacyLeft);
   return (top ? 0 : 2) + (left ? 0 : 1);
 }
 
-std::string currentItemLabel(const StatusBarItem& item) {
-  const uint8_t value = currentItemValue(item);
+std::string currentItemLabel(const StatusBarItem& item, const BookStatusBarSettings& values) {
+  const uint8_t value = currentItemValue(item, values);
   if (!item.positionField || isCenteredItem(item)) return I18N.get(item.valueNames[value]);
   if (value == 4) return tr(STR_HIDE);
   const char* edge = value < 2 ? tr(STR_TOP) : tr(STR_BOTTOM);
@@ -81,28 +83,28 @@ std::string currentItemLabel(const StatusBarItem& item) {
 }
 
 const StatusBarItem statusBarItems[] = {
-    enumItem(StrId::STR_STATUS_FONT_SIZE, &CrossPointSettings::statusBarFontSize, fontSizeNames, 0),
-    locationItem(StrId::STR_CHAPTER_PAGE_COUNT, &CrossPointSettings::statusBarChapterPageCount,
-                 &CrossPointSettings::statusBarChapterPageCountPosition),
-    locationItem(StrId::STR_BOOK_PROGRESS_PERCENTAGE, &CrossPointSettings::statusBarBookProgressPercentage,
-                 &CrossPointSettings::statusBarBookProgressPercentagePosition),
-    locationItem(StrId::STR_EXAMPLE_BOOK, &CrossPointSettings::statusBarBookTitle,
-                 &CrossPointSettings::statusBarBookTitlePosition),
-    locationItem(StrId::STR_SECTION_HEADING, &CrossPointSettings::statusBarSectionTitle,
-                 &CrossPointSettings::statusBarSectionTitlePosition),
-    locationItem(StrId::STR_CHAPTER, &CrossPointSettings::statusBarTitle,
-                 &CrossPointSettings::statusBarTitlePosition),
-    locationItem(StrId::STR_BATTERY, &CrossPointSettings::statusBarBattery,
-                 &CrossPointSettings::statusBarBatteryPosition),
-    locationItem(StrId::STR_CLOCK, &CrossPointSettings::statusBarClock,
-                 &CrossPointSettings::statusBarClockPosition, true),
-    enumItem(StrId::STR_UPPER_PROGRESS_BAR, &CrossPointSettings::statusBarUpperProgressBar, progressBarNames,
+    enumItem(StrId::STR_STATUS_FONT_SIZE, &BookStatusBarSettings::statusBarFontSize, fontSizeNames, 0),
+    locationItem(StrId::STR_CHAPTER_PAGE_COUNT, &BookStatusBarSettings::statusBarChapterPageCount,
+                 &BookStatusBarSettings::statusBarChapterPageCountPosition),
+    locationItem(StrId::STR_BOOK_PROGRESS_PERCENTAGE, &BookStatusBarSettings::statusBarBookProgressPercentage,
+                 &BookStatusBarSettings::statusBarBookProgressPercentagePosition),
+    locationItem(StrId::STR_EXAMPLE_BOOK, &BookStatusBarSettings::statusBarBookTitle,
+                 &BookStatusBarSettings::statusBarBookTitlePosition),
+    locationItem(StrId::STR_SECTION_HEADING, &BookStatusBarSettings::statusBarSectionTitle,
+                 &BookStatusBarSettings::statusBarSectionTitlePosition),
+    locationItem(StrId::STR_CHAPTER, &BookStatusBarSettings::statusBarTitle,
+                 &BookStatusBarSettings::statusBarTitlePosition),
+    locationItem(StrId::STR_BATTERY, &BookStatusBarSettings::statusBarBattery,
+                 &BookStatusBarSettings::statusBarBatteryPosition),
+    locationItem(StrId::STR_CLOCK, &BookStatusBarSettings::statusBarClock,
+                 &BookStatusBarSettings::statusBarClockPosition, true),
+    enumItem(StrId::STR_UPPER_PROGRESS_BAR, &BookStatusBarSettings::statusBarUpperProgressBar, progressBarNames,
              CrossPointSettings::STATUS_BAR_PROGRESS_BAR::HIDE_PROGRESS),
-    enumItem(StrId::STR_UPPER_PROGRESS_BAR_THICKNESS, &CrossPointSettings::statusBarUpperProgressBarThickness,
+    enumItem(StrId::STR_UPPER_PROGRESS_BAR_THICKNESS, &BookStatusBarSettings::statusBarUpperProgressBarThickness,
              progressBarThicknessNames, CrossPointSettings::STATUS_BAR_PROGRESS_BAR_THICKNESS::PROGRESS_BAR_NORMAL),
-    enumItem(StrId::STR_LOWER_PROGRESS_BAR, &CrossPointSettings::statusBarLowerProgressBar, progressBarNames,
+    enumItem(StrId::STR_LOWER_PROGRESS_BAR, &BookStatusBarSettings::statusBarLowerProgressBar, progressBarNames,
              CrossPointSettings::STATUS_BAR_PROGRESS_BAR::HIDE_PROGRESS),
-    enumItem(StrId::STR_LOWER_PROGRESS_BAR_THICKNESS, &CrossPointSettings::statusBarLowerProgressBarThickness,
+    enumItem(StrId::STR_LOWER_PROGRESS_BAR_THICKNESS, &BookStatusBarSettings::statusBarLowerProgressBarThickness,
              progressBarThicknessNames, CrossPointSettings::STATUS_BAR_PROGRESS_BAR_THICKNESS::PROGRESS_BAR_NORMAL),
 };
 
@@ -147,23 +149,23 @@ void drawPreviewProgressBar(const GfxRenderer& renderer, const Rect& rect, const
   renderer.fillRect(rect.x + previewInnerMargin, y, barWidth, barHeight);
 }
 
-void drawPreviewStatusItems(const GfxRenderer& renderer, const Rect& rect, const ThemeMetrics&) {
+void drawPreviewStatusItems(const GfxRenderer& renderer, const Rect& rect, const ThemeMetrics&, const BookStatusBarSettings& values) {
   const int font = UITheme::getStatusBarFontId();
   const int lineHeight = renderer.getLineHeight(font);
   for (const bool top : {true, false}) {
-    const int barHeight = top ? UITheme::getProgressBarHeight(SETTINGS.statusBarUpperProgressBar,
-                                                            SETTINGS.statusBarUpperProgressBarThickness)
-                             : UITheme::getProgressBarHeight(SETTINGS.statusBarLowerProgressBar,
-                                                            SETTINGS.statusBarLowerProgressBarThickness);
+    const int barHeight = top ? UITheme::getProgressBarHeight(values.statusBarUpperProgressBar,
+                                                            values.statusBarUpperProgressBarThickness)
+                             : UITheme::getProgressBarHeight(values.statusBarLowerProgressBar,
+                                                            values.statusBarLowerProgressBarThickness);
     const int y = top ? rect.y + previewInnerMargin + barHeight + 1
                       : rect.y + rect.height - previewInnerMargin - barHeight -
                             UITheme::getStatusBarItemsHeightForEdge(false) + 1;
     struct Sample { bool visible; uint8_t position; bool defaultLeft; const char* text; };
     const Sample samples[] = {
-        {SETTINGS.statusBarBattery != 0, SETTINGS.statusBarBatteryPosition, true, "75%"},
-        {SETTINGS.useClock && SETTINGS.statusBarClock, SETTINGS.statusBarClockPosition, true, "12:34"},
-        {SETTINGS.statusBarChapterPageCount != 0, SETTINGS.statusBarChapterPageCountPosition, false, "8/32"},
-        {SETTINGS.statusBarBookProgressPercentage != 0, SETTINGS.statusBarBookProgressPercentagePosition, false, "75%"},
+        {values.statusBarBattery != 0, values.statusBarBatteryPosition, true, "75%"},
+        {SETTINGS.useClock && values.statusBarClock, values.statusBarClockPosition, true, "12:34"},
+        {values.statusBarChapterPageCount != 0, values.statusBarChapterPageCountPosition, false, "8/32"},
+        {values.statusBarBookProgressPercentage != 0, values.statusBarBookProgressPercentagePosition, false, "75%"},
     };
     int left = rect.x + previewInnerMargin + 6;
     int right = rect.x + rect.width - previewInnerMargin - 6;
@@ -180,9 +182,9 @@ void drawPreviewStatusItems(const GfxRenderer& renderer, const Rect& rect, const
         right -= 8;
       }
     }
-    const bool book = SETTINGS.statusBarBookTitle && UITheme::statusBarItemAtTop(SETTINGS.statusBarBookTitlePosition) == top;
-    const bool chapter = SETTINGS.statusBarTitle != CrossPointSettings::HIDE_TITLE &&
-                         UITheme::statusBarItemAtTop(SETTINGS.statusBarTitlePosition) == top;
+    const bool book = values.statusBarBookTitle && UITheme::statusBarItemAtTop(values.statusBarBookTitlePosition) == top;
+    const bool chapter = values.statusBarTitle != CrossPointSettings::HIDE_TITLE &&
+                         UITheme::statusBarItemAtTop(values.statusBarTitlePosition) == top;
     auto label = [&](const char* text, int textY, int x1, int x2) {
       if (x2 <= x1) return;
       const auto fitted = renderer.truncatedText(font, text, x2 - x1);
@@ -190,8 +192,8 @@ void drawPreviewStatusItems(const GfxRenderer& renderer, const Rect& rect, const
       if (width <= x2 - x1) renderer.drawText(font, std::clamp(rect.x + (rect.width - width) / 2, x1, x2 - width),
                                             textY, fitted.c_str());
     };
-    const bool heading = SETTINGS.statusBarSectionTitle &&
-                         UITheme::statusBarItemAtTop(SETTINGS.statusBarSectionTitlePosition) == top;
+    const bool heading = values.statusBarSectionTitle &&
+                         UITheme::statusBarItemAtTop(values.statusBarSectionTitlePosition) == top;
     if (book) label(tr(STR_EXAMPLE_BOOK), y, left, right);
     if (heading) label(tr(STR_SECTION_HEADING), y + (book ? lineHeight : 0),
                        book ? rect.x + 10 : left, book ? rect.x + rect.width - 10 : right);
@@ -204,6 +206,8 @@ void drawPreviewStatusItems(const GfxRenderer& renderer, const Rect& rect, const
 
 void StatusBarSettingsActivity::onEnter() {
   Activity::onEnter();
+  perBook = overlayPanel && reader_status_bar::activeBook;
+  values = perBook ? reader_status_bar::effective() : BookStatusBarSettings{}.resolved(SETTINGS);
 
   if (selectedIndex >= visibleItemCount()) {
     selectedIndex = 0;
@@ -212,10 +216,10 @@ void StatusBarSettingsActivity::onEnter() {
   // Clamp status bar settings in case of corrupt/migrated data: every field must hold a valid value
   // index (0..valueCount-1). A stray value would index past its valueNames array when rendered.
   for (const auto& item : statusBarItems) {
-    const uint8_t storedValueCount = item.positionField && item.field != &CrossPointSettings::statusBarTitle
+    const uint8_t storedValueCount = item.positionField && item.field != &BookStatusBarSettings::statusBarTitle
                                          ? 2 : item.valueCount;
-    if (SETTINGS.*item.field >= storedValueCount) {
-      SETTINGS.*item.field = item.defaultValue;
+    if (values.*item.field >= storedValueCount) {
+      values.*item.field = item.defaultValue;
     }
   }
 
@@ -244,20 +248,26 @@ void StatusBarSettingsActivity::loop() {
 
 void StatusBarSettingsActivity::handleSelection() {
   const StatusBarItem& item = visibleItem(selectedIndex);
-  const uint8_t value = (currentItemValue(item) + 1) % item.valueCount;
+  const uint8_t value = (currentItemValue(item, values) + 1) % item.valueCount;
   if (item.positionField) {
-    const bool title = item.field == &CrossPointSettings::statusBarTitle;
+    const bool title = item.field == &BookStatusBarSettings::statusBarTitle;
     const bool centered = isCenteredItem(item);
     if (value == (centered ? 2 : 4)) {
-      SETTINGS.*item.field = title ? static_cast<uint8_t>(CrossPointSettings::HIDE_TITLE) : 0;
+      values.*item.field = title ? static_cast<uint8_t>(CrossPointSettings::HIDE_TITLE) : 0;
     } else {
-      SETTINGS.*item.positionField = centered ? value + 1 : value + 3;
-      SETTINGS.*item.field = title ? static_cast<uint8_t>(CrossPointSettings::CHAPTER_TITLE) : 1;
+      values.*item.positionField = centered ? value + 1 : value + 3;
+      values.*item.field = title ? static_cast<uint8_t>(CrossPointSettings::CHAPTER_TITLE) : 1;
     }
   } else {
-    SETTINGS.*item.field = value;
+    values.*item.field = value;
   }
-  SETTINGS.saveToFile();
+  if (perBook && reader_status_bar::activeBook) {
+    *reader_status_bar::activeBook = values;
+    RECENT_BOOKS.setStatusBarSettings(reader_status_bar::activePath, values);
+  } else {
+    values.applyTo(SETTINGS);
+    SETTINGS.saveToFile();
+  }
 }
 
 void StatusBarSettingsActivity::render(RenderLock&&) {
@@ -305,7 +315,7 @@ void StatusBarSettingsActivity::render(RenderLock&&) {
         std::string label = I18N.get(item.label);
         return label;
       }, nullptr, nullptr,
-      [](int index) { return currentItemLabel(visibleItem(index)); },
+      [this](int index) { return currentItemLabel(visibleItem(index), values); },
       true);
 
   // Draw button hints
@@ -318,11 +328,11 @@ void StatusBarSettingsActivity::render(RenderLock&&) {
   const Rect previewRect{previewHorizontalInset, previewLabelY + previewLabelHeight + metrics.verticalSpacing / 2,
                          pageWidth - previewHorizontalInset * 2, previewHeight};
   renderer.drawRect(previewRect.x, previewRect.y, previewRect.width, previewRect.height);
-  drawPreviewProgressBar(renderer, previewRect, SETTINGS.statusBarUpperProgressBar,
-                         SETTINGS.statusBarUpperProgressBarThickness, true);
-  drawPreviewProgressBar(renderer, previewRect, SETTINGS.statusBarLowerProgressBar,
-                         SETTINGS.statusBarLowerProgressBarThickness, false);
-  drawPreviewStatusItems(renderer, previewRect, metrics);
+  drawPreviewProgressBar(renderer, previewRect, values.statusBarUpperProgressBar,
+                         values.statusBarUpperProgressBarThickness, true);
+  drawPreviewProgressBar(renderer, previewRect, values.statusBarLowerProgressBar,
+                         values.statusBarLowerProgressBarThickness, false);
+  drawPreviewStatusItems(renderer, previewRect, metrics, values);
 
   }
 

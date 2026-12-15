@@ -163,3 +163,15 @@ target_link_libraries(LamplighterLayoutTest PRIVATE paperio_lua_native GTest::gt
 target_compile_features(LamplighterLayoutTest PRIVATE cxx_std_17)
 target_compile_options(LamplighterLayoutTest PRIVATE -Wall -Wextra -Werror -UNDEBUG -Wno-missing-field-initializers)
 gtest_discover_tests(LamplighterLayoutTest PROPERTIES TIMEOUT 120)
+
+add_executable(WitnessTest WitnessTest.cpp
+  ${REPO_ROOT}/src/activities/games/apps/LuaGameRuntime.cpp
+  ${REPO_ROOT}/src/UiFonts.cpp ${REPO_ROOT}/lib/EpdFont/EpdFont.cpp
+  ${REPO_ROOT}/lib/EpdFont/EpdFontFamily.cpp ${REPO_ROOT}/lib/Utf8/Utf8.cpp)
+target_include_directories(WitnessTest BEFORE PRIVATE ${REPO_ROOT}/test/ui_text_size/shims
+  ${REPO_ROOT}/src ${REPO_ROOT}/lib/EpdFont ${REPO_ROOT}/lib/Utf8)
+target_compile_definitions(WitnessTest PRIVATE PAPERIO_LUA_HOST=1 WITNESS_SOURCE_PATH="${REPO_ROOT}/game-store/apps/witness/main.lua")
+target_link_libraries(WitnessTest PRIVATE paperio_lua_native GTest::gtest_main)
+target_compile_features(WitnessTest PRIVATE cxx_std_17)
+target_compile_options(WitnessTest PRIVATE -Wall -Wextra -Werror -UNDEBUG -Wno-missing-field-initializers)
+gtest_discover_tests(WitnessTest PROPERTIES TIMEOUT 120)

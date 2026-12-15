@@ -4,10 +4,16 @@
 #include "BoundedBufferedReader.h"
 #include "FastTranslationTableReader.h"
 #include "ReplyPagination.h"
+#include "DescribedMapExits.h"
+#include "Zork2RoomShape.h"
+#include "Zork2MapRenderer.h"
 #include "TextAdventureSaveFiles.h"
+#include "TextAdventureSleepView.h"
+#include "TextAdventureSaveSlots.h"
 #include "TextAdventureCommands.h"
 #include "TextAdventureVocabulary.h"
 #include "CommandChipLayout.h"
+#include "TextAdventureChoiceOrder.h"
 #include "ZorkCommandVocabulary.h"
 #if FREEINK_DEVICE_X4CLASSIC
 #include "ZorkMapRenderer.h"
@@ -25,6 +31,7 @@
 #include <algorithm>
 #include <cctype>
 #include <cstdio>
+#include <ctime>
 #include <cstring>
 #include <utility>
 
@@ -125,15 +132,20 @@ std::string TextAdventureActivity::checkInstalledPackage(GfxRenderer& renderer, 
 }
 
 TextAdventureActivity::TextAdventureActivity(GfxRenderer& renderer, MappedInputManager& input,
-                                             std::string path, std::string title, std::string language)
+                                             std::string path, std::string title, std::string language, std::string view)
     : Activity("TextAdventure", renderer, input), storyPath(std::move(path)),
-      storyTitle(std::move(title)), storyLanguage(std::move(language)) {
+      storyTitle(std::move(title)), storyLanguage(std::move(language)), sleepView(std::move(view)) {
   const auto id = storyId(storyPath);
   savePath = id.empty() ? "" : "/games/textadv/saves/" + id + ".save";
   if (storyTitle.empty()) {
     storyTitle = id == "zork1" ? "Zork I" : id == "zork2" ? "Zork II" : id == "zork3" ? "Zork III" : id;
   }
   keyboardRussian = storyLanguage == "ru";
+}
+
+std::string TextAdventureActivity::quickSleepView() const {
+  if (!loaded || progressBlocked || busy || jumpToReply || screen != Screen::Reading) return {};
+  return textadv_ui::sleepview::encode(transcript, replyStart, page);
 }
 
 void TextAdventureActivity::onEnter() {
@@ -144,10 +156,20 @@ void TextAdventureActivity::onEnter() {
   if (loadStory()) {
     loadMs = millis() - started;
     if (!restoreProgress()) {
-      busy = true;
-      processingSince = millis();
+      if (textadv_save::automaticExists(savePath)) {
+        progressBlocked = true; busy = false; screen = Screen::Menu;
+        notice = "Не удалось восстановить игру. Выберите сохранение; прежние файлы не изменены.";
+        LOG_ERR("TEXTADV", "Automatic continuation rejected; new game and overwrite blocked");
+      } else {
+        busy = true;
+        processingSince = millis();
+      }
+    } else if (textadv_ui::sleepview::decode(sleepView, transcript, replyStart, page)) {
+      jumpToReply = false;
+      LOG_INF("TEXTADV", "Quick sleep reading page restored=%d reply=%u", page, unsigned(replyStart));
     }
   }
+  sleepView.clear();
   LOG_INF("TEXTADV", "Enter loaded=%d load=%ums restore=%ums total=%ums", loaded,
           loadMs, millis() - started - loadMs, millis() - started);
   requestUpdate();
@@ -273,8 +295,9 @@ bool TextAdventureActivity::loadStory() {
   return true;
 }
 
-bool TextAdventureActivity::saveProgress(bool manual) {
-  if (!loaded || savePath.empty() || machine.state() == textadv::ZMachine::State::Error) return false;
+bool TextAdventureActivity::saveProgress(bool manual, int slot, const std::string& name, uint64_t timestamp) {
+  if (!loaded || progressBlocked || savePath.empty() || machine.state() == textadv::ZMachine::State::Error) return false;
+  textadv_save::trimTranscript(transcript, replyStart, MaxTranscriptBytes);
   const auto state = machine.snapshot();
   const auto mapBytes = exploration.encode();
   if (state.empty() || state.size() + transcript.size() + lastCommand.size() + mapBytes.size() > MaxSaveBytes - 32) {
@@ -288,20 +311,26 @@ bool TextAdventureActivity::saveProgress(bool manual) {
   bytes.insert(bytes.end(), lastCommand.begin(), lastCommand.end());
   bytes.insert(bytes.end(), mapBytes.begin(), mapBytes.end());
   put(bytes, checksum(bytes, bytes.size()));
-  saveFailed = !textadv_save::write(savePath, manual, bytes, MaxSaveBytes);
+  saveFailed = slot >= 1 ? !textadv_save::writeSlot(savePath, unsigned(slot), name, timestamp, bytes, MaxSaveBytes)
+                         : !textadv_save::write(savePath, manual, bytes, MaxSaveBytes);
   return !saveFailed;
 }
 
-bool TextAdventureActivity::restoreProgress(bool manual) {
-  for (const auto& path : textadv_save::candidates(savePath, manual)) {
+bool TextAdventureActivity::restoreProgress(bool manual, int slot) {
+  const auto paths = textadv_save::candidates(savePath, manual);
+  for (size_t candidate = 0; candidate < paths.size(); ++candidate) {
+    if (slot >= 0 && candidate) break;
+    const auto& path = paths[candidate];
     ExternalBytes bytes;
-    if (!readFile(path, bytes, MaxSaveBytes) || bytes.size() < 21 ||
+    const bool read = slot >= 0 ? textadv_save::readSlot(savePath, unsigned(slot), bytes, MaxSaveBytes)
+                                : readFile(path, bytes, MaxSaveBytes);
+    if (!read || bytes.size() < 21 ||
         bytes[0] != 'P' || bytes[1] != 'T' || bytes[2] != 'A' || bytes[3] != 'S' || (bytes[4] != 1 && bytes[4] != 2)) continue;
     const auto ns = get(bytes, 5), nt = get(bytes, 9), nc = get(bytes, 13);
     const size_t header = bytes[4] == 2 ? 21 : 17;
     if (bytes.size() < header + 4) continue;
     const auto nm = bytes[4] == 2 ? get(bytes, 17) : 0;
-    if (ns > MaxSaveBytes || nt > MaxTranscriptBytes || nc > MaxCommandBytes ||
+    if (ns > MaxSaveBytes || nt > MaxSaveBytes || nc > MaxCommandBytes ||
         uint64_t(ns) + nt + nc + nm + header + 4 != bytes.size() ||
         get(bytes, bytes.size() - 4) != checksum(bytes, bytes.size() - 4)) continue;
     textadv_ui::ExplorationMap restoredMap;
@@ -312,15 +341,21 @@ bool TextAdventureActivity::restoreProgress(bool manual) {
     observedRestartGeneration = machine.restartGeneration();
     if (machine.state() == textadv::ZMachine::State::Input)
       exploration.observe(machine.currentRoomId(), machine.statusLeft());
+    textadv_ui::zork2travel::prune(exploration,textadv_ui::zork2travel::inspect(machine));
     transcript.assign(bytes.begin() + header + ns, bytes.begin() + header + ns + nt);
     lastCommand.assign(bytes.begin() + header + ns + nt, bytes.begin() + header + ns + nt + nc);
     statusLeft = machine.statusLeft(); statusRight = machine.statusRight();
+    draft.clear(); showLinks = false; selected = 0; category = 0;
     busy = machine.state() == textadv::ZMachine::State::Running;
     processingSince = millis();
     page = 0;
     const auto lastReply = transcript.rfind("\n> ");
     replyStart = lastReply == std::string::npos ? 0 : lastReply;
-    jumpToReply = true;
+    textadv_save::trimTranscript(transcript, replyStart, MaxTranscriptBytes);
+    jumpToReply = true; progressBlocked = false; descriptionSettingPending = false;
+    LOG_INF("TEXTADV", "Restored candidate=%u room=%u score=%d transcript=%u reply=%u",
+            unsigned(candidate), unsigned(machine.currentRoomId()), machine.currentScore(),
+            unsigned(transcript.size()), unsigned(replyStart));
     notice = "Продолжено с последнего сохранения";
     updateWords(true);
     return true;
@@ -331,14 +366,7 @@ bool TextAdventureActivity::restoreProgress(bool manual) {
 void TextAdventureActivity::acceptOutput() {
   auto output = machine.takeOutput();
   transcript += output;
-  if (transcript.size() > MaxTranscriptBytes) {
-    size_t erase = transcript.size() - MaxTranscriptBytes;
-    auto newline = transcript.find('\n', erase);
-    if (newline != std::string::npos) erase = newline + 1;
-    while (erase < transcript.size() && (static_cast<uint8_t>(transcript[erase]) & 0xc0) == 0x80) ++erase;
-    transcript.erase(0, erase);
-    replyStart = replyStart > erase ? replyStart - erase : 0;
-  }
+  textadv_save::trimTranscript(transcript, replyStart, MaxTranscriptBytes);
   statusLeft = machine.statusLeft(); statusRight = machine.statusRight();
 }
 void TextAdventureActivity::advance() {
@@ -360,7 +388,14 @@ void TextAdventureActivity::advance() {
         exploration = {}; pendingDirection = -1; words.clear();
         observedRestartGeneration = machine.restartGeneration();
       }
-      exploration.observe(machine.currentRoomId(), machine.statusLeft(), pendingDirection);
+      const auto mapState=textadv_ui::zork2travel::inspect(machine);
+      const int direction=textadv_ui::zork2travel::reliable(pendingMapState,mapState,pendingDirection)?pendingDirection:-1;
+      exploration.observe(machine.currentRoomId(), machine.statusLeft(), direction);
+      if(!hasZorkAtlas()){
+        const int at=exploration.index(exploration.current);
+        if(at>=0)exploration.rooms[at].describedExits |= textadv_ui::describedMapExits(transcript.substr(std::min(replyStart,transcript.size())));
+      }
+      textadv_ui::zork2travel::prune(exploration,mapState);
       pendingDirection = -1;
     }
     if (rewardPending && textadv_ui::zorkscope::supported(machine) &&
@@ -370,6 +405,10 @@ void TextAdventureActivity::advance() {
     rewardPending = false;
     updateWords();
     saveProgress();
+  }
+  if (descriptionSettingPending && !busy) {
+    descriptionSettingPending = false;
+    if (state == textadv::ZMachine::State::Input) openSettings();
   }
   requestUpdate();
 }
@@ -388,6 +427,8 @@ void TextAdventureActivity::sendCommand(std::string command) {
     screen = Screen::Reading;
     requestUpdate(); return;
   }
+  if (storyId(storyPath)=="zork2-ru") storyCommand=textadv_ui::quotedSpeech(std::move(storyCommand));
+  if (storyCommand.size()>MaxCommandBytes) { notice="Команда слишком длинная"; requestUpdate();return; }
   bool accepted = false;
   if (machine.state() == textadv::ZMachine::State::Character) {
     // Character prompts in classic adventures normally expect an ASCII key.
@@ -401,6 +442,7 @@ void TextAdventureActivity::sendCommand(std::string command) {
   rewardPending = textadv_ui::zorkscope::supported(machine) &&
                   storyCommand != "restore" && storyCommand != "restart";
   pendingDirection = textadv_ui::ExplorationMap::direction(storyCommand);
+  pendingMapState=textadv_ui::zork2travel::inspect(machine);
   replyStart = transcript.size();
   transcript += "\n> " + textadv_ui::displayCommand(command, commandLabels) + "\n";
   lastCommand = command; draft.clear(); notice.clear();showLinks=false;
@@ -436,64 +478,135 @@ void TextAdventureActivity::updateWords(bool rebuildFromHistory) {
   words=textadv_ui::observedWords(transcript.substr(start),commandLabels,words,knows);
 }
 
+int TextAdventureActivity::actionPageCount() const {
+  int count=1;for(const auto& action:textadv_ui::zorkcommands::Actions)count=std::max(count,action.page+1);
+  return count;
+}
 std::vector<TextAdventureActivity::Choice> TextAdventureActivity::choices() const {
   std::vector<Choice> result{{"Отправить", "#send"}, {"Клавиатура", "#keys"},
                              {"Стереть слово", "#delete"}, {"Очистить", "#clear"}};
 
   if (category == 0) {
-    result.push_back({"Ещё действия "+std::to_string(actionPage+1)+"/3","#actions"});
-    for(const auto& action:textadv_ui::zorkcommands::Actions)
-      if(action.page==actionPage)result.push_back({action.label,action.word});
-    if(machine.currentRoomId()==205)result.push_back({"Эхо","echo"});
+    result.push_back({"Ещё действия "+std::to_string(actionPage+1)+"/"+std::to_string(actionPageCount()),"#actions"});
+    const auto actions = textadv_ui::choiceorder::actionsForPage(textadv_ui::zorkcommands::Actions, actionPage,
+        [](const auto& action) { return std::string_view(action.word); },
+        [](const auto& action) { return action.page; });
+    for (const auto& action : actions) result.push_back({action.label, action.word});
+    if(storyId(storyPath)=="zork1-ru" && machine.currentRoomId()==205)result.push_back({"Эхо","echo"});
   } else if (category == 1) {
     if(showLinks){
       result.push_back({"К предметам","#links"});
       for(const auto& link:textadv_ui::zorkcommands::Links)result.push_back({link.label,link.word});
-      return result;
-    }
-    const bool attackTarget=draft=="attack";
-    const bool attackWeapon=draft.rfind("attack ",0)==0 && draft.find(" with")!=std::string::npos;
-    for (size_t i=0;i<words.size();++i) {
-      const auto& word=words[i];
-      if(textadv_ui::zorkscope::supported(machine) && (attackTarget || attackWeapon)){
-        const auto id=i<scopedObjectIds.size()?scopedObjectIds[i]:0;
-        if(!id)continue;
-        if(attackTarget && !machine.objectFlag(id,textadv_ui::zorkscope::actorFlag()))continue;
-        if(attackWeapon && (!machine.objectFlag(id,textadv_ui::zorkscope::weaponFlag()) || (i>=scopedCarried.size() || !scopedCarried[i])))continue;
+    } else {
+      const bool attackTarget=draft=="attack";
+      const bool attackWeapon=draft.rfind("attack ",0)==0 && draft.find(" with")!=std::string::npos;
+      std::vector<size_t> order;
+      for (size_t i=0;i<words.size();++i) order.push_back(i);
+      if (textadv_ui::zorkscope::supported(machine))
+        std::stable_sort(order.begin(), order.end(), [this](size_t a, size_t b) {
+          const auto rank = [this](size_t i) {
+            return textadv_ui::choiceorder::wordPriority(i < scopedObjectIds.size() ? scopedObjectIds[i] : 0,
+                                                        i < scopedCarried.size() && scopedCarried[i], textadv_ui::zorkpackage::data().priorityObject);
+          };
+          return rank(a) < rank(b);
+        });
+      for (const size_t i : order) {
+        const auto& word=words[i];
+        if(textadv_ui::zorkscope::supported(machine) && (attackTarget || attackWeapon)){
+          const auto id=i<scopedObjectIds.size()?scopedObjectIds[i]:0;
+          if(!id)continue;
+          if(attackTarget && !machine.objectFlag(id,textadv_ui::zorkscope::actorFlag()))continue;
+          if(attackWeapon && (!machine.objectFlag(id,textadv_ui::zorkscope::weaponFlag()) || (i>=scopedCarried.size() || !scopedCarried[i])))continue;
+        }
+        const auto found=scopedLabels.find(word);
+        const auto fallback=commandLabels.find(word);
+        result.push_back({found!=scopedLabels.end()?found->second:fallback!=commandLabels.end()?fallback->second:word,word});
       }
-      const auto found=scopedLabels.find(word);
-      const auto fallback=commandLabels.find(word);
-      result.push_back({found!=scopedLabels.end()?found->second:fallback!=commandLabels.end()?fallback->second:word,word});
+      if(draft=="take" || draft=="drop")result.push_back({"Всё","all"});
+      // Grammar words are available without filling the normal object list.
+      result.push_back({"Связки: в, с помощью…","#links"});
     }
-    if(draft=="take" || draft=="drop")result.push_back({"Всё","all"});
-    // Grammar words are available without filling the normal object list.
-    result.push_back({"Связки: в, с помощью…","#links"});
   } else {
     const char* labels[] = {"Север", "Юг", "Запад", "Восток", "Северо-восток", "Северо-запад", "Юго-восток", "Юго-запад", "Вверх", "Вниз", "Внутрь", "Наружу"};
     const char* en[] = {"north", "south", "west", "east", "northeast", "northwest", "southeast", "southwest", "up", "down", "in", "out"};
     for (int i = 0; i < 12; ++i) result.push_back({labels[i], en[i]});
     result.push_back({"К берегу","land"});
   }
+  if (category == 1) {
+    // Reserve the full two-line selection footer, so moving the selection
+    // never changes page boundaries. Keep the action-card font on every page.
+    const auto& m = UITheme::getInstance().getMetrics();
+    const int width = renderer.getScreenWidth() - 32;
+    const auto command = std::string("> ") + textadv_ui::displayCommand(draft, commandLabels);
+    const int commandRows = std::max(1, int(renderer.wrappedText(CommandFont, command.c_str(), width - 20, 3).size()));
+    const int top = m.topPadding + m.headerHeight + 10 + 48 +
+                    renderer.getLineHeight(CommandFont) * commandRows + 20 + 12;
+    const int height = std::max(1, renderer.getScreenHeight() - m.buttonHintsHeight -
+                               renderer.getLineHeight(UI_HINT_FONT_ID) * 3 - 24 - top);
+    const auto measured = [&](const std::vector<Choice>& pageItems) {
+      std::vector<std::vector<int>> lines;
+      for (const auto& item : pageItems) {
+        std::vector<int> row;
+        for (const auto& line : textadv_ui::chips::wrapLabel(item.label, width - 14,
+            [&](const std::string& text) { return renderer.getTextWidth(UI_10_FONT_ID, text.c_str()); }))
+          row.push_back(renderer.getTextWidth(UI_10_FONT_ID, line.c_str()));
+        lines.push_back(std::move(row));
+      }
+      return textadv_ui::chips::multilineLayout(width, height, lines, renderer.getLineHeight(UI_10_FONT_ID));
+    };
+    auto pages = textadv_ui::chips::paginate(result, 4, Choice{"Ещё слова 999/999", "#words"},
+        [&](const std::vector<Choice>& pageItems) { return measured(pageItems).fits; });
+    wordPageCount = int(pages.size());
+    const int index = wordPage % wordPageCount;
+    result = std::move(pages[index]);
+    if (wordPageCount > 1)
+      result.insert(result.begin() + 4, {"Ещё слова " + std::to_string(index + 1) + "/" + std::to_string(wordPageCount), "#words"});
+  }
   return result;
 }
 std::vector<std::string> TextAdventureActivity::menuItems() const {
+  if (screen == Screen::SaveSlots || screen == Screen::RestoreSlots) {
+    std::vector<std::string> rows;
+    if (savingSlots) rows.push_back("Новое сохранение >>");
+    for (const auto& slot : saveSlots) rows.push_back(slot.name + " >>");
+    if (rows.empty()) rows.push_back("Нет ручных сохранений");
+    return rows;
+  }
+  if (screen == Screen::SaveName) return {"Сохранить с датой и временем", "Ввести своё название >>"};
+  if (screen == Screen::SlotConfirm) return {"Отмена", deletingSlot ? "Удалить сохранение" : "Перезаписать сохранение"};
+  if (screen == Screen::SlotActions) {
+    if (!activeSaveSlot) return {"Восстановить", "Удалить >>"};
+    return {savingSlots ? "Перезаписать >>" : "Восстановить", "Переименовать >>", "Удалить >>"};
+  }
+  if (screen == Screen::Settings) {
+    const auto mode = machine.descriptionMode();
+    return {std::string(mode == textadv::ZMachine::DescriptionMode::Brief ? "> " : "") + "Краткие описания",
+            std::string(mode == textadv::ZMachine::DescriptionMode::Verbose ? "> " : "") + "Полные описания"};
+  }
   if (screen == Screen::Restart) return {"Начать заново", "Отмена"};
+  if (progressBlocked) return {"Восстановить прогресс", "Начать заново", "Вернуться в каталог"};
   return {"Продолжить", "Команды", "Карта", "Ввести команду", "Осмотреться", "Инвентарь", "Повторить команду",
-          "Сохранить прогресс", "Восстановить прогресс", "Как играть", "Начать заново", "Очки и звание", "Вернуться в каталог"};
+          "Сохранить прогресс", "Восстановить прогресс", "Настройки игры", "Как играть", "Начать заново", "Очки и звание", "Вернуться в каталог"};
 }
 void TextAdventureActivity::activateCommand() {
   notice.clear();
   const auto items = choices();
   if (selected < 0 || selected >= int(items.size())) return;
   const auto word = items[selected].word;
-  if(word=="#actions"){actionPage=(actionPage+1)%3;selected=4;requestUpdate();return;}
-  if(word=="#links"){showLinks=!showLinks;selected=4;requestUpdate();return;}
+  if(word=="#words"){wordPage=(wordPage+1)%wordPageCount;selected=4;requestUpdate();return;}
+  if(word=="#actions"){actionPage=(actionPage+1)%actionPageCount();selected=4;requestUpdate();return;}
+  if(word=="#links"){wordPage=0;showLinks=!showLinks;selected=4;requestUpdate();return;}
   if(category==0 && word.size() && word[0]!='#'){
-    draft=word;showLinks=false;
-    if(word=="look" || word=="inventory" || word=="wait" || word=="yes" || word=="no" || word=="diagnose" || word=="score" || word=="pray" || word=="echo"){
+    if (!word.empty() && word.back()==',') {
+      draft=word;category=0;selected=4;notice="Выберите действие для персонажа";requestUpdate();return;
+    }
+    const auto comma=draft.find(',');
+    const auto actor=comma==std::string::npos?std::string():draft.substr(0,comma+1)+" ";
+    draft=actor+word;showLinks=false;wordPage=0;
+    if(actor.empty() && (word=="look" || word=="inventory" || word=="wait" || word=="yes" || word=="no" || word=="diagnose" || word=="score" || word=="pray" || word=="echo")){
       sendCommand(draft);return;
     }
-    category=1;selected=4;requestUpdate();return;
+    category=word=="go"?2:1;selected=4;requestUpdate();return;
   }
   const bool choosingAttackTarget=category==1 && !showLinks && draft=="attack";
   const bool choosingLink=showLinks;
@@ -506,7 +619,7 @@ void TextAdventureActivity::activateCommand() {
   else if (draft.size() + word.size() + 1 <= MaxCommandBytes) {
     textadv_ui::zorkcommands::appendObject(draft,word);
     if(choosingAttackTarget || textadv_ui::zorkcommands::awaitingObject(draft))selected=4;
-    if(choosingLink){showLinks=false;selected=4;}
+    if(choosingLink){showLinks=false;wordPage=0;selected=4;}
     if (category == 0 && (word == "look" || word == "inventory" || word == "wait" || word == "осмотреться" || word == "инвентарь" || word == "ждать")) {
       sendCommand(draft); return;
     }
@@ -514,15 +627,51 @@ void TextAdventureActivity::activateCommand() {
   }
   requestUpdate();
 }
+void TextAdventureActivity::openSettings() {
+  screen = Screen::Settings;
+  selected = machine.descriptionMode() == textadv::ZMachine::DescriptionMode::Verbose ? 1 : 0;
+  notice = "Кратко: полное описание только при первом посещении. Полностью: при каждом входе.";
+  requestUpdate();
+}
+void TextAdventureActivity::setDescriptionMode(bool full) {
+  if (busy || machine.state() != textadv::ZMachine::State::Input) {
+    notice = "Дождитесь окончания ответа игры"; requestUpdate(); return;
+  }
+  const auto desired = full ? textadv::ZMachine::DescriptionMode::Verbose : textadv::ZMachine::DescriptionMode::Brief;
+  if (machine.descriptionMode() == desired) { openSettings(); return; }
+  if (machine.descriptionMode() == textadv::ZMachine::DescriptionMode::Unsupported) {
+    notice = "Эта история не поддерживает настройку описаний"; requestUpdate(); return;
+  }
+  // Use the story's own meta-command. It changes neither location nor turns,
+  // and its flags are included in automatic and named VM snapshots.
+  if (!machine.submit(full ? "verbose" : "brief")) {
+    notice = "Не удалось изменить режим описаний"; requestUpdate(); return;
+  }
+  rewardPending = false; pendingDirection = -1;
+  replyStart = transcript.size();
+  transcript += full ? "\n> Полные описания\n" : "\n> Краткие описания\n";
+  descriptionSettingPending = true; busy = true;
+  processingShown = false; processingSince = millis();
+  screen = Screen::Reading; page = 0; jumpToReply = true;
+  requestUpdate();
+}
 void TextAdventureActivity::activateMenu() {
+  if (screen == Screen::Settings) { setDescriptionMode(selected == 1); return; }
+  if (screen == Screen::SaveSlots || screen == Screen::RestoreSlots || screen == Screen::SlotActions ||
+      screen == Screen::SaveName || screen == Screen::SlotConfirm) { activateSaveSlot(); return; }
   if (screen == Screen::Restart) {
     if (selected == 0) {
       // Keep the old autosave until a new initial prompt has been reached.
       exploration = {}; pendingDirection = -1;
-      loaded = false; transcript.clear(); lastCommand.clear(); draft.clear(); words.clear();
-      if (loadStory()) { busy = true; processingSince = millis(); screen = Screen::Reading; jumpToReply = true; replyStart = 0; }
+      loaded = false; descriptionSettingPending = false; transcript.clear(); lastCommand.clear(); draft.clear(); words.clear();
+      if (loadStory()) { progressBlocked = false; busy = true; processingSince = millis(); screen = Screen::Reading; jumpToReply = true; replyStart = 0; }
     } else screen = Screen::Menu;
     selected = 0; requestUpdate(); return;
+  }
+  if (progressBlocked) {
+    if (selected == 0) { openSaveSlots(false); return; }
+    if (selected == 1) { screen = Screen::Restart; selected = 1; requestUpdate(); return; }
+    finish(); return;
   }
   switch (selected) {
     case 0: screen = Screen::Reading; break;
@@ -532,24 +681,96 @@ void TextAdventureActivity::activateMenu() {
     case 4: sendCommand("look"); return;
     case 5: sendCommand("inventory"); return;
     case 6: sendCommand(lastCommand); return;
-    case 7: notice = saveProgress(true) ? "Прогресс сохранён" : "Не удалось сохранить прогресс на SD"; break;
-    case 8:
-      if (restoreProgress(true)) {
-        // Resume this checkpoint after leaving the game or rebooting too. Keep
-        // the manual slot intact while replacing only automatic continuation.
-        notice = saveProgress() ? "Прогресс восстановлен"
-                                : "Прогресс восстановлен. Не удалось обновить автосохранение на SD.";
-      } else notice = "Нет ручного сохранения. Сначала выберите «Сохранить прогресс».";
-      screen = Screen::Reading;
-      break;
-    case 9: screen = Screen::Help; helpPage = 0; break;
-    case 10: screen = Screen::Restart; selected = 1; break;
-    case 11: sendCommand("score"); return;
-    case 12: if (saveProgress() || !loaded) { finish(); return; } notice = "Не удалось сохранить. Назад — вернуться в игру."; break;
+    case 7: openSaveSlots(true); return;
+    case 8: openSaveSlots(false); return;
+    case 9: openSettings(); return;
+    case 10: screen = Screen::Help; helpPage = 0; break;
+    case 11: screen = Screen::Restart; selected = 1; break;
+    case 12: sendCommand("score"); return;
+    case 13: if (saveProgress() || !loaded) { finish(); return; } notice = "Не удалось сохранить. Назад — вернуться в игру."; break;
   }
   requestUpdate();
 }
+std::string& TextAdventureActivity::keyboardText() { return namingSlot ? saveName : draft; }
+std::string TextAdventureActivity::defaultSaveName() const {
+  const time_t now = time(nullptr); tm date{}; char stamp[40]{};
+  if (now > 1577836800 && localtime_r(&now, &date)) strftime(stamp, sizeof(stamp), "%d.%m.%Y %H:%M:%S", &date);
+  std::string name = stamp[0] ? stamp : "Сохранение " + std::to_string(activeSaveSlot);
+  if (!statusLeft.empty()) name += " — " + statusLeft;
+  while (name.size() > textadv_save::MaxNameBytes) eraseLastCharacter(name);
+  return name;
+}
+void TextAdventureActivity::openSaveSlots(bool saving) {
+  if (busy && saving) { screen = Screen::Reading; notice = "Дождитесь окончания ответа игры"; requestUpdate(); return; }
+  savingSlots = saving; saveSlots.clear();
+  for (const auto& slot : textadv_save::slots(savePath, MaxSaveBytes))
+    saveSlots.push_back({slot.id, slot.name, slot.timestamp, slot.legacy});
+  screen = saving ? Screen::SaveSlots : Screen::RestoreSlots;
+  selected = 0; notice.clear(); requestUpdate();
+}
+void TextAdventureActivity::finishSlotName() {
+  while (!saveName.empty() && saveName.back() == ' ') saveName.pop_back();
+  const auto first = saveName.find_first_not_of(' ');
+  if (first == std::string::npos) { notice = "Введите название сохранения"; requestUpdate(); return; }
+  saveName.erase(0, first);
+  bool saved = false;
+  if (renamingSlot) {
+    ExternalBytes bytes; textadv_save::Slot slot;
+    saved = textadv_save::readSlot(savePath, activeSaveSlot, bytes, MaxSaveBytes, &slot) &&
+            textadv_save::writeSlot(savePath, activeSaveSlot, saveName, slot.timestamp, bytes, MaxSaveBytes);
+  } else {
+    const auto now = time(nullptr);
+    saved = saveProgress(false, int(activeSaveSlot), saveName, now > 0 ? uint64_t(now) : 0);
+  }
+  if (!saved) { notice = "Не удалось записать сохранение на SD"; requestUpdate(); return; }
+  const bool renamed = renamingSlot; namingSlot = renamingSlot = false;
+  openSaveSlots(savingSlots); notice = renamed ? "Название изменено" : "Прогресс сохранён";
+}
+void TextAdventureActivity::activateSaveSlot() {
+  if (screen == Screen::SaveSlots || screen == Screen::RestoreSlots) {
+    if (savingSlots && selected == 0) {
+      activeSaveSlot = 1;
+      while (activeSaveSlot <= textadv_save::MaxSlots && std::any_of(saveSlots.begin(), saveSlots.end(),
+             [this](const auto& slot){ return slot.id == activeSaveSlot; })) ++activeSaveSlot;
+      if (activeSaveSlot > textadv_save::MaxSlots) { notice = "Все 20 мест заняты. Выберите сохранение для замены."; requestUpdate(); return; }
+      saveName = defaultSaveName(); renamingSlot = false; screen = Screen::SaveName; selected = 0;
+      notice = saveName; requestUpdate(); return;
+    }
+    const int index = selected - (savingSlots ? 1 : 0);
+    if (index < 0 || index >= int(saveSlots.size())) return;
+    activeSaveSlot = saveSlots[index].id; saveName = saveSlots[index].name;
+    screen = Screen::SlotActions; selected = 0; notice = saveName; requestUpdate(); return;
+  }
+  if (screen == Screen::SaveName) {
+    if (selected == 0) { finishSlotName(); return; }
+    saveName.clear(); namingSlot = true; renamingSlot = false; keyboardReturn = Screen::SaveName;
+    keyboardRussian = true; keyboardRow = keyboardColumn = 0; screen = Screen::Keyboard;
+    notice.clear(); requestUpdate(); return;
+  }
+  if (screen == Screen::SlotActions) {
+    if (selected == 0) {
+      if (savingSlots && activeSaveSlot) {
+        deletingSlot = false; screen = Screen::SlotConfirm; selected = 0; notice = saveName;
+      } else if (restoreProgress(false, int(activeSaveSlot))) {
+        notice = saveProgress() ? "Прогресс восстановлен" : "Прогресс восстановлен; автосохранение не записано";
+        screen = Screen::Reading;
+      } else notice = "Не удалось прочитать сохранение";
+    } else if (selected == 1 && activeSaveSlot) {
+      namingSlot = renamingSlot = true; keyboardReturn = Screen::SlotActions;
+      keyboardRussian = true; keyboardRow = keyboardColumn = 0; screen = Screen::Keyboard; notice.clear();
+    } else { deletingSlot = true; screen = Screen::SlotConfirm; selected = 0; notice = saveName; }
+    requestUpdate(); return;
+  }
+  if (screen == Screen::SlotConfirm) {
+    if (selected == 0) { screen = Screen::SlotActions; selected = 0; requestUpdate(); return; }
+    if (deletingSlot) {
+      if (textadv_save::removeSlot(savePath, activeSaveSlot)) { openSaveSlots(savingSlots); notice = "Сохранение удалено"; }
+      else { notice = "Не удалось удалить сохранение на SD"; requestUpdate(); }
+    } else { renamingSlot = false; finishSlotName(); }
+  }
+}
 void TextAdventureActivity::openKeyboard() {
+  namingSlot = false; keyboardReturn = Screen::Commands;
   screen = Screen::Keyboard; keyboardRow = keyboardColumn = 0; requestUpdate();
 }
 std::vector<std::string> TextAdventureActivity::keyboardKeys() const {
@@ -564,23 +785,36 @@ std::vector<std::string> TextAdventureActivity::keyboardKeys() const {
   return keys;
 }
 void TextAdventureActivity::keyboardInput() {
+  auto& text = keyboardText();
+  const auto limit = namingSlot ? textadv_save::MaxNameBytes : MaxCommandBytes;
   const auto keys = keyboardKeys();
   const int rows = int(keys.size()) / 10;
   if (mappedInput.wasPressed(MappedInputManager::Button::Left)) keyboardColumn = (keyboardColumn + 9) % 10;
   else if (mappedInput.wasPressed(MappedInputManager::Button::Right)) keyboardColumn = (keyboardColumn + 1) % 10;
   else if (mappedInput.wasPressed(MappedInputManager::Button::Up)) keyboardRow = (keyboardRow + rows) % (rows + 1);
   else if (mappedInput.wasPressed(MappedInputManager::Button::Down)) keyboardRow = (keyboardRow + 1) % (rows + 1);
-  else if (mappedInput.wasReleased(MappedInputManager::Button::Back)) { screen = Screen::Commands; selected = 0; }
+  else if (mappedInput.wasReleased(MappedInputManager::Button::Back)) {
+    screen = keyboardReturn;
+    if (namingSlot && !renamingSlot) saveName = defaultSaveName();
+    if (namingSlot && renamingSlot) {
+      const auto original = std::find_if(saveSlots.begin(), saveSlots.end(),
+          [this](const auto& slot){ return slot.id == activeSaveSlot; });
+      if (original != saveSlots.end()) saveName = original->name;
+    }
+    renamingSlot = false;
+    namingSlot = false; selected = 0;
+    notice = screen == Screen::SaveName || screen == Screen::SlotActions ? saveName : "";
+  }
   else if (mappedInput.wasReleased(MappedInputManager::Button::Confirm)) {
     if (keyboardRow < rows) {
       const auto& key = keys[keyboardRow * 10 + keyboardColumn];
-      if (draft.size() + key.size() <= MaxCommandBytes) draft += key;
+      if (text.size() + key.size() <= limit) text += key;
     } else switch (keyboardColumn / 2) {
-      case 0: if (draft.size() < MaxCommandBytes) draft += ' '; break;
-      case 1: eraseLastCharacter(draft); break;
+      case 0: if (text.size() < limit) text += ' '; break;
+      case 1: eraseLastCharacter(text); break;
       case 2: keyboardRussian = !keyboardRussian; keyboardRow = keyboardColumn = 0; break;
-      case 3: sendCommand(draft); return;
-      case 4: draft.clear(); break;
+      case 3: if (namingSlot) finishSlotName(); else sendCommand(text); return;
+      case 4: text.clear(); break;
     }
   } else return;
   requestUpdate();
@@ -632,8 +866,7 @@ void TextAdventureActivity::loop() {
       mapSelected=std::max(0,exploration.index(exploration.current));requestUpdate();return;
     }
     if (confirm == textadv_ui::CommandButtonPress::Action::Short) {
-      if(hasZorkAtlas())mapZoomed=!mapZoomed;
-      else mapSelected=std::max(0,exploration.index(exploration.current));
+      mapZoomed=!mapZoomed;
       requestUpdate();return;
     }
     if (screen == Screen::Commands && mappedInput.wasPressed(MappedInputManager::Button::Left)) {
@@ -682,8 +915,15 @@ void TextAdventureActivity::loop() {
   const auto count = int(menuItems().size());
   navigator.onNext([this, count] { selected = ButtonNavigator::nextIndex(selected, count); requestUpdate(); });
   navigator.onPrevious([this, count] { selected = ButtonNavigator::previousIndex(selected, count); requestUpdate(); });
-  if (mappedInput.wasReleased(MappedInputManager::Button::Back)) { screen = Screen::Reading; requestUpdate(); }
-  else if (mappedInput.wasReleased(MappedInputManager::Button::Confirm)) activateMenu();
+  if (mappedInput.wasReleased(MappedInputManager::Button::Back)) {
+    if (screen == Screen::Settings) screen = Screen::Menu;
+    else if (screen == Screen::SaveSlots || screen == Screen::RestoreSlots) screen = Screen::Menu;
+    else if (screen == Screen::SlotActions || screen == Screen::SaveName) screen = savingSlots ? Screen::SaveSlots : Screen::RestoreSlots;
+    else if (screen == Screen::SlotConfirm) screen = Screen::SlotActions;
+    else if (progressBlocked) { finish(); return; }
+    else screen = Screen::Reading;
+    selected = 0; notice = screen == Screen::SlotActions ? saveName : ""; requestUpdate();
+  } else if (mappedInput.wasReleased(MappedInputManager::Button::Confirm)) activateMenu();
 }
 
 void TextAdventureActivity::hints(const char* a, const char* b, const char* c, const char* d) {
@@ -763,11 +1003,12 @@ void TextAdventureActivity::drawCommands() {
   }
   top += 48;
   if (category == 3) { drawMap(true); return; }
-  const int boxHeight = renderer.getLineHeight(CommandFont) * 3 + 20;
+  const auto command = std::string("> ") + textadv_ui::displayCommand(draft, commandLabels);
+  const auto commandLines = renderer.wrappedText(CommandFont, command.c_str(), w - 52, 3);
+  const int boxHeight = renderer.getLineHeight(CommandFont) * std::max(1, int(commandLines.size())) + 20;
   renderer.drawRect(16, top, w - 32, boxHeight, 2, true);
   int y = top + 8;
-  const auto command = std::string("> ") + textadv_ui::displayCommand(draft, commandLabels);
-  for (const auto& line : renderer.wrappedText(CommandFont, command.c_str(), w - 52, 3)) {
+  for (const auto& line : commandLines) {
     renderer.drawText(CommandFont, 26, y, line.c_str()); y += renderer.getLineHeight(CommandFont);
   }
   top += boxHeight + 12;
@@ -775,7 +1016,9 @@ void TextAdventureActivity::drawCommands() {
   selected = std::clamp(selected, 0, int(items.size()) - 1);
   const int hintHeight = renderer.getLineHeight(UI_HINT_FONT_ID);
   const int sendHintY = h - m.buttonHintsHeight - hintHeight - 6;
-  const int selectedTop = sendHintY - hintHeight * 2 - 8;
+  const auto selectedLabel = notice.empty() ? "Выбрано: " + items[selected].label : notice;
+  const auto selectedLines = renderer.wrappedText(UI_HINT_FONT_ID, selectedLabel.c_str(), w - 32, 2);
+  const int selectedTop = sendHintY - hintHeight * std::max(1, int(selectedLines.size())) - 8;
   const int areaWidth = w - 32, areaHeight = std::max(1, selectedTop - 10 - top);
   int chipFont = UI_10_FONT_ID, paddingX = 7, paddingY = 3;
   textadv_ui::chips::Layout cards;
@@ -784,14 +1027,33 @@ void TextAdventureActivity::drawCommands() {
     widths.clear();
     for (const auto& item : items) widths.push_back(renderer.getTextWidth(font, item.label.c_str()));
   };
-  for (const int font : {UI_10_FONT_ID, STATUS_LARGE_FONT_ID, UI_HINT_FONT_ID}) {
-    chipFont = font;
-    measure(font);
-    cards = textadv_ui::chips::layout(areaWidth, areaHeight, widths,
-                                      renderer.getLineHeight(font), paddingX, paddingY, 5);
-    if (cards.fits && cards.labelsFit) break;
+  std::vector<textadv_ui::chips::FontMetrics> fonts;
+  const std::vector<int> candidates = category == 1
+      ? std::vector<int>{UI_10_FONT_ID}
+      : std::vector<int>{UI_10_FONT_ID, STATUS_LARGE_FONT_ID, UI_HINT_FONT_ID};
+  for (const int font : candidates) {
+    measure(font); fonts.push_back({font, renderer.getLineHeight(font), widths});
   }
-  if (!cards.fits || !cards.labelsFit) {
+  auto fit = textadv_ui::chips::fitLargest(areaWidth, areaHeight, fonts);
+  if (category == 1) {
+    std::vector<textadv_ui::chips::MultilineFontMetrics> wrappedFonts;
+    for (const int font : candidates) {
+      textadv_ui::chips::MultilineFontMetrics option;
+      option.id = font; option.lineHeight = renderer.getLineHeight(font);
+      for (const auto& item : items) {
+        std::vector<int> measured;
+        for (const auto& line : textadv_ui::chips::wrapLabel(item.label, areaWidth - 14, [&](const std::string& line){ return renderer.getTextWidth(font, line.c_str()); }))
+          measured.push_back(renderer.getTextWidth(font, line.c_str()));
+        option.lineWidths.push_back(std::move(measured));
+      }
+      wrappedFonts.push_back(std::move(option));
+    }
+    fit = textadv_ui::chips::fitLargestMultiline(areaWidth, areaHeight, wrappedFonts);
+  }
+  if (fit.found) {
+    chipFont = fit.font; paddingX = fit.paddingX; paddingY = fit.paddingY; cards = fit.cards;
+  }
+  if (!fit.found) {
     // Retain every choice on this page even for the largest possible word set.
     // Long dense labels are expanded in the dedicated selection line below.
     chipFont = UI_HINT_FONT_ID; paddingX = 3; paddingY = 1;
@@ -808,14 +1070,23 @@ void TextAdventureActivity::drawCommands() {
     const bool active = int(i) == selected;
     if (active) renderer.fillRect(x, y, card.width, card.height, true);
     else renderer.drawRect(x, y, card.width, card.height, 1, true);
-    const auto label = renderer.truncatedText(chipFont, items[i].label.c_str(),
-                                               std::max(1, card.width - paddingX * 2));
-    renderer.drawText(chipFont, x + paddingX, y + paddingY, label.c_str(), !active);
+    if (category == 1 && fit.found) {
+      int lineY = y + paddingY;
+      // Use the same wrapping width as measurement; the card itself can be
+      // narrower when its longest resulting line is shorter than the screen.
+      for (const auto& line : textadv_ui::chips::wrapLabel(items[i].label, areaWidth - 14, [&](const std::string& line){ return renderer.getTextWidth(chipFont, line.c_str()); })) {
+        renderer.drawText(chipFont, x + paddingX, lineY, line.c_str(), !active);
+        lineY += renderer.getLineHeight(chipFont);
+      }
+    } else {
+      const auto label = renderer.truncatedText(chipFont, items[i].label.c_str(),
+                                                 std::max(1, card.width - paddingX * 2));
+      renderer.drawText(chipFont, x + paddingX, y + paddingY, label.c_str(), !active);
+    }
   }
   renderer.drawLine(16, selectedTop - 5, w - 16, selectedTop - 5, 1, true);
-  const auto selectedLabel = notice.empty() ? "Выбрано: " + items[selected].label : notice;
   int labelY = selectedTop;
-  for (const auto& line : renderer.wrappedText(UI_HINT_FONT_ID, selectedLabel.c_str(), areaWidth, 2)) {
+  for (const auto& line : selectedLines) {
     renderer.drawText(UI_HINT_FONT_ID, 16, labelY, line.c_str()); labelY += hintHeight;
   }
   renderer.drawText(UI_HINT_FONT_ID, 16, sendHintY, "Удерж.: Выбор — отправить, Назад — стереть");
@@ -827,7 +1098,7 @@ void TextAdventureActivity::openMap(Screen from) {
   requestUpdate();
 }
 bool TextAdventureActivity::hasZorkAtlas() const {
-  return textadv_ui::zorkpackage::loaded() && machine.matchesStory(textadv_ui::zork1atlas::StoryRelease,textadv_ui::zork1atlas::StorySerial,
+  return textadv_ui::zorkpackage::loaded() && !textadv_ui::zorkpackage::data().dynamicMap && machine.matchesStory(textadv_ui::zork1atlas::StoryRelease,textadv_ui::zork1atlas::StorySerial,
                               textadv_ui::zork1atlas::StoryChecksum);
 }
 void TextAdventureActivity::moveMapSelection(int delta) {
@@ -941,71 +1212,92 @@ void TextAdventureActivity::drawLegacyMap(bool tabs) {
   } else {
     mapSelected = std::clamp(mapSelected, 0, int(exploration.rooms.size()) - 1);
     const auto& center = exploration.rooms[mapSelected];
-    const int bw = (w - 64) / 3, bh = lh * 3 + 20;
-    const int sx = bw + 16, sy = bh + 28;
+    const int bw = mapZoomed ? (w - 88) / 3 : (w - 144) / 5;
+    const int bh = bw;
+    const int sx = bw + 28, sy = bh + 36;
     const int cx = w / 2, cy = (top + bottom) / 2;
-    const auto px = [&](const textadv_ui::ExplorationMap::Room& r) { return cx + (r.x - center.x) * sx; };
-    const auto py = [&](const textadv_ui::ExplorationMap::Room& r) { return cy + (r.y - center.y) * sy; };
+    const auto& package=textadv_ui::zorkpackage::data();
+    const bool reference=package.referenceMap && machine.matchesStory(63,"860811",17554);
+    const auto position=[&](const textadv_ui::ExplorationMap::Room& r){
+      if(reference)for(const auto& p:package.places)if(p.id==r.id)return textadv_ui::zork2routes::Point{p.x,p.y};
+      return textadv_ui::zork2routes::Point{r.x*2,r.y*2};
+    };
+    const auto origin=position(center);
+    const auto px = [&](const textadv_ui::ExplorationMap::Room& r) { return cx + (position(r).x-origin.x)*sx/2; };
+    const auto py = [&](const textadv_ui::ExplorationMap::Room& r) { return cy + (position(r).y-origin.y)*sy/2; };
     const auto visible = [&](const textadv_ui::ExplorationMap::Room& r) {
       return px(r)-bw/2>=8 && px(r)+bw/2<w-8 && py(r)-bh/2>=top && py(r)+bh/2<bottom;
     };
-    // Only draw lines whose entire endpoints fit the viewport. This keeps the
-    // display driver clear of negative coordinates; distant routes remain in
-    // the journal and can be inspected by selecting their destination room.
-    for (const auto& e : exploration.exits) {
-      const auto& a = exploration.rooms[exploration.index(e.from)];
-      const auto& b = exploration.rooms[exploration.index(e.to)];
-      if (!visible(a) || !visible(b)) continue;
-      const int ax=px(a), ay=py(a), bx=px(b), by=py(b);
-      renderer.drawLine(ax, ay, bx, by, 2, true);
-      // A small chevron halfway along each observed, one-way connection.
-      const int mx=(ax+bx)/2, my=(ay+by)/2;
-      const int dx=(bx>ax)-(bx<ax),dy=(by>ay)-(by<ay);
-      renderer.drawLine(mx,my,mx-dx*7-dy*4,my-dy*7+dx*4,2,true);
-      renderer.drawLine(mx,my,mx-dx*7+dy*4,my-dy*7-dx*4,2,true);
-    }
+    std::vector<textadv_ui::zork2routes::Room> projectedRooms;
+    projectedRooms.reserve(exploration.rooms.size());
     for (size_t i=0;i<exploration.rooms.size();++i) {
-      const auto& r=exploration.rooms[i]; if(!visible(r)) continue;
+      const auto& r=exploration.rooms[i];
       const int x=px(r)-bw/2,y=py(r)-bh/2;
+      auto shape=textadv_ui::zork2shape::forRoom(r.name);
+      if(reference){const int kind=package.roomShape(r.id);if(kind>=0)shape=static_cast<textadv_ui::zork2shape::Shape>(kind);}
+      projectedRooms.push_back({r.id,x,y,bw,bh,shape});
+      if(!visible(r)) continue;
       renderer.fillRect(x,y,bw,bh,false);
-      renderer.drawRect(x,y,bw,bh,int(i)==mapSelected?3:1,true);
-      if(r.id==exploration.current) renderer.fillRect(x+5,y+5,7,7,true);
-      const auto lines=renderer.wrappedText(UI_HINT_FONT_ID,r.name.c_str(),bw-24,3);
+      textadv_ui::zork2shape::draw(renderer,shape,x,y,bw,bh,int(i)==mapSelected?3:1);
+      if(r.id==exploration.current) renderer.fillRect(x+bw/2-3,y+6,7,7,true);
+      const int textWidth=shape==textadv_ui::zork2shape::Shape::Rectangle?bw-24:bw*7/10;
+      const auto lines=renderer.wrappedText(UI_HINT_FONT_ID,r.name.c_str(),textWidth,mapZoomed?3:2);
       int ty=y+(bh-int(lines.size())*lh)/2;
       for(const auto& line:lines) {
-        const auto text=renderer.truncatedText(UI_HINT_FONT_ID,line.c_str(),bw-24);
+        const auto text=renderer.truncatedText(UI_HINT_FONT_ID,line.c_str(),textWidth);
         renderer.drawText(UI_HINT_FONT_ID,x+(bw-renderer.getTextWidth(UI_HINT_FONT_ID,text.c_str()))/2,ty,text.c_str()); ty+=lh;
       }
     }
+    textadv_ui::zork2mapview::draw(renderer,exploration,projectedRooms,
+        textadv_ui::atlasview::Rect{8,top,w-16,bottom-top},UI_HINT_FONT_ID,mapZoomed);
     renderer.drawLine(12,bottom+4,w-12,bottom+4,1,true);
     const auto title=std::to_string(mapSelected+1)+"/"+std::to_string(exploration.rooms.size())+"  "+center.name;
     renderer.drawText(UI_HINT_FONT_ID,16,bottom+10,renderer.truncatedText(UI_HINT_FONT_ID,title.c_str(),w-32).c_str());
-    std::string routes="Пройденные выходы: ";
+    std::string routes="Пройдено: ";
+    unsigned shownDirections=0;
     bool any=false;
-    for(const auto& e:exploration.exits) if(e.from==center.id) {
+    for(const auto& e:exploration.exits) if(e.from==center.id && !(shownDirections & (1u<<e.direction))) {
+      shownDirections |= 1u<<e.direction;
       const std::string label=textadv_ui::ExplorationMap::label(e.direction);
       if(any) routes+=", ";
       routes+=label; any=true;
     }
     if(!any) routes+="нет";
-    const auto lines=renderer.wrappedText(UI_HINT_FONT_ID,routes.c_str(),w-32,2);
+    const auto lines=renderer.wrappedText(UI_HINT_FONT_ID,routes.c_str(),w-32,1);
     int y=bottom+10+lh; for(const auto& line:lines){renderer.drawText(UI_HINT_FONT_ID,16,y,line.c_str());y+=lh;}
-    renderer.fillRect(16,bottom+14+lh*3,7,7,true);
-    const auto legend=renderer.truncatedText(UI_HINT_FONT_ID,"— вы здесь; Вверх/Вниз — места",w-48);
-    renderer.drawText(UI_HINT_FONT_ID,30,bottom+10+lh*3,legend.c_str());
+    renderer.fillRect(16,bottom+14+lh*2,7,7,true);
+    const auto legend=renderer.truncatedText(UI_HINT_FONT_ID,"— вы здесь; поперечины — лестница",w-48);
+    renderer.drawText(UI_HINT_FONT_ID,30,bottom+10+lh*2,legend.c_str());
+    const auto travel=textadv_ui::zork2travel::inspect(machine);
+    const bool randomExit=travel.supported &&
+      ((center.id==144 && !travel.carouselStopped) || (center.id==187 && travel.carouselStopped) ||
+       (textadv_ui::zork2travel::angled(center.id) && !travel.mazeSolved));
+    renderer.drawText(UI_HINT_FONT_ID,16,bottom+10+lh*3,
+        renderer.truncatedText(UI_HINT_FONT_ID,randomExit?"Случайные выходы не показаны":"Пунктир — связь; кружок — вход не проверен",w-32).c_str());
   }
-  if (tabs) hints("Назад", "Где я", "Вкладка", "Вкладка");
-  else hints("Назад", "Где я", "Пред. место", "След. место");
+  if (tabs) hints("Назад", "Масштаб", "Вкладка", "Вкладка");
+  else hints("Назад", "Масштаб", "Пред. место", "След. место");
 }
 
 void TextAdventureActivity::drawMenu() {
   const auto& m = UITheme::getInstance().getMetrics();
   const int w = renderer.getScreenWidth(), h = renderer.getScreenHeight();
-  GUI.drawHeader(renderer, Rect{0, m.topPadding, w, m.headerHeight}, screen == Screen::Restart ? "Начать историю заново?" : "Меню истории");
+  const char* title = "Меню истории";
+  if (screen == Screen::Settings) title = "Настройки игры";
+  else if (screen == Screen::Restart) title = "Начать историю заново?";
+  else if (screen == Screen::SaveSlots) title = "Сохранить прогресс";
+  else if (screen == Screen::RestoreSlots) title = "Восстановить прогресс";
+  else if (screen == Screen::SlotActions) title = "Сохранение";
+  else if (screen == Screen::SaveName) title = "Новое сохранение";
+  else if (screen == Screen::SlotConfirm) title = deletingSlot ? "Удалить сохранение?" : "Заменить сохранение?";
+  GUI.drawHeader(renderer, Rect{0, m.topPadding, w, m.headerHeight}, title);
   int top = m.topPadding + m.headerHeight + 12;
   if (!notice.empty()) {
-    renderer.drawText(UI_HINT_FONT_ID, 18, top, renderer.truncatedText(UI_HINT_FONT_ID, notice.c_str(), w - 36).c_str());
-    top += renderer.getLineHeight(UI_HINT_FONT_ID) + 10;
+    const int lines = screen == Screen::Settings ? 4 : screen == Screen::SlotActions || screen == Screen::SaveName || screen == Screen::SlotConfirm ? 2 : 1;
+    for (const auto& line : renderer.wrappedText(UI_HINT_FONT_ID, notice.c_str(), w - 36, lines)) {
+      renderer.drawText(UI_HINT_FONT_ID, 18, top, line.c_str()); top += renderer.getLineHeight(UI_HINT_FONT_ID);
+    }
+    top += 10;
   }
   const auto items = menuItems();
   GUI.drawList(renderer, Rect{0, top, w, h - m.buttonHintsHeight - top - 8}, items.size(), selected, [&](int i) { return items[i]; });
@@ -1019,9 +1311,10 @@ void TextAdventureActivity::drawHelp() {
       "На странице: Вверх/Вниз или боковые кнопки перелистывают текст. Выбор открывает составление команды, Назад — меню.\n\n"
       "В окне команды: Влево/Вправо меняют вкладку, Вверх/Вниз выбирают карточку слева направо, затем на следующей строке. Выбор добавляет слово. Удерживайте Выбор одну секунду, чтобы отправить команду, или Назад — чтобы стереть последнее слово. Короткое нажатие Назад возвращает к истории. Направление отправляется сразу, если команда пуста.\n\n"
       "Карта — четвёртая вкладка в командах и отдельный пункт меню. Русская схема разделена на пять областей. Боковые кнопки перебирают посещённые места текущей области по порядку и останавливаются на краях. Выбор меняет масштаб; удержание Выбора возвращает к вашему месту. В окне карты Влево/Вправо меняют известную область, а во вкладках команд — вкладку. Стрелки обозначают команды направления, линии — связи между комнатами, поперечины — лестницы. Толстая рамка и чёрная метка показывают ваше место, двойная рамка — выбранное. Неизведанные места скрыты. Карта сохраняется вместе с историей.\n\n"
-      "Слова показывают предметы текущего места и инвентаря. Закрытые непрозрачные ёмкости скрывают содержимое. Кнопка «Связки» открывает предлоги, а «Ещё действия» меняет страницу действий. Для удара выберите цель, затем оружие: «с помощью» добавится автоматически.\n\n"
+      "Слова показывают предметы текущего места и инвентаря. Закрытые непрозрачные ёмкости скрывают содержимое. Кнопка «Связки» открывает предлоги, а «Ещё действия» и «Ещё слова» меняют страницы соответствующего списка. Для удара выберите цель, затем оружие: «с помощью» добавится автоматически.\n\n"
       "Клавиатура позволяет вводить имена, числа и свободные фразы, например ответ персонажу. Клавиатура позволяет ввести любую команду. Боковые кнопки меняют ряд, Влево/Вправо — букву, Выбор вводит её. В нижнем ряду есть пробел, стирание, смена языка и отправка.\n\n"
-      "Автоматическое продолжение сохраняется после каждого ответа. Пункт «Сохранить прогресс» создаёт отдельную ручную точку: выберите «Восстановить прогресс», чтобы вернуться к ней после гибели или неудачного действия. Последующие ходы её не перезаписывают; новое ручное сохранение заменяет эту точку. При удалении игры можно оставить сохранения или удалить их вместе с игрой. После повторной установки с сохранениями можно продолжить.\n\n"
+      "Автоматическое продолжение сохраняется после каждого ответа. В «Сохранить прогресс» можно создать до 20 отдельных сохранений: оставить дату, время и место или ввести своё название. «Восстановить прогресс» открывает список точек для выбора. Старое ручное сохранение доступно отдельно как «Прежнее сохранение». Последующие ходы не изменяют ручные точки. Перезапись и удаление требуют подтверждения; название можно изменить. При удалении игры можно оставить все сохранения или удалить их вместе с игрой.\n\n"
+      "В настройках игры можно выбрать краткие или полные описания локаций. Полные повторяются при каждом входе; краткие показывают подробности только при первом посещении. Настройка сохраняется с прогрессом. В начале каждой страницы действий закреплены «Взять», «Оставить», «Положить». Витрина и предметы инвентаря находятся в начале списка слов, если доступны здесь.\n\n"
       "Язык текста и принимаемых слов определяется самой историей. Русское меню не переводит английскую историю.";
   std::vector<std::string> lines;
   size_t at = 0;
@@ -1045,13 +1338,15 @@ void TextAdventureActivity::drawHelp() {
 void TextAdventureActivity::drawKeyboard() {
   const auto& m = UITheme::getInstance().getMetrics();
   const int w = renderer.getScreenWidth(), h = renderer.getScreenHeight();
-  GUI.drawHeader(renderer, Rect{0, m.topPadding, w, m.headerHeight}, "Ввести команду");
+  GUI.drawHeader(renderer, Rect{0, m.topPadding, w, m.headerHeight}, namingSlot ? "Название сохранения" : "Ввести команду");
   int y = m.topPadding + m.headerHeight + 20;
-  const auto command = std::string("> ") + textadv_ui::displayCommand(draft, commandLabels);
+  const auto command = std::string("> ") + (namingSlot ? saveName : textadv_ui::displayCommand(draft, commandLabels));
   renderer.drawRect(16, y, w - 32, renderer.getLineHeight(CommandFont) * 4 + 20, 2, true);
   int textY = y + 8;
   for (const auto& line : renderer.wrappedText(CommandFont, command.c_str(), w - 52, 4)) { renderer.drawText(CommandFont, 26, textY, line.c_str()); textY += renderer.getLineHeight(CommandFont); }
   y += renderer.getLineHeight(CommandFont) * 4 + 44;
+  if (namingSlot && !notice.empty()) renderer.drawText(UI_HINT_FONT_ID, 16, y - 30,
+      renderer.truncatedText(UI_HINT_FONT_ID, notice.c_str(), w - 32).c_str());
   const auto keys = keyboardKeys();
   const int cols = 10, rows = keys.size() / cols, cellW = (w - 32) / cols;
   const int cellH = std::min(62, (h - m.buttonHintsHeight - y - 45) / (rows + 1));
@@ -1063,7 +1358,7 @@ void TextAdventureActivity::drawKeyboard() {
     const auto& key = keys[row * cols + col];
     renderer.drawText(UI_12_FONT_ID, x + (cellW - renderer.getTextWidth(UI_12_FONT_ID, key.c_str())) / 2, ky + (cellH - renderer.getTextHeight(UI_12_FONT_ID)) / 2, key.c_str(), !active);
   }
-  const char* actions[] = {"Пробел", "Стереть", keyboardRussian ? "EN" : "РУС", "Ввод", "Очистить"};
+  const char* actions[] = {"Пробел", "Стереть", keyboardRussian ? "EN" : "РУС", namingSlot ? "Готово" : "Ввод", "Очистить"};
   for (int col = 0; col < 5; ++col) {
     const int x = 16 + col * cellW * 2, ky = y + rows * cellH;
     const bool active = keyboardRow == rows && keyboardColumn / 2 == col;

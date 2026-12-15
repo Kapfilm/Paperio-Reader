@@ -35,7 +35,9 @@
 #include "parsers/PreviewBlockLocator.h"
 
 namespace {
-constexpr uint8_t SECTION_FILE_VERSION = 74;  // persist inserted-vs-original line-break hyphens for dictionary lookup
+constexpr uint8_t SECTION_FILE_VERSION = 76;  // prevent empty heading tails from enlarging body paragraphs
+                                              // v75: compact EPUB publisher title wrappers and their nested paragraphs
+                                              // v74: persist inserted-vs-original line-break hyphens for dictionary lookup
                                               // v71: image boxes honour `auto` and keep the source aspect ratio
                                               // v70: retain up to 32 footnote/cross-reference links per rendered page
                                               // v69: near-body font-size normalization
@@ -347,6 +349,71 @@ void Section::writeSectionFileHeader(const int fontId, const float lineCompressi
   serialization::writePod(file, static_cast<uint32_t>(0));  // Placeholder for paragraph LUT offset (patched later)
 }
 
+std::optional<Section::PaginationSummary> Section::readPaginationSummary(
+    const BuildParams& requested, const std::string& startAnchor, const std::string& endAnchor) const {
+  BuildParams p = requested;
+  if (p.inlineFootnotePreviews) {
+    auto probe = makeUniqueNoThrow<FootnotePreviews::Lookup>();
+    if (!probe || !probe->open(epub->getCachePath(), epub.get(), spineIndex)) p.inlineFootnotePreviews = false;
+  }
+  FsFile input;
+  const auto path = getSectionFilePath(calculatePropertyHash(p), isTargetedPreview(p));
+  if (!Storage.openFileForRead("SCT", path, input)) return std::nullopt;
+  uint8_t bytes[header::kSize];
+  if (input.read(bytes, sizeof(bytes)) != sizeof(bytes)) return std::nullopt;
+  const auto field = [&](auto& value, size_t offset) { memcpy(&value, bytes + offset, sizeof(value)); };
+  uint8_t version = 0, alignment = 0, images = 0;
+  int font = 0;
+  float compression = 0;
+  uint16_t width = 0, height = 0;
+  // Read bool bytes as uint8_t: malformed cache bytes must not create invalid bool representations.
+  uint8_t spacing = 0, hyphenation = 0, embedded = 0, bionic = 0, complete = 0;
+  field(version, header::kVersion); field(font, header::kFontId); field(compression, header::kLineCompression);
+  field(spacing, header::kExtraParagraphSpacing); field(alignment, header::kParagraphAlignment);
+  field(width, header::kViewportWidth); field(height, header::kViewportHeight);
+  field(hyphenation, header::kHyphenationEnabled); field(embedded, header::kEmbeddedStyle);
+  field(bionic, header::kBionicReadingEnabled); field(images, header::kImageRendering);
+  field(complete, header::kParseComplete);
+  if (version != SECTION_FILE_VERSION || complete != 1 || spacing != uint8_t(p.extraParagraphSpacing) ||
+      hyphenation != uint8_t(p.hyphenationEnabled) || embedded != uint8_t(p.embeddedStyle) ||
+      bionic != uint8_t(p.bionicReadingEnabled) || font != p.fontId || compression != p.lineCompression ||
+      alignment != p.paragraphAlignment || width != p.viewportWidth || height != p.viewportHeight ||
+      images != p.imageRendering) return std::nullopt;
+  PaginationSummary result;
+  uint32_t lutOffset = 0, anchorOffset = 0;
+  field(result.pageCount, header::kPageCount); field(lutOffset, header::kPageLut);
+  field(anchorOffset, header::kAnchorMap);
+  const uint32_t size = input.size();
+  if (result.pageCount > 10000 || lutOffset < header::kSize || lutOffset > size ||
+      uint64_t(result.pageCount) * sizeof(uint32_t) > size - lutOffset || !input.seek(lutOffset)) return std::nullopt;
+  serialization::BufferedFileReader records(input, 512);
+  // Retain the ordinary loader's validation of EVERY LUT entry, but batch SD
+  // reads instead of allocating an array and issuing one read per page.
+  for (uint32_t i = 0; i < result.pageCount; ++i) {
+    uint32_t position = 0;
+    if (!records.readPod(position) || position < header::kSize || position >= lutOffset) return std::nullopt;
+    if ((i & 255u) == 0) esp_task_wdt_reset();
+  }
+  if (startAnchor.empty()) result.startPage = 0;
+  if (endAnchor.empty()) result.endPage = result.pageCount;
+  if (result.startPage && result.endPage) return result;
+  const uint64_t lutEnd = uint64_t(lutOffset) + uint64_t(result.pageCount) * sizeof(uint32_t);
+  if (anchorOffset < lutEnd || anchorOffset >= size) return std::nullopt;
+  records.seek(anchorOffset);
+  uint16_t count = 0;
+  if (!records.readPod(count)) return std::nullopt;
+  std::string anchor;
+  for (uint32_t i = 0; i < count; ++i) {
+    uint16_t page = 0;
+    if (!records.readString(anchor) || !records.readPod(page)) return std::nullopt;
+    if (anchor == startAnchor && page < result.pageCount) result.startPage = page;
+    if (anchor == endAnchor && page < result.pageCount) result.endPage = page;
+    if (result.startPage && result.endPage) break;
+    if ((i & 255u) == 0) esp_task_wdt_reset();
+  }
+  return result;
+}
+
 bool Section::loadSectionFile(const BuildParams& requested) {
   BuildParams p = requested;
   if (p.inlineFootnotePreviews) {
@@ -481,7 +548,7 @@ bool Section::loadSectionFile(const BuildParams& requested) {
 }
 
 bool Section::clearCache() {
-  file.close();  // Must be closed before removal on FAT32
+  if (file) file.close();  // Must be closed before removal on FAT32; a fresh HalFile has no SDK Impl.
   lut.clear();
   diskLutOffset = 0;
   tocBoundaries.clear();
@@ -489,7 +556,7 @@ bool Section::clearCache() {
   currentPage = 0;
   truncatedCache = false;
 
-  if (!Storage.exists(filePath.c_str())) {
+  if (filePath.empty() || !Storage.exists(filePath.c_str())) {
     LOG_DBG("SCT", "Cache does not exist, no action needed");
     return true;
   }
@@ -728,6 +795,11 @@ Section::Section(const std::shared_ptr<Epub>& epub, const int spineIndex, GfxRen
 Section::~Section() { abortSectionBuild(); }
 
 Section::BuildPhaseResult Section::runBuildSetup(BuildState& st) {
+  liveTocTargets_.clear();
+  liveTocInitialized_ = false;
+  tocBuildAnchorCursor_ = 0;
+  tocBuildCompactCursor_ = 0;
+  tocBoundaries.clear();
   // Gather may fail or be cancelled. Never publish plain pages under the
   // preview-enabled cache key: once gather succeeds that would be a false hit.
   // Open before selecting paths/creating files, and retain this exact lookup
@@ -762,6 +834,8 @@ Section::BuildPhaseResult Section::runBuildSetup(BuildState& st) {
   // inflated size — no separate getSpineItemInflatedSize scan.
   const uint32_t phaseSetupStart = millis();
   watchedBuildPage_.reset();
+  watchedAnchorCursor_ = 0;
+  watchedCompactAnchorCursor_ = 0;
   st.inflatedSize = 0;
   if (epub->isFb2Package()) {
     // Paperio's parser is resumable and expects a seekable source. Materialise
@@ -823,7 +897,9 @@ Section::BuildPhaseResult Section::runBuildSetup(BuildState& st) {
   // Reset build state — createSectionFile may be called on a Section that previously
   // loaded a cache (e.g. fallback no-CSS file). pageCount must start at 0 so that
   // onPageComplete() numbering and paragraphLutPerPage stay in lockstep.
-  file.close();
+  // A lightweight pagination-cache miss has never opened this handle. The SDK
+  // asserts on close(default HalFile), unlike close(an already closed Impl).
+  if (file) file.close();
   pageCount = 0;
   this->lut.clear();
   diskLutOffset = 0;
@@ -877,6 +953,7 @@ Section::BuildPhaseResult Section::runBuildSetup(BuildState& st) {
   if (startTocIndex >= 0) {
     for (int i = startTocIndex; i < epub->getTocItemsCount(); i++) {
       auto entry = epub->getTocItem(i);
+      if (entry.href.empty() && entry.spineIndex < 0) continue;
       if (entry.spineIndex != spineIndex) break;
       if (!entry.anchor.empty()) {
         tocAnchors.push_back(std::move(entry.anchor));
@@ -1464,7 +1541,7 @@ Section::BuildPhaseResult Section::runBuildFinalize(BuildState& st) {
     st.cssParser->clearCaches();
   }
 
-  if (!st.diskIndices) buildTocBoundaries(anchors);
+  if (!st.diskIndices) buildTocBoundaries(anchors, compactIdAnchors);
 
   // Populate in-memory pageBreakLabels from the just-completed parse so the status bar
   // can show printed-page labels without having to reload the section cache from disk.
@@ -1650,8 +1727,8 @@ void Section::abortSectionBuild() {
   }
   // During a live build, `file` is the build's write handle and filePath its cache path
   // (both set by runBuildSetup). The header was never patched, so remove the file.
-  file.close();
-  Storage.remove(filePath.c_str());
+  if (file) file.close();
+  if (!filePath.empty()) Storage.remove(filePath.c_str());
   if (buildState_->cssParser) {
     buildState_->cssParser->clear();
   }
@@ -1696,13 +1773,37 @@ uint16_t Section::activeBuildPageCount() const {
 }
 
 void Section::watchBuildAnchor(std::string anchor) {
-  if (hasActiveBuild()) return;
+  // An EPUB background build still owns all anchors parsed so far, so a chapter
+  // jump can attach a watcher without throwing away its existing work. FB2
+  // streams old anchors to disk and keeps the existing fresh-build contract.
+  if (buildState_ && buildState_->diskIndices) return;
   watchedBuildAnchor_ = std::move(anchor);
   watchedBuildPage_.reset();
+  watchedAnchorCursor_ = 0;
+  watchedCompactAnchorCursor_ = 0;
 }
 
 std::optional<uint16_t> Section::getBuiltAnchorPage() const {
-  if (buildState_ && watchedBuildPage_ && *watchedBuildPage_ < pageCount) return watchedBuildPage_;
+  if (!buildState_) return std::nullopt;
+  // FB2's disk writer records the watched anchor in its callback. EPUB retains
+  // anchors in the parser until finalization; examine only newly appended entries
+  // so a late chapter target does not trigger a full anchor scan on every slice.
+  if (!watchedBuildPage_ && !watchedBuildAnchor_.empty() && buildState_->visitor) {
+    const auto& anchors = buildState_->visitor->getAnchors();
+    while (!watchedBuildPage_ && watchedAnchorCursor_ < anchors.size()) {
+      const auto& entry = anchors[watchedAnchorCursor_++];
+      if (entry.first == watchedBuildAnchor_) watchedBuildPage_ = entry.second;
+    }
+    uint32_t numericId = 0;
+    if (!watchedBuildPage_ && parseCompactGenericAnchor(watchedBuildAnchor_, numericId)) {
+      const auto& compact = buildState_->visitor->getCompactIdAnchors();
+      while (!watchedBuildPage_ && watchedCompactAnchorCursor_ < compact.size()) {
+        const auto& entry = compact[watchedCompactAnchorCursor_++];
+        if (entry.first == numericId) watchedBuildPage_ = entry.second;
+      }
+    }
+  }
+  if (watchedBuildPage_ && *watchedBuildPage_ < pageCount) return watchedBuildPage_;
   return std::nullopt;
 }
 
@@ -1806,7 +1907,8 @@ void Section::warmAllImageCaches(const int xOffset, const int yOffset, const boo
 // See buildTocBoundariesFromFile for the on-disk variant; the two are kept separate
 // because the anchor resolution has fundamentally different iteration patterns
 // (scan in-memory vector vs. stream from file with early exit).
-void Section::buildTocBoundaries(const std::vector<std::pair<std::string, uint16_t>>& anchors) {
+void Section::buildTocBoundaries(const std::vector<std::pair<std::string, uint16_t>>& anchors,
+                                 const std::vector<std::pair<uint32_t, uint16_t>>& compactAnchors) const {
   tocBoundaries.clear();
   const int startTocIndex = epub->getTocIndexForSpineIndex(spineIndex);
   if (startTocIndex < 0) return;
@@ -1832,19 +1934,24 @@ void Section::buildTocBoundaries(const std::vector<std::pair<std::string, uint16
     const auto entry = epub->getTocItem(i);
     if (entry.spineIndex != spineIndex) continue;
     uint16_t page = 0;
+    bool resolved = entry.anchor.empty();
     if (!entry.anchor.empty()) {
-      for (const auto& [key, val] : anchors) {
-        if (key == entry.anchor) {
-          page = val;
-          break;
+      uint32_t numericId = 0;
+      if (parseCompactGenericAnchor(entry.anchor, numericId)) {
+        for (const auto& [key, val] : compactAnchors) {
+          if (key == numericId) { page = val; resolved = true; break; }
+        }
+      } else {
+        for (const auto& [key, val] : anchors) {
+          if (key == entry.anchor) { page = val; resolved = true; break; }
         }
       }
     }
-    tocBoundaries.push_back({i, page});
+    if (resolved && page < pageCount) tocBoundaries.push_back({i, page});
   }
 
   // Defensive sort in case TOC entries are out of document order in a malformed epub
-  std::sort(tocBoundaries.begin(), tocBoundaries.end(),
+  std::stable_sort(tocBoundaries.begin(), tocBoundaries.end(),
             [](const TocBoundary& a, const TocBoundary& b) { return a.startPage < b.startPage; });
 }
 
@@ -1917,8 +2024,14 @@ void Section::buildTocBoundariesFromFile(FsFile& f) {
     }
   }
 
+  for (const auto& pending : tocAnchorsToResolve) {
+    if (!pending.anchor.empty()) tocBoundaries[pending.boundaryIndex].startPage = UINT16_MAX;
+  }
+  tocBoundaries.erase(std::remove_if(tocBoundaries.begin(), tocBoundaries.end(),
+      [this](const TocBoundary& boundary) { return boundary.startPage >= pageCount; }), tocBoundaries.end());
+
   // Defensive sort in case TOC entries are out of document order in a malformed epub
-  std::sort(tocBoundaries.begin(), tocBoundaries.end(),
+  std::stable_sort(tocBoundaries.begin(), tocBoundaries.end(),
             [](const TocBoundary& a, const TocBoundary& b) { return a.startPage < b.startPage; });
 }
 
@@ -1943,36 +2056,111 @@ void Section::buildPageBreakLabelsFromFile(FsFile& f) {
   }
 }
 
-int Section::getTocIndexForPage(const int page) const {
-  if (tocBoundaries.empty()) {
-    return epub->getTocIndexForSpineIndex(spineIndex);
+void Section::refreshActiveTocBoundaries() const {
+  if (!buildState_ || buildState_->diskIndices || !buildState_->visitor) return;
+  if (!liveTocInitialized_) {
+    liveTocInitialized_ = true;
+    const int first = epub->getTocIndexForSpineIndex(spineIndex);
+    for (int i = first; i >= 0 && i < epub->getTocItemsCount(); ++i) {
+      const auto entry = epub->getTocItem(i);
+      if (entry.href.empty() && entry.spineIndex < 0) continue;
+      if (entry.spineIndex != spineIndex) break;
+      LiveTocTarget target{i, entry.anchor};
+      if (target.anchor.empty()) target.page = 0;
+      else target.compact = parseCompactGenericAnchor(target.anchor, target.compactId);
+      liveTocTargets_.push_back(std::move(target));
+    }
   }
+  // Scan each emitted anchor once. Repainting the status bar must not reread
+  // the TOC or rescan a growing paragraph-ID vector on every page turn.
+  const auto& anchors = buildState_->visitor->getAnchors();
+  while (tocBuildAnchorCursor_ < anchors.size()) {
+    const auto& anchor = anchors[tocBuildAnchorCursor_++];
+    for (auto& target : liveTocTargets_)
+      if (!target.page && !target.compact && target.anchor == anchor.first) target.page = anchor.second;
+  }
+  const auto& compact = buildState_->visitor->getCompactIdAnchors();
+  while (tocBuildCompactCursor_ < compact.size()) {
+    const auto& anchor = compact[tocBuildCompactCursor_++];
+    for (auto& target : liveTocTargets_)
+      if (!target.page && target.compact && target.compactId == anchor.first) target.page = anchor.second;
+  }
+  bool changed = false;
+  for (auto& target : liveTocTargets_) {
+    if (target.emitted || !target.page || *target.page >= pageCount) continue;
+    tocBoundaries.push_back({target.tocIndex, *target.page});
+    target.emitted = true;
+    changed = true;
+  }
+  if (changed) std::stable_sort(tocBoundaries.begin(), tocBoundaries.end(),
+      [](const TocBoundary& a, const TocBoundary& b) { return a.startPage < b.startPage; });
+}
 
-  // Find the first boundary AFTER page, then step back one
-  auto it = std::upper_bound(tocBoundaries.begin(), tocBoundaries.end(), static_cast<uint16_t>(page),
-                             [](uint16_t page, const TocBoundary& boundary) { return page < boundary.startPage; });
-  if (it == tocBoundaries.begin()) {
-    return tocBoundaries[0].tocIndex;
+int Section::getTocIndexForPage(const int page) const {
+  refreshActiveTocBoundaries();
+  if (tocBoundaries.empty()) {
+    const int first = epub->getTocIndexForSpineIndex(spineIndex);
+    if (first >= 0) {
+      const auto entry = epub->getTocItem(first);
+      if (entry.spineIndex == spineIndex && !entry.anchor.empty()) {
+        for (int i = first - 1; i >= 0; --i) {
+          const auto previous = epub->getTocItem(i);
+          if (!previous.href.empty() && previous.spineIndex >= 0 && previous.spineIndex <= spineIndex) return i;
+        }
+      }
+    }
+    return first;
   }
-  return std::prev(it)->tocIndex;
+  auto it = std::upper_bound(tocBoundaries.begin(), tocBoundaries.end(), static_cast<uint16_t>(std::max(0, page)),
+                             [](uint16_t value, const TocBoundary& boundary) { return value < boundary.startPage; });
+  if (it != tocBoundaries.begin()) return std::prev(it)->tocIndex;
+  // Text before the first local anchor continues the preceding linked chapter.
+  for (int i = tocBoundaries.front().tocIndex - 1; i >= 0; --i) {
+    const auto entry = epub->getTocItem(i);
+    if (!entry.href.empty() && entry.spineIndex >= 0 && entry.spineIndex <= spineIndex) return i;
+  }
+  return tocBoundaries.front().tocIndex;
 }
 
 std::optional<int> Section::getPageForTocIndex(const int tocIndex) const {
+  refreshActiveTocBoundaries();
   for (const auto& boundary : tocBoundaries) {
-    if (boundary.tocIndex == tocIndex) {
-      return boundary.startPage;
-    }
+    if (boundary.tocIndex == tocIndex) return boundary.startPage;
   }
+  if (tocIndex < 0 || tocIndex >= epub->getTocItemsCount()) return std::nullopt;
+  const auto entry = epub->getTocItem(tocIndex);
+  if (entry.spineIndex == spineIndex && entry.anchor.empty() && pageCount > 0) return 0;
   return std::nullopt;
 }
 
 std::optional<Section::TocPageRange> Section::getPageRangeForTocIndex(const int tocIndex) const {
-  for (size_t i = 0; i < tocBoundaries.size(); i++) {
-    if (tocBoundaries[i].tocIndex == tocIndex) {
-      const int startPage = tocBoundaries[i].startPage;
-      const int endPage = (i + 1 < tocBoundaries.size()) ? static_cast<int>(tocBoundaries[i + 1].startPage) : pageCount;
-      return TocPageRange{startPage, endPage};
-    }
+  refreshActiveTocBoundaries();
+  const int total = hasActiveBuild() ? estimatedTotalPages() : pageCount;
+  for (const auto& boundary : tocBoundaries) {
+    if (boundary.tocIndex != tocIndex) continue;
+    int end = total;
+    for (const auto& next : tocBoundaries) if (next.startPage > boundary.startPage) { end = next.startPage; break; }
+    return TocPageRange{boundary.startPage, end};
+  }
+  // Anchorless chapters and unlabelled continuation files still own their
+  // entire local range up to the next known chapter anchor.
+  if (tocIndex >= 0 && getTocIndexForPage(0) == tocIndex) {
+    return TocPageRange{0, tocBoundaries.empty() ? total : tocBoundaries.front().startPage};
+  }
+  return std::nullopt;
+}
+
+std::optional<uint16_t> Section::getKnownPageForAnchor(const std::string& anchor) const {
+  if (!hasActiveBuild()) return anchor.empty() && pageCount > 0 ? std::optional<uint16_t>(0) : getPageForAnchor(anchor);
+  if (anchor.empty()) return pageCount > 0 ? std::optional<uint16_t>(0) : std::nullopt;
+  if (!buildState_->visitor || buildState_->diskIndices) return std::nullopt;
+  uint32_t numericId = 0;
+  if (parseCompactGenericAnchor(anchor, numericId)) {
+    for (const auto& entry : buildState_->visitor->getCompactIdAnchors())
+      if (entry.first == numericId && entry.second < pageCount) return entry.second;
+  } else {
+    for (const auto& entry : buildState_->visitor->getAnchors())
+      if (entry.first == anchor && entry.second < pageCount) return entry.second;
   }
   return std::nullopt;
 }

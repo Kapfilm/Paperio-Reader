@@ -1,7 +1,9 @@
 #pragma once
 
 #include <HalStorage.h>
+#include <algorithm>
 #include <array>
+#include <cstdint>
 #include <string>
 
 namespace textadv_save {
@@ -14,6 +16,28 @@ inline std::string path(const std::string& automaticPath, bool manual) {
 inline std::array<std::string, 3> candidates(const std::string& automaticPath, bool manual) {
   const auto primary = path(automaticPath, manual);
   return {primary, primary + ".bak", primary + ".tmp"};
+}
+
+// A bad or empty continuation file is still evidence of an existing game.
+// Callers must not silently start and overwrite it when restoration fails.
+inline bool automaticExists(const std::string& automaticPath) {
+  if (automaticPath.empty()) return false;
+  for (const auto& candidate : candidates(automaticPath, false))
+    if (Storage.exists(candidate.c_str())) return true;
+  return false;
+}
+
+// Keep the newest complete lines when possible, without splitting UTF-8 or
+// leaving the reply anchor pointing beyond the retained journal.
+inline void trimTranscript(std::string& transcript, size_t& replyStart, size_t limit) {
+  replyStart = std::min(replyStart, transcript.size());
+  if (transcript.size() <= limit) return;
+  size_t erase = transcript.size() - limit;
+  const auto newline = transcript.find('\n', erase);
+  if (newline != std::string::npos) erase = newline + 1;
+  while (erase < transcript.size() && (static_cast<uint8_t>(transcript[erase]) & 0xc0) == 0x80) ++erase;
+  transcript.erase(0, erase);
+  replyStart = replyStart > erase ? replyStart - erase : 0;
 }
 
 template<class Bytes> bool read(const std::string& path, Bytes& bytes, size_t limit) {

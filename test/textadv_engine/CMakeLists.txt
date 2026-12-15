@@ -28,3 +28,31 @@ if(TEXTADV_MAP_ARDUINOJSON_INCLUDE AND
     TEXTADV_MAP_LOCALE_PATH="${CMAKE_CURRENT_SOURCE_DIR}/../../game-store/locales/zork1-ru/locale.json")
   add_test(NAME ZorkMapTest COMMAND ZorkMapTest)
 endif()
+
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../../game-store/packages/zork1.z3")
+  add_executable(ZorkDescriptionModeTest ZorkDescriptionModeTest.cpp ../../src/activities/games/textadv/engine/ZMachine.cpp)
+  target_include_directories(ZorkDescriptionModeTest PRIVATE ../../src)
+  target_compile_features(ZorkDescriptionModeTest PRIVATE cxx_std_17)
+  target_compile_options(ZorkDescriptionModeTest PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+  target_compile_definitions(ZorkDescriptionModeTest PRIVATE PAPERIO_TEXTADV_HOST=1)
+  add_test(NAME ZorkDescriptionModeTest COMMAND ZorkDescriptionModeTest
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../game-store/packages/zork1.z3")
+endif()
+
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../../game-store/packages/zork2.z3")
+  add_test(NAME Zork2DescriptionModeTest COMMAND ZorkDescriptionModeTest
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../game-store/packages/zork2.z3" zork2)
+endif()
+
+if(TEXTADV_MAP_ARDUINOJSON_INCLUDE AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../../game-store/packages/zork2.z3")
+  add_executable(Zork2PlaythroughTest Zork2PlaythroughTest.cpp ../../src/activities/games/textadv/engine/ZMachine.cpp)
+  target_include_directories(Zork2PlaythroughTest PRIVATE ../../src ${TEXTADV_MAP_ARDUINOJSON_INCLUDE})
+  target_compile_features(Zork2PlaythroughTest PRIVATE cxx_std_17)
+  target_compile_options(Zork2PlaythroughTest PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+  target_compile_definitions(Zork2PlaythroughTest PRIVATE PAPERIO_TEXTADV_HOST=1)
+  add_test(NAME Zork2NativePlaythroughTest COMMAND Zork2PlaythroughTest
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../game-store/packages/zork2.z3")
+  add_test(NAME Zork2RussianPlaythroughTest COMMAND Zork2PlaythroughTest
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../game-store/packages/zork2.z3"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../game-store/locales/zork2-ru/locale.json")
+endif()

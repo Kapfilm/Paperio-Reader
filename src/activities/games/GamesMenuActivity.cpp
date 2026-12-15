@@ -32,7 +32,7 @@
 #include "components/UITheme.h"
 #include "fontIds.h"
 #include "UiFonts.h"
-#include "images/GameMenuIcons.h"
+#include "images/GameMenuIconLookup.h"
 #if FREEINK_DEVICE_X4CLASSIC
 #include "activities/games/store/GameStoreActivity.h"
 #include "activities/games/store/GameStoreBackend.h"
@@ -232,8 +232,7 @@ void GamesMenuActivity::render(RenderLock&&) {
     if(id >= kInstalledItemStart) {
       const auto& game = installedGames[id-kInstalledItemStart];
       titleText = game.title.c_str();descriptionText = game.description.c_str();
-      icon = game.id=="lamplighter" ? 7 : game.id=="casefiles" ? 8 : game.id=="delve" ? 6 : game.id=="sudoku" ? 0 : game.id=="sokoban" ? 1 : game.id=="hangman" ? 3 : game.id=="yoga" ? 5 : game.id=="fifteen" ? 4 : game.id=="kakuro" ? 2 :
-        (game.id=="zork1" || game.id=="zork1-ru") ? GAME_ICON_ZORK : -1;
+      icon = gameMenuIconForId(game.id);
     }
 #endif
     const int y = listY + (i - pageStart) * rowHeight;

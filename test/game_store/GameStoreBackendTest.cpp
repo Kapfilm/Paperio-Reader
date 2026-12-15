@@ -46,6 +46,23 @@ TEST_F(StoreDownload, ManualCheckpointIsPreservedOrDeletedWithTheOtherStorySaves
  for(const char* suffix:{"",".bak",".tmp",".checkpoint",".checkpoint.bak",".checkpoint.tmp"})EXPECT_FALSE(store_test::files.count(base+suffix));
  EXPECT_TRUE(store_test::files.count("/games/textadv/saves/other.save.checkpoint"));
 }
+TEST_F(StoreDownload, NamedStorySlotsArePreservedOrDeletedOnlyWhenRequested){
+ ASSERT_TRUE(install(game,error,{}))<<error;
+ const std::string base="/games/textadv/saves/zork1-ru.save";
+ for(unsigned id=1;id<=20;++id){
+  const auto slot=base+".slot"+(id<10?"0":"")+std::to_string(id);
+  for(const char* suffix:{"",".bak",".tmp"})store_test::files[slot+suffix]={9};
+ }
+ store_test::files["/games/textadv/saves/other.save.slot01"]={8};
+ ASSERT_TRUE(uninstall(game,error,false))<<error;
+ EXPECT_TRUE(store_test::files.count(base+".slot01"));EXPECT_TRUE(store_test::files.count(base+".slot20.bak"));
+ ASSERT_TRUE(install(game,error,{}));ASSERT_TRUE(uninstall(game,error,true))<<error;
+ for(unsigned id=1;id<=20;++id){
+  const auto slot=base+".slot"+(id<10?"0":"")+std::to_string(id);
+  for(const char* suffix:{"",".bak",".tmp"})EXPECT_FALSE(store_test::files.count(slot+suffix));
+ }
+ EXPECT_TRUE(store_test::files.count("/games/textadv/saves/other.save.slot01"));
+}
 TEST_F(StoreDownload, StaleCatalogSizeFailsWithoutReplacingInstalledGame){
  existing();game.bytes-=2;EXPECT_FALSE(install(game,error,{}));EXPECT_NE(error.find("Размер файла изменился"),std::string::npos);preserved();
 }

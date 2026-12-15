@@ -23,13 +23,13 @@ def key(text):
 def assemble(story, extracted, directory):
     translations = {}
     conflicts = []
-    for name in ("1actions-a.json", "1actions-b.json", "1dungeon.json", "gverbs.json", "gparser.json", "other.json", "extra.json"):
+    for name in ("1actions-a.json", "1actions-b.json", "1dungeon.json", "gverbs.json", "gparser.json", "other.json", "extra.json", "translations.json"):
         path = directory / name
         if not path.exists():
             continue
         for row in json.loads(path.read_text()):
-            en, ru = source_text(row["en"]), source_text(row["ru"])
-            if not ru and en.strip():
+            en, ru = (row["en"], row["ru"]) if row.get("binary") else (source_text(row["en"]), source_text(row["ru"]))
+            if not ru and en.strip() and row.get("elide") is not True:
                 raise ValueError(f"Missing translation {row['id']}")
             k = key(en)
             if k in translations and translations[k] != ru:

@@ -7,6 +7,17 @@ namespace reader_build {
 // Speculative indexing may use spare heap, but must not take that frame away.
 inline bool allowBackgroundBorrow(bool x4) { return !x4; }
 inline unsigned backgroundSliceBudget(bool x4) { return x4 ? 8 : 40; }
+// Counting old fragments after a chapter jump does not prepare future reading.
+inline int lookaheadContribution(int currentSpine,int targetSpine,int pages) {
+  return targetSpine>currentSpine && pages>0?pages:0;
+}
+
+// An unset (-1) cursor is not a valid target, even when the counter also has
+// no pending piece (-1). A completed prefix may still pass through Settled.
+inline bool needsBackgroundReanchor(int currentSpine,int targetSpine,int countTarget,bool settled) {
+  return targetSpine<0 || (targetSpine<currentSpine+1 &&
+         (countTarget<0 || targetSpine!=countTarget) && !settled);
+}
 
 // While resident, the renderer seeds from the displayed buffer, never the
 // write buffer (which may already contain the next page's pre-render).

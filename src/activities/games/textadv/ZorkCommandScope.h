@@ -80,6 +80,11 @@ inline Scope currentScope(const textadv::ZMachine& machine) {
         result.words.push_back({0,token,"",false});
     }
   }
+#if FREEINK_DEVICE_X4CLASSIC || PAPERIO_ZORK_EXTERNAL_DATA
+  if(result.lit)for(const auto& extra:zorkpackage::data().extraWords)
+    if((!extra.room || extra.room==machine.currentRoomId()) && (!extra.carriedObject || machine.objectParent(extra.carriedObject)==Player) && std::none_of(result.words.begin(),result.words.end(),[&](const Word& word){return word.word==extra.word;}))
+      result.words.push_back({0,extra.word,extra.label,false});
+#endif
   return result;
 }
 }

@@ -21,18 +21,35 @@
 #include "Print.h"
 #include "WString.h"
 
+// Host-only I/O observability for regression tests of SD access patterns.
+namespace test_file_io {
+inline size_t seeks = 0;
+inline size_t readCalls = 0;
+inline size_t readBytes = 0;
+// The SDK permits bool(defaultFile), but close(defaultFile) asserts because no
+// Impl has ever been assigned. Count explicit misuse without making automatic
+// destructor/open/move cleanup noisy in host tests.
+inline size_t uninitializedCloseCalls = 0;
+inline void resetUninitializedCloses() { uninitializedCloseCalls = 0; }
+inline void resetReads() { readCalls = 0; readBytes = 0; }
+inline void resetSeeks() { seeks = 0; }
+}
+
 class HalFile : public Print {
  public:
   HalFile() = default;
-  ~HalFile() { close(); }
+  ~HalFile() { closeHandles(); }
 
-  HalFile(HalFile&& o) noexcept : fp_(o.fp_), dir_(o.dir_), path_(std::move(o.path_)) {
+  HalFile(HalFile&& o) noexcept : initialized_(o.initialized_), fp_(o.fp_), dir_(o.dir_), path_(std::move(o.path_)) {
+    o.initialized_ = false;
     o.fp_ = nullptr;
     o.dir_ = nullptr;
   }
   HalFile& operator=(HalFile&& o) noexcept {
     if (this != &o) {
-      close();
+      closeHandles();
+      initialized_ = o.initialized_;
+      o.initialized_ = false;
       fp_ = o.fp_;
       o.fp_ = nullptr;
       dir_ = o.dir_;
@@ -45,7 +62,8 @@ class HalFile : public Print {
   HalFile& operator=(const HalFile&) = delete;
 
   bool openForRead(const std::string& path) {
-    close();
+    closeHandles();
+    initialized_ = true;
     path_ = path;
     if (std::filesystem::is_directory(path)) {
       dir_ = opendir(path.c_str());
@@ -56,7 +74,8 @@ class HalFile : public Print {
   }
 
   bool openForWrite(const std::string& path) {
-    close();
+    closeHandles();
+    initialized_ = true;
     const auto parent = std::filesystem::path(path).parent_path();
     if (!parent.empty()) {
       std::error_code ec;
@@ -68,6 +87,12 @@ class HalFile : public Print {
   }
 
   bool close() {
+    if (!initialized_) ++test_file_io::uninitializedCloseCalls;
+    return closeHandles();
+  }
+
+ private:
+  bool closeHandles() {
     if (dir_) {
       closedir(dir_);
       dir_ = nullptr;
@@ -79,6 +104,7 @@ class HalFile : public Print {
     return true;
   }
 
+ public:
   bool isOpen() const { return fp_ != nullptr || dir_ != nullptr; }
   explicit operator bool() const { return fp_ != nullptr || dir_ != nullptr; }
 
@@ -90,7 +116,9 @@ class HalFile : public Print {
       if (position() >= readFailureOffset_) return -1;
       n = std::min(n, readFailureOffset_ - position());
     }
-    return static_cast<int>(fread(buf, 1, n, fp_));
+    const auto got = fread(buf, 1, n, fp_);
+    ++test_file_io::readCalls; test_file_io::readBytes += got;
+    return static_cast<int>(got);
   }
   // Single-byte read, SdFat-style: returns the byte or -1 (used by Bitmap.cpp).
   int read() {
@@ -98,7 +126,7 @@ class HalFile : public Print {
     return fgetc(fp_);
   }
 
-  bool seek(size_t pos) { return fp_ && fseek(fp_, static_cast<long>(pos), SEEK_SET) == 0; }
+  bool seek(size_t pos) { ++test_file_io::seeks; return fp_ && fseek(fp_, static_cast<long>(pos), SEEK_SET) == 0; }
   bool seekSet(size_t pos) { return seek(pos); }
   bool seekCur(int64_t offset) { return fp_ && fseek(fp_, static_cast<long>(offset), SEEK_CUR) == 0; }
   bool seek64(uint64_t pos) { return fp_ && fseek(fp_, static_cast<long>(pos), SEEK_SET) == 0; }
@@ -171,6 +199,7 @@ class HalFile : public Print {
   }
 
  private:
+  bool initialized_ = false;
   size_t readFailureOffset_ = static_cast<size_t>(-1);
   FILE* fp_ = nullptr;
   DIR* dir_ = nullptr;

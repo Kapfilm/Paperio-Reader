@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <deque>
+#include <functional>
 #include <optional>
 #include <string>
 #include <vector>
@@ -147,11 +148,15 @@ class BookMetadataCache {
   // Reading phase (read mode)
   bool load();
   SpineEntry getSpineEntry(int index);
+  // Sequential buffered walk, avoiding two random seeks per spine. The callback
+  // can stop early; its entry reference is reused and valid only during the call.
+  bool visitSpineEntries(const std::function<bool(int, const SpineEntry&)>& visitor);
   TocEntry getTocEntry(int index);
   std::deque<uint8_t> readTocLevels();
   int getSpineCount() const { return spineCount; }
   int getTocCount() const { return tocCount; }
   bool isTocReliable() const { return tocReliable; }
+  bool hasNavigableToc();
   bool isLoaded() const { return loaded; }
   // Mark the cache "loaded" after a METADATA-ONLY OPF parse populated coreMetadata (title, author,
   // series, coverItemHref, ...) without building the spine/TOC book.bin. Lets the isLoaded() gates

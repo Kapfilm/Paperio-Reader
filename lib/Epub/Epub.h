@@ -212,6 +212,17 @@ class Epub {
   int getTocItemsCount() const;
   int getSpineIndexForTocIndex(int tocIndex) const;
   int getTocIndexForSpineIndex(int spineIndex) const;
+  struct TocChapter {
+    int tocIndex;
+    int startSpine;
+    std::string startAnchor;
+    int endSpine;  // exclusive; getSpineItemsCount() means end of book
+    std::string endAnchor;  // nonempty: end at this anchor inside endSpine
+  };
+  // A linked table-of-contents chapter may occupy several spine files, or only
+  // part of one. Unlinked groups and duplicate links do not create chapters.
+  // Does not lay out or index any content.
+  std::optional<TocChapter> getLogicalTocChapter(int tocIndex) const;
   // Resolve memory-safe virtual FB2 slices back to their source section.
   // Ordinary EPUB spines resolve to themselves.
   bool getLogicalChapterBounds(int spineIndex, int& startIndex, int& endIndex) const;

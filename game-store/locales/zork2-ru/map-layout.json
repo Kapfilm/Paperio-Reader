@@ -1,0 +1,705 @@
+{
+  "schema": 1,
+  "story": {
+    "release": 63,
+    "serial": "860811",
+    "checksum": 17554
+  },
+  "coordinateSpace": "logical-grid",
+  "notes": [
+    "Layout follows the supplied Zork II reference map; exact departure/arrival bearings come from story movement, not these schematic coordinates.",
+    "Coordinates are presentation only. Draw only visited rooms and verified stable links. Never disclose unvisited rooms or puzzle exits.",
+    "Low Room is round because original MAGNET-ROOM-FCN explicitly describes a circular room, although the reference symbol is rectangular.",
+    "The nine distinct Oddly-angled Rooms remain separate; the paper map compresses them into one diagram."
+  ],
+  "rooms": [
+    {
+      "id": 51,
+      "symbol": "INSIDE-BARROW",
+      "x": 5,
+      "y": -15,
+      "shape": "rectangle",
+      "region": "entry"
+    },
+    {
+      "id": 168,
+      "symbol": "NARROW-TUNNEL",
+      "x": 5,
+      "y": -13,
+      "shape": "rectangle",
+      "region": "entry"
+    },
+    {
+      "id": 21,
+      "symbol": "FOOT-BRIDGE",
+      "x": 5,
+      "y": -11,
+      "shape": "rectangle",
+      "region": "entry"
+    },
+    {
+      "id": 183,
+      "symbol": "GREAT-CAVERN",
+      "x": 4,
+      "y": -9,
+      "shape": "rectangle",
+      "region": "entry"
+    },
+    {
+      "id": 53,
+      "symbol": "SHALLOW-FORD",
+      "x": 3,
+      "y": -7,
+      "shape": "rectangle",
+      "region": "entry"
+    },
+    {
+      "id": 158,
+      "symbol": "DARK-TUNNEL",
+      "x": 2,
+      "y": -5,
+      "shape": "rectangle",
+      "region": "garden"
+    },
+    {
+      "id": 234,
+      "symbol": "GARDEN-NORTH",
+      "x": 4,
+      "y": -4,
+      "shape": "rectangle",
+      "region": "garden"
+    },
+    {
+      "id": 16,
+      "symbol": "GAZEBO-ROOM",
+      "x": 6,
+      "y": -4,
+      "shape": "round",
+      "region": "garden"
+    },
+    {
+      "id": 157,
+      "symbol": "FORMAL-GARDEN",
+      "x": 4,
+      "y": -2,
+      "shape": "rectangle",
+      "region": "garden"
+    },
+    {
+      "id": 218,
+      "symbol": "TOPIARY-ROOM",
+      "x": 4,
+      "y": 0,
+      "shape": "rectangle",
+      "region": "garden"
+    },
+    {
+      "id": 212,
+      "symbol": "STREAM-PATH",
+      "x": 2,
+      "y": -2,
+      "shape": "rectangle",
+      "region": "garden"
+    },
+    {
+      "id": 30,
+      "symbol": "MARBLE-HALL",
+      "x": 0,
+      "y": -2,
+      "shape": "rectangle",
+      "region": "central"
+    },
+    {
+      "id": 231,
+      "symbol": "DEEP-FORD",
+      "x": 0,
+      "y": -4,
+      "shape": "rectangle",
+      "region": "ravine"
+    },
+    {
+      "id": 124,
+      "symbol": "RAVINE-LEDGE",
+      "x": 0,
+      "y": -6,
+      "shape": "rectangle",
+      "region": "ravine"
+    },
+    {
+      "id": 171,
+      "symbol": "LEDGE-TUNNEL",
+      "x": -2,
+      "y": -6,
+      "shape": "rectangle",
+      "region": "ravine"
+    },
+    {
+      "id": 248,
+      "symbol": "DRAGON-ROOM",
+      "x": -2,
+      "y": -8,
+      "shape": "rectangle",
+      "region": "dragon"
+    },
+    {
+      "id": 201,
+      "symbol": "DRAGON-LAIR",
+      "x": -2,
+      "y": -10,
+      "shape": "rectangle",
+      "region": "dragon"
+    },
+    {
+      "id": 141,
+      "symbol": "FRESCO-ROOM",
+      "x": -4,
+      "y": -7,
+      "shape": "rectangle",
+      "region": "bank"
+    },
+    {
+      "id": 80,
+      "symbol": "STONE-BRIDGE",
+      "x": -2,
+      "y": -4,
+      "shape": "rectangle",
+      "region": "central"
+    },
+    {
+      "id": 172,
+      "symbol": "COOL-ROOM",
+      "x": -2,
+      "y": -2,
+      "shape": "rectangle",
+      "region": "central"
+    },
+    {
+      "id": 161,
+      "symbol": "GLACIER-ROOM",
+      "x": -4,
+      "y": -2,
+      "shape": "rectangle",
+      "region": "volcano"
+    },
+    {
+      "id": 184,
+      "symbol": "LAVA-TUBE",
+      "x": -4,
+      "y": -4,
+      "shape": "rectangle",
+      "region": "volcano"
+    },
+    {
+      "id": 117,
+      "symbol": "VOLCANO-VIEW",
+      "x": -6,
+      "y": -4,
+      "shape": "rectangle",
+      "region": "volcano"
+    },
+    {
+      "id": 15,
+      "symbol": "LAVA-ROOM",
+      "x": -6,
+      "y": -2,
+      "shape": "rectangle",
+      "region": "volcano"
+    },
+    {
+      "id": 176,
+      "symbol": "VOLCANO-BOTTOM",
+      "x": -7,
+      "y": 0,
+      "shape": "rectangle",
+      "region": "volcano"
+    },
+    {
+      "id": 34,
+      "symbol": "VAIR-1",
+      "x": -8,
+      "y": -2,
+      "shape": "rectangle",
+      "region": "volcano"
+    },
+    {
+      "id": 113,
+      "symbol": "VAIR-2",
+      "x": -8,
+      "y": -4,
+      "shape": "rectangle",
+      "region": "volcano"
+    },
+    {
+      "id": 86,
+      "symbol": "VAIR-3",
+      "x": -8,
+      "y": -6,
+      "shape": "rectangle",
+      "region": "volcano"
+    },
+    {
+      "id": 177,
+      "symbol": "VAIR-4",
+      "x": -8,
+      "y": -8,
+      "shape": "rectangle",
+      "region": "volcano"
+    },
+    {
+      "id": 13,
+      "symbol": "LEDGE-1",
+      "x": -10,
+      "y": -4,
+      "shape": "rectangle",
+      "region": "volcano"
+    },
+    {
+      "id": 136,
+      "symbol": "LIBRARY",
+      "x": -10,
+      "y": -2,
+      "shape": "rectangle",
+      "region": "volcano"
+    },
+    {
+      "id": 143,
+      "symbol": "LEDGE-2",
+      "x": -10,
+      "y": -8,
+      "shape": "rectangle",
+      "region": "volcano"
+    },
+    {
+      "id": 182,
+      "symbol": "SAFE-ROOM",
+      "x": -10,
+      "y": -6,
+      "shape": "rectangle",
+      "region": "volcano"
+    },
+    {
+      "id": 206,
+      "symbol": "COBWEBBY-CORRIDOR",
+      "x": -2,
+      "y": 2,
+      "shape": "rectangle",
+      "region": "central"
+    },
+    {
+      "id": 207,
+      "symbol": "ROOM-8",
+      "x": -2,
+      "y": 0,
+      "shape": "rectangle",
+      "region": "central"
+    },
+    {
+      "id": 144,
+      "symbol": "CAROUSEL-ROOM",
+      "x": 0,
+      "y": 0,
+      "shape": "round",
+      "region": "central"
+    },
+    {
+      "id": 159,
+      "symbol": "MENHIR-ROOM",
+      "x": 0,
+      "y": 2,
+      "shape": "rectangle",
+      "region": "wizard"
+    },
+    {
+      "id": 128,
+      "symbol": "KENNEL",
+      "x": -2,
+      "y": 4,
+      "shape": "rectangle",
+      "region": "wizard"
+    },
+    {
+      "id": 240,
+      "symbol": "STAIRWAY-TOP",
+      "x": 0,
+      "y": 4,
+      "shape": "rectangle",
+      "region": "maze"
+    },
+    {
+      "id": 185,
+      "symbol": "DIAMOND-1",
+      "x": -2,
+      "y": 6,
+      "shape": "angled",
+      "region": "maze"
+    },
+    {
+      "id": 121,
+      "symbol": "DIAMOND-2",
+      "x": 0,
+      "y": 6,
+      "shape": "angled",
+      "region": "maze"
+    },
+    {
+      "id": 142,
+      "symbol": "DIAMOND-3",
+      "x": 2,
+      "y": 6,
+      "shape": "angled",
+      "region": "maze"
+    },
+    {
+      "id": 242,
+      "symbol": "DIAMOND-4",
+      "x": -2,
+      "y": 8,
+      "shape": "angled",
+      "region": "maze"
+    },
+    {
+      "id": 19,
+      "symbol": "DIAMOND-5",
+      "x": 0,
+      "y": 8,
+      "shape": "angled",
+      "region": "maze"
+    },
+    {
+      "id": 202,
+      "symbol": "DIAMOND-6",
+      "x": 2,
+      "y": 8,
+      "shape": "angled",
+      "region": "maze"
+    },
+    {
+      "id": 226,
+      "symbol": "DIAMOND-7",
+      "x": -2,
+      "y": 10,
+      "shape": "angled",
+      "region": "maze"
+    },
+    {
+      "id": 75,
+      "symbol": "DIAMOND-8",
+      "x": 0,
+      "y": 10,
+      "shape": "angled",
+      "region": "maze"
+    },
+    {
+      "id": 95,
+      "symbol": "DIAMOND-9",
+      "x": 2,
+      "y": 10,
+      "shape": "angled",
+      "region": "maze"
+    },
+    {
+      "id": 162,
+      "symbol": "CERBERUS-ROOM",
+      "x": -2,
+      "y": 12,
+      "shape": "rectangle",
+      "region": "crypt"
+    },
+    {
+      "id": 194,
+      "symbol": "CRYPT-ANTEROOM",
+      "x": 0,
+      "y": 12,
+      "shape": "rectangle",
+      "region": "crypt"
+    },
+    {
+      "id": 125,
+      "symbol": "CRYPT-ROOM",
+      "x": 0,
+      "y": 14,
+      "shape": "rectangle",
+      "region": "crypt"
+    },
+    {
+      "id": 230,
+      "symbol": "ZORK3",
+      "x": 0,
+      "y": 16,
+      "shape": "rectangle",
+      "region": "crypt"
+    },
+    {
+      "id": 28,
+      "symbol": "GUARDIAN-ROOM",
+      "x": -5,
+      "y": 4,
+      "shape": "rectangle",
+      "region": "wizard"
+    },
+    {
+      "id": 45,
+      "symbol": "WIZARDS-WORKSHOP",
+      "x": -5,
+      "y": 6,
+      "shape": "rectangle",
+      "region": "wizard"
+    },
+    {
+      "id": 94,
+      "symbol": "WORKBENCH-ROOM",
+      "x": -7,
+      "y": 6,
+      "shape": "rectangle",
+      "region": "wizard"
+    },
+    {
+      "id": 63,
+      "symbol": "TROPHY-ROOM",
+      "x": -5,
+      "y": 8,
+      "shape": "rectangle",
+      "region": "wizard"
+    },
+    {
+      "id": 91,
+      "symbol": "PENTAGRAM-ROOM",
+      "x": -7,
+      "y": 8,
+      "shape": "rectangle",
+      "region": "wizard"
+    },
+    {
+      "id": 233,
+      "symbol": "AQUARIUM-ROOM",
+      "x": -9,
+      "y": 6,
+      "shape": "rectangle",
+      "region": "wizard"
+    },
+    {
+      "id": 237,
+      "symbol": "IN-AQUARIUM",
+      "x": -11,
+      "y": 6,
+      "shape": "rectangle",
+      "region": "wizard"
+    },
+    {
+      "id": 69,
+      "symbol": "WIZARDS-QUARTERS",
+      "x": -9,
+      "y": 8,
+      "shape": "rectangle",
+      "region": "wizard"
+    },
+    {
+      "id": 238,
+      "symbol": "RIDDLE-ROOM",
+      "x": 2,
+      "y": 2,
+      "shape": "rectangle",
+      "region": "well"
+    },
+    {
+      "id": 38,
+      "symbol": "PEARL-ROOM",
+      "x": 5,
+      "y": 2,
+      "shape": "rectangle",
+      "region": "well"
+    },
+    {
+      "id": 119,
+      "symbol": "WELL-BOTTOM",
+      "x": 7,
+      "y": 2,
+      "shape": "round",
+      "region": "well"
+    },
+    {
+      "id": 8,
+      "symbol": "WELL-TOP",
+      "x": 7,
+      "y": 0,
+      "shape": "round",
+      "region": "well"
+    },
+    {
+      "id": 190,
+      "symbol": "TEA-ROOM",
+      "x": 9,
+      "y": 0,
+      "shape": "rectangle",
+      "region": "well"
+    },
+    {
+      "id": 122,
+      "symbol": "POSTS-ROOM",
+      "x": 9,
+      "y": 2,
+      "shape": "rectangle",
+      "region": "well"
+    },
+    {
+      "id": 82,
+      "symbol": "POOL-ROOM",
+      "x": 11,
+      "y": 2,
+      "shape": "rectangle",
+      "region": "well"
+    },
+    {
+      "id": 187,
+      "symbol": "MAGNET-ROOM",
+      "x": 8,
+      "y": -3,
+      "shape": "round",
+      "region": "well"
+    },
+    {
+      "id": 87,
+      "symbol": "MACHINE-ROOM",
+      "x": 10,
+      "y": -4,
+      "shape": "rectangle",
+      "region": "well"
+    },
+    {
+      "id": 54,
+      "symbol": "CAGE-ROOM",
+      "x": 10,
+      "y": -2,
+      "shape": "rectangle",
+      "region": "well"
+    },
+    {
+      "id": 106,
+      "symbol": "IN-CAGE",
+      "x": 12,
+      "y": -2,
+      "shape": "rectangle",
+      "region": "well"
+    },
+    {
+      "id": 92,
+      "symbol": "BANK-ENTRANCE",
+      "x": -6,
+      "y": -7,
+      "shape": "rectangle",
+      "region": "bank"
+    },
+    {
+      "id": 152,
+      "symbol": "TELLER-WEST",
+      "x": -8,
+      "y": -10,
+      "shape": "rectangle",
+      "region": "bank"
+    },
+    {
+      "id": 243,
+      "symbol": "TELLER-EAST",
+      "x": -4,
+      "y": -9,
+      "shape": "rectangle",
+      "region": "bank"
+    },
+    {
+      "id": 204,
+      "symbol": "VIEWING-WEST",
+      "x": -8,
+      "y": -12,
+      "shape": "rectangle",
+      "region": "bank"
+    },
+    {
+      "id": 102,
+      "symbol": "VIEWING-EAST",
+      "x": -4,
+      "y": -11,
+      "shape": "rectangle",
+      "region": "bank"
+    },
+    {
+      "id": 64,
+      "symbol": "SMALL-ROOM",
+      "x": -6,
+      "y": -19,
+      "shape": "rectangle",
+      "region": "bank"
+    },
+    {
+      "id": 2,
+      "symbol": "VAULT",
+      "x": -6,
+      "y": -17,
+      "shape": "rectangle",
+      "region": "bank"
+    },
+    {
+      "id": 200,
+      "symbol": "DEPOSITORY",
+      "x": -6,
+      "y": -15,
+      "shape": "rectangle",
+      "region": "bank"
+    },
+    {
+      "id": 49,
+      "symbol": "OFFICE",
+      "x": -6,
+      "y": -13,
+      "shape": "rectangle",
+      "region": "bank"
+    },
+    {
+      "id": 59,
+      "symbol": "DREARY-ROOM",
+      "x": 0,
+      "y": -10,
+      "shape": "rectangle",
+      "region": "ravine"
+    },
+    {
+      "id": 46,
+      "symbol": "TINY-ROOM",
+      "x": 0,
+      "y": -8,
+      "shape": "rectangle",
+      "region": "ravine"
+    },
+    {
+      "id": 224,
+      "symbol": "DEAD-PALANTIR-1",
+      "x": 14,
+      "y": 6,
+      "shape": "rectangle",
+      "region": "mist"
+    },
+    {
+      "id": 227,
+      "symbol": "DEAD-PALANTIR-2",
+      "x": 14,
+      "y": 8,
+      "shape": "rectangle",
+      "region": "mist"
+    },
+    {
+      "id": 228,
+      "symbol": "DEAD-PALANTIR-3",
+      "x": 14,
+      "y": 10,
+      "shape": "rectangle",
+      "region": "mist"
+    },
+    {
+      "id": 210,
+      "symbol": "DEAD-PALANTIR-4",
+      "x": 14,
+      "y": 12,
+      "shape": "rectangle",
+      "region": "mist"
+    }
+  ]
+}

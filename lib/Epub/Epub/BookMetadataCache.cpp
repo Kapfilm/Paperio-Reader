@@ -263,13 +263,9 @@ bool BookMetadataCache::buildBookBin(const std::string& epubPath, const BookMeta
     }
   }
 
-  // Mirrors the heuristic in Epub::hasReliableToc(): require >=25% distinct spine coverage,
-  // with short-circuits for edge cases (no entries, or large book with a single TOC entry).
-  if (spineCount > 0 && tocCount > 0 && !(spineCount >= 8 && tocCount <= 1)) {
-    tocReliable = (distinctSpinesReferenced * 4 >= spineCount);
-  } else {
-    tocReliable = false;
-  }
+  // Chapters can span many spine files (or use anchors in one file). A sparse
+  // publisher TOC is still useful whenever its links resolve into the book.
+  tocReliable = distinctSpinesReferenced > 0;
 
   ZipFile zip(epubPath);
   // Pre-open zip file to speed up size calculations
@@ -587,6 +583,40 @@ BookMetadataCache::SpineEntry BookMetadataCache::getSpineEntry(const int index) 
   return readSpineEntry(bookFile);
 }
 
+bool BookMetadataCache::visitSpineEntries(const std::function<bool(int, const SpineEntry&)>& visitor) {
+  if (!loaded || !visitor) return false;
+  if (spineCount == 0) return true;
+  // Use a separate handle so callbacks may read other metadata, and early exit
+  // cannot move the shared random-access reader behind a buffered window.
+  const std::string path = cachePath + bookBinFile;
+  FsFile stream, offsets;
+  if (!Storage.openFileForRead("BMC", path, stream) ||
+      !Storage.openFileForRead("BMC", path, offsets)) return false;
+  const size_t fileSize = stream.size();
+  const size_t entriesStart = static_cast<size_t>(lutOffset) +
+                              (static_cast<size_t>(spineCount) + tocCount) * sizeof(uint32_t);
+  if (entriesStart > fileSize || !offsets.seek(lutOffset)) return false;
+  serialization::BufferedFileReader lookup(offsets, 512);
+  uint32_t expectedOffset = 0;
+  if (!lookup.readPod(expectedOffset) || expectedOffset < entriesStart || expectedOffset >= fileSize ||
+      !stream.seek(expectedOffset)) return false;
+  serialization::BufferedFileReader reader(stream);
+  SpineEntry entry;
+  for (int i = 0; i < spineCount; ++i) {
+    // Check every LUT entry while streaming both files. This preserves the
+    // random accessor's addressing contract and rejects interrupted/corrupt maps.
+    if ((i > 0 && !lookup.readPod(expectedOffset)) || expectedOffset != reader.position()) return false;
+    uint32_t hrefBytes = 0;
+    if (!reader.readPod(hrefBytes) || hrefBytes > serialization::MAX_STRING_LENGTH ||
+        reader.position() > fileSize || hrefBytes > fileSize - reader.position()) return false;
+    entry.href.resize(hrefBytes);
+    if ((hrefBytes && !reader.read(entry.href.data(), hrefBytes)) ||
+        !reader.readPod(entry.cumulativeSize) || !reader.readPod(entry.tocIndex)) return false;
+    if (!visitor(i, entry)) return true;
+  }
+  return true;
+}
+
 BookMetadataCache::TocEntry BookMetadataCache::getTocEntry(const int index) {
   if (!loaded) {
     LOG_ERR("BMC", "getTocEntry called but cache not loaded");
@@ -604,6 +634,22 @@ BookMetadataCache::TocEntry BookMetadataCache::getTocEntry(const int index) {
   serialization::readPod(bookFile, tocEntryPos);
   bookFile.seek(tocEntryPos);
   return readTocEntry(bookFile);
+}
+
+bool BookMetadataCache::hasNavigableToc() {
+  if (!loaded || tocCount == 0 || spineCount == 0) return false;
+  // Older caches persisted a 25% coverage heuristic. Repair the decision without
+  // reindexing the book or doing a seek per entry. Epub memoizes this result.
+  bookFile.seek(lutOffset + sizeof(uint32_t) * spineCount);
+  uint32_t firstEntry = 0;
+  serialization::readPod(bookFile, firstEntry);
+  bookFile.seek(firstEntry);
+  TocEntry entry;
+  for (int i = 0; i < tocCount; ++i) {
+    readTocEntry(bookFile, entry);
+    if (entry.spineIndex >= 0 && entry.spineIndex < spineCount) return true;
+  }
+  return false;
 }
 
 std::deque<uint8_t> BookMetadataCache::readTocLevels() {

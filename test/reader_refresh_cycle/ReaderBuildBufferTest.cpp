@@ -36,3 +36,23 @@ TEST(ReaderBuildBuffer,X4KeepsDisplayedBufferAndShortIdleSlices){
  EXPECT_EQ(reader_build::backgroundSliceBudget(true),8u);
  EXPECT_EQ(reader_build::backgroundSliceBudget(false),40u);
 }
+
+TEST(ReaderBuildBuffer,CountingEarlierFragmentsDoesNotExhaustFuturePageRunway){
+ EXPECT_EQ(reader_build::lookaheadContribution(5,2,90),0);
+ EXPECT_EQ(reader_build::lookaheadContribution(5,5,90),0);
+ EXPECT_EQ(reader_build::lookaheadContribution(5,6,90),90);
+ EXPECT_EQ(reader_build::lookaheadContribution(5,6,0),0);
+}
+
+TEST(ReaderBuildBuffer,UnsetBackgroundCursorCannotBeTreatedAsAnAbsentCountTarget){
+ EXPECT_TRUE(reader_build::needsBackgroundReanchor(5,-1,-1,false));
+ EXPECT_TRUE(reader_build::needsBackgroundReanchor(5,-1,-1,true));
+ EXPECT_TRUE(reader_build::needsBackgroundReanchor(5,-1,2,false));
+ EXPECT_TRUE(reader_build::needsBackgroundReanchor(0,-1,-1,false));
+}
+TEST(ReaderBuildBuffer,ActualPendingPrefixCanBuildAndFinishedPrefixCanSettle){
+ EXPECT_FALSE(reader_build::needsBackgroundReanchor(5,2,2,false));
+ EXPECT_FALSE(reader_build::needsBackgroundReanchor(5,2,-1,true));
+ EXPECT_TRUE(reader_build::needsBackgroundReanchor(5,2,-1,false));
+ EXPECT_FALSE(reader_build::needsBackgroundReanchor(5,6,-1,false));
+}

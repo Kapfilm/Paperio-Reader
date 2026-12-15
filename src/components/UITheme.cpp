@@ -1,3 +1,4 @@
+#include "ReaderStatusBarSettings.h"
 #include "UITheme.h"
 
 #include <Epub.h>
@@ -426,11 +427,11 @@ int UITheme::getProgressBarHeight(const uint8_t progressBar, const uint8_t thick
 }
 
 int UITheme::getStatusBarFontId() {
-  return SETTINGS.statusBarFontSize == 1 ? STATUS_LARGE_FONT_ID : SMALL_FONT_ID;
+  return reader_status_bar::effective().statusBarFontSize == 1 ? STATUS_LARGE_FONT_ID : SMALL_FONT_ID;
 }
 
 bool UITheme::statusBarItemAtTop(const uint8_t overridePosition) {
-  return status_bar::itemAtTop(overridePosition, normalizeStatusBarItemsPosition(SETTINGS.statusBarItemsPosition));
+  return status_bar::itemAtTop(overridePosition, normalizeStatusBarItemsPosition(reader_status_bar::effective().statusBarItemsPosition));
 }
 
 bool UITheme::statusBarItemAtLeft(const uint8_t position, const bool defaultLeft) {
@@ -439,30 +440,30 @@ bool UITheme::statusBarItemAtLeft(const uint8_t position, const bool defaultLeft
 
 bool UITheme::hasStatusBarItemsAtEdge(const bool top, const bool forceStatusItems) {
   const std::array<status_bar::Item, 7> items{{
-      {SETTINGS.statusBarChapterPageCount != 0, SETTINGS.statusBarChapterPageCountPosition},
-      {SETTINGS.statusBarSectionTitle != 0, SETTINGS.statusBarSectionTitlePosition},
-      {SETTINGS.statusBarBookTitle != 0, SETTINGS.statusBarBookTitlePosition},
-      {SETTINGS.statusBarBookProgressPercentage != 0, SETTINGS.statusBarBookProgressPercentagePosition},
-      {forceStatusItems || SETTINGS.statusBarTitle != CrossPointSettings::HIDE_TITLE, SETTINGS.statusBarTitlePosition},
-      {SETTINGS.statusBarBattery != 0, SETTINGS.statusBarBatteryPosition},
-      {SETTINGS.useClock && SETTINGS.statusBarClock, SETTINGS.statusBarClockPosition},
+      {reader_status_bar::effective().statusBarChapterPageCount != 0, reader_status_bar::effective().statusBarChapterPageCountPosition},
+      {reader_status_bar::effective().statusBarSectionTitle != 0, reader_status_bar::effective().statusBarSectionTitlePosition},
+      {reader_status_bar::effective().statusBarBookTitle != 0, reader_status_bar::effective().statusBarBookTitlePosition},
+      {reader_status_bar::effective().statusBarBookProgressPercentage != 0, reader_status_bar::effective().statusBarBookProgressPercentagePosition},
+      {forceStatusItems || reader_status_bar::effective().statusBarTitle != CrossPointSettings::HIDE_TITLE, reader_status_bar::effective().statusBarTitlePosition},
+      {reader_status_bar::effective().statusBarBattery != 0, reader_status_bar::effective().statusBarBatteryPosition},
+      {SETTINGS.useClock && reader_status_bar::effective().statusBarClock, reader_status_bar::effective().statusBarClockPosition},
   }};
-  return status_bar::hasItemsAtEdge(items, top, normalizeStatusBarItemsPosition(SETTINGS.statusBarItemsPosition));
+  return status_bar::hasItemsAtEdge(items, top, normalizeStatusBarItemsPosition(reader_status_bar::effective().statusBarItemsPosition));
 }
 
 int UITheme::getStatusBarItemsHeight() {
   const auto& metrics = UITheme::getInstance().getMetrics();
   // Reserve ink height and a small clearance, rather than two large padding bands.
-  return std::max(metrics.statusBarVerticalMargin + 5, SETTINGS.statusBarFontSize == 1 ? 27 : 26);
+  return std::max(metrics.statusBarVerticalMargin + 5, reader_status_bar::effective().statusBarFontSize == 1 ? 27 : 26);
 }
 
 int UITheme::getStatusBarItemsHeightForEdge(const bool top, const bool forceStatusItems) {
-  const bool bookHere = SETTINGS.statusBarBookTitle && statusBarItemAtTop(SETTINGS.statusBarBookTitlePosition) == top;
-  const bool chapterHere = (forceStatusItems || SETTINGS.statusBarTitle != CrossPointSettings::HIDE_TITLE) &&
-                          statusBarItemAtTop(SETTINGS.statusBarTitlePosition) == top;
-  const int lineHeight = SETTINGS.statusBarFontSize == 1 ? 23 :
+  const bool bookHere = reader_status_bar::effective().statusBarBookTitle && statusBarItemAtTop(reader_status_bar::effective().statusBarBookTitlePosition) == top;
+  const bool chapterHere = (forceStatusItems || reader_status_bar::effective().statusBarTitle != CrossPointSettings::HIDE_TITLE) &&
+                          statusBarItemAtTop(reader_status_bar::effective().statusBarTitlePosition) == top;
+  const int lineHeight = reader_status_bar::effective().statusBarFontSize == 1 ? 23 :
       UITheme::getInstance().getMetrics().statusBarVerticalMargin >= 25 ? 25 : 23;
-  const bool headingHere = SETTINGS.statusBarSectionTitle && statusBarItemAtTop(SETTINGS.statusBarSectionTitlePosition) == top;
+  const bool headingHere = reader_status_bar::effective().statusBarSectionTitle && statusBarItemAtTop(reader_status_bar::effective().statusBarSectionTitlePosition) == top;
   const int titleRows = int(bookHere) + int(chapterHere) + int(headingHere);
   return getStatusBarItemsHeight() + std::max(0, titleRows - 1) * lineHeight;
 }
@@ -471,15 +472,15 @@ int UITheme::getStatusBarTopInset() { return 3; }
 
 int UITheme::getStatusBarTopHeight(const bool forceStatusItems) {
   const int itemsHeight = hasStatusBarItemsAtEdge(true, forceStatusItems) ? getStatusBarItemsHeightForEdge(true, forceStatusItems) : 0;
-  const int band = getProgressBarHeight(SETTINGS.statusBarUpperProgressBar,
-                                      SETTINGS.statusBarUpperProgressBarThickness) + itemsHeight;
+  const int band = getProgressBarHeight(reader_status_bar::effective().statusBarUpperProgressBar,
+                                      reader_status_bar::effective().statusBarUpperProgressBarThickness) + itemsHeight;
   return band > 0 ? band + getStatusBarTopInset() : 0;
 }
 
 int UITheme::getStatusBarBottomHeight(const bool forceStatusItems) {
   const int itemsHeight = hasStatusBarItemsAtEdge(false, forceStatusItems) ? getStatusBarItemsHeightForEdge(false, forceStatusItems) : 0;
-  const int band = getProgressBarHeight(SETTINGS.statusBarLowerProgressBar,
-                                      SETTINGS.statusBarLowerProgressBarThickness) + itemsHeight;
+  const int band = getProgressBarHeight(reader_status_bar::effective().statusBarLowerProgressBar,
+                                      reader_status_bar::effective().statusBarLowerProgressBarThickness) + itemsHeight;
   return band > 0 ? band + getStatusBarBottomInset() : 0;
 }
 

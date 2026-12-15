@@ -1,6 +1,7 @@
 #include "GameStoreBackend.h"
 #include "activities/games/apps/LegacyGameSaves.h"
 #if FREEINK_DEVICE_X4CLASSIC
+#include "activities/games/textadv/TextAdventureSaveSlots.h"
 #include <ArduinoJson.h>
 #include <HalStorage.h>
 #include <Preferences.h>
@@ -298,9 +299,15 @@ bool uninstall(const Game& game,std::string& error,bool deleteSaves) {
         const bool cleared=!prefs.isKey("scale") || prefs.remove("scale");prefs.end();
         if(!cleared){error="Игра удалена, но не удалось удалить старую настройку масштаба.";return false;}
       }
-    } else for(const char* suffix:{".save",".save.bak",".save.tmp", ".save.checkpoint", ".save.checkpoint.bak", ".save.checkpoint.tmp"}){
-      const auto save="/games/textadv/saves/"+game.id+suffix;
-      if(Storage.exists(save.c_str()) && !Storage.remove(save.c_str())){error="Не удалось удалить сохранение.";return false;}
+    } else {
+      const auto base="/games/textadv/saves/"+game.id+".save";
+      for (unsigned id=0; id<=textadv_save::MaxSlots; ++id) {
+        if (!textadv_save::removeSlot(base,id)) { error="Не удалось удалить сохранение."; return false; }
+      }
+      for(const char* suffix:{".save",".save.bak",".save.tmp"}){
+        const auto save="/games/textadv/saves/"+game.id+suffix;
+        if(Storage.exists(save.c_str()) && !Storage.remove(save.c_str())){error="Не удалось удалить сохранение.";return false;}
+      }
     }
   }
   return true;

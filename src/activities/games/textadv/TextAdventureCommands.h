@@ -27,7 +27,7 @@ inline std::string lower(std::string text) {
   }
   return result;
 }
-inline bool boundary(char c) { return c == ' ' || c == '\t' || c == ',' || c == '.' || c == '!' || c == '?' || c == '\n'; }
+inline bool boundary(char c) { return c == ' ' || c == '\t' || c == ',' || c == '.' || c == '!' || c == '?' || c == '\n' || c == '"'; }
 inline bool containsPhrase(const std::string& text, const std::string& phrase) {
   if (phrase.empty()) return false;
   size_t p = 0;
@@ -72,6 +72,22 @@ inline bool toStoryCommand(const std::string& input, const std::map<std::string,
     output += text[i++];
   }
   return true;
+}
+// Zork II treats speech as a quoted continuation of SAY/ANSWER. The picker
+// supplies words, so add quotation marks after translation, including actor speech.
+inline std::string quotedSpeech(std::string command) {
+  const auto comma=command.find(',');
+  size_t start=comma==std::string::npos?0:comma+1;
+  while(start<command.size() && command[start]==' ')++start;
+  for(const auto* verb:{"say ","answer "}) {
+    const std::string prefix=verb;
+    if(command.compare(start,prefix.size(),prefix)==0) {
+      const auto argument=start+prefix.size();
+      if(argument<command.size() && command[argument]!='"')
+        return command.substr(0,argument)+"\""+command.substr(argument)+"\"";
+    }
+  }
+  return command;
 }
 inline std::string displayCommand(const std::string& input, const std::map<std::string, std::string>& labels) {
   if (input == "in") return "внутрь";

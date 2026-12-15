@@ -11,6 +11,12 @@ inline void labels(std::map<std::string,std::string>& out){
  for(const auto& link:Links)out[link.word]=link.label;
 }
 inline void appendObject(std::string& draft,const std::string& word){
+  const auto comma=draft.find(',');
+  if(comma!=std::string::npos){
+    const auto actor=draft.substr(0,comma+1);
+    auto body=draft.substr(comma+1);while(!body.empty() && body.front()==' ')body.erase(0,1);
+    appendObject(body,word);draft=actor+" "+body;return;
+  }
   // Cards carry parser phrases, never the translated display descriptions.
   // Object names can contain spaces: count arguments by grammar, not words.
   const Action* action=nullptr;

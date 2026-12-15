@@ -119,6 +119,31 @@ bool hasAttributeToken(const char* value, const char* token) {
   return false;
 }
 
+// FB2-to-EPUB converters often emit div.title/title1 instead of h1/h2.
+// Recognize explicit heading names, not arbitrary enlarged body paragraphs.
+int publisherHeadingLevel(const std::string& classes, const char** atts) {
+  if (hasAttributeToken(classes.c_str(), "title") ||
+      hasAttributeToken(classes.c_str(), "chapter-title") ||
+      hasAttributeToken(classes.c_str(), "chapter_title") ||
+      hasAttributeToken(classes.c_str(), "chaptertitle") ||
+      hasAttributeToken(classes.c_str(), "section-title") ||
+      hasAttributeToken(classes.c_str(), "heading")) return 1;
+  for (int level = 1; level <= 6; ++level) {
+    const std::string digit = std::to_string(level);
+    if (hasAttributeToken(classes.c_str(), ("title" + digit).c_str())) return std::min(level + 1, 6);
+    if (hasAttributeToken(classes.c_str(), ("heading" + digit).c_str()) ||
+        hasAttributeToken(classes.c_str(), ("h" + digit).c_str())) return level;
+  }
+  bool roleHeading = false;
+  int ariaLevel = 2;
+  for (int i = 0; atts[i]; i += 2) {
+    if (strcmp(atts[i], "role") == 0) roleHeading = hasAttributeToken(atts[i + 1], "heading");
+    if (strcmp(atts[i], "aria-level") == 0 && strlen(atts[i + 1]) == 1 &&
+        atts[i + 1][0] >= '1' && atts[i + 1][0] <= '6') ariaLevel = atts[i + 1][0] - '0';
+  }
+  return roleHeading ? ariaLevel : 0;
+}
+
 // Returns true if the trailing UTF-8 codepoint in [buf, buf+len) is a dash that allows
 // a line break opportunity after it. Inline-tag boundaries like "gone—<i>Umbriel</i>"
 // would otherwise glue the dash to the following word via nextWordContinues, making the
@@ -1018,7 +1043,13 @@ void ChapterHtmlSlimParser::finalizePendingDropCap() {
 }
 
 // start a new text block if needed
-void ChapterHtmlSlimParser::startNewTextBlock(const BlockStyle& blockStyle) {
+void ChapterHtmlSlimParser::startNewTextBlock(const BlockStyle& requestedStyle) {
+  auto blockStyle = requestedStyle;
+  if (headingUntilDepth != INT_MAX) {
+    // Paragraphs nested inside div.title must keep the compact parent size too.
+    blockStyle.fontSizeMultiplier = kHeadingMultiplier[compactHeadingLevel - 1];
+    blockStyle.headingFontId = 0;
+  }
   nextWordContinues = false;  // New block = new paragraph, no continuation
   // Base style for the new block — normally the incoming blockStyle, but when falling
   // through from the empty-block merge path (see below) we use the merged style so that
@@ -1967,7 +1998,9 @@ void ChapterHtmlSlimParser::startElement(void* userData, const char* name, const
     self->emitPage(self->lastBodyChildByteOffset);
   }
 
-  if (matches(name, HEADER_TAGS, NUM_HEADER_TAGS)) {
+  const int publisherLevel = matches(name, BLOCK_TAGS, NUM_BLOCK_TAGS) && strcmp(name, "br") != 0
+                                 ? publisherHeadingLevel(classAttr, atts) : 0;
+  if (matches(name, HEADER_TAGS, NUM_HEADER_TAGS) || publisherLevel > 0) {
     self->currentCssStyle = cssStyle;
     auto headerBlockStyle = BlockStyle::fromCssStyle(cssStyle, emSize, CssTextAlign::Center, self->viewportWidth);
     headerBlockStyle.textAlignDefined = true;
@@ -1978,10 +2011,14 @@ void ChapterHtmlSlimParser::startElement(void* userData, const char* name, const
     // Match FB2's compact heading hierarchy even when EPUB CSS requests an
     // oversized title. This also applies with embedded styles disabled. Layout
     // and rendering resolve the same multiplier through the real-font ladder.
-    const int level = name[1] - '0';  // HEADER_TAGS contains only h1..h6.
+    const int level = publisherLevel > 0 ? publisherLevel : name[1] - '0';
     headerBlockStyle.fontSizeMultiplier = kHeadingMultiplier[level - 1];
+    // Keep the outer wrapper active across all of its child paragraphs.
+    if (self->headingUntilDepth == INT_MAX) {
+      self->headingUntilDepth = self->depth;
+      self->compactHeadingLevel = static_cast<uint8_t>(level);
+    }
     self->startNewTextBlock(headerBlockStyle);
-    self->headingUntilDepth = self->depth;
     self->boldUntilDepth = std::min(self->boldUntilDepth, self->depth);
     self->updateEffectiveInlineStyle();
   } else if (matches(name, BLOCK_TAGS, NUM_BLOCK_TAGS)) {
@@ -2722,6 +2759,16 @@ void ChapterHtmlSlimParser::endElement(void* userData, const char* name) {
 
   if (self->headingUntilDepth == self->depth) {
     self->headingUntilDepth = INT_MAX;
+    // A trailing br/empty paragraph leaves an empty heading block behind.
+    // Its size must not become the inherited base of the next prose paragraph
+    // (child size 1.0 means "inherit" in the empty-block merge). Keep spacing.
+    if (self->currentTextBlock && self->currentTextBlock->isEmpty()) {
+      auto style = self->currentTextBlock->getBlockStyle();
+      style.fontSizeMultiplier = 1.0f;
+      style.headingFontId = 0;
+      style.fontResolved = false;
+      self->currentTextBlock->setBlockStyle(style);
+    }
   }
 
   // Leaving bold tag

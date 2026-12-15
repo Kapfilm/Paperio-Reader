@@ -1,4 +1,4 @@
-add_executable(StatusBarLayoutTest StatusBarLayoutTest.cpp ClockSleepTimingTest.cpp SectionHeadingTest.cpp)
-target_include_directories(StatusBarLayoutTest PRIVATE ${REPO_ROOT}/src)
-target_link_libraries(StatusBarLayoutTest PRIVATE crosspoint_test_common GTest::gtest_main)
+add_executable(StatusBarLayoutTest StatusBarLayoutTest.cpp ClockSleepTimingTest.cpp SectionHeadingTest.cpp BookStatusBarSettingsTest.cpp)
+target_include_directories(StatusBarLayoutTest PRIVATE ${REPO_ROOT}/src ${REPO_ROOT}/test/shims)
+target_link_libraries(StatusBarLayoutTest PRIVATE crosspoint_test_common GTest::gtest_main ArduinoJson)
 gtest_discover_tests(StatusBarLayoutTest)

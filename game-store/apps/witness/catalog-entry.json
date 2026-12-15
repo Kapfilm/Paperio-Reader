@@ -1,0 +1,12 @@
+{
+  "id": "witness",
+  "title": "Последний свидетель",
+  "description": "Кто остался наедине с жертвой? Изучите досье и улики, расставьте людей на плане и назовите виновного. 600 дел, три уровня сложности.",
+  "version": "2.0.0",
+  "language": "ru",
+  "runtime": "lua",
+  "api": 1,
+  "bytes": 91169,
+  "sha256": "c6261679bc4b8547134c339899cce8363fac4360829d696674d8e09dd2ae400d",
+  "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/witness-2.0.0.pga"
+}

@@ -1,4 +1,5 @@
 #include "activities/games/textadv/CommandChipLayout.h"
+#include "activities/games/textadv/TextAdventureChoiceOrder.h"
 #include "activities/games/textadv/ZorkCommandActions.h"
 #include <GfxRenderer.h>
 #include "UiFonts.h"
@@ -47,6 +48,35 @@ int main() {
     assert(box.y == int(i / 4) * 20 && box.x == int(i % 4) * 112);
   }
 
+  // A generous layout would incorrectly shrink these words. Tighter padding
+  // fits the larger face with the exact same labels and reading order.
+  const std::vector<textadv_ui::chips::FontMetrics> largerWords = {
+      {12, 30, {130, 130, 130, 130, 130, 130}},
+      {10, 24, {100, 100, 100, 100, 100, 100}}};
+  assert(!layout(448, 66, largerWords[0].widths, 30, 7, 3, 5).fits);
+  const auto packedLarge = textadv_ui::chips::fitLargest(448, 66, largerWords);
+  assert(packedLarge.found && packedLarge.font == 12);
+  bounds(packedLarge.cards, 448, 66, 6);
+  assert(packedLarge.paddingY == 1 && packedLarge.gap == 2);
+  const auto shorterArea = textadv_ui::chips::fitLargest(448, 54, largerWords);
+  assert(shorterArea.found && shorterArea.font == 10);
+  bounds(shorterArea.cards, 448, 54, 6);
+  // Space recovered from an unused draft line promotes the face again.
+  const auto recoveredArea = textadv_ui::chips::fitLargest(448, 90, largerWords);
+  assert(recoveredArea.found && recoveredArea.font == 12);
+  assert(!textadv_ui::chips::fitLargest(448, 10, largerWords).found);
+  assert(!textadv_ui::chips::fitLargest(448, 100, {{12, 30, {500}}}).found);
+
+  const auto variable = textadv_ui::chips::multilineLayout(100, 70, {{40}, {30, 35}, {40}}, 12, 3, 2, 4);
+  bounds(variable, 100, 70, 3);
+  assert(variable.boxes[1].height == 28 && variable.boxes[2].y == 32);
+  const auto wideWord = textadv_ui::chips::wrapLabel("unbreakable word", 3,
+      [](const std::string& value){ return int(value.size()); });
+  assert((wideWord == std::vector<std::string>{"unbreakable", "word"}));
+  assert(!textadv_ui::chips::multilineLayout(10, 100, {{20}}, 12).labelsFit);
+  const auto multilineOverflow=textadv_ui::chips::multilineLayout(INT_MAX,INT_MAX,{{1,1}},INT_MAX);
+  assert(!multilineOverflow.labelsFit);
+
   const std::vector<std::string> actions = {"Отправить команду", "Клавиатура", "Стереть слово", "Очистить команду",
       "Осмотреться", "Инвентарь", "Взять", "Оставить", "Положить", "Осмотреть", "Открыть", "Закрыть", "Прочитать",
       "Включить", "Выключить", "Дать", "Ждать", "Да", "Нет"};
@@ -68,7 +98,10 @@ int main() {
   std::vector<std::string> actionPages[3];
   for(int page=0;page<3;++page){
     actionPages[page]={"Отправить","Клавиатура","Стереть слово","Очистить","Ещё действия 1/3"};
-    for(const auto& item:textadv_ui::zorkcommands::Actions)if(item.page==page)actionPages[page].push_back(item.label);
+    const std::vector<textadv_ui::zorkcommands::Action> allActions(std::begin(textadv_ui::zorkcommands::Actions), std::end(textadv_ui::zorkcommands::Actions));
+    const auto ordered = textadv_ui::choiceorder::actionsForPage(allActions, page,
+        [](const auto& action) { return std::string_view(action.word); }, [](const auto& action) { return action.page; });
+    for(const auto& item : ordered) actionPages[page].push_back(item.label);
   }
   const std::vector<std::string>* scenarios[] = {&actions,&directions,&words,&actionPages[0],&actionPages[1],&actionPages[2]};
   GfxRenderer renderer;
@@ -98,6 +131,31 @@ int main() {
         std::cout << '\n';
       }
       for (const auto* labels : scenarios) {
+        std::vector<textadv_ui::chips::FontMetrics> fontOptions;
+        for (int fontId : {UI_12_FONT_ID, UI_10_FONT_ID, STATUS_LARGE_FONT_ID, UI_HINT_FONT_ID}) {
+          const auto& font = renderer.fonts.at(fontId);
+          textadv_ui::chips::FontMetrics option;
+          option.id = fontId;
+          option.lineHeight = font.getData()->advanceY;
+          for (const auto& label : *labels) {
+            int width = 0, height = 0;
+            font.getTextDimensions(label.c_str(), &width, &height);
+            option.widths.push_back(width);
+          }
+          fontOptions.push_back(std::move(option));
+        }
+        for (int areaHeight : {398, 460, 510}) {
+          const auto chosen = textadv_ui::chips::fitLargest(448, areaHeight, fontOptions);
+          if (!chosen.found) continue;  // Dense overflow is covered below.
+          bounds(chosen.cards, 448, areaHeight, labels->size());
+          // A chosen small face is valid only when every larger candidate
+          // fails even with the tightest supported spacing.
+          for (const auto& option : fontOptions) {
+            if (option.id == chosen.font) break;
+            const auto tight = layout(448, areaHeight, option.widths, option.lineHeight, 3, 1, 2);
+            assert(!tight.fits || !tight.labelsFit);
+          }
+        }
         bool fitted = false;
         for (int fontId : {UI_10_FONT_ID, STATUS_LARGE_FONT_ID, UI_HINT_FONT_ID}) {
           const auto& font = renderer.fonts.at(fontId);
@@ -135,6 +193,62 @@ int main() {
         assert(fitted);
         ++cases;
       }
+      const std::vector<std::string> photoWords = {"Отправить", "Клавиатура", "Стереть слово", "Очистить",
+          "вода", "белые скалы", "красный буй", "волшебная лодка", "река", "ручной воздушный насос",
+          "большой изумруд", "прекрасный скарабей с драгоценными камнями", "лопата", "латунный фонарь",
+          "бежевая этикетка", "Связки: в, с помощью…"};
+      std::vector<textadv_ui::chips::MultilineFontMetrics> multilineFonts;
+      for (int fontId : {UI_12_FONT_ID, UI_10_FONT_ID, STATUS_LARGE_FONT_ID, UI_HINT_FONT_ID}) {
+        const auto& font = renderer.fonts.at(fontId);
+        const auto measure = [&](const std::string& text){ int w=0,h=0; font.getTextDimensions(text.c_str(),&w,&h);return w; };
+        textadv_ui::chips::MultilineFontMetrics option;
+        option.id=fontId;option.lineHeight=font.getData()->advanceY;
+        for (const auto& label : photoWords) {
+          const auto lines=textadv_ui::chips::wrapLabel(label,434,measure);
+          std::string joined;std::vector<int> widths;
+          for(const auto& line:lines){if(!joined.empty())joined+=' ';joined+=line;widths.push_back(measure(line));}
+          assert(joined==label);option.lineWidths.push_back(std::move(widths));
+        }
+        multilineFonts.push_back(std::move(option));
+      }
+      const auto photoFit=textadv_ui::chips::fitLargestMultiline(448,460,multilineFonts);
+      assert(photoFit.found && photoFit.font==UI_12_FONT_ID);
+      bounds(photoFit.cards,448,460,photoWords.size());
+      assert(multilineFonts.front().lineWidths[11].size()>1);
+      std::cout<<"Photo words: size="<<int(size)<<" bold="<<bold<<" font=UI_12 rows="<<photoFit.cards.rows<<" height="<<photoFit.cards.requiredHeight<<"/460\n";
+
+      // Fixed action-size font: large inventories must get more pages,
+      // never a smaller face, missing objects, or overlapping the footer.
+      const auto& pageFont = renderer.fonts.at(UI_10_FONT_ID);
+      const auto pageMeasure = [&](const std::string& text) {
+        int w=0,h=0; pageFont.getTextDimensions(text.c_str(),&w,&h); return w;
+      };
+      std::vector<std::string> inventory(photoWords.begin(),photoWords.begin()+4);
+      for (int i=0;i<70;++i) inventory.push_back(photoWords[4+i%12]);
+      for (int available : {300,398,460}) {
+        const auto pageLayout = [&](const std::vector<std::string>& labels) {
+          std::vector<std::vector<int>> rows;
+          for(const auto& label:labels) {
+            std::vector<int> widths;
+            for(const auto& line:textadv_ui::chips::wrapLabel(label,434,pageMeasure)) widths.push_back(pageMeasure(line));
+            rows.push_back(std::move(widths));
+          }
+          return textadv_ui::chips::multilineLayout(448,available,rows,pageFont.getData()->advanceY);
+        };
+        const auto pages=textadv_ui::chips::paginate(inventory,4,std::string("Ещё слова 999/999"),
+            [&](const std::vector<std::string>& labels){return pageLayout(labels).fits;});
+        assert(pages.size()>1);
+        std::vector<std::string> recovered(inventory.begin(),inventory.begin()+4);
+        for(size_t i=0;i<pages.size();++i) {
+          auto labels=pages[i];
+          assert(labels.size()>4 && std::equal(labels.begin(),labels.begin()+4,inventory.begin()));
+          recovered.insert(recovered.end(),labels.begin()+4,labels.end());
+          labels.insert(labels.begin()+4,"Ещё слова "+std::to_string(i+1)+"/"+std::to_string(pages.size()));
+          bounds(pageLayout(labels),448,available,labels.size());
+        }
+        assert(recovered==inventory);
+      }
+
       // Worst legal composer population: 70 context words, six prepositions,
       // four utilities. Even when every label is long, every card stays visible.
       const auto& compactFont = renderer.fonts.at(UI_HINT_FONT_ID);

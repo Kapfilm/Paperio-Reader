@@ -88,6 +88,10 @@ set(PIPELINE_INCLUDES
 add_executable(EpubPipelineTest
   EpubPipelineTest.cpp
   CompactHeadingTest.cpp
+  HeadingCacheVersionTest.cpp
+  EpubChapterLatencyTest.cpp
+  ChapterPageRangesTest.cpp
+  EarlyBuildImageTest.cpp
   FootnoteNavigationTest.cpp
   BookmarkStoreTest.cpp
   FingerprintTest.cpp

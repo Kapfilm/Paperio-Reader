@@ -1,3 +1,4 @@
+#include "ReaderStatusBarSettings.h"
 #include "BaseTheme.h"
 
 #include <GfxRenderer.h>
@@ -961,8 +962,8 @@ void BaseTheme::drawStatusBar(GfxRenderer& renderer, const float bookProgress, c
   };
 
   // Draw progress bars first; status items are then placed inside the reserved band for their selected edge.
-  drawEdgeProgressBar(SETTINGS.statusBarUpperProgressBar, SETTINGS.statusBarUpperProgressBarThickness, true);
-  drawEdgeProgressBar(SETTINGS.statusBarLowerProgressBar, SETTINGS.statusBarLowerProgressBarThickness, false);
+  drawEdgeProgressBar(reader_status_bar::effective().statusBarUpperProgressBar, reader_status_bar::effective().statusBarUpperProgressBarThickness, true);
+  drawEdgeProgressBar(reader_status_bar::effective().statusBarLowerProgressBar, reader_status_bar::effective().statusBarLowerProgressBarThickness, false);
 
   // Legacy printed-page hints are deliberately ignored: these rows report
   // device pagination and independently selected chapter/book titles only.
@@ -977,29 +978,29 @@ void BaseTheme::drawStatusBar(GfxRenderer& renderer, const float bookProgress, c
   };
   const bool showBatteryPercentage =
       SETTINGS.hideBatteryPercentage == CrossPointSettings::HIDE_BATTERY_PERCENTAGE::HIDE_NEVER;
-  const bool forcedTitle = !title.empty() && SETTINGS.statusBarTitle == CrossPointSettings::HIDE_TITLE;
+  const bool forcedTitle = !title.empty() && reader_status_bar::effective().statusBarTitle == CrossPointSettings::HIDE_TITLE;
 
   for (const bool top : {true, false}) {
-    const bool showBattery = SETTINGS.statusBarBattery && onEdge(SETTINGS.statusBarBatteryPosition, top);
-    const bool showClock = SETTINGS.useClock && SETTINGS.statusBarClock &&
-                           onEdge(SETTINGS.statusBarClockPosition, top);
-    const bool showCounter = SETTINGS.statusBarChapterPageCount &&
-                             onEdge(SETTINGS.statusBarChapterPageCountPosition, top);
-    const bool showPercent = SETTINGS.statusBarBookProgressPercentage &&
-                             onEdge(SETTINGS.statusBarBookProgressPercentagePosition, top);
+    const bool showBattery = reader_status_bar::effective().statusBarBattery && onEdge(reader_status_bar::effective().statusBarBatteryPosition, top);
+    const bool showClock = SETTINGS.useClock && reader_status_bar::effective().statusBarClock &&
+                           onEdge(reader_status_bar::effective().statusBarClockPosition, top);
+    const bool showCounter = reader_status_bar::effective().statusBarChapterPageCount &&
+                             onEdge(reader_status_bar::effective().statusBarChapterPageCountPosition, top);
+    const bool showPercent = reader_status_bar::effective().statusBarBookProgressPercentage &&
+                             onEdge(reader_status_bar::effective().statusBarBookProgressPercentagePosition, top);
     // A nonempty chapter title also covers the automatic-page-turn countdown.
-    const bool showTitle = !title.empty() && onEdge(SETTINGS.statusBarTitlePosition, top);
-    const bool showBookTitle = SETTINGS.statusBarBookTitle && !bookTitle.empty() &&
-                               onEdge(SETTINGS.statusBarBookTitlePosition, top);
-    const bool showSectionTitle = SETTINGS.statusBarSectionTitle && !sectionTitle.empty() &&
-                                  onEdge(SETTINGS.statusBarSectionTitlePosition, top);
+    const bool showTitle = !title.empty() && onEdge(reader_status_bar::effective().statusBarTitlePosition, top);
+    const bool showBookTitle = reader_status_bar::effective().statusBarBookTitle && !bookTitle.empty() &&
+                               onEdge(reader_status_bar::effective().statusBarBookTitlePosition, top);
+    const bool showSectionTitle = reader_status_bar::effective().statusBarSectionTitle && !sectionTitle.empty() &&
+                                  onEdge(reader_status_bar::effective().statusBarSectionTitlePosition, top);
     if (!showSectionTitle && !showBattery && !showClock && !showCounter && !showPercent && !showTitle && !showBookTitle) continue;
 
     const int adjacentProgressHeight =
-        top ? UITheme::getProgressBarHeight(SETTINGS.statusBarUpperProgressBar,
-                                            SETTINGS.statusBarUpperProgressBarThickness)
-            : UITheme::getProgressBarHeight(SETTINGS.statusBarLowerProgressBar,
-                                            SETTINGS.statusBarLowerProgressBarThickness);
+        top ? UITheme::getProgressBarHeight(reader_status_bar::effective().statusBarUpperProgressBar,
+                                            reader_status_bar::effective().statusBarUpperProgressBarThickness)
+            : UITheme::getProgressBarHeight(reader_status_bar::effective().statusBarLowerProgressBar,
+                                            reader_status_bar::effective().statusBarLowerProgressBarThickness);
     const int reservedItemsHeight =
         top ? UITheme::getStatusBarTopHeight(forcedTitle) - adjacentProgressHeight - UITheme::getStatusBarTopInset()
             : UITheme::getStatusBarBottomHeight(forcedTitle) - adjacentProgressHeight -
@@ -1022,27 +1023,29 @@ void BaseTheme::drawStatusBar(GfxRenderer& renderer, const float bookProgress, c
       const int textWidth = percentageText.empty() ? 0 : BaseTheme::batteryPercentSpacing +
                                                          renderer.getTextWidth(fontId, percentageText.c_str());
       items[itemCount++] = {percentageText, true,
-                            UITheme::statusBarItemAtLeft(SETTINGS.statusBarBatteryPosition, true),
+                            UITheme::statusBarItemAtLeft(reader_status_bar::effective().statusBarBatteryPosition, true),
                             metrics.batteryWidth + textWidth};
     }
     if (showClock) {
       char clockStr[16];
       HalClock::formatTime(clockStr, sizeof(clockStr), !SETTINGS.clockFormat12h);
-      items[itemCount++] = {clockStr, false, UITheme::statusBarItemAtLeft(SETTINGS.statusBarClockPosition, true),
+      items[itemCount++] = {clockStr, false, UITheme::statusBarItemAtLeft(reader_status_bar::effective().statusBarClockPosition, true),
                             renderer.getTextWidth(fontId, clockStr)};
     }
     if (showCounter) {
       char counter[32];
-      snprintf(counter, sizeof(counter), "%d/%s%d", currentPage, pageCountPrefix, pageCount);
+      if(pageCount>0)snprintf(counter, sizeof(counter), "%d/%s%d", currentPage, pageCountPrefix, pageCount);
+      else if(currentPage>0)snprintf(counter, sizeof(counter), "%d/…", currentPage);
+      else snprintf(counter, sizeof(counter), "…");
       items[itemCount++] = {counter, false,
-                            UITheme::statusBarItemAtLeft(SETTINGS.statusBarChapterPageCountPosition, false),
+                            UITheme::statusBarItemAtLeft(reader_status_bar::effective().statusBarChapterPageCountPosition, false),
                             renderer.getTextWidth(fontId, counter)};
     }
     if (showPercent) {
       char percent[16];
       snprintf(percent, sizeof(percent), "%.0f%%", bookProgress);
       items[itemCount++] = {percent, false,
-                            UITheme::statusBarItemAtLeft(SETTINGS.statusBarBookProgressPercentagePosition, false),
+                            UITheme::statusBarItemAtLeft(reader_status_bar::effective().statusBarBookProgressPercentagePosition, false),
                             renderer.getTextWidth(fontId, percent)};
     }
     int leftWidth = 0, rightWidth = 0;

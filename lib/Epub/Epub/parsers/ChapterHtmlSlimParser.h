@@ -21,6 +21,9 @@
 #include "../css/CssParser.h"
 #include "../css/CssStyle.h"
 
+// Canonical id+decimal anchors are stored without duplicate strings.
+bool parseCompactGenericAnchor(const std::string& id, uint32_t& value);
+
 class Page;
 class PageImage;  // forward declaration — Page.h included in .cpp
 class PageLine;
@@ -39,6 +42,7 @@ class ChapterHtmlSlimParser final : public Print {
   int skipTextUntilDepth = INT_MAX;  // skip character data inside synthetic zero-height spacer <p>
   int boldUntilDepth = INT_MAX;
   int headingUntilDepth = INT_MAX;
+  uint8_t compactHeadingLevel = 1;
   int italicUntilDepth = INT_MAX;
   int underlineUntilDepth = INT_MAX;
   int strikethroughUntilDepth = INT_MAX;

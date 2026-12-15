@@ -98,3 +98,16 @@ TEST(GameStorePresentation, EveryInstallationCombinationProducesConsistentLists)
     EXPECT_EQ(all.size(), expected.empty() ? 5u : 6u);
   }
 }
+
+#include "images/GameMenuIconLookup.h"
+
+TEST(GameStorePresentation, SharedGameIconsIncludeBothZorkStories) {
+  EXPECT_EQ(gameMenuIconForId("zork1-ru"),GAME_ICON_ZORK);
+  EXPECT_EQ(gameMenuIconForId("zork2-ru"),GAME_ICON_ZORK2);
+  EXPECT_NE(GAME_ICON_ZORK,GAME_ICON_ZORK2);
+  EXPECT_EQ(gameMenuIconForId("witness"),GAME_ICON_WITNESS);
+  for(const auto* id:{"sudoku","sokoban","kakuro","hangman","fifteen","yoga","delve","lamplighter","casefiles","zork1-ru","zork2-ru","witness"}) {
+    const int icon=gameMenuIconForId(id);EXPECT_GE(icon,0);EXPECT_LT(icon,GAME_ICON_COUNT);
+  }
+  EXPECT_EQ(gameMenuIconForId("unknown"),-1);
+}

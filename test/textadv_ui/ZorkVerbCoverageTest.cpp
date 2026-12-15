@@ -193,3 +193,31 @@ TEST(ZorkVerbCoverage, ReadCardCompletesTheHadesRitualAfterPickingUpDroppedCandl
  EXPECT_NE(reply.find("Begone, fiends!"),std::string::npos)<<reply;
  EXPECT_NE(reply.find("flee through the walls"),std::string::npos)<<reply;
 }
+
+TEST(ZorkVerbCoverage, PutDownCardPlacesCarriedBoatOnBeachBeforeBoardingAndCrossingRiver){
+ resources();Game game;
+ const auto& actions=textadv_ui::zorkcommands::Actions;
+ const auto action=std::find_if(actions.begin(),actions.end(),[](const auto& item){return std::string(item.word)=="put down";});
+ ASSERT_NE(action,actions.end());EXPECT_STREQ(action->label,"Положить на землю");
+ ASSERT_TRUE(std::any_of(actions.begin(),actions.end(),[](const auto& item){return std::string(item.word)=="drop" && std::string(item.label)=="Оставить";}));
+ game.room(75);game.command("take lamp");game.command("turn on lamp");
+ game.room(game.vm.objectParent(109));game.command("take pump");
+ game.room(game.vm.objectParent(219));game.command("inflate boat with pump");
+ ASSERT_NE(game.vm.objectParent(208),0);game.command("take boat");ASSERT_EQ(game.vm.objectParent(208),44);
+ game.room(30); // Sandy Beach, with the inflated boat still carried.
+ const auto refused=game.command("board boat");
+ EXPECT_NE(refused.find("must be on the ground"),std::string::npos)<<refused;
+ ASSERT_EQ(game.vm.objectParent(208),44);
+ const auto scope=textadv_ui::zorkscope::currentScope(game.vm);
+ const auto boat=std::find_if(scope.words.begin(),scope.words.end(),[](const auto& word){return word.id==208;});
+ ASSERT_NE(boat,scope.words.end());ASSERT_TRUE(boat->carried);
+ std::map<std::string,std::string> labels;textadv_ui::zorkcommands::labels(labels);labels[boat->word]="Лодка";
+ std::string command=action->word;textadv_ui::zorkcommands::appendObject(command,boat->word);
+ EXPECT_EQ(command,"put down inflat boat");
+ const auto displayed=textadv_ui::displayCommand(command,labels);EXPECT_EQ(displayed,"Положить на землю Лодка");
+ std::string parsed;ASSERT_TRUE(textadv_ui::toStoryCommand(displayed,labels,parsed));ASSERT_EQ(parsed,command);
+ game.command(parsed);ASSERT_EQ(game.vm.objectParent(208),30);
+ game.command("board boat");ASSERT_EQ(game.vm.objectParent(44),208);
+ game.command("launch");ASSERT_EQ(game.vm.currentRoomId(),182); // River 4, opposite the sandy beach.
+ game.command("west");EXPECT_EQ(game.vm.currentRoomId(),166); // White Cliffs South.
+}

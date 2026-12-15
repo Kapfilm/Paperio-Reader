@@ -17,9 +17,12 @@
 #include <atomic>
 
 #include "BookmarkStore.h"
+#include "BookStatusBarSettings.h"
 #include "ClippingStore.h"
 #include "EpubReaderMenuActivity.h"
 #include "ReaderUtils.h"
+#include "ReaderIndexingPolicy.h"
+#include "ReaderChapterPagination.h"
 #include "activities/Activity.h"
 
 class EpubReaderActivity final : public Activity {
@@ -347,6 +350,7 @@ class EpubReaderActivity final : public Activity {
   // stopping once BG_BUILD_LOOKAHEAD_PAGES of runway is built ahead (see below), then idles
   // until navigation re-anchors the window.
   int backgroundBuildSpineIndex_ = -1;
+  std::string backgroundCountAnchor_;
   // Reading position the lookahead window is anchored at. When it no longer matches
   // currentSpineIndex (any navigation) the held B state is stale and the window restarts.
   int backgroundBuildBaseSpine_ = -1;
@@ -399,6 +403,9 @@ class EpubReaderActivity final : public Activity {
   // pass redrawing the same page every idle tick.
   int buildDisplayedPage_ = -1;
   int buildLastPaintedPage_ = -1;
+  bool buildLastPaintedHadImages_ = false;
+  uint32_t buildImageRetryAt_ = 0;
+  ReaderIndexingPolicy indexingPolicy_;
   // The current target was shown using a confirmed anchor during the build.
   bool buildResolvedAnchor_ = false;
   int completedBuildDisplayPage_ = -1;
@@ -500,6 +507,7 @@ class EpubReaderActivity final : public Activity {
   uint8_t bookFontPointSizeOverride = 0;
   int16_t bookLineHeightPercentOverride = -1;
   BookTextOverrides bookTextOverrides;
+  BookStatusBarSettings bookStatusBarSettings;
   int8_t bookBionicReadingOverride = -1;
   int8_t bookParagraphAlignmentOverride = -1;
   int8_t bookTextAntiAliasingOverride = -1;
@@ -697,6 +705,11 @@ class EpubReaderActivity final : public Activity {
   // into it (no status bar, no flush). Restores the invariant other activities — notably
   // SleepActivity's OVERLAY mode — rely on when transitioning out of the reader.
   void restoreCurrentPageToBufferIfPreRendered();
+  mutable reader_chapter::Pagination chapterPages_;
+  mutable std::optional<Epub::TocChapter> chapterBounds_;
+  mutable uint32_t chapterParamsKey_ = 0;
+  void updateChapterPagination() const;
+  void recordChapterSection(int spine, const Section& value) const;
   void renderStatusBar() const;
   // Debug overlay: draws the background-work indicators (A: '.'/'x', B: section build %)
   // in a status-bar corner. Compiled to a no-op unless DEBUG_BACKGROUND_WORK is set.
@@ -793,6 +806,7 @@ class EpubReaderActivity final : public Activity {
   explicit EpubReaderActivity(GfxRenderer& renderer, MappedInputManager& mappedInput, std::unique_ptr<Epub> epub)
       : Activity("EpubReader", renderer, mappedInput), epub(std::move(epub)) {}
   void onEnter() override;
+  ~EpubReaderActivity() override;
   void onExit() override;
   void loop() override;
   void render(RenderLock&& lock) override;

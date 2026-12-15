@@ -36,6 +36,7 @@ template<class T> struct ExternalAllocator {
 class ZMachine {
  public:
   enum class State { Running, Input, Character, Finished, Error };
+  enum class DescriptionMode { Unsupported, Brief, Verbose, Superbrief };
   bool load(std::vector<uint8_t> story);
   bool submit(const std::string& command);
   bool submitChar(uint16_t character);
@@ -64,8 +65,28 @@ class ZMachine {
     return true;
   }
   uint32_t restartGeneration() const { return restartGeneration_; }
+  uint16_t storyGlobal(unsigned index) const {
+    if(memory_.size()<64 || index>=240)return 0;
+    const uint32_t address=uint32_t(rw(0x0c))+index*2;
+    return address+1<memory_.size()?rw(address):0;
+  }
   uint16_t currentRoomId() const { return !memory_.empty() && version_ <= 3 ? rw(rw(0x0c)) : 0; }
   int currentScore() const { return !memory_.empty() && version_<=3 ? static_cast<int16_t>(rw(rw(0x0c)+2)) : 0; }
+  // Supported Zork releases own these preferences in their dynamic globals. Inspect only
+  // the exact supported story: other adventures can use different globals.
+  // Change modes through normal BRIEF/VERBOSE commands, never by writing here.
+  DescriptionMode descriptionMode() const {
+    if (memory_.size() < 64) return DescriptionMode::Unsupported;
+    const bool zork1 = matchesStory(119, "880429", 48964);
+    const bool zork2 = matchesStory(63, "860811", 17554);
+    if (!zork1 && !zork2) return DescriptionMode::Unsupported;
+    const unsigned verbose = zork2 ? 9 : 8;
+    const unsigned superbrief = zork2 ? 4 : 5;
+    const uint32_t globals = rw(0x0c);
+    if (globals + (verbose + 1) * 2 > memory_.size()) return DescriptionMode::Unsupported;
+    if (rw(globals + superbrief * 2)) return DescriptionMode::Superbrief;
+    return rw(globals + verbose * 2) ? DescriptionMode::Verbose : DescriptionMode::Brief;
+  }
   std::string statusRight() const;
   std::vector<uint8_t> snapshot() const;
   bool restore(const std::vector<uint8_t>& data);

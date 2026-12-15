@@ -1,4 +1,5 @@
 #include "JsonSettingsIO.h"
+#include "BookStatusBarJson.h"
 
 #include <ArduinoJson.h>
 #include <HalStorage.h>
@@ -769,6 +770,10 @@ bool JsonSettingsIO::saveRecentBooks(const RecentBooksStore& store, const char* 
       text["darkness"] = book.textOverrides.darkness;
       text["fastAa"] = book.textOverrides.fastAa;
     }
+    if (book.statusBarSettings != BookStatusBarSettings{}) {
+      auto status = obj["statusBarSettings"].to<JsonObject>();
+      book_status_bar_json::save(status, book.statusBarSettings);
+    }
     if (!book.sourceFormat.empty()) {
       obj["sourceFormat"] = book.sourceFormat;
     }
@@ -838,6 +843,8 @@ bool JsonSettingsIO::loadRecentBooks(RecentBooksStore& store, const char* json) 
     book.textOverrides.numericSizes = clampInt8(text["numericSizes"] | -1, -1, 1, -1);
     book.textOverrides.darkness = clampInt8(text["darkness"] | -1, -1, CrossPointSettings::TEXT_DARKNESS_COUNT - 1, -1);
     book.textOverrides.fastAa = clampInt8(text["fastAa"] | -1, -1, 1, -1);
+    const auto status = obj["statusBarSettings"].as<JsonObjectConst>();
+    book.statusBarSettings = book_status_bar_json::load(status);
     book.sourceFormat = obj["sourceFormat"] | std::string("");
     if (book.sourceFormat != "FB2" && book.sourceFormat != "EPUB") book.sourceFormat.clear();
     store.recentBooks.push_back(book);

@@ -19,17 +19,20 @@ struct Link {const char* word;const char* label;};
 struct Scope {unsigned invisible=0,open=0,transparent=0,on=0,actor=0,weapon=0,player=0,rooms=0,localGlobals=0,globals=0,maxObject=0,localProperty=0,pseudoProperty=0;};
 struct Reward {int minimum;const char* title;};
 struct Rewards {int maxScore=0;std::vector<Reward> ranks;};
+struct ExtraWord {uint16_t room;const char* word;const char* label;uint16_t carriedObject=0;};
 struct Point {int x,y;};
 struct Route {unsigned from,to;std::vector<Point> points;};
 struct Grammar {const char* verb;const char* link;bool required;};
 struct View {
  uint16_t release=0,checksum=0;const char* serial="";const char* sha256="";
  std::vector<Place> places;size_t placeCount=0;Bounds houseBounds;int houseLabelX=0,houseLabelY=0;
+ std::array<uint8_t,256> roomShapes=[] {std::array<uint8_t,256> result{};result.fill(255);return result;}();
+ int roomShape(uint16_t id) const {return id<roomShapes.size() && roomShapes[id]!=255?int(roomShapes[id]):-1;}
  std::array<const char*,5> areaNames{{"","","","",""}};std::array<Bounds,5> areaBounds{};
- size_t areaCount=4;bool schematic=false;int nodeWidth=140,nodeHeight=74;
+ size_t areaCount=4;bool schematic=false,dynamicMap=false,referenceMap=false;unsigned priorityObject=197;int nodeWidth=140,nodeHeight=74;
  const char* houseShort="";const char* houseLong="";
  std::vector<Noun> nouns;std::vector<Action> actions;std::vector<Link> links;
- std::vector<Grammar> grammar;std::map<std::string,std::string> labels;Scope scope;Rewards rewards;std::vector<Route> routes;
+ std::vector<ExtraWord> extraWords;std::vector<Grammar> grammar;std::map<std::string,std::string> labels;Scope scope;Rewards rewards;std::vector<Route> routes;
 };
 struct Data:View {std::deque<std::string> strings;};
 using Snapshot=std::shared_ptr<const Data>;
@@ -68,6 +71,12 @@ inline bool load(JsonVariantConst root,std::string& error){
  next->serial=str(root["story"]["serial"],6);next->sha256=str(root["story"]["sha256"],64);
  if(!next->serial || std::string(next->serial).size()!=6 || !next->sha256 || std::string(next->sha256).size()!=64)return fail();
  const auto atlas=root["atlas"];
+ if(!atlas["dynamic"].isNull()){if(!atlas["dynamic"].is<bool>())return fail();next->dynamicMap=atlas["dynamic"].as<bool>();}
+ if(!atlas["reference"].isNull()){
+  if(!atlas["reference"].is<bool>())return fail();
+  next->referenceMap=atlas["reference"].as<bool>();
+  if(next->referenceMap && !next->dynamicMap)return fail();
+ }
  if(!bounds(atlas["houseBounds"],next->houseBounds) || !number(atlas["houseLabel"][0],-10000,10000,next->houseLabelX) ||
     !number(atlas["houseLabel"][1],-10000,10000,next->houseLabelY))return fail();
  next->houseShort=str(atlas["houseShort"],80);next->houseLong=str(atlas["houseLong"],80);
@@ -76,13 +85,25 @@ inline bool load(JsonVariantConst root,std::string& error){
  for(size_t i=0;i<4;++i){next->areaNames[i]=str(atlas["areas"][i][0],80);if(!next->areaNames[i] || !bounds(atlas["areas"][i][1],next->areaBounds[i]))return fail();}
  if(!atlas["places"].is<JsonArrayConst>() || atlas["places"].size()<1 || atlas["places"].size()>256)return fail();
  std::set<unsigned> ids;
+ std::set<std::pair<int,int>> referencePositions;
  for(auto row:atlas["places"].as<JsonArrayConst>()){
   Place p{};if(!row.is<JsonArrayConst>() || row.size()!=5 || !number(row[0],1,65535,n) || !ids.insert(n).second)return fail();p.id=n;
   if(!number(row[1],-10000,10000,p.x) || !number(row[2],-10000,10000,p.y) || !number(row[3],0,3,n))return fail();
   p.area=n;
+  if(next->referenceMap && (p.x < -256 || p.x > 256 || p.y < -256 || p.y > 256 ||
+     !referencePositions.insert({p.x,p.y}).second))return fail();
   p.label=str(row[4],160);if(!p.label)return fail();next->places.push_back(p);
  }
  next->placeCount=next->places.size();
+ if(!atlas["shapes"].isNull()){
+  if(!next->referenceMap || !atlas["shapes"].is<JsonArrayConst>() || atlas["shapes"].size()>next->placeCount)return fail();
+  for(auto row:atlas["shapes"].as<JsonArrayConst>()){
+   if(!row.is<JsonArrayConst>() || row.size()!=2 || !number(row[0],1,255,n) || !ids.count(n))return fail();
+   const uint16_t id=n;
+   if(!number(row[1],0,2,n) || next->roomShapes[id]!=255)return fail();
+   next->roomShapes[id]=uint8_t(n);
+  }
+ }
  // Keep the old atlas in the package for readers predating the schematic
  // view. New readers opt into the additional layout only after validating it.
  const auto schematic=atlas["schematic"];
@@ -145,6 +166,18 @@ inline bool load(JsonVariantConst root,std::string& error){
   !field("player",next->scope.player,1,255) || !field("rooms",next->scope.rooms,1,255) || !field("localGlobals",next->scope.localGlobals,1,255) ||
   !field("globals",next->scope.globals,1,255) || !field("maxObject",next->scope.maxObject,1,255) ||
   !field("localProperty",next->scope.localProperty,1,31) || !field("pseudoProperty",next->scope.pseudoProperty,1,31))return fail();
+ if(!root["scope"]["priorityObject"].isNull()) {
+  int priority=0;if(!number(root["scope"]["priorityObject"],0,255,priority))return fail();next->priorityObject=unsigned(priority);
+ }
+ if(!root["scope"]["extraWords"].isNull()) {
+  if(!root["scope"]["extraWords"].is<JsonArrayConst>() || root["scope"]["extraWords"].size()>128)return fail();
+  for(auto row:root["scope"]["extraWords"].as<JsonArrayConst>()){
+   int room=0;if(!row.is<JsonArrayConst>() || (row.size()!=3 && row.size()!=4) || !number(row[0],0,255,room))return fail();
+   const auto word=str(row[1],128),label=str(row[2],160);if(!word || !label)return fail();
+   int carried=0;if(row.size()==4 && !number(row[3],1,255,carried))return fail();
+   next->extraWords.push_back({uint16_t(room),word,label,uint16_t(carried)});
+  }
+ }
  if(!number(root["rewards"]["maxScore"],1,100000,next->rewards.maxScore) || !root["rewards"]["ranks"].is<JsonArrayConst>() || root["rewards"]["ranks"].size()<1 || root["rewards"]["ranks"].size()>32)return fail();
  int previous=-1;for(auto row:root["rewards"]["ranks"].as<JsonArrayConst>()){
   if(!row.is<JsonArrayConst>() || row.size()!=2 || !number(row[0],0,next->rewards.maxScore,n) || n<=previous)return fail();

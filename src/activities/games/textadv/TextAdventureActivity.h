@@ -10,6 +10,7 @@
 #include "activities/games/textadv/engine/ZMachine.h"
 #include "CommandButtonPress.h"
 #include "ExplorationMap.h"
+#include "Zork2TravelPolicy.h"
 #include "util/ButtonNavigator.h"
 
 // Data-only story packages live on the SD card; the interpreter is released with
@@ -17,11 +18,12 @@
 class TextAdventureActivity final : public Activity {
  public:
   TextAdventureActivity(GfxRenderer& renderer, MappedInputManager& input, std::string storyPath,
-                        std::string title = "", std::string language = "en");
+                        std::string title = "", std::string language = "en", std::string sleepView = "");
   ~TextAdventureActivity() override;
   const std::string& sleepStoryPath() const { return storyPath; }
   const std::string& sleepStoryTitle() const { return storyTitle; }
   const std::string& sleepStoryLanguage() const { return storyLanguage; }
+  std::string quickSleepView() const;
   void onEnter() override;
   void onExit() override;
   void loop() override;
@@ -35,27 +37,32 @@ class TextAdventureActivity final : public Activity {
   static std::string checkInstalledPackage(GfxRenderer& renderer, MappedInputManager& input);
 
  private:
-  enum class Screen { Reading, Commands, Menu, Help, Restart, Error, Keyboard, Map };
+  enum class Screen { Reading, Commands, Menu, Help, Restart, Error, Keyboard, Map,
+                      SaveSlots, RestoreSlots, SlotActions, SaveName, SlotConfirm, Settings };
   struct Choice { std::string label; std::string word; };
   struct Locale;
   std::unique_ptr<Locale> locale;
   std::map<std::string, std::string> commandLabels;
   textadv::ZMachine machine;
-  std::string storyPath, storyTitle, storyLanguage, savePath;
+  std::string storyPath, storyTitle, storyLanguage, savePath, sleepView;
   std::string transcript, draft, lastCommand, statusLeft, statusRight, notice, errorMessage;
   std::vector<std::string> words;
   std::map<std::string,std::string> scopedLabels;
   std::vector<uint16_t> scopedObjectIds;
   std::vector<bool> scopedCarried;
   int actionPage = 0;
+  int wordPage = 0;
+  mutable int wordPageCount = 1;
   bool showLinks = false;
   bool rewardPending = false;
+  bool descriptionSettingPending = false;
   int scoreBeforeCommand = 0;
   uint32_t rewardGeneration = 0;
   Screen screen = Screen::Reading;
   textadv_ui::ExplorationMap exploration;
   Screen mapReturn = Screen::Commands;
   int mapSelected = 0, pendingDirection = -1;
+  textadv_ui::zork2travel::State pendingMapState;
   uint32_t observedRestartGeneration = 0;
   void openMap(Screen from);
   bool mapZoomed = true;
@@ -70,20 +77,35 @@ class TextAdventureActivity final : public Activity {
   int keyboardRow = 0, keyboardColumn = 0;
   bool keyboardRussian = false, loaded = false, busy = false, saveFailed = false;
   bool jumpToReply = true, processingShown = false;
+  bool progressBlocked = false;
+  struct SaveSlot { unsigned id; std::string name; uint64_t timestamp; bool legacy; };
+  std::vector<SaveSlot> saveSlots;
+  unsigned activeSaveSlot = 0;
+  bool savingSlots = false, renamingSlot = false, deletingSlot = false, namingSlot = false;
+  std::string saveName;
+  Screen keyboardReturn = Screen::Commands;
   size_t replyStart = 0;
   unsigned long processingSince = 0;
 
   bool loadStory();
-  bool saveProgress(bool manual = false);
-  bool restoreProgress(bool manual = false);
+  bool saveProgress(bool manual = false, int slot = -1, const std::string& name = "", uint64_t timestamp = 0);
+  bool restoreProgress(bool manual = false, int slot = -1);
+  void openSaveSlots(bool saving);
+  void activateSaveSlot();
+  void finishSlotName();
+  std::string defaultSaveName() const;
+  std::string& keyboardText();
   void advance();
   void sendCommand(std::string command);
   void acceptOutput();
   void updateWords(bool rebuildFromHistory = false);
   void openKeyboard();
   void activateMenu();
+  void openSettings();
+  void setDescriptionMode(bool full);
   void activateCommand();
   void keyboardInput();
+  int actionPageCount() const;
   std::vector<Choice> choices() const;
   std::vector<std::string> menuItems() const;
   std::vector<std::string> keyboardKeys() const;

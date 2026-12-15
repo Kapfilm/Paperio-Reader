@@ -1,0 +1,1758 @@
+[
+  {
+    "id": "zork2:262",
+    "en": "on ",
+    "ru": "на "
+  },
+  {
+    "id": "zork2:380",
+    "en": "sphere",
+    "ru": "сфера"
+  },
+  {
+    "id": "zork2:438",
+    "en": "demon ",
+    "ru": "демон "
+  },
+  {
+    "id": "zork2:3002",
+    "en": "round button",
+    "ru": "круглая кнопка"
+  },
+  {
+    "id": "zork2:3063",
+    "en": "triangular button",
+    "ru": "треугольная кнопка"
+  },
+  {
+    "id": "zork2:3158",
+    "en": "  wall with etchings",
+    "ru": "  стена с гравировками"
+  },
+  {
+    "id": "zork2:3241",
+    "en": "  Narrow Ledge",
+    "ru": "  Узкий уступ"
+  },
+  {
+    "id": "zork2:3307",
+    "en": "Gazebo",
+    "ru": "Беседка"
+  },
+  {
+    "id": "zork2:3385",
+    "en": "Oddly-angled Room",
+    "ru": "Комната с причудливыми углами"
+  },
+  {
+    "id": "zork2:3486",
+    "en": "steel box",
+    "ru": "стальной ящик"
+  },
+  {
+    "id": "zork2:3597",
+    "en": "square button",
+    "ru": "квадратная кнопка"
+  },
+  {
+    "id": "zork2:3675",
+    "en": "  Marble Hall",
+    "ru": "  Мраморный зал"
+  },
+  {
+    "id": "zork2:3759",
+    "en": "blue crystal sphere",
+    "ru": "синяя хрустальная сфера"
+  },
+  {
+    "id": "zork2:3839",
+    "en": "black crystal sphere",
+    "ru": "чёрная хрустальная сфера"
+  },
+  {
+    "id": "zork2:3929",
+    "en": "green book",
+    "ru": "зелёная книга"
+  },
+  {
+    "id": "zork2:4075",
+    "en": "     Wizard's Workshop",
+    "ru": "     Мастерская Волшебника"
+  },
+  {
+    "id": "zork2:4164",
+    "en": "es",
+    "ru": "",
+    "elide": true
+  },
+  {
+    "id": "zork2:4219",
+    "en": "Inside the Barrow",
+    "ru": "Внутри кургана"
+  },
+  {
+    "id": "zork2:4293",
+    "en": "  Dingy Closet",
+    "ru": "  Грязная кладовка"
+  },
+  {
+    "id": "zork2:4379",
+    "en": "  huge dead dragon",
+    "ru": "  огромный мёртвый дракон"
+  },
+  {
+    "id": "zork2:4475",
+    "en": "broken balloon",
+    "ru": "разбитый воздушный шар"
+  },
+  {
+    "id": "zork2:4558",
+    "en": "Small Room",
+    "ru": "Маленькая комната"
+  },
+  {
+    "id": "zork2:4639",
+    "en": "wooden club",
+    "ru": "деревянная дубина"
+  },
+  {
+    "id": "zork2:4721",
+    "en": "gigantic dog collar",
+    "ru": "огромный собачий ошейник"
+  },
+  {
+    "id": "zork2:4812",
+    "en": "  Wizard's workbench",
+    "ru": "  рабочий стол Волшебника"
+  },
+  {
+    "id": "zork2:4883",
+    "en": "lizard",
+    "ru": "ящерица"
+  },
+  {
+    "id": "zork2:4964",
+    "en": "Pool Room",
+    "ru": "Комната с бассейном"
+  },
+  {
+    "id": "zork2:5046",
+    "en": "small bottles",
+    "ru": "маленькие бутылочки"
+  },
+  {
+    "id": "zork2:5140",
+    "en": "south wall",
+    "ru": "южная стена"
+  },
+  {
+    "id": "zork2:5194",
+    "en": "cloth bag",
+    "ru": "тканевая оболочка"
+  },
+  {
+    "id": "zork2:5289",
+    "en": "ruby",
+    "ru": "рубин"
+  },
+  {
+    "id": "zork2:5358",
+    "en": "place mat",
+    "ru": "столовая салфетка"
+  },
+  {
+    "id": "zork2:5428",
+    "en": "cake frosted with blue letters",
+    "ru": "пирожное с синими буквами из глазури"
+  },
+  {
+    "id": "zork2:5509",
+    "en": "china teapot",
+    "ru": "фарфоровый чайник"
+  },
+  {
+    "id": "zork2:5552",
+    "en": "metal lid",
+    "ru": "металлическая крышка"
+  },
+  {
+    "id": "zork2:5631",
+    "en": "Volcano Near Small Ledge",
+    "ru": "Вулкан у малого уступа"
+  },
+  {
+    "id": "zork2:5720",
+    "en": "  Volcano View",
+    "ru": "  Вид на вулкан"
+  },
+  {
+    "id": "zork2:5791",
+    "en": "hedge",
+    "ru": "живая изгородь"
+  },
+  {
+    "id": "zork2:5903",
+    "en": "Crypt",
+    "ru": "Склеп"
+  },
+  {
+    "id": "zork2:5984",
+    "en": "Kennel",
+    "ru": "Псарня"
+  },
+  {
+    "id": "zork2:6111",
+    "en": "Gnome of Zurich",
+    "ru": "Цюрихский гном"
+  },
+  {
+    "id": "zork2:6182",
+    "en": "Library",
+    "ru": "Библиотека"
+  },
+  {
+    "id": "zork2:6240",
+    "en": "wish",
+    "ru": "желание"
+  },
+  {
+    "id": "zork2:6324",
+    "en": "  Wide Ledge",
+    "ru": "  Широкий уступ"
+  },
+  {
+    "id": "zork2:6404",
+    "en": "gaudy crown",
+    "ru": "броская корона"
+  },
+  {
+    "id": "zork2:6533",
+    "en": "secret door",
+    "ru": "потайная дверь"
+  },
+  {
+    "id": "zork2:6647",
+    "en": "  Formal Garden",
+    "ru": "  Регулярный сад"
+  },
+  {
+    "id": "zork2:6722",
+    "en": "  large stone cube",
+    "ru": "  большой каменный куб"
+  },
+  {
+    "id": "zork2:6845",
+    "en": "west wall",
+    "ru": "западная стена"
+  },
+  {
+    "id": "zork2:6916",
+    "en": "tunnel",
+    "ru": "туннель"
+  },
+  {
+    "id": "zork2:7011",
+    "en": "Cool Room",
+    "ru": "Прохладная комната"
+  },
+  {
+    "id": "zork2:7090",
+    "en": "Volcano Bottom",
+    "ru": "Дно вулкана"
+  },
+  {
+    "id": "zork2:7221",
+    "en": "newspaper",
+    "ru": "газета"
+  },
+  {
+    "id": "zork2:7284",
+    "en": "  Lava Tube",
+    "ru": "  Лавовая трубка"
+  },
+  {
+    "id": "zork2:7488",
+    "en": "  huge red dragon",
+    "ru": "  огромный красный дракон"
+  },
+  {
+    "id": "zork2:7597",
+    "en": "black obsidian stand",
+    "ru": "подставка из чёрного обсидиана"
+  },
+  {
+    "id": "zork2:7719",
+    "en": "Dragon's Lair",
+    "ru": "Логово дракона"
+  },
+  {
+    "id": "zork2:7817",
+    "en": "footpad",
+    "ru": "налётчик"
+  },
+  {
+    "id": "zork2:7909",
+    "en": "pentagram",
+    "ru": "пентаграмма"
+  },
+  {
+    "id": "zork2:8011",
+    "en": "black string",
+    "ru": "чёрная бечёвка"
+  },
+  {
+    "id": "zork2:8113",
+    "en": "diamond shaped window",
+    "ru": "ромбовидное окошко"
+  },
+  {
+    "id": "zork2:8177",
+    "en": "sapphire stand",
+    "ru": "сапфировая подставка"
+  },
+  {
+    "id": "zork2:8312",
+    "en": "  Room of Red Mist",
+    "ru": "  Комната красного тумана"
+  },
+  {
+    "id": "zork2:8408",
+    "en": "Room of White Mist",
+    "ru": "Комната белого тумана"
+  },
+  {
+    "id": "zork2:8496",
+    "en": "white book",
+    "ru": "белая книга"
+  },
+  {
+    "id": "zork2:8583",
+    "en": "gazebo",
+    "ru": "беседка"
+  },
+  {
+    "id": "zork2:8636",
+    "en": "  Riddle Room",
+    "ru": "  Комната загадки"
+  },
+  {
+    "id": "zork2:8709",
+    "en": "mangled cage",
+    "ru": "искорёженная клетка"
+  },
+  {
+    "id": "zork2:8821",
+    "en": "crypt door",
+    "ru": "дверь склепа"
+  },
+  {
+    "id": "zork2:8901",
+    "en": "Dragon Room",
+    "ru": "Комната дракона"
+  },
+  {
+    "id": "zork2:15389",
+    "en": "black",
+    "ru": "чёрным"
+  },
+  {
+    "id": "zork2:16106",
+    "en": "O ",
+    "ru": "О "
+  },
+  {
+    "id": "zork2:17104",
+    "en": "inside",
+    "ru": "внутри"
+  },
+  {
+    "id": "zork2:19624",
+    "en": "white",
+    "ru": "белым"
+  },
+  {
+    "id": "zork2:20190",
+    "en": "It's not here.",
+    "ru": "Здесь этого нет."
+  },
+  {
+    "id": "zork2:20260",
+    "en": "The hole is very small. You could never enter it.",
+    "ru": "Отверстие очень маленькое. Вам в него никак не пролезть."
+  },
+  {
+    "id": "zork2:20348",
+    "en": "There's nothing in the hole.",
+    "ru": "В отверстии ничего нет."
+  },
+  {
+    "id": "zork2:20478",
+    "en": "Unlike your efforts here, it comes out smelling like a rose.",
+    "ru": "В отличие от ваших здешних стараний, это выходит благоухающим розами."
+  },
+  {
+    "id": "zork2:20564",
+    "en": "It's on your person. And lucky for you, or you would become hopelessly lost.",
+    "ru": "Это при вас. И хорошо, а то вы бы безнадёжно заблудились."
+  },
+  {
+    "id": "zork2:20731",
+    "en": "It doesn't make very interesting reading - just the compass directions.",
+    "ru": "Чтение не слишком увлекательное — всего лишь стороны света."
+  },
+  {
+    "id": "zork2:35036",
+    "en": " there.",
+    "ru": " там."
+  },
+  {
+    "id": "zork2:41198",
+    "en": "Feeling dizzy, you pick a direction at random.",
+    "ru": "У вас кружится голова, и вы выбираете направление наугад."
+  },
+  {
+    "id": "zork2:41433",
+    "en": "The cloth bag is inflated and ",
+    "ru": "Тканевая оболочка надута, и "
+  },
+  {
+    "id": "zork2:41485",
+    "en": "some smoke is leaking out of the closed receptacle.",
+    "ru": "из закрытой жаровни просачивается немного дыма."
+  },
+  {
+    "id": "zork2:41641",
+    "en": "closed",
+    "ru": "закрыта"
+  },
+  {
+    "id": "zork2:41721",
+    "en": "There is a large and extremely heavy wicker basket here. An enormous cloth bag ",
+    "ru": "Здесь стоит большая и чрезвычайно тяжёлая плетёная корзина. Огромная тканевая оболочка "
+  },
+  {
+    "id": "zork2:41831",
+    "en": " burning ",
+    "ru": " горит "
+  },
+  {
+    "id": "zork2:41941",
+    "en": ". A piece of wire tied to a hook holds the balloon in place.",
+    "ru": ". Кусок проволоки, привязанный к крюку, удерживает воздушный шар на месте."
+  },
+  {
+    "id": "zork2:42077",
+    "en": "You can't control the balloon this way.",
+    "ru": "Так воздушным шаром не управишь."
+  },
+  {
+    "id": "zork2:42188",
+    "en": "The receptacle is already occupied.",
+    "ru": "Жаровня уже занята."
+  },
+  {
+    "id": "zork2:42351",
+    "en": "The cloth bag inflates as it fills with hot air.",
+    "ru": "Тканевая оболочка раздувается, наполняясь горячим воздухом."
+  },
+  {
+    "id": "zork2:42556",
+    "en": "You watch the balloon drift out over the rim and away on the wind.",
+    "ru": "Вы смотрите, как воздушный шар переваливает через край кратера и ветер уносит его прочь."
+  },
+  {
+    "id": "zork2:42711",
+    "en": "The balloon rises slowly from the ground.",
+    "ru": "Воздушный шар медленно отрывается от земли."
+  },
+  {
+    "id": "zork2:42894",
+    "en": "The balloon descends.",
+    "ru": "Воздушный шар опускается."
+  },
+  {
+    "id": "zork2:43020",
+    "en": "The bag is enormous. The concept of opening it here is ludicrous.",
+    "ru": "Оболочка огромна. Мысль открыть её здесь просто нелепа."
+  },
+  {
+    "id": "zork2:43132",
+    "en": " is part of the basket. It may be manipulated within the basket but cannot be removed.",
+    "ru": " — часть корзины. Пользоваться этим можно внутри корзины, но снять нельзя."
+  },
+  {
+    "id": "zork2:43295",
+    "en": "The wire is not tied to anything.",
+    "ru": "Проволока ни к чему не привязана."
+  },
+  {
+    "id": "zork2:43432",
+    "en": "Imbedded in the far wall is a rusty box. It appears to be somewhat damaged, since an oblong hole has been chipped out of the front of it.",
+    "ru": "В дальнюю стену вделан ржавый ящик. Он, похоже, повреждён: в его передней стенке пробито продолговатое отверстие."
+  },
+  {
+    "id": "zork2:43578",
+    "en": "The box has no door!",
+    "ru": "У ящика нет дверцы!"
+  },
+  {
+    "id": "zork2:43678",
+    "en": "The string starts to burn.",
+    "ru": "Бечёвка загорается."
+  },
+  {
+    "id": "zork2:43940",
+    "en": "You may recall that recent explosion. Probably as a result of it, you hear an ominous rumbling, as if a nearby room had collapsed.",
+    "ru": "Помните недавний взрыв? Вероятно, именно из-за него сейчас доносится зловещий грохот, будто обрушилась соседняя комната."
+  },
+  {
+    "id": "zork2:44206",
+    "en": "You are on a wide ledge high in the volcano. The rim of the volcano is about 200 feet above and there is a precipitous drop to the bottom.",
+    "ru": "Вы на широком уступе высоко внутри вулкана. До края кратера ещё около двухсот футов вверх, а внизу — отвесный обрыв до самого дна."
+  },
+  {
+    "id": "zork2:44325",
+    "en": "A volcano gnome seems to walk straight out of the wall and ",
+    "ru": "Вулканический гном словно выходит прямо из стены и "
+  },
+  {
+    "id": "zork2:44541",
+    "en": "The gnome appears increasingly nervous.",
+    "ru": "Гном всё заметнее нервничает."
+  },
+  {
+    "id": "zork2:44789",
+    "en": "\"That certainly wasn't what I had in mind,\" he says, and disappears.",
+    "ru": "«Я имел в виду совсем другое», — говорит он и исчезает."
+  },
+  {
+    "id": "zork2:44951",
+    "en": "The gnome glances at his watch. \"Oops. I'm late for an appointment!\" He disappears, leaving you alone on the ledge.",
+    "ru": "Гном смотрит на часы. «Ой, я опаздываю на встречу!» Он исчезает, оставляя вас на уступе в одиночестве."
+  },
+  {
+    "id": "zork2:45267",
+    "en": "The door is ",
+    "ru": "Дверь "
+  },
+  {
+    "id": "zork2:45600",
+    "en": "Looking closely at the south wall, you can see the dim outline of a secret door labelled with the letter \"F\".",
+    "ru": "Присмотревшись к южной стене, вы различаете слабые очертания потайной двери, отмеченной буквой «F»."
+  },
+  {
+    "id": "zork2:45857",
+    "en": "The marble is cool.",
+    "ru": "Мрамор прохладный."
+  },
+  {
+    "id": "zork2:45972",
+    "en": "There is a sloshing sound from inside.",
+    "ru": "Изнутри доносится плеск."
+  },
+  {
+    "id": "zork2:46095",
+    "en": "The spray smells like a mixture of old socks and burning rubber. If I were a grue I'd sure stay clear!",
+    "ru": "Спрей пахнет смесью старых носков и горелой резины. Будь я гру, держался бы подальше!"
+  },
+  {
+    "id": "zork2:46394",
+    "en": "The wand begins to vibrate in harmony with the motion of the lines. You feel yourself compelled downward, and you yield, stepping onto the staircase. As you pass the green lines, they flare and disappear with a burst of light, and you tumble down the staircase!\n\nAt the bottom, a vast red-lit hall stretches off into the distance. Sinister statues guard the entrance to a dimly visible room far ahead. With courage and cunning you have conquered the Wizard of Frobozz and become the master of his domain, but the final challenge awaits!\n\n(The ultimate adventure concludes in \"Zork III: The Dungeon Master\".)\n\n",
+    "ru": "Палочка начинает вибрировать в такт движению линий. Вас неудержимо тянет вниз, и вы подчиняетесь, ступая на лестницу. Когда вы проходите сквозь зелёные линии, они вспыхивают и исчезают в ослепительном свете, а вы кубарем скатываетесь по ступеням!\n\nВнизу вдаль уходит огромный зал, залитый красным светом. Зловещие статуи охраняют вход в комнату, едва различимую далеко впереди. Мужеством и хитростью вы победили Волшебника Фробозза и стали хозяином его владений, но последнее испытание ещё впереди!\n\n(Великое приключение завершится в игре «Зорк III: Повелитель подземелья».)\n\n"
+  },
+  {
+    "id": "zork2:47121",
+    "en": "You don't have any water.",
+    "ru": "У вас нет воды."
+  },
+  {
+    "id": "zork2:47315",
+    "en": "The bucket swiftly rises up, and is gone.",
+    "ru": "Ведро стремительно поднимается вверх и скрывается из виду."
+  },
+  {
+    "id": "zork2:47477",
+    "en": " descends.",
+    "ru": " опускается."
+  },
+  {
+    "id": "zork2:47639",
+    "en": "Suddenly, the room appears to have become very large (although everything you are carrying seems to be its normal size).",
+    "ru": "Внезапно комната кажется огромной (хотя всё, что вы несёте, осталось, похоже, прежнего размера)."
+  },
+  {
+    "id": "zork2:47894",
+    "en": "The letters, now visible, say \"",
+    "ru": "Теперь можно разобрать надпись: «"
+  },
+  {
+    "id": "zork2:47945",
+    "en": "Enlarge",
+    "ru": "Вырастай"
+  },
+  {
+    "id": "zork2:48050",
+    "en": "The room around you seems to be getting smaller.",
+    "ru": "Комната вокруг вас словно уменьшается."
+  },
+  {
+    "id": "zork2:48356",
+    "en": "       Frobozz Magic Candy Company\n         >>Special Assortment<<\n          Candied Grasshoppers\n             Chocolated Ants\n              Worms Glacee\n(By Appointment to His Majesty, Dimwit I)\n",
+    "ru": "       Волшебная кондитерская компания Фробозза\n         >>Особое ассорти<<\n          Засахаренные кузнечики\n             Муравьи в шоколаде\n              Черви в глазури\n(Поставщик Его Величества Димвита I)\n"
+  },
+  {
+    "id": "zork2:48661",
+    "en": "       o  b  o\n\n       A  G  I\n        E   L\n\n       m  p  a\n",
+    "ru": "       o  b  o\n\n       A  G  I\n        E   L\n\n       m  p  a\n"
+  },
+  {
+    "id": "zork2:48889",
+    "en": "You'd probably have to enter the pool to see what's below the surface.",
+    "ru": "Чтобы увидеть, что под водой, вам, пожалуй, придётся забраться в бассейн."
+  },
+  {
+    "id": "zork2:49045",
+    "en": ", showing details not noticed earlier.",
+    "ru": ", открывая прежде незаметные подробности."
+  },
+  {
+    "id": "zork2:49196",
+    "en": "You are in a circular room with a low ceiling. There are exits to the east and southeast.",
+    "ru": "Вы в круглой комнате с низким потолком. Выходы ведут на восток и юго-восток."
+  },
+  {
+    "id": "zork2:49385",
+    "en": "You cannot get your bearings...",
+    "ru": "Вы не можете сориентироваться..."
+  },
+  {
+    "id": "zork2:49518",
+    "en": "The whirring decreases in intensity.",
+    "ru": "Жужжание становится тише."
+  },
+  {
+    "id": "zork2:49883",
+    "en": "\"My memory circuits are not that advanced. I can move as directed, though.\"",
+    "ru": "«Мои схемы памяти не настолько совершенны. Но я могу идти туда, куда велят»."
+  },
+  {
+    "id": "zork2:50105",
+    "en": "\"Buzz! Buzz! Buzz! My circuits are getting rusty. Try again.\"",
+    "ru": "«Ж-ж-ж! Ж-ж-ж! Ж-ж-ж! Мои схемы заржавели. Попробуйте ещё раз»."
+  },
+  {
+    "id": "zork2:50246",
+    "en": "\"Click! I don't have that. Buzz! Whirr!\"",
+    "ru": "«Щёлк! У меня этого нет. Ж-ж-ж! Вжик!»"
+  },
+  {
+    "id": "zork2:50412",
+    "en": "There's no access panel or door on the robot.",
+    "ru": "На роботе нет ни дверцы, ни панели доступа."
+  },
+  {
+    "id": "zork2:50504",
+    "en": "The robot falls to the ground and (being of shoddy construction) disintegrates before your eyes.",
+    "ru": "Робот падает на землю и (из-за плохой сборки) разваливается у вас на глазах."
+  },
+  {
+    "id": "zork2:50664",
+    "en": "An alarm rings briefly, and an invisible force bars your way.",
+    "ru": "Коротко звенит сигнал тревоги, и невидимая сила преграждает вам путь."
+  },
+  {
+    "id": "zork2:50858",
+    "en": " side of the room, above an open door, is a sign reading:\n\n          BANK PERSONNEL ONLY\n",
+    "ru": " стороне комнаты над открытой дверью висит табличка:\n\n          ТОЛЬКО ДЛЯ СОТРУДНИКОВ БАНКА\n"
+  },
+  {
+    "id": "zork2:51133",
+    "en": " passes through the wall and vanishes.",
+    "ru": " проходит сквозь стену и исчезает."
+  },
+  {
+    "id": "zork2:51209",
+    "en": "You feel somewhat disoriented as you pass through...",
+    "ru": "Проходя насквозь, вы ненадолго теряете ориентацию..."
+  },
+  {
+    "id": "zork2:51434",
+    "en": " He notices the wand and dematerializes speedily.",
+    "ru": " Он замечает палочку и поспешно растворяется в воздухе."
+  },
+  {
+    "id": "zork2:51666",
+    "en": "The gnome appears increasingly impatient.",
+    "ru": "Гном проявляет всё больше нетерпения."
+  },
+  {
+    "id": "zork2:51926",
+    "en": "\"You are so very gracious. I really cannot accept.\" he says. He disappears, a wry smile on his lips.",
+    "ru": "«Вы чрезвычайно любезны. Право, я не могу это принять», — говорит он и исчезает с кривой усмешкой на губах."
+  },
+  {
+    "id": "zork2:52196",
+    "en": "The gnome looks impatient: \"I may have another customer waiting; you'll just have to fend for yourself, I'm afraid.\" He disappears, leaving you alone.",
+    "ru": "Гном явно теряет терпение: «Возможно, меня ждёт другой клиент; боюсь, дальше вам придётся справляться самостоятельно». Он исчезает, оставляя вас в одиночестве."
+  },
+  {
+    "id": "zork2:52642",
+    "en": " side of the room is a massive wooden door, which has a small window barred with iron. A formidable bolt lock is set within the door frame. A keyhole ",
+    "ru": " стороне комнаты находится массивная деревянная дверь с маленьким окошком за железной решёткой. В дверную коробку вделан внушительный засов с замком. Замочная скважина "
+  },
+  {
+    "id": "zork2:52746",
+    "en": "lies within the lock.",
+    "ru": "находится внутри замка."
+  },
+  {
+    "id": "zork2:52828",
+    "en": " Lying on the place mat is a ",
+    "ru": " На столовой салфетке лежит "
+  },
+  {
+    "id": "zork2:53015",
+    "en": "The keyhole is blocked.",
+    "ru": "Замочная скважина забита."
+  },
+  {
+    "id": "zork2:53122",
+    "en": "The lid is in the way.",
+    "ru": "Крышка мешает."
+  },
+  {
+    "id": "zork2:53217",
+    "en": "The lid covers the keyhole.",
+    "ru": "Крышка закрывает замочную скважину."
+  },
+  {
+    "id": "zork2:53407",
+    "en": "You are inside a huge crystalline sphere filled with thin ",
+    "ru": "Вы внутри огромной хрустальной сферы, заполненной лёгким "
+  },
+  {
+    "id": "zork2:53530",
+    "en": "You strain to look out through the mist... ",
+    "ru": "Вы напряжённо всматриваетесь сквозь туман... "
+  },
+  {
+    "id": "zork2:53672",
+    "en": "A strange blurry room is barely visible.",
+    "ru": "С трудом различается какая-то странная комната с размытыми очертаниями."
+  },
+  {
+    "id": "zork2:53806",
+    "en": " The room is empty. A huge face looks down on you from outside and laughs sardonically. It doesn't look like you're getting out of this predicament!",
+    "ru": " Комната пуста. Снаружи на вас смотрит сверху огромное лицо и язвительно смеётся. Похоже, из этой передряги вам не выбраться!"
+  },
+  {
+    "id": "zork2:54140",
+    "en": "\"Perhaps you may be of some use to me in gaining my freedom from this place. Return to your foolish quest! I shall not destroy you this time. Mayhap you will repay this favor in kind someday.\" The face vanishes and the mist begins to swirl. When it clears you are returned to the world of life.",
+    "ru": "«Возможно, ты ещё пригодишься мне, чтобы обрести свободу и покинуть это место. Возвращайся к своим глупым поискам! На сей раз я тебя не уничтожу. Быть может, однажды ты отплатишь мне тем же». Лицо исчезает, туман начинает клубиться. Когда он рассеивается, вы снова в мире живых."
+  },
+  {
+    "id": "zork2:54480",
+    "en": "You see only darkness.",
+    "ru": "Вы видите только тьму."
+  },
+  {
+    "id": "zork2:54652",
+    "en": "An astonished adventurer is staring into a crystal sphere.",
+    "ru": "Изумлённый искатель приключений смотрит в хрустальную сферу."
+  },
+  {
+    "id": "zork2:54790",
+    "en": "Perhaps if you were diced....",
+    "ru": "Разве что порубить вас кубиками..."
+  },
+  {
+    "id": "zork2:54906",
+    "en": "It doesn't fit the lock.",
+    "ru": "Это не подходит к замку."
+  },
+  {
+    "id": "zork2:54971",
+    "en": "It can't be locked with that.",
+    "ru": "Этим не запереть."
+  },
+  {
+    "id": "zork2:55147",
+    "en": "The place mat fits easily under the door.",
+    "ru": "Столовая салфетка легко проходит под дверью."
+  },
+  {
+    "id": "zork2:55246",
+    "en": " falls from it and onto the floor.",
+    "ru": " выпадает оттуда на пол."
+  },
+  {
+    "id": "zork2:55398",
+    "en": " is now sitting at the bottom of the well.",
+    "ru": " теперь находится на дне колодца."
+  },
+  {
+    "id": "zork2:55622",
+    "en": "A match is burning.",
+    "ru": "Горит спичка."
+  },
+  {
+    "id": "zork2:55854",
+    "en": "The lamp is on.",
+    "ru": "Фонарь горит."
+  },
+  {
+    "id": "zork2:56083",
+    "en": " door made of stone. Above the stone, the following words are written: \"No man shall pass this door without solving this riddle:\n\n  What is tall as a house,\n    round as a cup,\n      and all the king's horses\n        can't draw it up?\"\n",
+    "ru": ". Дверь сделана из камня. Над камнем начертаны слова: «Никто не пройдёт в эту дверь, не разгадав загадки:\n\n  Что глубоко, как дом высок,\n    и кругло, словно чашка,\n      но всем королевским коням\n        его наверх не вытащить?»\n"
+  },
+  {
+    "id": "zork2:56392",
+    "en": "It is open!",
+    "ru": "Открыто!"
+  },
+  {
+    "id": "zork2:56467",
+    "en": "It is closed!",
+    "ru": "Закрыто!"
+  },
+  {
+    "id": "zork2:56574",
+    "en": "You just tripped on an invisible cord, or perhaps your own feet. But this must be your lucky day, as you managed to regain your balance before what could have been a fatal fall.",
+    "ru": "Вы споткнулись о невидимый шнур — а может, о собственные ноги. Но сегодня вам везёт: вы успели восстановить равновесие, избежав падения, которое могло стать смертельным."
+  },
+  {
+    "id": "zork2:56752",
+    "en": "I suppose you plan to do that by flapping your arms?",
+    "ru": "Полагаю, вы собираетесь сделать это, размахивая руками?"
+  },
+  {
+    "id": "zork2:56854",
+    "en": "You are frozen solid. You might as well wait it out, because you can't do anything else in this state.",
+    "ru": "Вы насквозь замёрзли. Остаётся подождать: в таком состоянии вы всё равно больше ни на что не способны."
+  },
+  {
+    "id": "zork2:57067",
+    "en": "All at once, you are overcome by fear! There's is a ",
+    "ru": "Внезапно вас охватывает ужас! Здесь "
+  },
+  {
+    "id": "zork2:57155",
+    "en": "You run from the room screaming in terror!",
+    "ru": "Вы с воплем ужаса выбегаете из комнаты!"
+  },
+  {
+    "id": "zork2:57374",
+    "en": "On the floor is a very small diamond shaped window which is ",
+    "ru": "В полу есть крохотное ромбовидное окошко, которое "
+  },
+  {
+    "id": "zork2:57467",
+    "en": "The window is diamond-hard and cannot be broken.",
+    "ru": "Окошко твёрдое, как алмаз, его не разбить."
+  },
+  {
+    "id": "zork2:57611",
+    "en": " The floor has swung down at the end of the stairway to reveal a secret passage leading down into unrelieved darkness.",
+    "ru": " В конце лестницы пол откинулся вниз, открыв потайной ход, уходящий в беспросветную тьму."
+  },
+  {
+    "id": "zork2:57957",
+    "en": "As you thrash about in the maze, the mirthful voice of the Wizard taunts you: \"Fool! You'll never get past ",
+    "ru": "Пока вы мечетесь по лабиринту, весёлый голос Волшебника насмехается над вами: «Глупец! Такими темпами тебе никогда не миновать "
+  },
+  {
+    "id": "zork2:58109",
+    "en": "\"Arf! Arf! Arf!\"",
+    "ru": "«Гав! Гав! Гав!»"
+  },
+  {
+    "id": "zork2:58274",
+    "en": "The maddened dog-thing snaps viciously at you.",
+    "ru": "Обезумевшая песья тварь злобно щёлкает на вас зубами."
+  },
+  {
+    "id": "zork2:58612",
+    "en": "What an effect! He now has the strength of just one elephant, rather than ten!",
+    "ru": "Вот это эффект! Теперь в нём силы всего одного слона, а не десяти!"
+  },
+  {
+    "id": "zork2:58804",
+    "en": "This is a big glacier; you'll need a lot of heat.",
+    "ru": "Ледник большой; понадобится много тепла."
+  },
+  {
+    "id": "zork2:59028",
+    "en": "The dragon looks amused. He speaks in a voice so deep you feel it rather than hear it, but the tongue is unknown to you. You find yourself almost hypnotized.",
+    "ru": "Дракон явно забавляется. Он говорит таким низким голосом, что вы скорее ощущаете его, чем слышите, но язык вам неизвестен. Вы словно впадаете в гипнотический транс."
+  },
+  {
+    "id": "zork2:59294",
+    "en": "The dragon is pleased by your gift, excuses himself for a moment, and returns without it.",
+    "ru": "Дракон доволен подарком, на минутку извиняется и возвращается уже без него."
+  },
+  {
+    "id": "zork2:59475",
+    "en": "The dragon puts out a claw, grins (all of his sword-sharp teeth glinting in the light), and blocks your way.",
+    "ru": "Дракон выставляет когтистую лапу, ухмыляется (его острые, как мечи, зубы блестят на свету) и преграждает вам дорогу."
+  },
+  {
+    "id": "zork2:59767",
+    "en": "The dragon doubles back and charges into the room, maddened by your attempt to sneak past him. His eyes glow with a white heat of anger.",
+    "ru": "Дракон разворачивается и врывается в комнату, взбешённый вашей попыткой прокрасться мимо. Его глаза пылают белым огнём ярости."
+  },
+  {
+    "id": "zork2:59956",
+    "en": "The dragon seems to have lost interest in you.",
+    "ru": "Кажется, дракон потерял к вам интерес."
+  },
+  {
+    "id": "zork2:60086",
+    "en": "As the dragon enters, he sees his reflection on the icy surface of the glacier at its western end. He becomes enraged: There is another dragon here, behind that glass, he thinks! Dragons are smart, but sometimes naive, and this one has never seen ice before. He rears up to his full height to challenge this intruder into his territory. He roars a challenge! The intruder responds! The dragon takes a deep breath, and out of his mouth pours a massive gout of flame. It washes over the ice, which melts rapidly, sending out torrents of water and a huge cloud of steam! You manage to clamber up to a small shelf, but the dragon is terrified! A huge splash goes down his throat! There is a muffled explosion and the dragon, a puzzled expression on his face, dies. He is carried away by the water.\n\nWhen the flood recedes you climb gingerly down. While no trace of the dragon can be found, the melting of the ice has revealed a passage leading west.",
+    "ru": "Войдя, дракон замечает своё отражение в ледяной поверхности на западном краю ледника. Он приходит в ярость: за этим стеклом ещё один дракон! Драконы умны, но порой наивны, а этот никогда прежде не видел льда. Он выпрямляется во весь рост, чтобы бросить вызов захватчику. Раздаётся грозный рёв! Чужак отвечает! Дракон глубоко вдыхает, и из его пасти вырывается огромный поток пламени. Огонь омывает лёд, тот стремительно тает, извергая потоки воды и громадное облако пара! Вам удаётся вскарабкаться на небольшую полку, но дракон в ужасе! Ему в глотку хлещет вода! Слышится глухой взрыв, и дракон умирает с озадаченным выражением на морде. Поток уносит его прочь.\n\nКогда вода спадает, вы осторожно спускаетесь. От дракона не осталось и следа, зато растаявший лёд открыл проход на запад."
+  },
+  {
+    "id": "zork2:60817",
+    "en": "The unicorn bounds lightly away.",
+    "ru": "Единорог легко ускакивает прочь."
+  },
+  {
+    "id": "zork2:61033",
+    "en": "The topiary animals seem to close in on you. You turn and they are very close. They seem to be leering at you.",
+    "ru": "Звери, выстриженные из кустов, будто подступают ближе. Вы оборачиваетесь — они совсем рядом. Кажется, они зловеще ухмыляются вам."
+  },
+  {
+    "id": "zork2:61218",
+    "en": "The unicorn is a mythical beast.",
+    "ru": "Единорог — мифическое животное."
+  },
+  {
+    "id": "zork2:61310",
+    "en": "The unicorn shies away as you approach.",
+    "ru": "При вашем приближении единорог пугливо отступает."
+  },
+  {
+    "id": "zork2:61579",
+    "en": "You're already in it.",
+    "ru": "Вы уже внутри."
+  },
+  {
+    "id": "zork2:61755",
+    "en": " All this rummaging around has startled the young woman.",
+    "ru": " Вся эта возня встревожила молодую женщину."
+  },
+  {
+    "id": "zork2:61890",
+    "en": "There is no princess here.",
+    "ru": "Здесь нет принцессы."
+  },
+  {
+    "id": "zork2:62002",
+    "en": "Just in time, the Wizard of Frobozz appears, seeming to unroll himself out of nothing like a window shade.",
+    "ru": "В самый последний момент появляется Волшебник Фробозза, словно разворачиваясь из пустоты, как оконная штора."
+  },
+  {
+    "id": "zork2:62381",
+    "en": "The princess ignores you. She looks about the room, but her eyes fix on the ",
+    "ru": "Принцесса не обращает на вас внимания. Она осматривает комнату, но её взгляд останавливается на "
+  },
+  {
+    "id": "zork2:62534",
+    "en": "The princess presses a loose piece of marble in the wall and a large section of the wall slides away, revealing a passage to the east. She enters it.",
+    "ru": "Принцесса нажимает на шатающийся кусок мрамора в стене, и большой участок стены отъезжает, открывая проход на восток. Она входит туда."
+  },
+  {
+    "id": "zork2:62727",
+    "en": ", although you would never get past the debris. She must be magically protected.",
+    "ru": ", хотя вы ни за что не пробрались бы через завал. Наверное, её защищает магия."
+  },
+  {
+    "id": "zork2:62835",
+    "en": ". She glances back at you as she goes.",
+    "ru": ". Уходя, она оглядывается на вас."
+  },
+  {
+    "id": "zork2:62929",
+    "en": "The princess enters from the ",
+    "ru": "Принцесса входит со стороны "
+  },
+  {
+    "id": "zork2:63431",
+    "en": "This is a large room which was evidently used once as a quarry. Many large limestone chunks lie helter-skelter around the room. Some are rough-hewn and unworked, others smooth and well-finished. One side of the room appears to have been used to quarry building blocks, the other to produce menhirs (standing stones). Obvious passages lead north and south.",
+    "ru": "Вы в большой комнате, прежде, очевидно, служившей каменоломней. Повсюду беспорядочно лежат крупные глыбы известняка. Одни грубо обтёсаны и не обработаны, другие гладкие и тщательно отделанные. С одной стороны, похоже, добывали строительные блоки, с другой — изготавливали менгиры, вертикально стоящие камни. Хорошо заметные проходы ведут на север и юг."
+  },
+  {
+    "id": "zork2:63838",
+    "en": "A dark opening leads southwest.",
+    "ru": "Тёмный проём ведёт на юго-запад."
+  },
+  {
+    "id": "zork2:63954",
+    "en": "The explosion appears to have had no effect on the menhir.",
+    "ru": "Похоже, взрыв никак не повредил менгиру."
+  },
+  {
+    "id": "zork2:64134",
+    "en": "The menhir weighs many tons and is eight feet wide. You can't even get a grip on it, much less move it.",
+    "ru": "Менгир весит много тонн, а в ширину достигает восьми футов. За него даже ухватиться не получится, не то что сдвинуть."
+  },
+  {
+    "id": "zork2:64271",
+    "en": "The menhir floats majestically into the air, rising about ten feet. The passage beneath it beckons invitingly.",
+    "ru": "Менгир величественно взмывает в воздух и зависает примерно в десяти футах над полом. Открывшийся под ним проход заманчиво манит."
+  },
+  {
+    "id": "zork2:64423",
+    "en": "He is asleep, at least for the moment.",
+    "ru": "Он спит, по крайней мере пока."
+  },
+  {
+    "id": "zork2:64672",
+    "en": "The guardian greedily wolfs it down. After a while, you hear a very small pop and the guardian's eyes bulge out. It hisses nastily at you.",
+    "ru": "Страж жадно заглатывает угощение. Немного погодя раздаётся тихий хлопок, и глаза стража выпучиваются. Он злобно шипит на вас."
+  },
+  {
+    "id": "zork2:64896",
+    "en": ", crunching greedily.",
+    "ru": ", жадно хрустя."
+  },
+  {
+    "id": "zork2:65027",
+    "en": "The lizard door keeper comes awake and bites at your hand. You jerk away just in time.",
+    "ru": "Ящерица-привратник просыпается и пытается укусить вас за руку. Вы едва успеваете её отдёрнуть."
+  },
+  {
+    "id": "zork2:65169",
+    "en": "It is already!",
+    "ru": "Уже!"
+  },
+  {
+    "id": "zork2:65245",
+    "en": "It is locked already.",
+    "ru": "Это уже заперто."
+  },
+  {
+    "id": "zork2:65321",
+    "en": "The door is locked!",
+    "ru": "Дверь заперта!"
+  },
+  {
+    "id": "zork2:65480",
+    "en": "Imbedded in the door is a nasty-looking lizard head, with sharp teeth and beady eyes. ",
+    "ru": "В дверь вделана зловещая голова ящерицы с острыми зубами и маленькими блестящими глазами. "
+  },
+  {
+    "id": "zork2:65579",
+    "en": "A sleepy-looking lizard head is mounted on the door.",
+    "ru": "На двери укреплена сонная голова ящерицы."
+  },
+  {
+    "id": "zork2:65748",
+    "en": "The stuff on the bench appears to be so much junk, and you decide that it would only get in your way if you took it.",
+    "ru": "Всё на столе похоже на хлам, и вы решаете, что, взяв его, только обремените себя."
+  },
+  {
+    "id": "zork2:65948",
+    "en": "As you place the ",
+    "ru": "Когда вы ставите "
+  },
+  {
+    "id": "zork2:66295",
+    "en": "While you watch a shadow seems to pass overhead.",
+    "ru": "На ваших глазах сверху словно проплывает тень."
+  },
+  {
+    "id": "zork2:66551",
+    "en": "The aquarium is already broken!",
+    "ru": "Аквариум уже разбит!"
+  },
+  {
+    "id": "zork2:66819",
+    "en": " He manages to rend you limb from limb before he drowns in the air.",
+    "ru": " Прежде чем задохнуться на воздухе, он успевает разорвать вас на части."
+  },
+  {
+    "id": "zork2:67024",
+    "en": "The serpent only stares hungrily at you.",
+    "ru": "Змей лишь голодно смотрит на вас."
+  },
+  {
+    "id": "zork2:67222",
+    "en": "This may only be a baby sea serpent, but it's as big as a small whale.",
+    "ru": "Пусть это всего лишь детёныш морского змея, но размером он с небольшого кита."
+  },
+  {
+    "id": "zork2:67398",
+    "en": "\"I will do one thing only, oh gracious master!\"",
+    "ru": "«Я исполню только одно поручение, о милостивый господин!»"
+  },
+  {
+    "id": "zork2:67599",
+    "en": "\"This I do gladly, oh fool!\" cackles the demon gleefully. He stretches out an enormous hand towards the wand and taking it like a toothpick (this is a large demon), points it at himself. \"Free!\" he commands, and the demon and his wand vanish forever.",
+    "ru": "«Это я сделаю с радостью, глупец!» — ликующе хохочет демон. Он протягивает огромную руку к палочке, берёт её, словно зубочистку (демон-то здоровенный), и направляет на себя. «Свобода!» (Free!) — повелевает он, и демон вместе с палочкой исчезает навсегда."
+  },
+  {
+    "id": "zork2:67819",
+    "en": "\"I fear that I cannot take such a thing.\"",
+    "ru": "«Боюсь, я не могу взять подобную вещь»."
+  },
+  {
+    "id": "zork2:68198",
+    "en": " appears before you and settles to the ground.",
+    "ru": " появляется перед вами и опускается на землю."
+  },
+  {
+    "id": "zork2:68479",
+    "en": "The demon grins hideously. \"This has been my desire e'er since this charlatan bent me to his service. I perform this deed with pleasure!\" The demon forms himself back into a cloud of greasy smoke. The cloud envelops the Wizard, who waves his wand fruitlessly, mumbling various phrases which begin with \"F\". A horrible scream is heard, and the smoke begins to clear. Nothing remains of the Wizard but his wand.",
+    "ru": "Демон жутко скалится. «Я мечтал об этом с тех пор, как этот шарлатан принудил меня служить ему. Исполню с удовольствием!» Демон вновь превращается в облако маслянистого дыма. Облако окутывает Волшебника, который безуспешно машет палочкой и бормочет разные слова на букву «F». Раздаётся ужасный вопль, и дым начинает рассеиваться. От Волшебника остаётся только палочка."
+  },
+  {
+    "id": "zork2:68796",
+    "en": "answer questions",
+    "ru": "отвечать на вопросы"
+  },
+  {
+    "id": "zork2:68966",
+    "en": "\"Apologies, oh master, but even for such a one as I this is not possible.\" He seems somewhat chagrined to have to admit this.",
+    "ru": "«Простите, господин, но даже мне такое не под силу». Кажется, ему неловко в этом признаваться."
+  },
+  {
+    "id": "zork2:69108",
+    "en": "looks inside",
+    "ru": "заглядывает внутрь"
+  },
+  {
+    "id": "zork2:69202",
+    "en": "\"This will do for my fee. 'Tis a paltry hoard, but as you have done me a small service by loosing me from this wizard, it will suffice.\"",
+    "ru": "«Это сойдёт за плату. Сокровищ маловато, но ты оказал мне небольшую услугу, освободив от этого волшебника, так что хватит»."
+  },
+  {
+    "id": "zork2:69422",
+    "en": "The demon gladly takes the ",
+    "ru": "Демон охотно берёт "
+  },
+  {
+    "id": "zork2:69556",
+    "en": "You try to enter the pentagram, but are forced back by an invisible power.",
+    "ru": "Вы пытаетесь войти в пентаграмму, но невидимая сила отбрасывает вас назад."
+  },
+  {
+    "id": "zork2:70182",
+    "en": "The Wizard considers your statement carefully. His expression indicates he regards it as fanciful.",
+    "ru": "Волшебник внимательно обдумывает ваши слова. По его лицу видно, что он считает их выдумкой."
+  },
+  {
+    "id": "zork2:70405",
+    "en": "\"Thank you.\" As the Wizard places the ",
+    "ru": "«Спасибо». Когда Волшебник ставит "
+  },
+  {
+    "id": "zork2:70477",
+    "en": "The Wizard seems surprised, much as you might be if a dog talked.",
+    "ru": "Волшебник удивлён — примерно как вы, если бы с вами заговорила собака."
+  },
+  {
+    "id": "zork2:70609",
+    "en": "Nothing happens! With a terrified glance at the demon, the wizard runs past you and out of the room.",
+    "ru": "Ничего не происходит! Бросив на демона испуганный взгляд, Волшебник пробегает мимо вас и выскакивает из комнаты."
+  },
+  {
+    "id": "zork2:71183",
+    "en": "In the darkness you hear the voice of the Wizard. \"Dear me, you seem to have gotten into quite a pickle.\" He chuckles. \"Fluoresce!\" he incants. It is no longer dark.",
+    "ru": "В темноте слышится голос Волшебника. «О боже, похоже, вы попали в изрядную переделку». Он посмеивается. «Флуоресцируй!» (Fluoresce!) — произносит он заклинание. Темнота исчезает."
+  },
+  {
+    "id": "zork2:71377",
+    "en": "A huge and terrible wizard appears before you, as large as the largest tree! He looks down on you as you would look upon a gnat!",
+    "ru": "Перед вами возникает огромный и ужасный волшебник, ростом с самое высокое дерево! Он смотрит на вас сверху вниз, как вы смотрели бы на мошку!"
+  },
+  {
+    "id": "zork2:71625",
+    "en": "The Wizard notices that you carry the Black Crystal, and with an unseemly haste, he disappears.",
+    "ru": "Волшебник замечает у вас чёрную хрустальную сферу и с неприличной поспешностью исчезает."
+  },
+  {
+    "id": "zork2:71778",
+    "en": "You hear low, confused muttering.",
+    "ru": "Вы слышите тихое невнятное бормотание."
+  },
+  {
+    "id": "zork2:72024",
+    "en": "The Wizard, in a deep and resonant voice, speaks the word \"",
+    "ru": "Глубоким звучным голосом Волшебник произносит слово «"
+  },
+  {
+    "id": "zork2:72189",
+    "en": "You suddenly fall headlong out of the ",
+    "ru": "Вы вдруг вываливаетесь головой вперёд из "
+  },
+  {
+    "id": "zork2:72306",
+    "en": ", coming to a stop about five feet above it and to one side.",
+    "ru": " и зависаете примерно в пяти футах выше и чуть в стороне."
+  },
+  {
+    "id": "zork2:72447",
+    "en": "You cower in the corner of the ",
+    "ru": "Вы съёживаетесь в углу "
+  },
+  {
+    "id": "zork2:72551",
+    "en": "Something you are carrying has disappeared!",
+    "ru": "Что-то из ваших вещей исчезло!"
+  },
+  {
+    "id": "zork2:72705",
+    "en": "The Wizard incants \"",
+    "ru": "Волшебник произносит заклинание «"
+  },
+  {
+    "id": "zork2:72965",
+    "en": "The demon smashes the case into smithereens. Everything in it smashes as well.",
+    "ru": "Демон разносит витрину в щепки. Всё её содержимое тоже разбивается вдребезги."
+  },
+  {
+    "id": "zork2:73129",
+    "en": "The Wizard snatches it away.",
+    "ru": "Волшебник выхватывает это у вас."
+  },
+  {
+    "id": "zork2:73261",
+    "en": "A lot you know about magic! A magic wand takes a while to recharge after use! You might cause it to short-circuit!",
+    "ru": "Много же вы знаете о магии! После применения волшебной палочке нужно время на подзарядку! Вы можете устроить короткое замыкание!"
+  },
+  {
+    "id": "zork2:73393",
+    "en": "The wand grows warm and seems to vibrate.",
+    "ru": "Палочка нагревается и словно вибрирует."
+  },
+  {
+    "id": "zork2:73508",
+    "en": " seems to glow dimly with magical essences, and you feel suffused with power.",
+    "ru": " словно тускло светится магической энергией, и вы чувствуете, как вас наполняет сила."
+  },
+  {
+    "id": "zork2:73741",
+    "en": "You'll have to find a ford or a bridge.",
+    "ru": "Придётся найти брод или мост."
+  },
+  {
+    "id": "zork2:73926",
+    "en": "The only ones you can reach are too large to successfully break off.",
+    "ru": "Те, до которых можно дотянуться, слишком велики — не отломить."
+  },
+  {
+    "id": "zork2:74159",
+    "en": "You are drunk.",
+    "ru": "Вы пьяны."
+  },
+  {
+    "id": "zork2:74229",
+    "en": "You are frozen stiff.",
+    "ru": "Вы окоченели от холода."
+  },
+  {
+    "id": "zork2:74303",
+    "en": "an awful lot.",
+    "ru": "ужасно много."
+  },
+  {
+    "id": "zork2:74344",
+    "en": " (total of 400 points), in ",
+    "ru": " (из 400 возможных очков), за "
+  },
+  {
+    "id": "zork2:74598",
+    "en": " \n    ****  The ",
+    "ru": " \n    ****  "
+  },
+  {
+    "id": "zork2:75064",
+    "en": "You are inside an ancient barrow hidden deep within a dark forest. The barrow opens into a narrow tunnel at its southern end. You can see a faint glow at the far end.",
+    "ru": "Вы внутри древнего кургана, спрятанного в глубине тёмного леса. В южном конце курган переходит в узкий туннель. Вдали виднеется слабое свечение."
+  },
+  {
+    "id": "zork2:75408",
+    "en": "As you start down, you slip on the crumbling rocks and pull back, narrowly averting a fatal fall.",
+    "ru": "Начав спуск, вы поскальзываетесь на осыпающихся камнях и отступаете, едва избежав смертельного падения."
+  },
+  {
+    "id": "zork2:75544",
+    "en": "You'll have to specify a direction.",
+    "ru": "Нужно указать направление."
+  },
+  {
+    "id": "zork2:75868",
+    "en": "This is a dark tunnel with dim light to the northeast. The tunnel is smooth but dusty and filled with twigs and leaves, debris which becomes deeper as the tunnel branches into a wide corridor leading southwest and a narrower one leading southeast.",
+    "ru": "Это тёмный туннель; на северо-востоке виден тусклый свет. Стены гладкие, но всё покрыто пылью, ветками и листьями. Мусора становится больше там, где туннель разветвляется на широкий коридор к юго-западу и более узкий к юго-востоку."
+  },
+  {
+    "id": "zork2:76250",
+    "en": "This is a gazebo in the midst of a formal garden. It is cool and restful here. A tea table adorns the center of the gazebo.",
+    "ru": "Это беседка посреди регулярного сада. Здесь прохладно и спокойно. Центр беседки украшает чайный столик."
+  },
+  {
+    "id": "zork2:76776",
+    "en": "The path follows the south edge of a deep ravine and heads northeast. A tunnel heads southwest, narrowing to a rather tight crawl. A faint whirring sound can be heard in that direction. On the east is a ruined archway choked with vegetation.",
+    "ru": "Тропа идёт вдоль южного края глубокого оврага на северо-восток. На юго-запад уходит туннель, который сужается до тесного лаза. Оттуда доносится слабое жужжание. На востоке — полуразрушенная арка, заросшая растительностью."
+  },
+  {
+    "id": "zork2:77126",
+    "en": "That's a wall there.",
+    "ru": "Там стена."
+  },
+  {
+    "id": "zork2:77316",
+    "en": "You notice that the ledge above would be a drier route west.",
+    "ru": "Вы замечаете, что верхний уступ позволит пройти на запад более сухим путём."
+  },
+  {
+    "id": "zork2:77524",
+    "en": "There are a lot of sharp rocks down there.",
+    "ru": "Внизу полно острых камней."
+  },
+  {
+    "id": "zork2:77750",
+    "en": "You are in the dragon's lair, where the rock walls are scarred by flame. A blackened doorway leads to the south.",
+    "ru": "Вы в логове дракона, где каменные стены покрыты ожогами. На юг ведёт почерневший дверной проём."
+  },
+  {
+    "id": "zork2:77886",
+    "en": "A huge red dragon is lying on the rocks here, watching.",
+    "ru": "На камнях лежит огромный красный дракон и наблюдает."
+  },
+  {
+    "id": "zork2:78022",
+    "en": "A beautiful young woman, wearing a dirty and bedraggled gown, sits on a rock in the corner. Her hair is unkempt and she is oblivious to your presence, almost in a trance.",
+    "ru": "На камне в углу сидит красивая молодая женщина в грязном, истрёпанном платье. Волосы её растрепались, а сама она не замечает вас, словно пребывает в трансе."
+  },
+  {
+    "id": "zork2:78372",
+    "en": "It's a long way down.",
+    "ru": "Падать далеко."
+  },
+  {
+    "id": "zork2:78530",
+    "en": "You are in a tight chimney of solidified lava. It extends up at least another hundred feet and down to a large room far below. A large crack opens to the south, probably the result of a shift in the rock strata.",
+    "ru": "Вы в тесной вертикальной шахте из застывшей лавы. Вверх она тянется ещё как минимум на сотню футов, а далеко внизу выходит в большую комнату. На юг уходит широкая трещина, вероятно возникшая при смещении горных пластов."
+  },
+  {
+    "id": "zork2:78838",
+    "en": "You are trying to walk through an enormous rock.",
+    "ru": "Вы пытаетесь пройти сквозь огромную скалу."
+  },
+  {
+    "id": "zork2:79036",
+    "en": "A long wooden club lies on the ground near the diamond-shaped window. The club is curiously burned at the thick end.",
+    "ru": "Рядом с ромбовидным окошком на земле лежит длинная деревянная дубина. Её толстый конец странным образом обгорел."
+  },
+  {
+    "id": "zork2:79174",
+    "en": "A small room with oddly angled walls and passages in all directions.",
+    "ru": "Маленькая комната со стенами под причудливыми углами и проходами во все стороны."
+  },
+  {
+    "id": "zork2:79282",
+    "en": "There is a vicious-looking dog guarding the entrance. It is more or less your usual dog, except that it has three heads and is the size of an elephant.",
+    "ru": "Вход сторожит свирепый с виду пёс. В общем-то обычная собака, если не считать трёх голов и размеров слона."
+  },
+  {
+    "id": "zork2:79464",
+    "en": "This room is the Wizard's workroom. A hall continues east and west, and a larger room lies to the south. There are many shelves and racks on the walls, but the Wizard's workbench dominates the room. It is made of dark, heavy wood bound with iron. The workbench is stained from many years of use, and is deeply gouged as though some huge clawed animal was imprisoned on it. There are burn marks and even notes written in a crabbed hand. Many arcane items are scattered about the bench; alembics, mortar and pestle, small knives of various sizes, odd scraps of vellum, wax candles, and much more. In the center of a relatively clear area of the bench are affixed three stands - ruby, sapphire, and diamond - which form a triangle.",
+    "ru": "Это рабочая комната Волшебника. Коридор продолжается на восток и запад, а к югу находится комната побольше. Вдоль стен тянутся многочисленные полки и стеллажи, но главное здесь — рабочий стол Волшебника из тяжёлого тёмного дерева, окованный железом. За долгие годы он покрылся пятнами; глубокие борозды на нём словно оставило огромное когтистое животное, которое держали здесь взаперти. Видны ожоги и даже записи, сделанные неровным почерком. На столе разбросано множество таинственных вещей: перегонные кубы, ступка с пестиком, небольшие ножи разных размеров, странные обрывки пергамента, восковые свечи и многое другое. В середине относительно свободного участка стола закреплены три подставки — рубиновая, сапфировая и алмазная, — образующие треугольник."
+  },
+  {
+    "id": "zork2:80132",
+    "en": "The text is in some obscure tongue. All that can be made out is a reference to \"sending in a matchbook cover.\"",
+    "ru": "Текст написан на каком-то малоизвестном языке. Можно разобрать лишь упоминание об «отправке обложки спичечной книжечки»."
+  },
+  {
+    "id": "zork2:80352",
+    "en": "Imbedded in the wall is an ornate trophy cabinet.",
+    "ru": "В стену вделан нарядный шкаф для трофеев."
+  },
+  {
+    "id": "zork2:80478",
+    "en": "Here a dark hallway turns a corner. To the south is a dark room, to the east is fitful light.",
+    "ru": "Здесь тёмный коридор поворачивает за угол. К югу — тёмная комната, к востоку мерцает свет."
+  },
+  {
+    "id": "zork2:80588",
+    "en": "There is a baby sea serpent swimming in the aquarium.",
+    "ru": "В аквариуме плавает детёныш морского змея."
+  },
+  {
+    "id": "zork2:80684",
+    "en": "This is a former broom closet. The exits are to the east and west.",
+    "ru": "Это бывшая кладовка для мётел. Выходы ведут на восток и запад."
+  },
+  {
+    "id": "zork2:80832",
+    "en": "You are about two hundred feet above the volcano floor. Looming above is the rim of the volcano. There is a small ledge on the west side.",
+    "ru": "Вы примерно в двухстах футах над дном вулкана. Вверху нависает край кратера. С западной стороны есть небольшой уступ."
+  },
+  {
+    "id": "zork2:81034",
+    "en": "You are on a narrow ledge within an old dormant volcano. This ledge is about halfway between the floor below and the rim above. There is an exit to the south.",
+    "ru": "Вы на узком уступе внутри старого спящего вулкана. Он находится примерно посередине между дном и краем кратера. Выход ведёт на юг."
+  },
+  {
+    "id": "zork2:81204",
+    "en": "You are on a ledge in the middle of a large volcano. Below you the volcano bottom can be seen and above is the rim of the volcano. A couple of ledges can be seen on the other side of the volcano; it appears that this ledge is intermediate in elevation between those on the other side. The exit from this room is to the east.",
+    "ru": "Вы на уступе внутри большого вулкана. Внизу видно дно, вверху — край кратера. На противоположной стороне видны ещё два уступа; похоже, ваш находится по высоте между ними. Выход отсюда ведёт на восток."
+  },
+  {
+    "id": "zork2:81392",
+    "en": "This is a small room, whose walls are formed by an old lava flow. There are exits here to the east and the south.",
+    "ru": "Это маленькая комната, стены которой образованы древним потоком лавы. Выходы ведут на восток и юг."
+  },
+  {
+    "id": "zork2:81840",
+    "en": "You are trapped inside a solid steel cage.",
+    "ru": "Вы заперты в прочной стальной клетке."
+  },
+  {
+    "id": "zork2:81978",
+    "en": "This is a damp circular room, whose walls are made of brick and mortar. The roof of this room is not visible, but there appear to be some etchings on the walls. There is a passageway to the west.",
+    "ru": "Это сырая круглая комната со стенами из кирпича и раствора. Потолка не видно, но на стенах словно бы есть гравировки. На запад ведёт проход."
+  },
+  {
+    "id": "zork2:82258",
+    "en": "Only a mouse could get in there.",
+    "ru": "Туда пролезет только мышь."
+  },
+  {
+    "id": "zork2:82446",
+    "en": "This is a large room, one half of which is depressed. Salty water flows from a large leak in the ceiling. The only exit is to the west.",
+    "ru": "Это большая комната, половина которой находится ниже уровня пола. Из большой течи в потолке льётся солёная вода. Единственный выход ведёт на запад."
+  },
+  {
+    "id": "zork2:83106",
+    "en": "This room was used by holders of safety deposit boxes to view their contents. On the north side of the room is a sign which says\n\n\"Remain here while the teller retrieves your safety deposit box. When you are finished, leave the box, and exit to the south. Safety deposit boxes cannot be removed from this room!\n\nThank You for Banking at the Zork!\" ",
+    "ru": "В этой комнате владельцы банковских ячеек осматривали их содержимое. На северной стене висит табличка:\n\n«Оставайтесь здесь, пока кассир приносит вашу ячейку. Закончив, оставьте ячейку и выходите на юг. Выносить ячейки из этой комнаты запрещено!\n\nСпасибо, что пользуетесь банком Зорк!» "
+  },
+  {
+    "id": "zork2:83382",
+    "en": "This is a large rectangular room. The east and west walls were used for storing safety deposit boxes, but all have been carefully removed by evil persons. To the east, west, and south of the room are large doorways. The northern \"wall\" of the room is a shimmering curtain of light. In the center of the room is a large stone cube, about 10 feet on a side. Engraved on the side of the cube is some lettering.",
+    "ru": "Это большая прямоугольная комната. В восточной и западной стенах прежде хранились банковские ячейки, но злодеи аккуратно вынули их все. На восток, запад и юг ведут большие дверные проёмы. Северная «стена» — мерцающая завеса света. В центре стоит большой каменный куб со стороной около десяти футов. На его грани выгравирована надпись."
+  },
+  {
+    "id": "zork2:83696",
+    "en": "There is a matchbook saying \"Visit ZORK I\" here.",
+    "ru": "Здесь лежит спичечная книжечка с надписью «Посетите ЗОРК I»."
+  },
+  {
+    "id": "zork2:83844",
+    "en": "There is a blue label here.",
+    "ru": "Здесь лежит синяя этикетка."
+  },
+  {
+    "id": "zork2:84010",
+    "en": "The room is cluttered with debris from an explosion. The walls seem ready to collapse.",
+    "ru": "Комната завалена обломками после взрыва. Стены, кажется, вот-вот обрушатся."
+  },
+  {
+    "id": "zork2:84096",
+    "en": " Warning:\n    This room was constructed over very weak rock strata. Detonation of explosives in this room is strictly prohibited!\n         Frobozz Magic Cave Company\n         per M. Agrippa, foreman\n",
+    "ru": " Внимание!\n    Эта комната построена на очень непрочных горных пластах. Подрывать здесь взрывчатку строго запрещено!\n         Волшебная пещерная компания Фробозза\n         М. Агриппа, бригадир\n"
+  },
+  {
+    "id": "zork2:84284",
+    "en": "There is a beautiful red crystal sphere here.",
+    "ru": "Здесь лежит прекрасная красная хрустальная сфера."
+  },
+  {
+    "id": "zork2:84342",
+    "en": "A stoppered glass flask with a skull-and-crossbones marking is here. The flask is filled with some clear liquid.",
+    "ru": "Здесь стоит закупоренная стеклянная колба со знаком черепа и скрещённых костей. Внутри — прозрачная жидкость."
+  },
+  {
+    "id": "zork2:84464",
+    "en": "!!  FROBOZZ MAGIC ROBOT COMPANY  !!\n\n Hello, Master!\n\n   I am a late-model robot, trained at GUE Tech to perform various simple household functions.\n\n   To activate me, say the following:\n\n        >ROBOT, <things to do>\n\nAt your service!",
+    "ru": "!!  ВОЛШЕБНАЯ РОБОТОСТРОИТЕЛЬНАЯ КОМПАНИЯ ФРОБОЗЗА  !!\n\n Здравствуйте, хозяин!\n\n   Я робот последней модели, обученный в Технологическом институте Великой Подземной Империи выполнять простые хозяйственные поручения.\n\n   Чтобы дать мне задание, скажите:\n\n        >РОБОТ, <что нужно сделать>\n\nК вашим услугам!"
+  },
+  {
+    "id": "zork2:84722",
+    "en": "There is a mangled steel cage here.",
+    "ru": "Здесь стоит искорёженная стальная клетка."
+  },
+  {
+    "id": "zork2:84794",
+    "en": "The leak has submerged the depressed area in a pool of tears. There is a hazy something at the deepest part of the pool.",
+    "ru": "Вода из течи затопила низкую половину комнаты, образовав бассейн слёз. На самом глубоком месте смутно виднеется какой-то предмет."
+  },
+  {
+    "id": "zork2:84924",
+    "en": "This is a beautiful octagonal coin bearing the legends \"Ten Thousand Zorkmids\" and \"In Frobs We Trust\".",
+    "ru": "Это красивая восьмиугольная монета с надписями «Десять тысяч зоркмидов» и «На фробов уповаем»."
+  },
+  {
+    "id": "zork2:85068",
+    "en": "A handsome book, bound in green leather, sits in the center of the room.",
+    "ru": "В центре комнаты лежит красивая книга в зелёном кожаном переплёте."
+  },
+  {
+    "id": "zork2:85174",
+    "en": "Right beside the purple book sits a white one.",
+    "ru": "Рядом с пурпурной книгой лежит белая."
+  },
+  {
+    "id": "zork2:85446",
+    "en": "This book is written in a tongue with which I am unfamiliar. Assuming that one can indeed tell a book by its cover, it is likely filled with purple prose, the like of which is rarely seen outside the Great Underground Empire.",
+    "ru": "Книга написана на незнакомом мне языке. Если судить о книге по обложке, она полна вычурной прозы, подобную которой редко встретишь за пределами Великой Подземной Империи."
+  },
+  {
+    "id": "zork2:85606",
+    "en": "There is a moby ruby lying here.",
+    "ru": "Здесь лежит здоровенный рубин."
+  },
+  {
+    "id": "zork2:85670",
+    "en": "There is a package of candied goodies here.",
+    "ru": "Здесь лежит пакет засахаренных лакомств."
+  },
+  {
+    "id": "zork2:85756",
+    "en": "200 neatly stacked zorkmid bills are here.",
+    "ru": "Здесь аккуратно сложены двести банкнот в зоркмидах."
+  },
+  {
+    "id": "zork2:85870",
+    "en": "The portrait of J. Pierpont Flathead is here.",
+    "ru": "Здесь находится портрет Дж. Пирпонта Флэтхеда."
+  },
+  {
+    "id": "zork2:85964",
+    "en": "The paper is barely readable. You can only make out \"... valuables are completely safe ... advanced magic technology ... impossible to take valuables from the depository ... either teller's ... Many customers faint ... teller pops in ... seems to walk through ... walls ...\"",
+    "ru": "Бумага едва читается. Удаётся разобрать лишь «...ценности в полной безопасности... передовые магические технологии... невозможно вынести ценности из хранилища... любого кассира... многие клиенты падают в обморок... кассир внезапно появляется... словно проходит сквозь... стены...»"
+  },
+  {
+    "id": "zork2:86182",
+    "en": "** U.S. News and Dungeon Report **\n\nFAMED ADVENTURER TO EXPLORE GREAT UNDERGROUND EMPIRE\n\nOur correspondents report that a world-famous and battle-hardened adventurer has been seen in the vicinity of the Great Underground Empire. Local grues have been reported sharpening their (slavering) fangs....\n\n\"Zork II: The Wizard of Frobozz\" was written by Dave Lebling and Marc Blank, and is (c) Copyright 1981, 1982, 1983 by Infocom, Inc.",
+    "ru": "** Новости США и вести из подземелий **\n\nЗНАМЕНИТЫЙ ИСКАТЕЛЬ ПРИКЛЮЧЕНИЙ ИССЛЕДУЕТ ВЕЛИКУЮ ПОДЗЕМНУЮ ИМПЕРИЮ\n\nНаши корреспонденты сообщают, что в окрестностях Великой Подземной Империи замечен всемирно известный, закалённый в боях искатель приключений. По имеющимся сведениям, местные гру уже точат свои (слюнявые) клыки...\n\n«Зорк II: Волшебник Фробозза» написали Дейв Леблинг и Марк Бланк. © Infocom, Inc., 1981, 1982, 1983."
+  },
+  {
+    "id": "zork2:86550",
+    "en": "The Wizard of Frobozz is here, eyeing you warily.",
+    "ru": "Здесь стоит Волшебник Фробозза, настороженно разглядывая вас."
+  },
+  {
+    "id": "zork2:86630",
+    "en": "A spray can is in the corner. In large type is the legend \"Frobozz Magic Grue Repellent\".",
+    "ru": "В углу стоит аэрозольный баллончик. Крупными буквами на нём написано: «Волшебное средство Фробозза от гру»."
+  },
+  {
+    "id": "zork2:87500",
+    "en": "The balloon floats majestically out of the volcano, revealing a breathtaking view of a wooded river valley surrounded by impassable mountains. In a clearing stands a white house. You drift into high winds, which carry you towards the snow-capped peaks. Oh, no! You crash into the jagged cliffs of the Flathead Mountains!",
+    "ru": "Воздушный шар величественно выплывает из вулкана. Открывается захватывающий вид на поросшую лесом речную долину, окружённую непроходимыми горами. На поляне стоит белый дом. Вас подхватывает сильный ветер и несёт к заснеженным вершинам. О нет! Вы разбиваетесь об острые скалы гор Флэтхед!"
+  },
+  {
+    "id": "zork2:87730",
+    "en": "lifts off.",
+    "ru": "взлетает."
+  },
+  {
+    "id": "zork2:87824",
+    "en": "The way is blocked by debris from an explosion.",
+    "ru": "Путь преграждают обломки после взрыва."
+  },
+  {
+    "id": "zork2:87978",
+    "en": "The force of the recent explosion has caused the ledge to collapse.",
+    "ru": "От недавнего взрыва уступ обрушился."
+  },
+  {
+    "id": "zork2:88126",
+    "en": "The crypt door squeaks open.",
+    "ru": "Дверь склепа со скрипом открывается."
+  },
+  {
+    "id": "zork2:88180",
+    "en": "The secret door closes noiselessly.",
+    "ru": "Потайная дверь бесшумно закрывается."
+  },
+  {
+    "id": "zork2:88330",
+    "en": "That was delicious, but your dying memory is of feeling horribly dehydrated and thirsty.",
+    "ru": "Было вкусно, но последнее, что вы чувствуете перед смертью, — страшное обезвоживание и жажда."
+  },
+  {
+    "id": "zork2:88486",
+    "en": "Noxious vapors prevent your entry.",
+    "ru": "Ядовитые испарения не дают вам войти."
+  },
+  {
+    "id": "zork2:88626",
+    "en": "You have been blasted to smithereens (wherever they are).",
+    "ru": "Вас разнесло в пух и прах (где бы они ни были)."
+  },
+  {
+    "id": "zork2:88904",
+    "en": "There is a giant spark and you are fried to a crisp.",
+    "ru": "Вспыхивает огромная искра, и вас зажаривает до хрустящей корочки."
+  },
+  {
+    "id": "zork2:89116",
+    "en": "Time passes...and you die from some obscure poisoning.",
+    "ru": "Проходит время... и вы умираете от какого-то неизвестного отравления."
+  },
+  {
+    "id": "zork2:89324",
+    "en": "The door is now closed.",
+    "ru": "Теперь дверь закрыта."
+  },
+  {
+    "id": "zork2:89418",
+    "en": "You find yourself drawn toward the edge of the bridge. You peer over the side. Oops, that was clumsy of you! You tripped on something and fell in. Too bad.",
+    "ru": "Вас тянет к краю моста. Вы заглядываете вниз. Ой, как неловко! Вы обо что-то споткнулись и свалились. Какая жалость."
+  },
+  {
+    "id": "zork2:89610",
+    "en": "dimly glowing",
+    "ru": "тускло светится"
+  },
+  {
+    "id": "zork2:89638",
+    "en": "first",
+    "ru": "первую"
+  },
+  {
+    "id": "zork2:89650",
+    "en": "home",
+    "ru": "домашнюю"
+  },
+  {
+    "id": "zork2:89804",
+    "en": "Cerberus tears you limb from limb! What ferocity!",
+    "ru": "Цербер разрывает вас на части! Вот это свирепость!"
+  },
+  {
+    "id": "zork2:90050",
+    "en": "That captured his interest. He stares at you balefully.",
+    "ru": "Это привлекло его внимание. Он злобно смотрит на вас."
+  },
+  {
+    "id": "zork2:90156",
+    "en": "That did no damage, but he turns his smoky yellow eyes in your direction and sighs.",
+    "ru": "Вреда это не причинило, но он обращает на вас свои дымчатые жёлтые глаза и вздыхает."
+  },
+  {
+    "id": "zork2:90308",
+    "en": "Worse for you, his mouth opens and a great gout of flame puffs out and consumes you on the spot.",
+    "ru": "К вашему несчастью, его пасть раскрывается, и вырвавшийся поток пламени мгновенно пожирает вас."
+  },
+  {
+    "id": "zork2:90456",
+    "en": "You catch a glimpse of something white between two hedges.",
+    "ru": "Между двумя живыми изгородями мелькает что-то белое."
+  },
+  {
+    "id": "zork2:90602",
+    "en": "There is a dishevelled and slightly unkempt princess here.",
+    "ru": "Здесь стоит растрёпанная, слегка неопрятная принцесса."
+  },
+  {
+    "id": "zork2:90678",
+    "en": "You drop into the aquarium with a splash (which attracts the serpent). He greedily eats you. He's just a baby, after all, and needs all the food he can get.",
+    "ru": "Вы с плеском падаете в аквариум, привлекая внимание змея. Он жадно съедает вас. Он ведь ещё малыш, ему нужно хорошо питаться."
+  },
+  {
+    "id": "zork2:90858",
+    "en": "A shattered aquarium fills the northern half of the room.",
+    "ru": "Северную половину комнаты занимает разбитый аквариум."
+  },
+  {
+    "id": "zork2:90936",
+    "en": "\"Foolish mortal, if you insist...\" The demon crushes you with one blow of his enormous hand.",
+    "ru": "«Глупый смертный, если ты настаиваешь...» Одним ударом огромной руки демон расплющивает вас."
+  },
+  {
+    "id": "zork2:91090",
+    "en": "Very nice, but not enough!",
+    "ru": "Очень мило, но мало!"
+  },
+  {
+    "id": "zork2:91160",
+    "en": "Oh, such beauty! Your generosity almost overwhelms me!",
+    "ru": "О, какая красота! Ваша щедрость почти сразила меня!"
+  },
+  {
+    "id": "zork2:91278",
+    "en": "A fine gift, mighty one, you have almost reached my fee.",
+    "ru": "Прекрасный дар, о могучий, до моей платы осталось совсем немного."
+  },
+  {
+    "id": "zork2:91384",
+    "en": "As the spell wears off, you find yourself making a half-gainer towards the bottom of the volcano.",
+    "ru": "Когда заклинание перестаёт действовать, вы обнаруживаете, что совершаете полусальто к самому дну вулкана."
+  },
+  {
+    "id": "zork2:91498",
+    "en": "Feeble",
+    "ru": "Слабость (Feeble)"
+  },
+  {
+    "id": "zork2:91514",
+    "en": "Filch",
+    "ru": "Кража (Filch)"
+  },
+  {
+    "id": "zork2:91528",
+    "en": "Ferment",
+    "ru": "Брожение (Ferment)"
+  },
+  {
+    "id": "zork2:91544",
+    "en": "Fireproof",
+    "ru": "Огнестойкость (Fireproof)"
+  },
+  {
+    "id": "zork2:91564",
+    "en": "All at once you feel very tired.",
+    "ru": "Внезапно вы чувствуете страшную усталость."
+  },
+  {
+    "id": "zork2:91680",
+    "en": "You begin to feel lightheaded.",
+    "ru": "У вас начинает кружиться голова."
+  },
+  {
+    "id": "zork2:91752",
+    "en": "You suddenly decide that the Wizard isn't that terrifying...",
+    "ru": "Вы вдруг решаете, что Волшебник не так уж страшен..."
+  },
+  {
+    "id": "zork2:91848",
+    "en": "You feel cooler and less angry now.",
+    "ru": "Вы остыли и теперь меньше сердитесь."
+  },
+  {
+    "id": "zork2:92000",
+    "en": "The wand was still recharging from its last use. It discharges magic all over everything. You turn into a toad, the room fills with a fetid smell, and all sorts of other grubby things happen. Then the wand explodes!",
+    "ru": "Палочка ещё не успела подзарядиться после последнего применения. Магия бьёт из неё во все стороны. Вы превращаетесь в жабу, комнату наполняет зловоние, и происходят прочие гадости. А затем палочка взрывается!"
+  },
+  {
+    "id": "zork2:92198",
+    "en": "decorated in the Louis XIV style.",
+    "ru": "отделана в стиле Людовика XIV."
+  },
+  {
+    "id": "zork2:92296",
+    "en": "furnished in plastic and metal and looks like the control deck of a spaceship.",
+    "ru": "обставлена предметами из пластика и металла и напоминает рубку космического корабля."
+  },
+  {
+    "id": "zork2:92420",
+    "en": "You execute a perfect swan-dive into the depths below.",
+    "ru": "Вы выполняете безупречный прыжок ласточкой в раскинувшуюся внизу бездну."
+  },
+  {
+    "id": "zork2:92472",
+    "en": "basilisk",
+    "ru": "василиск"
+  },
+  {
+    "id": "zork2:92498",
+    "en": "convention of wizards",
+    "ru": "съезд волшебников"
+  }
+]

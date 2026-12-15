@@ -515,7 +515,7 @@ void EpubReaderMenuActivity::onActionSelected(int index) {
   }
   if (item.nameId == StrId::STR_CUSTOMISE_STATUS_BAR) {
     // Keep this menu alive so pending per-book text overrides survive the
-    // nested global status-bar editor. The reader compares row geometry when
+    // nested per-book status-bar editor. The reader compares row geometry when
     // the menu eventually closes and preserves its text anchor before reflow.
     startActivityForResult(std::make_unique<StatusBarSettingsActivity>(renderer, mappedInput, true),
                            [this](const ActivityResult&) { requestUpdate(); });

@@ -331,6 +331,17 @@ void Page::warmImageCaches(GfxRenderer& renderer, const int xOffset, const int y
   }
 }
 
+bool Page::prepareImagesDuringBuild(GfxRenderer& renderer, const int xOffset, const int yOffset,
+                                    const bool forceLoadLargeImages) const {
+  // The parser may own the borrowed secondary framebuffer for the entire live
+  // build. Keep it isolated even if an ambient image scratch arena was installed.
+  // Extraction allocates/frees its own scratch before PNG/JPEG decoding starts,
+  // avoiding both parser corruption and a retained extra arena during decode.
+  image_scratch::ScopedArena scratchScope(nullptr);
+  warmImageCaches(renderer, xOffset, yOffset, forceLoadLargeImages, /*monochromeOutput=*/true);
+  return !hasUncachedImages(forceLoadLargeImages, /*monochromeOutput=*/true);
+}
+
 bool Page::warmFirstImageCache(GfxRenderer& renderer, const int xOffset, const int yOffset,
                                const bool forceLoadLargeImages, const bool monochromeOutput) const {
   for (auto& element : elements) {

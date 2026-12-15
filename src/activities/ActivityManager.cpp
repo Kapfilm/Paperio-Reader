@@ -596,6 +596,7 @@ GameSleepState ActivityManager::captureGameForQuickSleep() const {
   if(state.activity=="TextAdventure") {
     const auto& game=static_cast<const TextAdventureActivity&>(*currentActivity);
     state.path=game.sleepStoryPath();state.title=game.sleepStoryTitle();state.language=game.sleepStoryLanguage();
+    state.payload=game.quickSleepView();
   }
 #endif
 #if !FREEINK_DEVICE_X4CLASSIC
@@ -674,7 +675,7 @@ bool ActivityManager::resumeGameFromQuickSleep(const GameSleepState& state) {
 #endif
 #if FREEINK_DEVICE_X4CLASSIC
   else if(state.activity=="LuaGame")replaceActivity(std::make_unique<LuaGameActivity>(renderer,mappedInput,state.path,state.title,state.language,true));
-  else if(state.activity=="TextAdventure")replaceActivity(std::make_unique<TextAdventureActivity>(renderer,mappedInput,state.path,state.title,state.language));
+  else if(state.activity=="TextAdventure")replaceActivity(std::make_unique<TextAdventureActivity>(renderer,mappedInput,state.path,state.title,state.language,state.payload));
 #endif
   else return false;
   return true;

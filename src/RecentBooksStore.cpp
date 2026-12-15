@@ -46,6 +46,7 @@ void RecentBooksStore::addBook(const std::string& path, const std::string& title
     newBook.inlineFootnotePreviewsOverride = it->inlineFootnotePreviewsOverride;
     newBook.lineHeightPercentOverride = it->lineHeightPercentOverride;
     newBook.textOverrides = it->textOverrides;
+    newBook.statusBarSettings = it->statusBarSettings;
     if (newBook.sourceFormat.empty()) newBook.sourceFormat = it->sourceFormat;
     recentBooks.erase(it);
   }
@@ -253,6 +254,13 @@ bool RecentBooksStore::setReaderOverrides(const std::string& path, const int8_t 
   it->inlineFootnotePreviewsOverride = inlineFootnotePreviewsOverride;
   it->lineHeightPercentOverride = lineHeightPercentOverride;
   if (textOverrides) it->textOverrides = *textOverrides;
+  return saveToFile();
+}
+
+bool RecentBooksStore::setStatusBarSettings(const std::string& path, const BookStatusBarSettings& settings) {
+  auto it = std::find_if(recentBooks.begin(), recentBooks.end(), [&](const RecentBook& book) { return book.path == path; });
+  if (it == recentBooks.end()) return false;
+  it->statusBarSettings = settings;
   return saveToFile();
 }
 

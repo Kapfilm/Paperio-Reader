@@ -44,10 +44,24 @@ class Section {
     int tocIndex = 0;
     uint16_t startPage = 0;
   };
-  std::vector<TocBoundary> tocBoundaries;
+  mutable std::vector<TocBoundary> tocBoundaries;
+  struct LiveTocTarget {
+    int tocIndex;
+    std::string anchor;
+    uint32_t compactId = 0;
+    bool compact = false;
+    std::optional<uint16_t> page;
+    bool emitted = false;
+  };
+  mutable std::vector<LiveTocTarget> liveTocTargets_;
+  mutable bool liveTocInitialized_ = false;
+  mutable size_t tocBuildAnchorCursor_ = 0;
+  mutable size_t tocBuildCompactCursor_ = 0;
+  void refreshActiveTocBoundaries() const;
   std::vector<std::pair<uint16_t, std::string>> pageBreakLabels;
 
-  void buildTocBoundaries(const std::vector<std::pair<std::string, uint16_t>>& anchors);
+  void buildTocBoundaries(const std::vector<std::pair<std::string, uint16_t>>& anchors,
+                          const std::vector<std::pair<uint32_t, uint16_t>>& compactAnchors) const;
   void buildTocBoundariesFromFile(FsFile& f);
   void buildPageBreakLabelsFromFile(FsFile& f);
 
@@ -60,7 +74,9 @@ class Section {
   // is live. Heap-owned so the visitor's &lut capture stays stable across ticks.
   std::unique_ptr<BuildState> buildState_;
   std::string watchedBuildAnchor_;
-  std::optional<uint16_t> watchedBuildPage_;
+  mutable std::optional<uint16_t> watchedBuildPage_;
+  mutable size_t watchedAnchorCursor_ = 0;
+  mutable size_t watchedCompactAnchorCursor_ = 0;
   // See setExternalBuildScratch. Not owned; must outlive any active build.
   BuildArena* externalScratch_ = nullptr;
   // Outcome of one phase method. Mostly maps to BuildStep: More means the phase yielded
@@ -129,6 +145,8 @@ class Section {
     FontSizeLadder fontSizeLadder;
   };
 
+  static uint32_t buildParamsKey(const BuildParams& p) { return calculatePropertyHash(p); }
+
   // Progress of an incremental (sliceable) section build. Setup/Parse/Finalize are the
   // three temporal phases of createSectionFile; More means the current phase yielded
   // mid-way after spending its time budget and should be resumed on the next call.
@@ -140,6 +158,15 @@ class Section {
   // in-flight incremental build so its partially written cache file doesn't survive.
   explicit Section(const std::shared_ptr<Epub>& epub, int spineIndex, GfxRenderer& renderer);
   ~Section();
+  struct PaginationSummary {
+    uint16_t pageCount = 0;
+    std::optional<uint16_t> startPage;
+    std::optional<uint16_t> endPage;
+  };
+  // Validate a complete exact-layout cache and read just the requested chapter
+  // endpoints. No page LUT or printed-page labels are retained in memory.
+  std::optional<PaginationSummary> readPaginationSummary(const BuildParams& p,
+      const std::string& startAnchor = {}, const std::string& endAnchor = {}) const;
   bool loadSectionFile(const BuildParams& p);
   bool clearCache();
   bool createSectionFile(const BuildParams& p, const std::function<void(int)>& progressFn, bool skipEviction);
@@ -169,7 +196,7 @@ class Section {
   // stream is exhausted and only Finalize remains). 0 when no build is live. Feeds the
   // DEBUG_BACKGROUND_WORK overlay.
   int activeBuildPercent() const;
-  // Track a single FB2 navigation anchor before starting a fresh incremental build.
+  // Track a navigation anchor before a fresh build, or attach to a live EPUB build.
   void watchBuildAnchor(std::string anchor);
   std::optional<uint16_t> getBuiltAnchorPage() const;
   // Discard an in-flight incremental build: deletes the partially written cache file
@@ -241,6 +268,9 @@ class Section {
   };
   // Returns the page range [start, end) within this spine that belongs to the given TOC index.
   std::optional<TocPageRange> getPageRangeForTocIndex(int tocIndex) const;
+
+  // Already emitted live anchors, or the finalized cache; never restarts the watcher.
+  std::optional<uint16_t> getKnownPageForAnchor(const std::string& anchor) const;
 
   // Look up the page number for an anchor id from the section cache file.
   std::optional<uint16_t> getPageForAnchor(const std::string& anchor) const;

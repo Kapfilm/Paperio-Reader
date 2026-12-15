@@ -172,6 +172,12 @@ class Page {
   // monochromeOutput selects which cache variant to warm (BW or grayscale).
   void warmImageCaches(GfxRenderer& renderer, int xOffset, int yOffset, bool forceLoadLargeImages,
                        bool monochromeOutput = true) const;
+  // Prepare the mono image caches while an incremental Section build is paused
+  // by the caller's RenderLock. Never borrow/reset its parser/framebuffer arena.
+  // The warm pass writes scratch framebuffer pixels; caller must clear and render
+  // the real page afterwards. False means at least one required cache is missing.
+  bool prepareImagesDuringBuild(GfxRenderer& renderer, int xOffset, int yOffset,
+                                bool forceLoadLargeImages) const;
   // Decode at most the first eligible uncached image on this page. This bounded
   // variant is used only by the idle next-page warmer; unlike warmImageCaches it
   // never walks on to a second image after completing or cancelling the first.

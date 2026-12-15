@@ -105,7 +105,7 @@ TEST_F(BookMetadataCacheRecovery, Fb2KeepsSparseNamedTocWithSyntheticFallbackEna
     ASSERT_TRUE(cache.endWrite());
     ASSERT_TRUE(cache.buildBookBin(package, {}, true));
     ASSERT_TRUE(cache.load());
-    ASSERT_FALSE(cache.isTocReliable());  // Reproduce the persisted fix1 cache.
+    ASSERT_TRUE(cache.isTocReliable());
   }
   ASSERT_TRUE(epub.load(false, true));
   epub.setSyntheticTocFallbackEnabled(true);
@@ -116,7 +116,7 @@ TEST_F(BookMetadataCacheRecovery, Fb2KeepsSparseNamedTocWithSyntheticFallbackEna
   EXPECT_EQ(epub.getSpineIndexForTocIndex(1), 3);
   EXPECT_EQ(epub.getTocIndexForSpineIndex(3), 1);
 
-  // The same sparse cache for a regular EPUB retains its existing fallback.
+  // Regular EPUBs also retain valid sparse publisher chapter names.
   const std::string regular = dir + "/regular.epub";
   std::filesystem::create_directories(regular);
   Epub other(regular, dir);
@@ -124,9 +124,9 @@ TEST_F(BookMetadataCacheRecovery, Fb2KeepsSparseNamedTocWithSyntheticFallbackEna
   std::filesystem::copy_file(epub.getCachePath() + "/book.bin", other.getCachePath() + "/book.bin");
   ASSERT_TRUE(other.load(false, true));
   other.setSyntheticTocFallbackEnabled(true);
-  EXPECT_FALSE(other.hasReliableToc());
-  EXPECT_EQ(other.getTocItemsCount(), 145);
-  EXPECT_EQ(other.getSpineIndexForTocIndex(3), 3);
+  EXPECT_TRUE(other.hasReliableToc());
+  EXPECT_EQ(other.getTocItemsCount(), 22);
+  EXPECT_EQ(other.getSpineIndexForTocIndex(1), 3);
 }
 }  // namespace
 
@@ -191,4 +191,158 @@ TEST_F(BookMetadataCacheRecovery, Epub3NavKeepsUnlinkedGroupAndLinkedChaptersInO
   EXPECT_EQ(cache.getTocEntry(2).anchor, "first");
   EXPECT_EQ(cache.getTocEntry(3).title, "Second chapter");
   EXPECT_EQ(cache.getTocEntry(3).anchor, "second");
+}
+
+TEST_F(BookMetadataCacheRecovery, HotelSparseTocSurvivesOldNegativeCacheDecision) {
+  const auto package = dir + "/hotel.epub";
+  std::filesystem::create_directories(package);
+  Epub epub(package, dir);
+  {
+    BookMetadataCache cache(epub.getCachePath());
+    ASSERT_TRUE(cache.beginWrite());
+    ASSERT_TRUE(cache.beginContentOpfPass());
+    for (int i = 0; i < 26; ++i) cache.createSpineEntry("part" + std::to_string(i) + ".xhtml");
+    ASSERT_TRUE(cache.endContentOpfPass());
+    ASSERT_TRUE(cache.beginTocPass());
+    const char* names[] = {"Понедельник. Вечер", "Вторник", "Среда", "Четверг", "Пятница"};
+    const int targets[] = {4, 7, 12, 17, 22};
+    for (int i = 0; i < 5; ++i)
+      cache.createTocEntry(names[i], "part" + std::to_string(targets[i]) + ".xhtml", "id" + std::to_string(i + 1), 1);
+    ASSERT_TRUE(cache.endTocPass());
+    ASSERT_TRUE(cache.endWrite());
+    ASSERT_TRUE(cache.buildBookBin(package, {}, true));
+    ASSERT_TRUE(cache.load());
+    ASSERT_TRUE(cache.isTocReliable());
+  }
+  // Header byte 9 was false in existing firmware for this valid 5/26 TOC.
+  { std::fstream file(epub.getCachePath() + "/book.bin", std::ios::in | std::ios::out | std::ios::binary);
+    file.seekp(9); file.put(0); }
+  ASSERT_TRUE(epub.load(false, true));
+  epub.setSyntheticTocFallbackEnabled(true);
+  EXPECT_TRUE(epub.hasReliableToc());
+  EXPECT_EQ(epub.getTocItemsCount(), 5);
+  EXPECT_EQ(epub.getTocItem(0).title, "Понедельник. Вечер");
+  EXPECT_EQ(epub.getTocItem(4).anchor, "id5");
+  EXPECT_EQ(epub.getSpineIndexForTocIndex(4), 22);
+}
+
+TEST_F(BookMetadataCacheRecovery, UnresolvableTocStillUsesSectionFallback) {
+  const auto package = dir + "/broken.epub";
+  std::filesystem::create_directories(package);
+  Epub epub(package, dir);
+  {
+    BookMetadataCache cache(epub.getCachePath());
+    ASSERT_TRUE(cache.beginWrite()); ASSERT_TRUE(cache.beginContentOpfPass());
+    cache.createSpineEntry("text.xhtml");
+    ASSERT_TRUE(cache.endContentOpfPass()); ASSERT_TRUE(cache.beginTocPass());
+    cache.createTocEntry("Missing", "missing.xhtml", "", 1);
+    ASSERT_TRUE(cache.endTocPass()); ASSERT_TRUE(cache.endWrite());
+    ASSERT_TRUE(cache.buildBookBin(package, {}, true));
+  }
+  ASSERT_TRUE(epub.load(false, true)); epub.setSyntheticTocFallbackEnabled(true);
+  EXPECT_FALSE(epub.hasReliableToc());
+  EXPECT_EQ(epub.getTocItemsCount(), 1);
+  EXPECT_EQ(epub.getTocItem(0).href, "text.xhtml");
+}
+
+
+namespace {
+void buildSpineWalkFixture(BookMetadataCache& cache, const std::string& dir, const int count) {
+  ASSERT_TRUE(cache.beginWrite());
+  ASSERT_TRUE(cache.beginContentOpfPass());
+  for (int i = 0; i < count; ++i)
+    cache.createSpineEntry("OPS/chapter-" + std::to_string(i) + ".xhtml");
+  ASSERT_TRUE(cache.endContentOpfPass());
+  ASSERT_TRUE(cache.beginTocPass());
+  if (count > 0) cache.createTocEntry("Start", "OPS/chapter-0.xhtml", "start", 1);
+  ASSERT_TRUE(cache.endTocPass());
+  ASSERT_TRUE(cache.endWrite());
+  ASSERT_TRUE(cache.buildBookBin(dir, {}, true));
+  ASSERT_TRUE(cache.load());
+}
+}
+
+TEST_F(BookMetadataCacheRecovery, SequentialSpinesMatchRandomLookupWithTwoSeeksInsteadOf3464) {
+  BookMetadataCache cache(dir);
+  constexpr int count = 1732;
+  buildSpineWalkFixture(cache, dir, count);
+  std::vector<BookMetadataCache::SpineEntry> expected;
+  test_file_io::resetSeeks();
+  for (int i = 0; i < count; ++i) expected.push_back(cache.getSpineEntry(i));
+  EXPECT_EQ(test_file_io::seeks, 2u * count);
+  test_file_io::resetSeeks();
+  int seen = 0;
+  ASSERT_TRUE(cache.visitSpineEntries([&](int index, const BookMetadataCache::SpineEntry& entry) {
+    EXPECT_EQ(index, seen++);
+    EXPECT_EQ(entry.href, expected[index].href);
+    EXPECT_EQ(entry.cumulativeSize, expected[index].cumulativeSize);
+    EXPECT_EQ(entry.tocIndex, expected[index].tocIndex);
+    return true;
+  }));
+  EXPECT_EQ(seen, count);
+  EXPECT_EQ(test_file_io::seeks, 2u);
+}
+
+TEST_F(BookMetadataCacheRecovery, SequentialSpineCallbackMayReadMetadataAndStopEarly) {
+  BookMetadataCache cache(dir);
+  buildSpineWalkFixture(cache, dir, 8);
+  int seen = 0;
+  ASSERT_TRUE(cache.visitSpineEntries([&](int index, const BookMetadataCache::SpineEntry& entry) {
+    EXPECT_EQ(entry.href, cache.getSpineEntry(index).href);
+    EXPECT_EQ(cache.getTocEntry(0).title, "Start");
+    return ++seen < 3;
+  }));
+  EXPECT_EQ(seen, 3);
+  EXPECT_EQ(cache.getSpineEntry(7).href, "OPS/chapter-7.xhtml");
+  int all = 0;
+  ASSERT_TRUE(cache.visitSpineEntries([&](int, const auto&) { ++all; return true; }));
+  EXPECT_EQ(all, 8);
+}
+
+TEST_F(BookMetadataCacheRecovery, SequentialSpinesRejectBadOffsetsAndTruncatedRecords) {
+  {
+    BookMetadataCache cache(dir);
+    buildSpineWalkFixture(cache, dir, 4);
+  }
+  const auto path = dir + "/book.bin";
+  std::ifstream source(path, std::ios::binary);
+  const std::vector<char> validBytes((std::istreambuf_iterator<char>(source)), {});
+  source.close();
+  uint32_t lut = 0;
+  std::memcpy(&lut, validBytes.data() + 1, sizeof(lut));
+  // First offset outside the file, a non-contiguous second record, and short payload.
+  for (int failure = 0; failure < 3; ++failure) {
+    auto bytes = validBytes;
+    if (failure == 0) {
+      const uint32_t bad = bytes.size() + 1;
+      std::memcpy(bytes.data() + lut, &bad, sizeof(bad));
+    } else if (failure == 1) {
+      uint32_t bad = 0;
+      std::memcpy(&bad, bytes.data() + lut + 4, 4);
+      ++bad;
+      std::memcpy(bytes.data() + lut + 4, &bad, 4);
+    } else {
+      uint32_t first = 0;
+      std::memcpy(&first, bytes.data() + lut, 4);
+      bytes.resize(first + 6);
+    }
+    { std::ofstream out(path, std::ios::binary); out.write(bytes.data(), bytes.size()); }
+    BookMetadataCache cache(dir);
+    ASSERT_TRUE(cache.load());
+    EXPECT_FALSE(cache.visitSpineEntries([](int, const auto&) { return true; })) << failure;
+  }
+}
+
+TEST_F(BookMetadataCacheRecovery, SequentialSpinesHandleEmptyUnloadedAndMissingCaches) {
+  BookMetadataCache cache(dir);
+  EXPECT_FALSE(cache.visitSpineEntries([](int, const auto&) { return true; }));
+  buildSpineWalkFixture(cache, dir, 0);
+  bool called = false;
+  EXPECT_TRUE(cache.visitSpineEntries([&](int, const auto&) { called = true; return true; }));
+  EXPECT_FALSE(called);
+  EXPECT_FALSE(cache.visitSpineEntries({}));
+  // A previously-loaded index whose backing file disappears must not yield stale targets.
+  { BookMetadataCache populated(dir); buildSpineWalkFixture(populated, dir, 2);
+    std::filesystem::remove(dir + "/book.bin");
+    EXPECT_FALSE(populated.visitSpineEntries([](int, const auto&) { return true; })); }
 }

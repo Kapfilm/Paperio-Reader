@@ -6,7 +6,7 @@
 #include <vector>
 
 namespace game_store {
-inline constexpr const char* CatalogUrl = "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/catalog-apps-v7.json";
+inline constexpr const char* CatalogUrl = "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/catalog-apps-v8.json";
 inline constexpr const char* PackagePrefix = "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/";
 inline constexpr size_t MaxCatalogBytes = 32768;
 inline constexpr size_t MaxPackageBytes = 2 * 1024 * 1024;

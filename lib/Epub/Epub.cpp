@@ -1659,15 +1659,17 @@ void Epub::ensureSpineStats() const {
   std::deque<ZipFile::SizeTarget> targets;
   targets.resize(spineCount);
   std::string pathScratch;
-  for (int i = 0; i < spineCount; i++) {
-    // Hrefs are already URI-decoded in the metadata cache; normalise to match the raw
-    // central-directory names fillFileStats hashes (same keying fillUncompressedSizes uses).
-    FsHelpers::normalisePath(getSpineItem(i).href, pathScratch);
-    ZipFile::SizeTarget t;
-    t.hash = HashUtils::fnvHash64(pathScratch.c_str(), pathScratch.size());
-    t.len = static_cast<uint16_t>(pathScratch.size());
-    t.index = static_cast<uint16_t>(i);
-    targets[i] = t;
+  // Records are contiguous in book.bin. A random getSpineItem(i) here would
+  // perform two SD seeks per chapter on every reopen, before the first page.
+  if (!bookMetadataCache->visitSpineEntries([&](int i, const BookMetadataCache::SpineEntry& entry) {
+        // Hrefs are already URI-decoded; normalize like the ZIP directory keys.
+        FsHelpers::normalisePath(entry.href, pathScratch);
+        targets[i] = {HashUtils::fnvHash64(pathScratch.c_str(), pathScratch.size()),
+                      static_cast<uint16_t>(pathScratch.size()), static_cast<uint16_t>(i)};
+        return true;
+      })) {
+    LOG_INF("EBP", "Could not stream spine targets — falling back to per-spine scans");
+    return;
   }
   std::sort(targets.begin(), targets.end(), [](const ZipFile::SizeTarget& a, const ZipFile::SizeTarget& b) {
     return a.hash < b.hash || (a.hash == b.hash && a.len < b.len);
@@ -1835,14 +1837,10 @@ bool Epub::hasReliableToc() const {
     return false;
   }
 
-  // Reliability is computed once at indexing time and persisted in book.bin's header.
-  // This avoids the O(tocCount) seek-heavy scan that previously fired on first page load
-  // for every book — a large web-novel TOC (~3000 entries) added several seconds of latency.
-  // FB2's generated TOC deliberately omits notes and continuation slices.
-  // Its chapter names and targets come from the same section index, so the
-  // generic EPUB coverage heuristic must not replace them with Section N.
-  // Apply this when reading too, to repair existing fix1 metadata caches.
-  const bool reliable = isFb2Origin ? bookMetadataCache->getTocCount() > 0 : bookMetadataCache->isTocReliable();
+  // New caches record whether TOC links resolve, independently of how many
+  // spine files a chapter spans. Recheck old negative decisions with a sequential
+  // scan once per book opening, preserving existing caches and reading progress.
+  const bool reliable = bookMetadataCache->isTocReliable() || bookMetadataCache->hasNavigableToc();
   tocReliability = reliable ? TocReliability::Reliable : TocReliability::Unreliable;
   return reliable;
 }
@@ -1862,7 +1860,38 @@ int Epub::getTocIndexForSpineIndex(const int spineIndex) const {
     return spineIndex;
   }
 
-  return bookMetadataCache->getSpineEntry(spineIndex).tocIndex;
+  const int first = bookMetadataCache->getSpineEntry(spineIndex).tocIndex;
+  if (first < 0 || isFb2Origin) return first;
+  const auto owner = bookMetadataCache->getTocEntry(first);
+  if (owner.spineIndex == spineIndex) return first;
+  // The persisted spine table carries the FIRST chapter of the preceding
+  // file. A continuation belongs to that file's LAST linked chapter instead.
+  int last = first;
+  for (int i = first + 1; i < bookMetadataCache->getTocCount(); ++i) {
+    const auto entry = bookMetadataCache->getTocEntry(i);
+    if (entry.spineIndex < 0 || entry.href.empty()) continue;
+    if (entry.spineIndex != owner.spineIndex) break;
+    last = i;
+  }
+  return last;
+}
+
+std::optional<Epub::TocChapter> Epub::getLogicalTocChapter(const int tocIndex) const {
+  const int count = getTocItemsCount();
+  if (tocIndex < 0 || tocIndex >= count) return std::nullopt;
+  const auto start = getTocItem(tocIndex);
+  const int spineCount = getSpineItemsCount();
+  if (start.href.empty() || start.spineIndex < 0 || start.spineIndex >= spineCount) return std::nullopt;
+  TocChapter chapter{tocIndex, start.spineIndex, start.anchor, spineCount, {}};
+  for (int i = tocIndex + 1; i < count; ++i) {
+    const auto next = getTocItem(i);
+    if (next.href.empty() || next.spineIndex < start.spineIndex || next.spineIndex >= spineCount) continue;
+    if (next.spineIndex == start.spineIndex && next.anchor == start.anchor) continue;
+    chapter.endSpine = next.spineIndex;
+    chapter.endAnchor = next.anchor;
+    break;
+  }
+  return chapter;
 }
 
 bool Epub::getLogicalChapterBounds(const int spineIndex, int& startIndex, int& endIndex) const {

@@ -1,5 +1,6 @@
 #pragma once
 #include "BookTextOverrides.h"
+#include "BookStatusBarSettings.h"
 
 #include <cstdint>
 #include <string>
@@ -39,6 +40,7 @@ struct RecentBook {
   // -1 = use global setting, otherwise explicit 70-200 percent line height.
   int16_t lineHeightPercentOverride = -1;
   BookTextOverrides textOverrides;
+  BookStatusBarSettings statusBarSettings;
   // Stable source format recorded when the reader opens the book. Generic
   // .zip names do not reveal whether they contain EPUB or FB2, and probing the
   // SD archive during every Home redraw can fail while cover work owns the
@@ -116,6 +118,8 @@ class RecentBooksStore {
   bool setReaderOverrides(const std::string& path, int8_t embeddedStyleOverride, int8_t imageRenderingOverride,
                           int8_t fontFamilyOverride, const std::string& sdFontFamilyOverride, int8_t fontSizeOverride,
                           bool bionicReadingOverride, int8_t paragraphAlignmentOverride);
+  bool setStatusBarSettings(const std::string& path, const BookStatusBarSettings& settings);
+
   // Master overload — covers every per-book override. The narrower overloads above
   // all funnel through here, preserving any fields they don't take as arguments.
   bool setReaderOverrides(const std::string& path, int8_t embeddedStyleOverride, int8_t imageRenderingOverride,
