@@ -15,7 +15,7 @@ namespace textadv {
     int signedWord(uint16_t n) {
       return n >= 0x8000 ? int(n)-65536 : n;
     }
-    uint32_t hashBytes(const std::vector<uint8_t>& v) {
+    template<class Alloc> uint32_t hashBytes(const std::vector<uint8_t, Alloc>& v) {
       uint32_t h=2166136261u;
       for (auto b:v) h=(h^b)*16777619u;
       return h;
@@ -43,6 +43,10 @@ namespace textadv {
     wb(a+1,v);
   }
   bool ZMachine::load(std::vector<uint8_t> story) {
+    if (story.size() > MaxStory) return loadExternal({});
+    return loadExternal({story.begin(), story.end()});
+  }
+  bool ZMachine::loadExternal(std::vector<uint8_t, ExternalAllocator<uint8_t>> story) {
     state_=State::Running;
     error_.clear();
     if(story.size()<64 || story.size()>MaxStory) {
@@ -61,7 +65,7 @@ namespace textadv {
     }
     version_=uint8_t(v);
     identity_=hashBytes(story);
-    story_.assign(story.begin(),story.end());
+    story_=std::move(story);
     staticBase_=base;
     manualSave_.clear();
     reset();

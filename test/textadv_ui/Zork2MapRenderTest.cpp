@@ -37,6 +37,23 @@ static bool stroke(const HostRenderer& renderer,z2::Point a,z2::Point b,int widt
 }
 int main() {
   const Rect canvas{8,80,464,640};
+  // START_ROOM_ZOOM: no traversed links exist when starting a fresh game.
+  for(int top : {92,142}){
+    ExplorationMap map;
+    map.observe(51,"Внутри кургана");
+    const Rect area{8,top,464,620-top};
+    for(unsigned mask=0;mask<4096;++mask){
+      map.rooms[0].describedExits=mask;
+      for(bool zoom : {true,false}){
+        const int side=zoom?130:67;
+        const z2::Room room{51,240-side/2,top+(area.h-side)/2,side,side,Shape::Rectangle};
+        Renderer renderer(area);
+        const auto result=view2::draw(renderer,map,{room},area,1,zoom);
+        assert(result.links==0 && result.exits==0);
+        assert(result.hints==__builtin_popcount(mask));
+      }
+    }
+  }
   {
     ExplorationMap map;map.rooms={{1,0,0,"A"},{2,1,1,"B"},{3,0,1,"C"},{4,1,0,"D"}};
     map.exits={{1,2,3},{2,1,2},{3,4,3},{4,3,2}};

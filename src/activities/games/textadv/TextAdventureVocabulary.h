@@ -1,4 +1,5 @@
 #pragma once
+#include "TextAdventureLabels.h"
 #include "TextAdventureCommands.h"
 #include <cctype>
 #include <map>
@@ -11,7 +12,7 @@ namespace textadv_ui {
 // come first, so the fixed-size one-page vocabulary can age out old contexts.
 template<class Knows>
 std::vector<std::string> observedWords(const std::string& text,
-                                     const std::map<std::string,std::string>& labels,
+                                     const textadv_ui::CommandLabels& labels,
                                      const std::vector<std::string>& previous,
                                      Knows knows,size_t limit=70) {
   std::vector<std::string> result;
@@ -47,7 +48,7 @@ std::vector<std::string> observedWords(const std::string& text,
 // items when the 70-card limit is reached.
 template<class Knows>
 std::vector<std::string> rebuildObservedWords(const std::string& transcript,
-    const std::map<std::string,std::string>& labels,Knows knows,size_t limit=70,size_t historyLimit=5000) {
+    const textadv_ui::CommandLabels& labels,Knows knows,size_t limit=70,size_t historyLimit=5000) {
   std::vector<std::string> result;
   size_t start=transcript.size()>historyLimit?transcript.size()-historyLimit:0;
   while(start<transcript.size() && (static_cast<unsigned char>(transcript[start])&0xc0)==0x80)++start;

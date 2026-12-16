@@ -38,6 +38,7 @@ class ZMachine {
   enum class State { Running, Input, Character, Finished, Error };
   enum class DescriptionMode { Unsupported, Brief, Verbose, Superbrief };
   bool load(std::vector<uint8_t> story);
+  bool loadExternal(std::vector<uint8_t, ExternalAllocator<uint8_t>> story);
   bool submit(const std::string& command);
   bool submitChar(uint16_t character);
   State run(uint32_t budget = 2000);

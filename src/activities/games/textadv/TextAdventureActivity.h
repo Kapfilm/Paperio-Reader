@@ -1,4 +1,5 @@
 #pragma once
+#include "TextAdventureLabels.h"
 
 #if FREEINK_DEVICE_X4CLASSIC
 #include <string>
@@ -42,12 +43,12 @@ class TextAdventureActivity final : public Activity {
   struct Choice { std::string label; std::string word; };
   struct Locale;
   std::unique_ptr<Locale> locale;
-  std::map<std::string, std::string> commandLabels;
+  textadv_ui::CommandLabels commandLabels;
   textadv::ZMachine machine;
   std::string storyPath, storyTitle, storyLanguage, savePath, sleepView;
   std::string transcript, draft, lastCommand, statusLeft, statusRight, notice, errorMessage;
   std::vector<std::string> words;
-  std::map<std::string,std::string> scopedLabels;
+  textadv_ui::CommandLabels scopedLabels;
   std::vector<uint16_t> scopedObjectIds;
   std::vector<bool> scopedCarried;
   int actionPage = 0;

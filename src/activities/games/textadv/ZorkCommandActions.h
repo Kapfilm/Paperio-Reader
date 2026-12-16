@@ -1,11 +1,12 @@
 #pragma once
+#include "TextAdventureLabels.h"
 #if FREEINK_DEVICE_X4CLASSIC || PAPERIO_ZORK_EXTERNAL_DATA
 #include "ZorkPackageData.h"
 namespace textadv_ui::zorkcommands {
 using Action=zorkpackage::Action;using Link=zorkpackage::Link;
 inline const auto& Actions=zorkpackage::data().actions;
 inline const auto& Links=zorkpackage::data().links;
-inline void labels(std::map<std::string,std::string>& out){
+inline void labels(textadv_ui::CommandLabels& out){
  for(const auto& item:zorkpackage::data().labels)out[item.first]=item.second;
  for(const auto& action:Actions)out[action.word]=action.label;
  for(const auto& link:Links)out[link.word]=link.label;

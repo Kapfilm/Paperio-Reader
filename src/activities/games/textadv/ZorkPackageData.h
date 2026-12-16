@@ -1,9 +1,14 @@
 #pragma once
+#include "TextAdventureLabels.h"
 // Application-owned Zork resources. No story, atlas or vocabulary is compiled
 // into the device: this view is populated from the checked SD package locale.
 #include <ArduinoJson.h>
 #include <array>
-#include <deque>
+#include <cstdlib>
+#include <cstring>
+#if defined(ESP_PLATFORM)
+#include <esp_heap_caps.h>
+#endif
 #include <map>
 #include <memory>
 #include <set>
@@ -32,26 +37,51 @@ struct View {
  size_t areaCount=4;bool schematic=false,dynamicMap=false,referenceMap=false;unsigned priorityObject=197;int nodeWidth=140,nodeHeight=74;
  const char* houseShort="";const char* houseLong="";
  std::vector<Noun> nouns;std::vector<Action> actions;std::vector<Link> links;
- std::vector<ExtraWord> extraWords;std::vector<Grammar> grammar;std::map<std::string,std::string> labels;Scope scope;Rewards rewards;std::vector<Route> routes;
+ std::vector<ExtraWord> extraWords;std::vector<Grammar> grammar;textadv_ui::CommandLabels labels;Scope scope;Rewards rewards;std::vector<Route> routes;
 };
-struct Data:View {std::deque<std::string> strings;};
-using Snapshot=std::shared_ptr<const Data>;
+// The active view and saved snapshots hold pointers into this immutable pool.
+// Allocate once, without growing or relocating it while parsing the package.
+struct Data:View {
+ static constexpr size_t StringCapacity=65536;
+ static char* allocateStrings(){
+#if defined(ESP_PLATFORM)
+  return static_cast<char*>(heap_caps_malloc(StringCapacity,MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
+#else
+  return static_cast<char*>(std::malloc(StringCapacity));
+#endif
+ }
+ std::unique_ptr<char,decltype(&std::free)> strings{allocateStrings(),&std::free};
+ size_t used=0;
+};
+using Snapshot=std::shared_ptr<Data>;
 inline View activeView;
 inline Snapshot owner;
 inline const View& data(){return activeView;}
 inline bool loaded(){return bool(owner);}
 inline Snapshot snapshot(){return owner;}
-inline void bind(Snapshot value){activeView=value?static_cast<const View&>(*value):View{};owner=std::move(value);}
+// Atlas and command helpers retain references to activeView members. Keep
+// their addresses stable and park the buffers in the inactive snapshot.
+inline void bind(Snapshot value) {
+ if (value == owner) return;
+ if (owner) static_cast<View&>(*owner) = std::move(activeView);
+ if (value) activeView = std::move(static_cast<View&>(*value));
+ else activeView = View{};
+ owner = std::move(value);
+}
 inline void clear(){bind({});}
 inline bool load(JsonVariantConst root,std::string& error){
  const auto fail=[&]{error="Не удалось прочитать ресурсы Zork. Обновите игру в магазине.";return false;};
  if(!root.is<JsonObjectConst>() || root["schema"].as<int>()!=1)return fail();
- auto next=std::make_shared<Data>();size_t stringBytes=0;
+ auto next=std::make_shared<Data>();
+ if(!next->strings){error="Недостаточно памяти для словаря игры.";return false;}
  const auto str=[&](JsonVariantConst value,size_t max)->const char*{
   if(!value.is<const char*>())return nullptr;
   const auto text=value.as<std::string>();
-  if(text.empty() || text.size()>max || text.find('\0')!=std::string::npos || (stringBytes+=text.size()+1)>65536)return nullptr;
-  next->strings.push_back(text);return next->strings.back().c_str();
+  if(text.empty() || text.size()>max || text.find('\0')!=std::string::npos || text.size()+1>Data::StringCapacity-next->used)return nullptr;
+  char* dest=next->strings.get()+next->used;
+  std::memcpy(dest,text.c_str(),text.size()+1);
+  next->used+=text.size()+1;
+  return dest;
  };
  const auto number=[](JsonVariantConst value,int low,int high,int& result){
   if(!value.is<int>())return false;

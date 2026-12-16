@@ -1,4 +1,5 @@
 #pragma once
+#include "TextAdventureLabels.h"
 #include <algorithm>
 #include <cstdint>
 #include <map>
@@ -47,7 +48,7 @@ inline int commandPriority(const std::string& token) {
     if (token == preferred) return 20;
   return token.size() > 6 ? 1 : 0;
 }
-inline bool toStoryCommand(const std::string& input, const std::map<std::string, std::string>& labels,
+inline bool toStoryCommand(const std::string& input, const textadv_ui::CommandLabels& labels,
                            std::string& output) {
   std::vector<std::pair<std::string,std::string>> aliases;
   for (const auto& entry : labels) aliases.emplace_back(lower(entry.second), entry.first);
@@ -89,7 +90,7 @@ inline std::string quotedSpeech(std::string command) {
   }
   return command;
 }
-inline std::string displayCommand(const std::string& input, const std::map<std::string, std::string>& labels) {
+inline std::string displayCommand(const std::string& input, const textadv_ui::CommandLabels& labels) {
   if (input == "in") return "внутрь";
   std::vector<std::pair<std::string,std::string>> phrases(labels.begin(), labels.end());
   std::stable_sort(phrases.begin(), phrases.end(), [](const auto& a, const auto& b) { return a.first.size() > b.first.size(); });
@@ -107,7 +108,7 @@ inline std::string displayCommand(const std::string& input, const std::map<std::
   return output;
 }
 
-inline void eraseLastCommandWord(std::string& command, const std::map<std::string, std::string>& labels) {
+inline void eraseLastCommandWord(std::string& command, const textadv_ui::CommandLabels& labels) {
   while (!command.empty() && command.back() == ' ') command.pop_back();
   if (command.empty()) return;
   // A displayed action such as "включить" is the two-token phrase "turn on".

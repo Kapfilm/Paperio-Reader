@@ -75,6 +75,7 @@ int GamesMenuActivity::gameId(const int index) const {
 
 void GamesMenuActivity::loop() {
 #if FREEINK_DEVICE_X4CLASSIC
+  if (visibleGames.empty()) return;
   if(!launchError.empty()) {
     if(mappedInput.wasReleased(MappedInputManager::Button::Back) || mappedInput.wasReleased(MappedInputManager::Button::Confirm)) {
       { RenderLock lock;launchError.clear(); }
@@ -172,6 +173,13 @@ void GamesMenuActivity::refreshGames() {
   selected = std::max(0,std::min(selected,gameCount()-1));
 }
 void GamesMenuActivity::launchStoreGame(const std::string& path,const std::string& title,const std::string& language,const std::string& runtime){
+  // Both launch paths pass independent game metadata. The return callback
+  // reloads the catalog, so don't retain a second copy during play.
+  {
+    RenderLock lock;
+    std::vector<game_store::Game>().swap(installedGames);
+    std::vector<int>().swap(visibleGames);
+  }
   auto returned = [this](const ActivityResult&) { refreshGames(); requestUpdate(); };
   if(runtime=="lua")startActivityForResult(std::make_unique<LuaGameActivity>(renderer,mappedInput,path,title,language),returned);
   else startActivityForResult(std::make_unique<TextAdventureActivity>(renderer,mappedInput,path,title,language),returned);
@@ -184,6 +192,9 @@ void GamesMenuActivity::openStore(std::string focus){
 }
 #endif
 void GamesMenuActivity::render(RenderLock&&) {
+#if FREEINK_DEVICE_X4CLASSIC
+  if (visibleGames.empty()) return;
+#endif
   renderer.setOrientation(GfxRenderer::Orientation::Portrait);
   renderer.clearScreen();
 

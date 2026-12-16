@@ -150,6 +150,7 @@ std::string TextAdventureActivity::quickSleepView() const {
 
 void TextAdventureActivity::onEnter() {
   Activity::onEnter();
+  LOG_INF("TEXTADV", "Before load internal=%u largest=%u", unsigned(ESP.getFreeHeap()), unsigned(ESP.getMaxAllocHeap()));
   renderer.setOrientation(GfxRenderer::Orientation::Portrait);
   const uint32_t started = millis();
   uint32_t loadMs = 0;
@@ -170,6 +171,7 @@ void TextAdventureActivity::onEnter() {
     }
   }
   sleepView.clear();
+  LOG_INF("TEXTADV", "After load internal=%u largest=%u", unsigned(ESP.getFreeHeap()), unsigned(ESP.getMaxAllocHeap()));
   LOG_INF("TEXTADV", "Enter loaded=%d load=%ums restore=%ums total=%ums", loaded,
           loadMs, millis() - started - loadMs, millis() - started);
   requestUpdate();
@@ -205,8 +207,8 @@ bool TextAdventureActivity::loadStory() {
     errorMessage = "Недостаточно свободной памяти для истории. Закройте игру и перезапустите ридер.";
     screen = Screen::Error; return false;
   }
-  std::vector<uint8_t> bytes(storyBytes);
-  if (file.read(bytes.data(), bytes.size()) != static_cast<int>(bytes.size()) || !machine.load(std::move(bytes))) {
+  ExternalBytes bytes(storyBytes);
+  if (file.read(bytes.data(), bytes.size()) != static_cast<int>(bytes.size()) || !machine.loadExternal(std::move(bytes))) {
     errorMessage = "Не удалось запустить историю: " + machine.error(); screen = Screen::Error; return false;
   }
   machine.setEchoInput(false);
