@@ -22,6 +22,16 @@
       "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/zork2-ru-1.0.0.pgt"
     },
     {
+      "id": "zork3-ru",
+      "title": "Zork III: Хозяин Подземелья",
+      "description": "Финал трилогии. Спуститесь в подземный мир и пройдите испытания Хозяина. Русский текст и команды.",
+      "version": "1.0.0",
+      "language": "ru",
+      "bytes": 276006,
+      "sha256": "aec738310cbd8998fd5a8efee3ba03f374f355f97ce23d0e7e70f2c62c0a5f92",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/zork3-ru-1.0.0.pgt"
+    },
+    {
       "id": "yoga",
       "title": "Йога",
       "description": "Уберите фишки прыжками, оставив одну. Английское и треугольное поля, отмена ходов и отдельные сохранения.",
