@@ -13,13 +13,13 @@
     },
     {
       "id": "zork2-ru",
-      "title": "Зорк II: Волшебник Фробозза",
-      "description": "Волшебник, робот, дракон и новые загадки. Русский текст и команды, офлайн-игра и отдельные сохранения.",
-      "version": "1.0.0",
+      "title": "Zork II: Волшебник Фробозза",
+      "description": "Требуется поддержка PGT2 на X4Classic. 12 иллюстраций, два взлёта на воздушном шаре, обновлённая карта и исправленный перевод библиотеки.",
+      "version": "1.1.0",
       "language": "ru",
-      "bytes": 347411,
-      "sha256": "a02e4be7d982a26d05d06fe53790f7bc3f338bcf8a2f86d0b8c0f6b5b3475768",
-      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/zork2-ru-1.0.0.pgt"
+      "bytes": 633118,
+      "sha256": "f09875df93acc3a7378753957e8cc04dc54d66a621f21bdfbde10aa936b4a3bd",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/zork2-ru-1.1.0.pgt"
     },
     {
       "id": "zork3-ru",
