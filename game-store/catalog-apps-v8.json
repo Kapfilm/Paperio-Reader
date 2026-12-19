@@ -14,12 +14,12 @@
     {
       "id": "zork2-ru",
       "title": "Zork II: Волшебник Фробозза",
-      "description": "Исправлен выбор хрустальных сфер по цвету в разделе «Слова». 13 иллюстраций, обновлённая карта и перевод библиотеки. Для X4Classic с поддержкой PGT2.",
-      "version": "1.1.2",
+      "description": "Исправлен выбор статуэтки дракона и рубина среди сокровищ, устранены совпадения в словаре команд. 13 иллюстраций. Для X4Classic с поддержкой PGT2.",
+      "version": "1.1.3",
       "language": "ru",
-      "bytes": 647411,
-      "sha256": "b1f0701d94e80c8f15b7e69e6b2f28ac6f48697b3bdf5e8f359f2ab4f72d6e87",
-      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/zork2-ru-1.1.2.pgt"
+      "bytes": 645817,
+      "sha256": "e46c2f53ff293a442474756e636842a74b219bf32212828a174a24571315ad1b",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/zork2-ru-1.1.3.pgt"
     },
     {
       "id": "zork3-ru",
