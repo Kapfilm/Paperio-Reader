@@ -1093,11 +1093,11 @@
     ],
     [
       29,
-      "crystal sphere"
+      "red ball"
     ],
     [
       31,
-      "crystal palantir"
+      "clear palantir"
     ],
     [
       32,
@@ -1105,7 +1105,7 @@
     ],
     [
       33,
-      "crystal palantir"
+      "blue palantir"
     ],
     [
       35,
@@ -1113,7 +1113,7 @@
     ],
     [
       36,
-      "crystal sphere"
+      "black ball"
     ],
     [
       39,
@@ -2167,8 +2167,6 @@
     "me": "Мне / себе",
     "unicorn": "единорог",
     "square button": "квадратная кнопка",
-    "crystal sphere": "чёрная хрустальная сфера",
-    "crystal palantir": "синяя хрустальная сфера",
     "baby serpent": "детёныш морского змея",
     "orange cake": "пирожное с оранжевой надписью из глазури",
     "pool": "бассейн слёз",
@@ -2321,7 +2319,11 @@
     "for": "для",
     "about": "о",
     "ferment": "Брожение",
-    "fireproof": "Огнестойкость"
+    "fireproof": "Огнестойкость",
+    "red ball": "красная хрустальная сфера",
+    "clear palantir": "прозрачная хрустальная сфера",
+    "blue palantir": "синяя хрустальная сфера",
+    "black ball": "чёрная хрустальная сфера"
   },
   "grammar": [
     [
