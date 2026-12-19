@@ -1,10 +1,10 @@
 {
   "id": "zork1-ru",
-  "title": "Зорк I: Великая подземная империя",
-  "description": "Исследуйте подземный мир, находите сокровища и решайте загадки.",
-  "version": "1.1.4",
+  "title": "Zork I: Великая подземная империя",
+  "description": "Для X4Classic с поддержкой PGT2. 16 иллюстраций, включая зеркальную комнату, путешествие на лодке, полёт с летучей мышью и две финальные заставки.",
+  "version": "1.2.0",
   "language": "ru",
-  "bytes": 302355,
-  "sha256": "2f02936048fa51a3a2c8acaad7783b7d957a3252a68c77f8ee3b881d7025ce60",
-  "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/zork1-ru-1.1.4.pgt"
+  "bytes": 630011,
+  "sha256": "47e2f41239436e98b4d2c6e17378726664b5d940da6a2e8e584a2fd7e03b2121",
+  "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/zork1-ru-1.2.0.pgt"
 }
