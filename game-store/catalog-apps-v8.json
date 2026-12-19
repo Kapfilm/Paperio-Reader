@@ -24,12 +24,12 @@
     {
       "id": "zork3-ru",
       "title": "Zork III: Хозяин Подземелья",
-      "description": "Финал трилогии. Спуститесь в подземный мир и пройдите испытания Хозяина. Русский текст и команды.",
-      "version": "1.0.0",
+      "description": "Финал трилогии на русском языке. 12 иллюстраций, включая три последовательные финальные заставки. Для X4Classic с поддержкой PGT2.",
+      "version": "1.1.0",
       "language": "ru",
-      "bytes": 276006,
-      "sha256": "aec738310cbd8998fd5a8efee3ba03f374f355f97ce23d0e7e70f2c62c0a5f92",
-      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/zork3-ru-1.0.0.pgt"
+      "bytes": 581054,
+      "sha256": "8d93dcf5b7b173beed02dfb23c184e34b6ee244534b3365b379613a1c331f996",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/zork3-ru-1.1.0.pgt"
     },
     {
       "id": "yoga",
