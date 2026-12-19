@@ -14,12 +14,12 @@
     {
       "id": "zork2-ru",
       "title": "Zork II: Волшебник Фробозза",
-      "description": "Требуется поддержка PGT2 на X4Classic. 12 иллюстраций, два взлёта на воздушном шаре, обновлённая карта и исправленный перевод библиотеки.",
-      "version": "1.1.0",
+      "description": "Требуется поддержка PGT2 на X4Classic. 13 иллюстраций, встреча с принцессой в беседке, два взлёта на воздушном шаре, обновлённая карта и исправленный перевод библиотеки.",
+      "version": "1.1.1",
       "language": "ru",
-      "bytes": 633118,
-      "sha256": "f09875df93acc3a7378753957e8cc04dc54d66a621f21bdfbde10aa936b4a3bd",
-      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/zork2-ru-1.1.0.pgt"
+      "bytes": 647242,
+      "sha256": "1618c1427a1774a075b05cf659c0d351ecdbc400d6a7bedf8a9961e81a6c3690",
+      "url": "https://raw.githubusercontent.com/Kapfilm/Paperio-Reader/game-store/game-store/packages/zork2-ru-1.1.1.pgt"
     },
     {
       "id": "zork3-ru",
