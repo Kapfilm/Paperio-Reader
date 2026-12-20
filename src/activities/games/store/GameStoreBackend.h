@@ -4,6 +4,9 @@
 #include <functional>
 namespace game_store {
 using Progress = std::function<bool(size_t, size_t)>;
+bool scanSD(std::vector<Game>& games, std::string& error);
+bool installSD(const Game& game, std::string& error, const Progress& progress);
+void appendLocalInstalled(std::vector<Game>& games);
 bool loadCachedCatalog(std::vector<Game>& games);
 bool refreshCatalog(std::vector<Game>& games, std::string& error, const Progress& progress);
 bool installed(const Game& game);

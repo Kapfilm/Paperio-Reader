@@ -11,6 +11,7 @@
 #include "activities/games/textadv/engine/ZMachine.h"
 #include "CommandButtonPress.h"
 #include "ExplorationMap.h"
+#include "StoryArt.h"
 #include "Zork2TravelPolicy.h"
 #include "util/ButtonNavigator.h"
 
@@ -59,6 +60,10 @@ class TextAdventureActivity final : public Activity {
   bool descriptionSettingPending = false;
   int scoreBeforeCommand = 0;
   uint32_t rewardGeneration = 0;
+  bool showCover = false, illustrations = true, cleanCover = false;
+  storyart::Index art;
+  uint8_t scene = 0, pendingScene = 0, fullscreen = 0;
+  bool drawArt(uint8_t id, int top);
   Screen screen = Screen::Reading;
   textadv_ui::ExplorationMap exploration;
   Screen mapReturn = Screen::Commands;

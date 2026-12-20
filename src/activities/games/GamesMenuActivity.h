@@ -20,6 +20,7 @@ class GamesMenuActivity final : public Activity {
   void refreshGames();
   std::vector<int> visibleGames;
   std::string launchError;
+  size_t capsuleBytes=0;
   std::vector<game_store::Game> installedGames;
   void openStore(std::string focus = "");
   void launchStoreGame(const std::string& path,const std::string& title,const std::string& language,const std::string& runtime);

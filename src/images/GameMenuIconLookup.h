@@ -14,6 +14,7 @@ inline int gameMenuIconForId(const std::string& id) {
   if(id=="casefiles")return 8;
   if(id=="zork1" || id=="zork1-ru")return GAME_ICON_ZORK;
   if(id=="zork2-ru")return GAME_ICON_ZORK2;
+  if(id=="zork3-ru")return GAME_ICON_ZORK3;
   if(id=="witness")return GAME_ICON_WITNESS;
   return -1;
 }

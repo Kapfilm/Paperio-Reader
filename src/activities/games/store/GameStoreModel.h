@@ -14,6 +14,7 @@ struct Game {
   std::string id, title, description, version, language, sha256, url;
   size_t bytes = 0;
   std::string runtime = "zmachine";
+  std::string sdFile{};
 };
 // Only plain numeric release versions have an ordering here. Keep arbitrary
 // test/prerelease names compatible without guessing which suffix is newer.
@@ -87,9 +88,11 @@ inline bool validStoryHeader(const uint8_t* b, size_t count, size_t total) {
          pc >= highBase && pc < total && (declared == 0 || declared == total);
 }
 inline bool validBundleHeader(const uint8_t* b, size_t count, size_t total) {
-  if (count < 76 || b[0]!='P' || b[1]!='G' || b[2]!='T' || b[3]!='1') return false;
+  if (count < 76 || b[0]!='P' || b[1]!='G' || b[2]!='T' || (b[3]!='1' && b[3]!='2')) return false;
   const size_t story=little32(b+4), locale=little32(b+8);
-  if (story<64 || story>524288 || locale<2 || locale>1024*1024 || total!=12+story+locale) return false;
+  if (story<64 || story>524288 || locale<2 || locale>1024*1024 || total>MaxPackageBytes) return false;
+  const size_t base=12+story+locale;
+  if (b[3]=='1' ? total!=base : total<base+8+12+14112) return false;
   return validStoryHeader(b+12,count-12,story);
 }
 inline bool validLuaBundleHeader(const uint8_t* b,size_t count,size_t total) {

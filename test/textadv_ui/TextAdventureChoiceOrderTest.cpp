@@ -42,7 +42,7 @@ struct Game {
 };
 }
 
-TEST(TextAdventureChoiceOrder, EveryPackageActionRemainsReachableAndPagesStartWithCommonCommands) {
+TEST(TextAdventureChoiceOrder, EveryActionAppearsOnceAndFirstPageStartsWithCommonCommands) {
   loadPackage();
   const auto& actions = zorkpackage::data().actions;
   ASSERT_EQ(actions.size(), 78u);
@@ -51,14 +51,13 @@ TEST(TextAdventureChoiceOrder, EveryPackageActionRemainsReachableAndPagesStartWi
   std::set<std::string> all;
   for (int page = 0; page < 3; ++page) {
     const auto items = choiceorder::actionsForPage(actions, page, word, pageOf);
-    ASSERT_GE(items.size(), choiceorder::PinnedActions.size());
-    std::set<std::string> unique;
-    for (size_t i = 0; i < choiceorder::PinnedActions.size(); ++i)
-      EXPECT_EQ(word(items[i]), choiceorder::PinnedActions[i]);
+    if (page == 0) {
+      ASSERT_GE(items.size(), 3u);
+      for (size_t i = 0; i < 3; ++i) EXPECT_EQ(word(items[i]), choiceorder::CommonActions[i]);
+    }
     for (const auto& item : items) {
-      EXPECT_TRUE(unique.insert(item.word).second);
-      all.insert(item.word);
-      EXPECT_TRUE(choiceorder::commonAction(word(item)) || item.page == page);
+      EXPECT_TRUE(all.insert(item.word).second);
+      EXPECT_EQ(item.page, page);
     }
     // Unranked cards keep the original order on their original page.
     std::vector<std::string> before, after;

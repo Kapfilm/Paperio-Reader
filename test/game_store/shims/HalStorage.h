@@ -33,6 +33,7 @@ class HalFile {
   children_.assign(children.begin(),children.end());
  }
  bool isDirectory()const{return dir_;}
+ void rewindDirectory(){index_=0;}
  HalFile openNextFile(){HalFile f;if(index_>=children_.size())return f;const auto path=children_[index_++];if(store_test::isDirectory(path))f.openDirectory(path);else f.open(path,false);return f;}
  void getName(char* output,size_t size)const{const auto name=path_.substr(path_.find_last_of('/')+1);if(size){std::strncpy(output,name.c_str(),size-1);output[size-1]=0;}}
  size_t size() const{return open_&&!dir_?store_test::files.at(path_).size():0;}
@@ -57,3 +58,9 @@ class HalStorage {
  bool openFileForWrite(const char* mod,const std::string& path,HalFile& file){return openFileForWrite(mod,path.c_str(),file);}
 };
 #define Storage HalStorage::getInstance()
+
+// Arduino.h rewrites calls named word(...), including calls to local lambdas.
+// Catch accidental collisions in the host build of the package reader.
+#ifndef word
+#define word(...) makeWord(__VA_ARGS__)
+#endif

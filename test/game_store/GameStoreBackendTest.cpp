@@ -1,3 +1,5 @@
+#include <filesystem>
+#include <fstream>
 #include <Preferences.h>
 #include "activities/games/store/GameStoreBackend.h"
 #include <HalStorage.h>
@@ -276,4 +278,177 @@ TEST_F(StoreDownload, LegacyMissingReceiptRemainsAvailableForRepair) {
  EXPECT_TRUE(installedVersion(game).empty());EXPECT_TRUE(updateAvailable(game));
 }
 
+}
+
+namespace {
+std::vector<uint8_t> packageFixture(const char* name){
+ const auto source=std::filesystem::path(__FILE__).parent_path()/"../../game-store/packages"/name;
+ std::ifstream input(source,std::ios::binary);
+ EXPECT_TRUE(input.good())<<source;
+ return {std::istreambuf_iterator<char>(input),{}};
+}
+// Store tests need only the release, serial and locale, never a private story.
+std::vector<uint8_t> storyFixture(uint8_t release, const char* serial, size_t size=1112) {
+ auto bytes=bundle();
+ bytes[15]=release;
+ std::copy_n(serial,6,bytes.begin()+30);
+ bytes.resize(size,' ');
+ const auto locale=size-1012;
+ for(int i=0;i<4;++i)bytes[8+i]=uint8_t(locale>>(8*i));
+ std::fill(bytes.begin()+1012,bytes.end(),' ');
+ const std::string json=R"({"schema":1,"language":"ru"})";
+ std::copy(json.begin(),json.end(),bytes.begin()+1012);
+ return bytes;
+}
+TEST_F(StoreDownload, SDOfflineLifecycle){
+ store_test::responses.clear();
+ std::vector<Game> found;
+ ASSERT_TRUE(scanSD(found,error))<<error;
+ EXPECT_TRUE(found.empty());
+ const std::string dir="/games/install/";
+ auto& files=store_test::files;
+ files[dir+"witness.pga"]=packageFixture("witness-2.0.0.pga");
+ files[dir+"zork1-ru-1.1.4.pgt"]=packageFixture("zork1-ru-1.1.4.pgt");
+ files[dir+"broken.pgt"]={1,2,3};
+ files[dir+"nested/other.pga"]=files[dir+"witness.pga"];
+ files[dir+"other.txt"]=data;
+ ASSERT_TRUE(scanSD(found,error))<<error;
+ ASSERT_EQ(found.size(),2u);
+ std::set<std::string> ids;
+ for(const auto& local:found){
+  ids.insert(local.id);
+  const auto bytes=files.at(local.sdFile);
+  EXPECT_EQ(local.sha256,sha(bytes));
+  ASSERT_TRUE(installSD(local,error,{}))<<error;
+  EXPECT_EQ(files.at(packagePath(local)),bytes);
+  EXPECT_EQ(files.at(local.sdFile),bytes);
+  EXPECT_TRUE(verifyInstalled(local,error))<<error;
+ }
+ EXPECT_EQ(ids,(std::set<std::string>{"witness","zork1-ru"}));
+ std::vector<Game> catalogList;
+ appendLocalInstalled(catalogList);
+ appendLocalInstalled(catalogList);
+ ASSERT_EQ(catalogList.size(),2u);
+ for(const auto& g:catalogList){
+  EXPECT_TRUE(g.sdFile.empty());
+  EXPECT_TRUE(verifyInstalled(g,error))<<error;
+  ASSERT_TRUE(uninstall(g,error,false))<<error;
+ }
+ catalogList.clear();
+ appendLocalInstalled(catalogList);
+ EXPECT_TRUE(catalogList.empty());
+ for(const auto& g:found)EXPECT_TRUE(installSD(g,error,{}))<<error;
+}
+TEST_F(StoreDownload, SDFailedReplacementPreservesPreviousPackage){
+ const std::string file="/games/install/zork1-ru-1.1.4.pgt";
+ auto& bytes=store_test::files[file];
+ bytes=packageFixture("zork1-ru-1.1.4.pgt");
+ std::vector<Game> found;
+ ASSERT_TRUE(scanSD(found,error))<<error;
+ ASSERT_EQ(found.size(),1u);
+ existing();
+ EXPECT_FALSE(installSD(found[0],error,[](size_t,size_t){return false;}));
+ preserved();
+ store_test::failWrite=true;
+ EXPECT_FALSE(installSD(found[0],error,{}));
+ preserved();
+ store_test::failWrite=false;
+ bytes[500]^=1;
+ EXPECT_FALSE(installSD(found[0],error,{}));
+ preserved();
+}
+}
+
+TEST_F(StoreDownload, PrivatePlanetfallMigration){
+ const std::string original="/games/textadv/planetfall-ru.pgt",source="/games/install/planetfall-ru.pgt";
+ auto& files=store_test::files;
+ files[original]=files[source]=storyFixture(37,"851003",357190);
+ std::vector<Game> list;
+ appendLocalInstalled(list);
+ ASSERT_EQ(list.size(),1u);
+ // A synthetic legacy header must not pass the real package digest check.
+ EXPECT_FALSE(verifyInstalled(list.front(),error));
+ error.clear();
+ ASSERT_TRUE(uninstall(list.front(),error,false))<<error;
+ ASSERT_TRUE(scanSD(list,error))<<error;
+ ASSERT_EQ(list.size(),1u);
+ ASSERT_EQ(list.front().id,"planetfall-ru");
+ ASSERT_TRUE(installSD(list.front(),error,{}))<<error;
+ EXPECT_EQ(files.at(original),files.at(source));
+ list.clear();
+ appendLocalInstalled(list);
+ ASSERT_EQ(list.size(),1u);
+ ASSERT_TRUE(verifyInstalled(list.front(),error))<<error;
+}
+TEST_F(StoreDownload, ZorkThreeInstallation){
+ const std::string original="/games/textadv/zork3-ru.pgt",source="/games/install/zork3-ru.pgt";
+ auto& files=store_test::files;
+ files[source]=storyFixture(25,"860811");
+ std::vector<Game> list;
+ ASSERT_TRUE(scanSD(list,error))<<error;
+ ASSERT_EQ(list.size(),1u);
+ ASSERT_EQ(list.front().id,"zork3-ru");
+ ASSERT_TRUE(installSD(list.front(),error,{}))<<error;
+ EXPECT_EQ(files.at(original),files.at(source));
+ list.clear();
+ appendLocalInstalled(list);
+ ASSERT_EQ(list.size(),1u);
+ ASSERT_TRUE(verifyInstalled(list.front(),error))<<error;
+}
+
+TEST_F(StoreDownload, IllustratedBundleInstallsAndChecksAllPixels){
+ auto& files=store_test::files;
+ const std::string dest="/games/textadv/zork3-ru.pgt";
+ auto bytes=storyFixture(25,"860811");
+ bytes[3]='2';
+ const size_t base=bytes.size();
+ auto appendUint32LE=[&](uint32_t n){for(int i=0;i<4;++i)bytes.push_back(uint8_t(n>>(8*i)));};
+ bytes.insert(bytes.end(),{'A','R','T','1'});
+ appendUint32LE(1);appendUint32LE(1);appendUint32LE(42);appendUint32LE(0xc260ff9fu);
+ bytes.resize(bytes.size()+14112,0);
+ auto& src=files["/games/install/zork3-ru.pgt"];
+ src=bytes;
+ std::vector<Game> list;
+ ASSERT_TRUE(scanSD(list,error))<<error;
+ ASSERT_EQ(list.size(),1u);
+ ASSERT_TRUE(installSD(list.front(),error,{}))<<error;
+ list.clear();
+ appendLocalInstalled(list);
+ ASSERT_EQ(list.size(),1u);
+ EXPECT_TRUE(verifyInstalled(list.front(),error))<<error;
+ files.at(dest).back()^=1;
+ EXPECT_FALSE(verifyInstalled(list.front(),error));
+ for(size_t index:{base,base+4,base+8,bytes.size()-1}){
+   src=bytes;
+   src[index]^=0x80;
+   list.clear();
+   ASSERT_TRUE(scanSD(list,error))<<error;
+   EXPECT_TRUE(list.empty())<<index;
+   EXPECT_NE(error.find("иллюстраций"),std::string::npos)<<error;
+ }
+}
+
+TEST_F(StoreDownload, IllustratedPlanetfallReceipt){
+ auto& files=store_test::files;
+ const std::string path="/games/textadv/planetfall-ru.pgt";
+ auto bytes=storyFixture(37,"851003");
+ bytes[3]='2';
+ const std::array<uint8_t,20> art={'A','R','T','1',1,0,0,0,1,0,0,0,42,0,0,0,0x9f,0xff,0x60,0xc2};
+ bytes.insert(bytes.end(),art.begin(),art.end());
+ bytes.resize(bytes.size()+14112,0);
+ files["/games/install/planetfall-ru.pgt"]=bytes;
+ std::vector<Game> list;
+ ASSERT_TRUE(scanSD(list,error))<<error;
+ ASSERT_EQ(list.size(),1u);
+ ASSERT_TRUE(installSD(list.front(),error,{}))<<error;
+ ASSERT_EQ(files.at(path),bytes);
+ list.clear();
+ appendLocalInstalled(list);
+ ASSERT_EQ(list.size(),1u);
+ ASSERT_TRUE(verifyInstalled(list.front(),error))<<error;
+ files["/games/install/planetfall-ru.pgt"]=files.at(path);
+ list.clear();
+ ASSERT_TRUE(scanSD(list,error))<<error;
+ ASSERT_EQ(list.size(),1u);
+ ASSERT_EQ(list.front().id,"planetfall-ru");
 }

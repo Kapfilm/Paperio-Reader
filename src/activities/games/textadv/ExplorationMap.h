@@ -16,6 +16,7 @@ class ExplorationMap {
   std::vector<Room> rooms;
   std::vector<Exit> exits;
   uint16_t current = 0;
+  uint32_t seenEvents = 0, finalEvent = 0;
   static int direction(const std::string& command) {
     static const char* names[] = {"north","south","west","east","northeast","northwest","southeast","southwest","up","down","in","out"};
     static const char* shortNames[] = {"n","s","w","e","ne","nw","se","sw","u","d","in","out"};
@@ -69,6 +70,10 @@ class ExplorationMap {
     put(hints?2:1);put(current);put(uint16_t(rooms.size()));put(uint16_t(exits.size()));
     for(const auto& r:rooms){put(r.id);put(uint16_t(r.x));put(uint16_t(r.y));put(uint16_t(r.name.size()));out.insert(out.end(),r.name.begin(),r.name.end());if(hints)put(r.describedExits);}
     for(const auto& e:exits){put(e.from);put(e.to);put(e.direction);}
+    if (seenEvents || finalEvent) {
+      put(0x5241); put(0x3154);
+      put(seenEvents); put(seenEvents >> 16); put(finalEvent); put(finalEvent >> 16);
+    }
     return out;
   }
   bool decode(const std::vector<uint8_t>& data) {
@@ -85,6 +90,10 @@ class ExplorationMap {
       if(version==2){const auto mask=get();if(mask>4095)return false;result.rooms.back().describedExits=mask;}
     }
     for(unsigned i=0;i<ne;++i){const auto from=get(),to=get(),d=get();if(result.index(from)<0 || result.index(to)<0 || from==to || d>=12)return false;result.exits.push_back({from,to,uint8_t(d)});}
+    if(p+12==data.size() && get()==0x5241 && get()==0x3154) {
+      result.seenEvents=get(); result.seenEvents|=uint32_t(get())<<16;
+      result.finalEvent=get(); result.finalEvent|=uint32_t(get())<<16;
+    }
     if(p!=data.size() || (result.current && result.index(result.current)<0)) return false;
     *this=std::move(result);return true;
   }

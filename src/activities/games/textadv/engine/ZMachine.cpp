@@ -72,6 +72,8 @@ namespace textadv {
     return state_!=State::Error;
   }
   void ZMachine::reset() {
+    planetfallTurns_=0;
+    lastPlanetfallTime_=-1;
     ++restartGeneration_;
     memory_=story_;
     stack_.clear();
@@ -583,7 +585,7 @@ namespace textadv {
     };
     auto g=rw(0x0c);
     int a=signedWord(rw(g+2));
-    unsigned b=rw(g+4);
+    unsigned b=isPlanetfall()?planetfallTurns_:rw(g+4);
     char s[80];
     if(rb(1)&2)std::snprintf(s,sizeof(s),"%d:%02u",a,b);
     else std::snprintf(s,sizeof(s),"Score: %d  Moves: %u",a,b);
@@ -882,6 +884,12 @@ namespace textadv {
         }
         case 4:readText_=x;
         readParse_=y;
+        // Planetfall stores Galactic Standard Time in the moves slot.
+        if(isPlanetfall()){
+          const int now=storyGlobal(2);
+          if(lastPlanetfallTime_>=0 && lastPlanetfallTime_!=now)++planetfallTurns_;
+          lastPlanetfallTime_=now;
+        }
         state_=State::Input;
         break;
         case 5:print(zscii(x));
@@ -1091,6 +1099,7 @@ namespace textadv {
       put(r.size());
       b.insert(b.end(),r.begin(),r.end());
     }
+    if(isPlanetfall())put(planetfallTurns_);
     put(hashBytes(b));
     return b;
   }
@@ -1158,11 +1167,14 @@ namespace textadv {
       upper.emplace_back(b.begin()+pos,b.begin()+pos+len);
       pos+=len;
     }
+    const auto turns=isPlanetfall() && pos+8==b.size()?get():0u;
     if(!ok || pos+4!=b.size())return false;
     std::vector<uint8_t> payload(b.begin(),b.begin()+pos);
     if(get()!=hashBytes(payload))return false;
     if(uh!=nu || ((st==uint32_t(State::Input)) && (text<64 || text>=base || (parse && parse>=base))))return false;
     std::copy(dynamic.begin(),dynamic.end(),memory_.begin());
+    planetfallTurns_=turns;
+    lastPlanetfallTime_=isPlanetfall()?int(storyGlobal(2)):-1;
     pc_=pc;
     stack_=std::move(stack);
     frames_=std::move(frames);

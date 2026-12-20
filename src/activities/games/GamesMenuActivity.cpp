@@ -34,8 +34,11 @@
 #include "UiFonts.h"
 #include "images/GameMenuIconLookup.h"
 #if FREEINK_DEVICE_X4CLASSIC
+#include <HalStorage.h>
+#include "images/PlanetfallIcon.h"
 #include "activities/games/store/GameStoreActivity.h"
 #include "activities/games/store/GameStoreBackend.h"
+#include "activities/games/store/GameListStyle.h"
 #include "activities/games/apps/LuaGameActivity.h"
 #include "activities/games/textadv/TextAdventureActivity.h"
 #endif
@@ -44,7 +47,11 @@ namespace {
 constexpr int kBuiltInGameCount = 9;
 #if FREEINK_DEVICE_X4CLASSIC
 constexpr int kStoreItem = kBuiltInGameCount;
-constexpr int kInstalledItemStart = kBuiltInGameCount + 1;
+constexpr int kPlanetfallItem = kStoreItem + 1;
+constexpr int kInstalledItemStart = kPlanetfallItem + 1;
+constexpr char kPlanetfallPath[] = "/games/textadv/planetfall-ru.pgt";
+constexpr char kPlanetfallTitle[] = "Planetfall";
+static_assert(sizeof(PlanetfallIcon) == GAME_ICON_SIZE * GAME_ICON_SIZE / 8);
 #endif
 }
 
@@ -96,6 +103,10 @@ void GamesMenuActivity::loop() {
   if (mappedInput.wasReleased(MappedInputManager::Button::Confirm)) {
 #if FREEINK_DEVICE_X4CLASSIC
     const int id = gameId(selected);
+    if (id == kPlanetfallItem) {
+      launchStoreGame(kPlanetfallPath, kPlanetfallTitle, "ru", "zmachine");
+      return;
+    }
     if (id >= kInstalledItemStart) {
       const auto game = installedGames[id - kInstalledItemStart];
       // Check only the selected package; listing games must not hash every file.
@@ -160,7 +171,21 @@ void GamesMenuActivity::loop() {
 void GamesMenuActivity::refreshGames() {
   std::vector<int> visible;
   std::vector<game_store::Game> catalog, installed;
-  if(game_store::loadCachedCatalog(catalog))for(const auto& game : catalog) {
+  game_store::loadCachedCatalog(catalog);
+  game_store::appendLocalInstalled(catalog);
+  game_store::prepareTitles(catalog);
+  std::stable_sort(catalog.begin(),catalog.end(),[](const auto& a,const auto& b){
+    return game_store::gameRank(a)<game_store::gameRank(b);
+  });
+  auto capsuleFile=Storage.open(kPlanetfallPath);
+  const bool capsule=bool(capsuleFile);
+  const auto bytes=capsule?capsuleFile.size():0;
+  if(capsule) {
+    capsuleFile.close();
+    visible.push_back(kPlanetfallItem);
+  }
+  for(const auto& game : catalog) {
+    if(game.id=="planetfall-ru" && game.runtime=="zmachine")continue;
     if(game_store::installed(game)) {
       visible.push_back(kInstalledItemStart + static_cast<int>(installed.size()));
       installed.push_back(game);
@@ -168,6 +193,7 @@ void GamesMenuActivity::refreshGames() {
   }
   visible.push_back(kStoreItem);
   RenderLock lock;
+  capsuleBytes=bytes;
   visibleGames.swap(visible);
   installedGames.swap(installed);
   selected = std::max(0,std::min(selected,gameCount()-1));
@@ -225,10 +251,26 @@ void GamesMenuActivity::render(RenderLock&&) {
       StrId::STR_GAME_FIFTEEN_DESCRIPTION, StrId::STR_GAME_PEG_DESCRIPTION,
       StrId::STR_GAME_DELVE_DESCRIPTION, StrId::STR_GAME_LAMP_DESCRIPTION,
       StrId::STR_GAME_CASE_DESCRIPTION};
-  constexpr int rowHeight = GAME_ICON_SIZE + 18;
+#if FREEINK_DEVICE_X4CLASSIC
+  const auto sectionAt=[this](int i){
+    const int item=gameId(i);
+    if(item==kPlanetfallItem)return game_store::Section::Text;
+    if(item>=kInstalledItemStart)return game_store::sectionFor(installedGames[item-kInstalledItemStart]);
+    return game_store::Section::Tools;
+  };
+  const int heading=game_store::headingHeight(renderer);
+  const int pageItems=game_store::pageCapacity(listH,game_store::minimumRow(renderer),heading,gameCount(),sectionAt);
+  int nextY=listY;
+#else
+  constexpr int rowHeight=GAME_ICON_SIZE+18;
   const int pageItems = std::max(1, listH / rowHeight);
+#endif
   const int count = gameCount();
   const int pageStart = (selected / pageItems) * pageItems;
+#if FREEINK_DEVICE_X4CLASSIC
+  const int end=std::min(count,pageStart+pageItems);
+  const int rowHeight=std::min(126,(listH-heading*game_store::headingCount(pageStart,end,sectionAt))/std::max(1,end-pageStart));
+#endif
   char pageLabel[20];
   snprintf(pageLabel, sizeof(pageLabel), "%d/%d", selected / pageItems + 1,
            (count + pageItems - 1) / pageItems);
@@ -245,18 +287,39 @@ void GamesMenuActivity::render(RenderLock&&) {
       titleText = game.title.c_str();descriptionText = game.description.c_str();
       icon = gameMenuIconForId(game.id);
     }
-#endif
+    if(i==pageStart || sectionAt(i)!=sectionAt(i-1)){
+      game_store::drawHeading(renderer,sectionAt(i),side,nextY);
+      nextY+=heading;
+    }
+    const int y=nextY;
+    nextY+=rowHeight;
+#else
     const int y = listY + (i - pageStart) * rowHeight;
+#endif
     const bool focused = i == selected;
     if (focused) renderer.fillRoundedRect(side, y, screenWidth - side * 2, rowHeight - 4, 10,
                                           Color::Black);
     const int iconX = side + 8;
-    const int iconY = y + 7;
+    const int iconY = y + (rowHeight-6-GAME_ICON_SIZE)/2;
+    const uint8_t* bitmap = icon >= 0 ? GAME_MENU_ICONS[icon] : nullptr;
+#if FREEINK_DEVICE_X4CLASSIC
+    if (id == kPlanetfallItem) {
+      titleText = kPlanetfallTitle;
+      descriptionText = "Космическое приключение • Русский";
+      bitmap = PlanetfallIcon;
+    }
+#endif
     // Use logical pixels so icons follow the reader orientation exactly.
-    if (icon >= 0) {
+    if (bitmap) {
     for (int iy = 0; iy < GAME_ICON_SIZE; ++iy) {
       for (int ix = 0; ix < GAME_ICON_SIZE; ++ix) {
-        const auto bits = GAME_MENU_ICONS[icon][iy * (GAME_ICON_SIZE / 8) + ix / 8];
+        const auto offset = iy * (GAME_ICON_SIZE / 8) + ix / 8;
+        auto bits = bitmap[offset];
+#if FREEINK_DEVICE_X4CLASSIC
+        // Reuse the standard rounded frame outside the artwork.
+        if (id == kPlanetfallItem && (ix < 10 || iy < 10 || ix >= GAME_ICON_SIZE-10 || iy >= GAME_ICON_SIZE-10))
+          bits = GAME_MENU_ICONS[0][offset];
+#endif
         const bool ink = (bits & (0x80 >> (ix % 8))) == 0;
         // Match the row background, including the rounded icon corners.
         renderer.drawPixel(iconX + ix, iconY + iy, focused ? !ink : ink);
@@ -264,7 +327,7 @@ void GamesMenuActivity::render(RenderLock&&) {
     }
     }
 #if FREEINK_DEVICE_X4CLASSIC
-    else {
+    else if(id==kStoreItem) {
       const bool ink = !focused;
       renderer.drawRoundedRect(iconX + 3, iconY + 3, GAME_ICON_SIZE - 6, GAME_ICON_SIZE - 6, 3, 14, ink);
       const int cx = iconX + GAME_ICON_SIZE / 2;
@@ -274,6 +337,17 @@ void GamesMenuActivity::render(RenderLock&&) {
       renderer.drawLine(cx, cy + 16, cx + 15, cy + 1, 4, ink);
       renderer.fillRect(iconX + 18, iconY + GAME_ICON_SIZE - 23, GAME_ICON_SIZE - 36, 5, ink);
     }
+#endif
+#if FREEINK_DEVICE_X4CLASSIC
+    const int left=side+(bitmap || id==kStoreItem?GAME_ICON_SIZE+24:10);
+    std::string detail=descriptionText;
+    if(id==kPlanetfallItem)detail="Установлено / "+game_store::packageInfo(capsuleBytes,"ru");
+    if(id>=kInstalledItemStart){
+      const auto& game=installedGames[id-kInstalledItemStart];
+      detail="Установлено / "+game_store::packageInfo(game.bytes,game.language);
+    }
+    game_store::drawGameText(renderer,left,y,screenWidth-side-left-10,rowHeight,titleText,detail,focused);
+    continue;
 #endif
     const int textX = iconX + GAME_ICON_SIZE + 20;
     const int textWidth = screenWidth - textX - side - 12;

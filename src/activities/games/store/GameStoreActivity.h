@@ -16,7 +16,7 @@ class GameStoreActivity final : public Activity {
   void loop() override;
   void render(RenderLock&&) override;
   bool shouldSkipPeriodicUpdate() const override { return true; }
-  bool preventAutoSleep() override { return networking; }
+  bool preventAutoSleep() override { return networking || sdBusy; }
  private:
   enum class Screen { List, Detail, ConfirmDelete, Busy, Message };
   enum class Operation { None, Catalog, Install };
@@ -29,7 +29,11 @@ class GameStoreActivity final : public Activity {
   std::string focusId;
   ButtonNavigator navigator;
   int selected=0,listSelected=0,action=0,deleteAction=0;
-  bool updatesOnly=false;
+  bool updatesOnly=false, sdMode=false, sdBusy=false;
+  size_t catalogSize=0;
+  void openSD();
+  void reloadCatalog();
+  void installFromSD();
   bool networking=false, trimmed=false, ownWifi=false;
   std::string message;
   size_t downloaded=0,total=0;

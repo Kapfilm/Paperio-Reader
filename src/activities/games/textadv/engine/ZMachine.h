@@ -73,16 +73,18 @@ class ZMachine {
   }
   uint16_t currentRoomId() const { return !memory_.empty() && version_ <= 3 ? rw(rw(0x0c)) : 0; }
   int currentScore() const { return !memory_.empty() && version_<=3 ? static_cast<int16_t>(rw(rw(0x0c)+2)) : 0; }
-  // Supported Zork releases own these preferences in their dynamic globals. Inspect only
+  bool isPlanetfall() const { return matchesStory(37, "851003", 726); }
+  // Supported releases own these preferences in their dynamic globals. Inspect only
   // the exact supported story: other adventures can use different globals.
   // Change modes through normal BRIEF/VERBOSE commands, never by writing here.
   DescriptionMode descriptionMode() const {
     if (memory_.size() < 64) return DescriptionMode::Unsupported;
     const bool zork1 = matchesStory(119, "880429", 48964);
     const bool zork2 = matchesStory(63, "860811", 17554);
-    if (!zork1 && !zork2) return DescriptionMode::Unsupported;
-    const unsigned verbose = zork2 ? 9 : 8;
-    const unsigned superbrief = zork2 ? 4 : 5;
+    const bool zork3 = matchesStory(25, "860811", 63045);
+    if (!zork1 && !zork2 && !zork3 && !isPlanetfall()) return DescriptionMode::Unsupported;
+    const unsigned verbose = isPlanetfall() ? 134 : zork3 ? 11 : zork2 ? 9 : 8;
+    const unsigned superbrief = isPlanetfall() ? 133 : (zork2 || zork3) ? 4 : 5;
     const uint32_t globals = rw(0x0c);
     if (globals + (verbose + 1) * 2 > memory_.size()) return DescriptionMode::Unsupported;
     if (rw(globals + superbrief * 2)) return DescriptionMode::Superbrief;
@@ -99,6 +101,8 @@ class ZMachine {
   void setTranslations(std::map<uint32_t, std::string> translations) { translations_ = std::move(translations); }
   void setCommandAliases(std::map<std::string, std::string> aliases) { commandAliases_ = std::move(aliases); }
  private:
+  uint32_t planetfallTurns_ = 0;
+  int lastPlanetfallTime_ = -1;
   struct Frame { uint32_t ret = 0, base = 0; int store = -1; uint16_t nargs = 0; std::vector<uint16_t> locals; };
   struct Prop { uint16_t num = 0; uint32_t data = 0; uint16_t len = 0; };
   struct Stream { uint32_t address = 0, count = 0; };

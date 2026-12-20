@@ -15,7 +15,7 @@ struct State {
 };
 
 struct Row {
-  enum class Kind { Game, Updates, Catalog };
+  enum class Kind { Game, Updates, SD, Catalog };
   static constexpr size_t NoGame = static_cast<size_t>(-1);
   Kind kind = Kind::Catalog;
   size_t gameIndex = NoGame;
